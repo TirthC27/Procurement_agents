@@ -1,0 +1,359 @@
+import os
+import json
+from flask import Blueprint, request, jsonify, current_app
+from database import get_db
+from werkzeug.utils import secure_filename
+import uuid
+from datetime import datetime
+from pathlib import Path
+from functools import lru_cache
+
+from demo_models import DemoModels, ModelFailure
+from routes.demo import enqueue
+from tender_evidence import (
+    GROUPS, MAX_PDF_BYTES, answer_question, fingerprint, index_document, prepare_index, retrieve, tender_models,
+    tenders_requirements,
+)
+
+tenders_bp = Blueprint('tenders', __name__)
+BENCHMARK = Path(__file__).resolve().parents[1] / "evaluation" / "tender-held.json"
+
+
+def link_document(db, tender_key, attachment, path):
+    with path.open("rb") as source:
+        data = source.read(MAX_PDF_BYTES + 1)
+    if len(data) > MAX_PDF_BYTES or not data.startswith(b"%PDF-"):
+        raise ValueError("Expected a valid PDF up to 24 MiB.")
+    key, needs_index = prepare_index(db, data)
+    name = attachment["file_name"]
+    linked = {"filename": name, "document_id": key}
+    update = db.tenders.update_one({"_id": tender_key, "attachments": {"$elemMatch": attachment}}, [{"$set": {
+        "intelligence_documents": {"$concatArrays": [{"$filter": {
+            "input": {"$ifNull": ["$intelligence_documents", []]}, "cond": {"$ne": ["$$this.filename", name]}
+        }}, [linked]]},
+    }}])
+    if needs_index:
+        enqueue(index_document, db, key, data)
+    if not update.matched_count:
+        raise ValueError("The attachment changed during indexing. Select the current PDF.")
+    return key, needs_index
+
+
+def attachment_path(tender_id, attachment):
+    root = (Path(current_app.static_folder) / "tender").resolve()
+    path = (root / tender_id / attachment.get("version", "") / attachment["file_name"]).resolve()
+    if root not in path.parents:
+        raise ValueError("The tender attachment path is invalid.")
+    return path
+
+
+@lru_cache(maxsize=2)
+def reference_comparison(version):
+    try:
+        result = json.loads(BENCHMARK.read_text(encoding="utf8"))
+        if not all(row["total"] == 44 for row in result["results"].values()):
+            return None
+        return {"fingerprints": [item["fingerprint"] for item in result["corpus"].values()],
+                "profiles": result["results"]}
+    except (OSError, ValueError, KeyError):
+        return None
+
+def get_tender_collection():
+    return get_db().tenders
+
+@tenders_bp.route('/tenders', methods=['GET'])
+def get_tenders():
+    """Get all tenders
+    """
+    db = get_db()
+    tenders = list(db.tenders.find({}, {
+        '_id': 0,
+        'tender_id': 1,
+        'title': 1,
+        'description': 1,
+        'stage': 1,
+        'end_date': 1,
+        'amount': 1,
+        'earnest_money_deposit': 1
+    }))
+    return jsonify(tenders), 200
+
+@tenders_bp.route('/portal/tenders', methods=['GET'])
+def get_tenders2():
+    """Get all tenders
+    """
+    db = get_db()
+    tenders = list(db.tenders.find({"stage": "live"}, {
+        '_id': 0,
+        'tender_id': 1,
+        'title': 1,
+        'description': 1,
+        'stage': 1,
+        'end_date': 1,
+        'amount': 1,
+        "attachments": 1,
+        'earnest_money_deposit': 1
+    }))
+    return jsonify(tenders), 200
+
+
+
+
+
+
+
+@tenders_bp.route('/tenders/<id>', methods=['GET'])
+def get_tender(id):
+    """Get a tender details by id"""
+    db = get_db()
+    tender = db.tenders.find_one({'tender_id': id}, {'_id': 0})
+    if tender:
+        award = db.demo_runs.find_one({"linked_tender": id, "submission": {"$type": "string"},
+                                      "decision.status": "approved", "receipt.simulated": True},
+                                     {"_id": 0, "submission": 1, "receipt": 1}, sort=[("receipt.at", -1)])
+        if award:
+            tender["simulated_award"] = award
+        return jsonify(tender), 200
+    return jsonify({'error': 'Tender not found'}), 404
+
+@tenders_bp.route('/tenders', methods=['POST'])
+def create_tender():
+    """Create a new tender"""
+    db = get_db()
+    data = request.json
+    if not isinstance(data, dict) or not data:
+        return jsonify({'error': 'No data provided'}), 400
+    if data.get("stage") == "awarded":
+        return jsonify(error="Use the award decision workflow to award a tender."), 409
+    for key in ("intelligence_documents", "simulated_award", "attachments"):
+        data.pop(key, None)
+    
+    # get last tender_id and increment
+    last = db.tenders.find_one(sort=[("tender_id", -1)])
+    current_year = datetime.now().year
+    if last:
+        last_id = int(last['tender_id'].split('-')[-1])
+        new_id = f"TND-{current_year}-{last_id + 1:03d}"
+    else: # First tender
+        new_id = f"TND-{current_year}-001"
+
+    data['tender_id'] = new_id
+    
+    # Basic validation could go here
+    
+    db.tenders.insert_one(data)
+    
+    return jsonify({"message": "Tender created successfully", "tender_id": new_id}), 201
+
+@tenders_bp.route('/tenders/<id>', methods=['PUT'])
+def update_tender(id):
+    """Update a tender details/status by id"""
+    db = get_db()
+    data = request.json
+    if not isinstance(data, dict) or not data:
+        return jsonify({'error': 'No data provided'}), 400
+    if data.get("stage") == "awarded":
+        return jsonify(error="Use the award decision workflow to award a tender."), 409
+    if any(key.split(".", 1)[0] in {"intelligence_documents", "simulated_award", "attachments", "tender_id"} for key in data):
+        return jsonify(error="Use the attachment and award workflows to change those fields."), 400
+    
+    # if stage is live/awarded, then edit is restricted
+    existing_tender = db.tenders.find_one({'tender_id': id})
+    if not existing_tender:
+        return jsonify({'error': 'Tender not found'}), 404
+    if existing_tender['stage'] in ['live', 'awarded']:
+        return jsonify({'error': 'Cannot edit tender in live or awarded stage'}), 403
+        
+    result = db.tenders.update_one(
+        {'tender_id': id},
+        {'$set': data}
+    )
+    
+    if result.matched_count:
+        updated_tender = db.tenders.find_one({'tender_id': id}, {'_id': 0})
+        return jsonify(updated_tender), 200
+    return jsonify({'error': 'Tender not found'}), 404
+
+@tenders_bp.route('/tenders/<id>', methods=['DELETE'])
+def delete_tender(id):
+    """Delete a tender by id"""
+    db = get_db()
+    result = db.tenders.delete_one({'tender_id': id})
+    if result.deleted_count:
+        return jsonify({'message': 'Tender deleted'}), 200
+    return jsonify({'error': 'Tender not found'}), 404
+
+@tenders_bp.route('/tenders/<id>/attachments', methods=['POST'])
+def add_attachment(id):
+    """Add attachment to a tender by id"""
+    db = get_db()
+    request.max_content_length = MAX_PDF_BYTES + 256 * 1024
+    tender = db.tenders.find_one({"tender_id": id}, {"_id": 1})
+    if not tender:
+        return jsonify(error="Tender not found."), 404
+    if 'file' not in request.files:
+        return jsonify({'error': 'No file part'}), 400
+    
+    file = request.files['file']
+    if file.filename == '':
+        return jsonify({'error': 'No selected file'}), 400
+    
+    if file:
+        filename = secure_filename(file.filename)
+        if not filename:
+            return jsonify(error="Expected a valid attachment name."), 400
+        is_pdf = filename.lower().endswith(".pdf")
+        if is_pdf:
+            header = file.stream.read(5)
+            file.stream.seek(0)
+            if header != b"%PDF-":
+                return jsonify(error="Expected a valid PDF."), 400
+        version = uuid.uuid4().hex
+        attachment_data = {
+            "file_name": filename,
+            "url": f"/static/tender/{id}/{version}/{filename}",
+            "version": version,
+        }
+        file_path = attachment_path(id, attachment_data)
+        file_path.parent.mkdir(parents=True, exist_ok=True)
+        file.save(file_path)
+        
+        result = db.tenders.update_one(
+            {'tender_id': id},
+            [{"$set": {
+                "attachments": {"$concatArrays": [{"$filter": {"input": {"$ifNull": ["$attachments", []]},
+                    "cond": {"$ne": ["$$this.file_name", filename]}}}, [attachment_data]]},
+                "intelligence_documents": {"$filter": {"input": {"$ifNull": ["$intelligence_documents", []]},
+                    "cond": {"$ne": ["$$this.filename", filename]}}},
+            }}]
+        )
+        
+        if is_pdf:
+            try:
+                key, _ = link_document(db, tender["_id"], attachment_data, Path(file_path))
+                return jsonify(**attachment_data, document_id=key), 201
+            except ValueError as error:
+                return jsonify(**attachment_data, indexing_error=str(error)), 201
+        return jsonify(attachment_data), 201
+
+@tenders_bp.route('/tenders/<id>/attachments/<filename>', methods=['DELETE'])
+def remove_attachment(id, filename):
+    """Remove attachment from a tender by id"""
+    db = get_db()
+    old = db.tenders.find_one({"tender_id": id, "attachments.file_name": filename}, {"attachments.$": 1})
+    if not old:
+        return jsonify(error="Attachment or tender not found."), 404
+    attachment = old["attachments"][0]
+    result = db.tenders.update_one(
+        {'tender_id': id, 'attachments': {'$elemMatch': attachment}},
+        {'$pull': {'attachments': attachment, 'intelligence_documents': {'filename': filename}}}
+    )
+    
+    if result.modified_count:
+        # Remove file from disk
+        attachment_path(id, attachment).unlink(missing_ok=True)
+        return jsonify({'message': 'Attachment removed'}), 200
+    
+    return jsonify({'error': 'Attachment or Tender not found'}), 404
+
+
+@tenders_bp.route("/tenders/<id>/intelligence", methods=["GET", "POST"])
+def intelligence(id):
+    db = get_db()
+    tender = db.tenders.find_one({"tender_id": id}, {"attachments": 1, "intelligence_documents": 1, "external_source_url": 1})
+    if not tender:
+        return jsonify(error="Tender not found."), 404
+    attachments = {item["file_name"]: item for item in tender.get("attachments", [])
+                   if item.get("file_name", "").lower().endswith(".pdf")}
+    if request.method == "POST":
+        body = request.get_json(silent=True)
+        name = body.get("filename") if isinstance(body, dict) else None
+        if not isinstance(name, str) or name not in attachments or secure_filename(name) != name:
+            return jsonify(error="Select a PDF attached to this tender."), 400
+        path = attachment_path(id, attachments[name])
+        if not path.is_file():
+            return jsonify(error="The tender attachment is unavailable."), 404
+        try:
+            key, needs_index = link_document(db, tender["_id"], attachments[name], path)
+        except ValueError as error:
+            return jsonify(error=str(error)), 409
+        return jsonify(document_id=key, cache_hit=not needs_index), 202 if needs_index else 200
+    documents = []
+    for link in tender.get("intelligence_documents", []):
+        if link["filename"] in attachments:
+            metadata = db.tender_documents.find_one({"_id": link["document_id"]}, {"trace": 0})
+            if metadata:
+                documents.append({**metadata, **link, "url": attachments[link["filename"]]["url"]})
+    comparison = reference_comparison(BENCHMARK.stat().st_mtime_ns) if BENCHMARK.is_file() else None
+    if comparison and not any(doc["fingerprint"] in comparison["fingerprints"] for doc in documents):
+        comparison = None
+    return jsonify(documents=documents, attachments=list(attachments.values()),
+                   publisher_url=tender.get("external_source_url"), benchmark=comparison)
+
+
+@tenders_bp.post("/tenders/<id>/intelligence/<document_id>/query")
+def query_intelligence(id, document_id):
+    db = get_db()
+    tender = db.tenders.find_one({"tender_id": id, "intelligence_documents.document_id": document_id},
+                                 {"intelligence_documents": 1, "attachments": 1})
+    if not tender:
+        return jsonify(error="Document is not linked to this tender."), 404
+    doc = db.tender_documents.find_one({"_id": document_id, "state": "ready"})
+    if not doc:
+        return jsonify(error="Wait for the tender document to finish indexing."), 409
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify(error="Expected a query request."), 400
+    trace = []
+    models = tender_models(trace.append)
+    try:
+        mode = data.get("mode")
+        if mode == "trace":
+            return jsonify(trace=doc.get("trace", []))
+        if mode == "tables":
+            page = data.get("page")
+            if type(page) is not int or not 1 <= page <= doc["page_count"]:
+                return jsonify(error="Select a page in this PDF."), 400
+            saved = db.tender_pages.find_one({"document_id": document_id, "page": page}, {"tables": 1})
+            if "tables" in (saved or {}):
+                return jsonify(tables=saved["tables"])
+            link = next(item for item in tender["intelligence_documents"] if item["document_id"] == document_id)
+            attachment = next((item for item in tender.get("attachments", []) if item["file_name"] == link["filename"]), None)
+            path = attachment_path(id, attachment) if attachment else None
+            if path is None or not path.is_file() or path.stat().st_size > MAX_PDF_BYTES:
+                return jsonify(error="The original tender attachment is unavailable."), 404
+            from io import BytesIO
+            import pdfplumber
+            content = path.read_bytes()
+            if fingerprint(content) != doc["fingerprint"]:
+                return jsonify(error="The file changed. Index the current attachment first."), 409
+            with pdfplumber.open(BytesIO(content)) as pdf:
+                tables = [table[:150] for table in pdf.pages[page-1].extract_tables()][:20]
+            db.tender_pages.update_one({"document_id": document_id, "page": page}, {"$set": {"tables": tables}})
+            return jsonify(tables=tables)
+        if mode == "requirements":
+            group = data.get("group")
+            if not isinstance(group, str) or group not in GROUPS:
+                return jsonify(error="Select a valid requirement category."), 400
+            result = {"requirements": tenders_requirements(db, document_id, group, models)}
+        else:
+            question = data.get("question")
+            section = data.get("section")
+            if not isinstance(question, str) or not 3 <= len(question.strip()) <= 1000:
+                return jsonify(error="Enter a question or search phrase of 3–1,000 characters."), 400
+            if section is not None and (not isinstance(section, str) or len(section) > 130):
+                return jsonify(error="Invalid section filter."), 400
+            page_range = data.get("pages")
+            if page_range is not None and (not isinstance(page_range, list) or len(page_range) != 2
+                    or any(type(number) is not int for number in page_range)
+                    or not 1 <= page_range[0] <= page_range[1] <= doc["page_count"]):
+                return jsonify(error="Select a valid PDF page range."), 400
+            rows = list(db.tender_chunks.find({"document_id": document_id}))
+            passages = retrieve(models, rows, question, profile="evidence", k=5, pool=12,
+                                section=section, page_range=page_range)
+            result = {"passages": passages} if mode == "search" else answer_question(models, question, passages)
+        return jsonify(**result, trace=trace)
+    except ModelFailure as error:
+        return jsonify(error=str(error), trace=trace), 502
+
+
