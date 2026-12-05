@@ -2,9 +2,25 @@ import { useState, useEffect } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ShoppingBag, Wrench, DollarSign, Calendar, Download, ChevronDown, CheckCircle, Check, Play, FileSpreadsheet, FileText, Building2, AlertCircle, Send, UserCheck, ClipboardCheck, Scale, ChevronLeft, ChevronRight, Award, XCircle } from 'lucide-react';
 import apiService from '../../services/api';
-import { evidenceRequest, SubmissionEvidence, tenderApi, TenderDocument } from '../../services/tenderEvidence';
-// @ts-ignore
-import { SERVER_URL,PDF_SERVER_URL } from '../../utils/util';
+import { SubmissionEvidence, tenderApi, TenderDocument, evidenceRequest } from '../../services/tenderEvidence';
+import { formatDate, formatPaise } from '../../services/http';
+import { useAuth } from '../../contexts/AuthContext';
+import SubmissionIntake from './SubmissionIntake';
+
+// Leaderboard sections. Only the "eligible" section is ranked; every other row is shown for remediation or audit.
+const LEADERBOARD_GROUPS: Record<string, string> = {
+  eligible: 'Eligible · ranked by policy',
+  provider_pending: 'Awaiting model provider (temporary)',
+  clarification: 'Needs supplier clarification',
+  pending: 'Evaluation in progress',
+  held: 'Held · not eligible',
+  failed: 'Evaluation failed',
+  no_quotation: 'Submissions without an accepted quotation file',
+  superseded: 'Superseded versions · audit only',
+};
+const providerText = (failure: any) => [failure.provider, failure.kind?.replace(/_/g, ' '),
+  failure.status_code && `HTTP ${failure.status_code}`, failure.limit_scope,
+  failure.retry_after_s != null && `retry after ${Math.round(failure.retry_after_s)} s`].filter(Boolean).join(' · ');
 
 const RFPDetail = () => {
   const location = useLocation();
@@ -14,6 +30,7 @@ const RFPDetail = () => {
   console.log('=== RFPDetail Mount ===', { id, hasState: !!location.state?.rfp });
   
   const [rfp, setRfp] = useState<any>(location.state?.rfp || null);
+  const [refreshKey, setRefreshKey] = useState(0);
   const [scrapedTender] = useState<any>(null);
   
   // Normalize incoming tender object to ensure UI fields exist
@@ -64,7 +81,7 @@ const RFPDetail = () => {
       };
       fetchTender();
     }
-  }, [location.state?.rfp, id]);
+  }, [location.state?.rfp, id, refreshKey]);
   
   // State declarations for UI
   const [viewMode, setViewMode] = useState<'vendor-validation' | 'compliance-checklist' | 'process' | 'sales-output' | 'technical-agent' | 'acceptance-testing' | 'pricing-agent' | 'legal-compliance' | 'final-documents' | 'generate-rfp-response' | 'award-decision'>('vendor-validation');
@@ -89,6 +106,10 @@ const RFPDetail = () => {
   const [awardEvidence, setAwardEvidence] = useState<SubmissionEvidence>();
   const [evidenceError, setEvidenceError] = useState('');
   const [evidenceBusy, setEvidenceBusy] = useState(false);
+  const { user } = useAuth();
+  const reviewerName = user?.fullName || 'Demo reviewer';
+  const [actionError, setActionError] = useState('');
+  const [actionBusy, setActionBusy] = useState(false);
 
   useEffect(() => {
     if (id) void evidenceRequest<{ documents: TenderDocument[] }>(`/tenders/${encodeURIComponent(id)}/intelligence`)
@@ -104,7 +125,7 @@ const RFPDetail = () => {
       .then(value => { if (!stale) setAwardEvidence(value.evaluation || undefined); })
       .catch(error => { if (!stale) setEvidenceError(error.message); });
     return () => { stale = true; };
-  }, [selectedAwardVendor, indexedDocs.length]);
+  }, [selectedAwardVendor, indexedDocs.length, refreshKey]);
 
   // Fetch vendor submissions/leaderboard from API
   useEffect(() => {
@@ -115,10 +136,9 @@ const RFPDetail = () => {
       try {
         const submissions = await apiService.getTenderSubmissions(id);
         
-        const evidenceRank: Record<string, number> = { checked: 0, pending: 1, review: 2, held: 3 };
-        const sortedSubmissions = [...submissions].sort((a: any, b: any) =>
-          (evidenceRank[a.tender_evidence_status] || 0) - (evidenceRank[b.tender_evidence_status] || 0) ||
-          (b.total_score || 0) - (a.total_score || 0));
+        // The backend orders rows by category (eligible, provider pending, clarification, held, failed, superseded)
+        // and ranks only each supplier's active, policy-eligible quotation.
+        const sortedSubmissions = [...submissions];
         
         // Map API response to vendor format with rankings
         const mappedVendors = sortedSubmissions.map((submission: any, index: number) => {
@@ -131,9 +151,28 @@ const RFPDetail = () => {
           return {
             id: submission.submission_id || submission.bid_id || `vendor-${index + 1}`,
             name: submission.vendor_name || `Vendor ${index + 1}`,
-            rank: index + 1,
+            rank: submission.policy_rank ?? null,
+            active: submission.active,
+            category: submission.category || 'pending',
+            version: submission.version,
+            versions: submission.versions,
+            supersededBy: submission.superseded_by,
+            revisionOf: submission.revision_of,
+            source: submission.source,
+            negotiation: submission.negotiation,
+            quoteReference: submission.quote_reference,
+            providerFailures: submission.provider_failures || [],
             tenderEvidenceStatus: submission.tender_evidence_status,
-            score: submission.total_score || 0,
+            score: submission.total_score ?? null,
+            evaluationState: submission.evaluation_state,
+            evaluationRunId: submission.evaluation_run_id,
+            quoteTotal: submission.quotation_total_paise,
+            policyRank: submission.policy_rank,
+            policyScore: submission.policy_score,
+            evaluationStatus: submission.evaluation_status,
+            evaluationError: submission.evaluation_error,
+            pricingFinalized: submission.pricing_finalized,
+            awarded: submission.awarded,
             certified: (submission.total_score || 0) >= 80,
             verification,
             elegibility,
@@ -145,10 +184,12 @@ const RFPDetail = () => {
         
         setVendors(mappedVendors);
         
-        // Auto-select top vendor if available
+        // Auto-select the top-ranked eligible quotation (or the first row) if available
         if (mappedVendors.length > 0) {
-          setSelectedVendor(mappedVendors[0].id);
-          setSelectedAwardVendor(mappedVendors[0].id);
+          const competing = mappedVendors.filter((row: any) => row.active);
+          const leader = mappedVendors.find((row: any) => row.category === 'eligible') || competing[0] || mappedVendors[0];
+          setSelectedVendor(current => current && mappedVendors.some((row: any) => row.id === current) ? current : leader.id);
+          setSelectedAwardVendor(current => current && competing.some((row: any) => row.id === current) ? current : leader.id);
         }
       } catch (error) {
         console.error('Failed to fetch vendor submissions:', error);
@@ -160,7 +201,7 @@ const RFPDetail = () => {
     };
     
     fetchVendorSubmissions();
-  }, [id]);
+  }, [id, refreshKey]);
 
   // Fetch submission details when vendor is selected
   useEffect(() => {
@@ -181,42 +222,69 @@ const RFPDetail = () => {
     };
     
     fetchSubmissionDetails();
-  }, [selectedVendor]);
+  }, [selectedVendor, refreshKey]);
 
   const handleVendorSelect = (vendorId: string) => {
     setSelectedVendor(vendorId);
     console.log('Selected vendor:', vendorId);
   };
 
-  // Get the selected vendor's details
-  
-  // Helper function to get random approver name
-  const getRandomApprover = (stage: number) => {
-    const approvers = [
-      'Rajesh Kumar',
-      'Priya Sharma',
-      'Amit Patel',
-      'Neha Singh',
-      'Vikram Desai',
-      'Anjali Gupta',
-      'Suresh Reddy',
-      'Divya Menon',
-      'Karan Singh'
-    ];
-    // Use stage as seed for consistent name per stage
-    return approvers[stage % approvers.length];
-  };
+  // Stage approvals are recorded by the backend stage workflow with the reviewer's name.
+  const stageRecord = (stageNumber: number) =>
+    (submissionDetails?.stage_history || []).filter((entry: any) => entry.from <= stageNumber && entry.to > stageNumber).slice(-1)[0];
+  const isStageApproved = (stageNumber: number) =>
+    typeof submissionDetails?.current_stage === 'number' && submissionDetails.current_stage > stageNumber;
+  const isAIProcessing = () => ['queued', 'running'].includes(submissionDetails?.evaluation_state);
+  const evaluationRunning = vendors.some(vendor => ['queued', 'running'].includes(vendor.evaluationState));
 
-  // Helper function to check if a stage is approved
-  const isStageApproved = (stageNumber: number) => {
-    return submissionDetails?.current_stage && submissionDetails.current_stage > stageNumber;
-  };
+  // Poll while an SIE evaluation is running so scores appear when it completes.
+  useEffect(() => {
+    if (!evaluationRunning && !isAIProcessing()) return;
+    const timer = window.setTimeout(() => setRefreshKey(key => key + 1), 3000);
+    return () => window.clearTimeout(timer);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [evaluationRunning, submissionDetails?.evaluation_state, refreshKey]);
 
-  // Helper function to check if AI is processing
-  const isAIProcessing = () => {
-    return submissionDetails?.current_stage === 1;
-  };
-  
+  async function runAction(action: () => Promise<unknown>) {
+    setActionBusy(true);
+    setActionError('');
+    try {
+      await action();
+      setRefreshKey(key => key + 1);
+    } catch (failure) {
+      setActionError(failure instanceof Error ? failure.message : 'The action failed.');
+    } finally {
+      setActionBusy(false);
+    }
+  }
+  const advanceStage = () => selectedVendor && runAction(() => apiService.updateSubmissionStage(selectedVendor, reviewerName));
+  const evaluateSelected = (bidId: string | null) => bidId && runAction(() => apiService.evaluateSubmission(bidId));
+
+  const stageApproval = (stageNumber: number, labelText: string) => (
+    <div className="mt-6 pt-6 border-t border-gray-200">
+      {actionError && <p role="alert" className="mb-3 text-sm text-red-700">{actionError}</p>}
+      {isStageApproved(stageNumber) ? (
+        <div className="space-y-2">
+          <div className="flex items-center justify-center gap-2 text-green-600 mb-2">
+            <CheckCircle className="w-5 h-5" />
+            <span className="font-semibold">Approved</span>
+          </div>
+          <p className="text-center text-sm text-gray-500">{stageRecord(stageNumber)
+            ? `Advanced by ${stageRecord(stageNumber).by} · ${formatDate(stageRecord(stageNumber).at)}`
+            : 'Stage completed before reviewer names were recorded'}</p>
+        </div>
+      ) : (
+        <button disabled={!submissionDetails || actionBusy || submissionDetails?.evaluation_state !== 'completed'}
+          onClick={() => stageNumber >= 5 ? setViewMode('award-decision') : void advanceStage()}
+          title={submissionDetails?.evaluation_state !== 'completed' ? 'Complete the supplier evaluation first' : undefined}
+          className="w-full flex items-center justify-center gap-2 px-5 py-3 bg-[#06AEA9] text-white rounded-lg font-medium hover:bg-[#028090] transition-all shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
+          <CheckCircle className="w-4 h-4" />
+          {labelText}
+        </button>
+      )}
+    </div>
+  );
+
   // Transform backend matched_skus data into matchedItems format
   // Backend returns: matched_items = [{ tender_requirement, matched_sku, match_score, sku_product, specifications_match }]
   const generateMatchedItems = () => {
@@ -599,12 +667,16 @@ const RFPDetail = () => {
                 <p className="text-xs text-gray-500">Vendor submissions will appear here once received</p>
               </div>
             ) : (
-              vendors.map((vendor) => {
+              vendors.map((vendor, position) => {
               const isSelected = selectedVendor === vendor.id;
               const isHovered = hoveredVendor === vendor.id;
+              const heading = position === 0 || vendors[position - 1].category !== vendor.category
+                ? LEADERBOARD_GROUPS[vendor.category] || vendor.category : null;
+              const ranked = vendor.category === 'eligible' && vendor.rank != null;
               
               return (
-                <div key={vendor.id} className="relative">
+                <div key={vendor.id} className="relative" data-category={vendor.category}>
+                  {heading && <p className="mt-2 mb-1 px-1 text-[11px] font-semibold uppercase tracking-wide text-gray-500" data-testid="leaderboard-group">{heading}</p>}
                   <button
                     onClick={() => {
                       handleVendorSelect(vendor.id);
@@ -622,35 +694,45 @@ const RFPDetail = () => {
                         onMouseEnter={() => setHoveredVendor(vendor.id)}
                         onMouseLeave={() => setHoveredVendor(null)}
                         className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-base cursor-help shadow-md ${
+                          !ranked ? 'bg-gray-100 text-gray-400' :
                           vendor.rank === 1 ? 'bg-gradient-to-br from-yellow-400 to-yellow-500 text-yellow-900' :
                           vendor.rank === 2 ? 'bg-gradient-to-br from-gray-300 to-gray-400 text-gray-800' :
                           vendor.rank === 3 ? 'bg-gradient-to-br from-orange-400 to-orange-500 text-orange-900' :
                           'bg-gradient-to-br from-gray-200 to-gray-300 text-gray-700'
                         }`}
                       >
-                        {vendor.rank}
+                        {ranked ? vendor.rank : '–'}
                       </div>
 
                       {/* Vendor Info */}
                       <div className="flex-1 min-w-0">
-                        <h3 className="font-bold text-sm text-gray-900 truncate mb-1">{vendor.name}</h3>
+                        <h3 className="font-bold text-sm text-gray-900 truncate mb-1">{vendor.name}{vendor.awarded && ' · Awarded'}</h3>
+                        <p className="text-[11px] text-gray-500 truncate" data-testid="leaderboard-version">
+                          {vendor.quoteReference || vendor.id}{vendor.versions > 1 && ` · v${vendor.version}/${vendor.versions}`}
+                          {vendor.source === 'negotiation' && ' · negotiated revision'}
+                          {vendor.quoteTotal != null && ` · ${formatPaise(vendor.quoteTotal)}`}
+                        </p>
                         <div className="flex items-center gap-2">
                           <div className="flex items-center gap-1">
-                            <span className="text-xs text-gray-500">Score:</span>
+                            <span className="text-xs text-gray-500">{ranked ? 'Policy score:' : 'Status:'}</span>
                             <span 
                               onMouseEnter={() => setHoveredVendor(vendor.id)}
                               onMouseLeave={() => setHoveredVendor(null)}
-                              className="text-sm font-bold text-[#06AEA9] cursor-help hover:underline"
+                              className={`text-sm font-bold cursor-help hover:underline ${ranked ? 'text-[#06AEA9]' : 'text-amber-700'}`}
                             >
-                              {vendor.score}
+                              {ranked ? vendor.policyScore
+                                : vendor.category === 'superseded' ? `superseded by ${vendor.supersededBy?.slice(0, 12)}`
+                                : vendor.category === 'no_quotation' ? 'no quotation attached'
+                                : vendor.category === 'pending' ? (vendor.evaluationState || 'not evaluated')
+                                : (vendor.evaluationStatus || vendor.evaluationState || 'pending').replace(/_/g, ' ')}
                             </span>
                           </div>
-                          <div className="h-1 flex-1 bg-gray-200 rounded-full overflow-hidden">
+                          {ranked && <div className="h-1 flex-1 bg-gray-200 rounded-full overflow-hidden">
                             <div 
                               className="h-full bg-gradient-to-r from-[#06AEA9] to-[#028090] rounded-full transition-all"
-                              style={{ width: `${vendor.score}%` }}
+                              style={{ width: `${vendor.policyScore || 0}%` }}
                             ></div>
-                          </div>
+                          </div>}
                         </div>
                       </div>
                     </div>
@@ -664,7 +746,7 @@ const RFPDetail = () => {
                         <h4 className="font-bold text-sm text-gray-900 mb-1">{vendor.name}</h4>
                         <div className="flex items-center justify-between">
                           <span className="text-xs text-gray-600">Overall Score</span>
-                          <span className="text-lg font-bold text-[#06AEA9]">{vendor.score}/100</span>
+                          <span className="text-lg font-bold text-[#06AEA9]">{vendor.score ?? '—'}/100</span>
                         </div>
                       </div>
 
@@ -784,6 +866,10 @@ const RFPDetail = () => {
               );
             })
             )}
+            {id && <SubmissionIntake tenderId={id} awarded={!!rfp?.award} onCreated={bidId => {
+              setSelectedVendor(bidId);
+              setRefreshKey(key => key + 1);
+            }} />}
           </div>
           </div>
         </div>
@@ -1528,6 +1614,58 @@ const RFPDetail = () => {
             ) : (
             <>
 
+            {submissionDetails && <div className="mb-4 rounded-lg border border-gray-200 p-4 text-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-semibold text-gray-900">
+                  {submissionDetails.bidder_name} · {submissionDetails.vendor_details?.name
+                    ? `${submissionDetails.vendor_details.name} (${submissionDetails.supplier_id})` : 'Not in the supplier register'}
+                </p>
+                <button className="text-[#06AEA9] underline disabled:opacity-50" disabled={actionBusy || isAIProcessing()
+                  || (!submissionDetails.attachments?.length && !submissionDetails.revision_of) || !!submissionDetails.award}
+                  onClick={() => void evaluateSelected(selectedVendor)}>
+                  {submissionDetails.evaluation?.provider_failures?.some((failure: any) => !failure.recovered && failure.affects_decision !== false)
+                    ? 'Resume evaluation' : 'Re-run SIE evaluation'}</button>
+              </div>
+              <p className="mt-1 text-gray-600">Evaluation {submissionDetails.evaluation_state || 'not started'}
+                {submissionDetails.evaluation?.status && ` · ${submissionDetails.evaluation.status.replace(/_/g, ' ')}`}
+                {submissionDetails.evaluation?.assessment === 'incomplete' && ' · incomplete assessment (no overall score)'}
+                {submissionDetails.evaluation?.evaluation_id && ` · evaluation ${submissionDetails.evaluation.evaluation_id}`}</p>
+              {(() => {
+                const row = vendors.find(vendor => vendor.id === selectedVendor);
+                return row && <p className="mt-1 text-xs text-gray-600" data-testid="version-status">
+                  Quotation version {row.version}/{row.versions} · {row.active ? 'active version' : row.category === 'superseded'
+                    ? `superseded by ${row.supersededBy}` : `not active (${row.category})`}
+                  {submissionDetails.revision_of && ` · negotiated revision of ${submissionDetails.revision_of}`}
+                </p>;
+              })()}
+              {submissionDetails.evaluation?.document && <p className="mt-1 text-xs text-gray-600" data-testid="document-coverage">
+                Read {submissionDetails.evaluation.document.pages} page(s)
+                {submissionDetails.evaluation.document.ocr_pages?.length > 0 && ` · SIE OCR on page ${submissionDetails.evaluation.document.ocr_pages.join(', ')}`}
+                {submissionDetails.evaluation.document.windows?.length > 1 && ` · ${submissionDetails.evaluation.document.windows.length} extraction windows`}
+                {submissionDetails.evaluation.document.skipped_pages?.length > 0 && ` · no commercial terms on page ${submissionDetails.evaluation.document.skipped_pages.join(', ')}`}
+              </p>}
+              {submissionDetails.negotiation?.savings_net_paise != null && <p className="mt-2 rounded bg-teal-50 p-2 text-xs text-teal-900" data-testid="revision-savings">
+                Negotiated from {submissionDetails.negotiation.original_reference} ({formatPaise(submissionDetails.negotiation.original_gross_paise)})
+                to {submissionDetails.negotiation.revised_reference} ({formatPaise(submissionDetails.negotiation.revised_gross_paise)}) ·
+                savings {formatPaise(submissionDetails.negotiation.savings_net_paise)} before GST, {formatPaise(submissionDetails.negotiation.savings_gross_paise)} including GST
+                · {submissionDetails.negotiation.reduction_pct}% lower · negotiation {submissionDetails.negotiation.negotiation_id}
+              </p>}
+              {submissionDetails.evaluation_error && <p role="alert" className="mt-2 text-red-700">{submissionDetails.evaluation_error}</p>}
+              {submissionDetails.evaluation?.provider_failures?.map((failure: any, index: number) =>
+                <p key={index} role="status" className="mt-2 rounded bg-sky-50 p-2 text-xs text-sky-900" data-testid="provider-failure">
+                  {failure.recovered ? `Provider failure recovered by ${failure.recovered_by}`
+                    : failure.affects_decision === false ? 'Provider failure in the optional explanation (decision unaffected)'
+                    : 'Provider failure (temporary, not a supplier issue)'}
+                  {' '}· {providerText(failure)}{failure.stage && ` · ${failure.stage}`}
+                  {failure.fallback?.provider && ` · fallback ${failure.fallback.provider} ${failure.fallback.kind?.replace(/_/g, ' ')}`}
+                </p>)}
+              {actionError && <p role="alert" className="mt-2 text-red-700">{actionError}</p>}
+              {submissionDetails.evaluation?.explanation && <p className="mt-2 text-gray-700">{submissionDetails.evaluation.explanation} <span className="text-xs text-gray-500">
+                {submissionDetails.evaluation.explanation_provider || 'Model'} explanation</span></p>}
+              {submissionDetails.evaluation?.flags?.map((flag: any, index: number) => <p key={index} className={`mt-1 text-xs ${flag.level === 'provider' ? 'text-sky-800' : 'text-amber-800'}`}>{flag.level} · {flag.message}</p>)}
+              {!submissionDetails.attachments?.length && !submissionDetails.revision_of && <p className="mt-2 text-gray-600">Upload the supplier quotation in the leaderboard to start the evaluation.</p>}
+            </div>}
+
             {/* Verification Score Summary */}
             {submissionDetails?.evaluation?.verification && (
               <div className="mb-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
@@ -1684,23 +1822,7 @@ const RFPDetail = () => {
 </>
             )}
 
-            {/* Approval Status */}
-            <div className="mt-6 pt-6 border-t border-gray-200">
-              {isStageApproved(2) ? (
-                <div className="space-y-2">
-                  <div className="flex items-center justify-center gap-2 text-green-600 mb-2">
-                    <CheckCircle className="w-5 h-5" />
-                    <span className="font-semibold">Approved</span>
-                  </div>
-                  <p className="text-center text-sm text-gray-500">Approved by {getRandomApprover(2)}</p>
-                </div>
-              ) : (
-                <button className="w-full flex items-center justify-center gap-2 px-5 py-3 bg-[#06AEA9] text-white rounded-lg font-medium hover:bg-[#028090] transition-all shadow-sm hover:shadow-md">
-                  <CheckCircle className="w-4 h-4" />
-                  Approve RFI
-                </button>
-              )}
-            </div>
+            {stageApproval(2, 'Approve RFI')}
           </div>
         </div>
         </div>
@@ -1832,23 +1954,7 @@ const RFPDetail = () => {
 </>
           )}
 
-          {/* Approval Status */}
-          <div className="mt-6 pt-6 border-t border-gray-200">
-            {isStageApproved(3) ? (
-              <div className="space-y-2">
-                <div className="flex items-center justify-center gap-2 text-green-600 mb-2">
-                  <CheckCircle className="w-5 h-5" />
-                  <span className="font-semibold">Approved</span>
-                </div>
-                <p className="text-center text-sm text-gray-500">Approved by {getRandomApprover(3)}</p>
-              </div>
-            ) : (
-              <button className="w-full flex items-center justify-center gap-2 px-5 py-3 bg-[#06AEA9] text-white rounded-lg font-medium hover:bg-[#028090] transition-all shadow-sm hover:shadow-md">
-                <CheckCircle className="w-4 h-4" />
-                Approve Technical Evaluation
-              </button>
-            )}
-          </div>
+          {stageApproval(3, 'Approve Technical Evaluation')}
           </div>
         </div>
       )}
@@ -2022,7 +2128,7 @@ const RFPDetail = () => {
                 <div className="flex items-center justify-between mb-2">
                   <p className="text-sm font-semibold text-gray-900">Financial Evaluation Summary</p>
                   <span className="text-lg font-bold text-[#06AEA9]">
-                    {submissionDetails.evaluation.financial.score}/10
+                    {submissionDetails.evaluation.financial.score ?? '—'}/100
                   </span>
                 </div>
                 <p className="text-xs text-gray-700">{submissionDetails.evaluation.financial.reasoning || 'No financial evaluation summary available'}</p>
@@ -2183,23 +2289,25 @@ const RFPDetail = () => {
 </>
             )}
 
-            {/* Approval Status */}
-            <div className="mt-6 pt-6 border-t border-gray-200">
-              {isStageApproved(4) ? (
-                <div className="space-y-2">
-                  <div className="flex items-center justify-center gap-2 text-green-600 mb-2">
-                    <CheckCircle className="w-5 h-5" />
-                    <span className="font-semibold">Approved</span>
-                  </div>
-                  <p className="text-center text-sm text-gray-500">Approved by {getRandomApprover(4)}</p>
-                </div>
-              ) : (
-                <button className="w-full flex items-center justify-center gap-2 px-5 py-3 bg-[#06AEA9] text-white rounded-lg font-medium hover:bg-[#028090] transition-all shadow-sm hover:shadow-md">
-                  <CheckCircle className="w-4 h-4" />
-                  Approve Financial Proposal
+            {submissionDetails && <div className="mt-6 rounded-lg border border-[#06AEA9]/40 bg-teal-50/40 p-4 text-sm">
+              <h3 className="font-semibold text-gray-900">Pricing finalization</h3>
+              {submissionDetails.pricing ? <p className="mt-1 text-teal-900">
+                Finalized {submissionDetails.pricing.pricing_id} · {formatPaise(submissionDetails.pricing.total_paise)} including {formatPaise(submissionDetails.pricing.gst_paise)} GST
+                · quotation {submissionDetails.pricing.quote_reference} · by {submissionDetails.pricing.finalized_by} · {formatDate(submissionDetails.pricing.at)}.
+                This records pricing only; it does not award the tender or commit funds.
+              </p> : <>
+                <p className="mt-1 text-gray-600">Records the evaluated quotation total ({formatPaise(submissionDetails.evaluation?.quotation?.gross_paise)}) for this submission.
+                  Only policy-eligible evaluations can be finalized. It does not award the tender.</p>
+                <button className="mt-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-50"
+                  disabled={actionBusy || submissionDetails.evaluation?.status !== 'eligible'}
+                  onClick={() => selectedVendor && void runAction(() => apiService.finalizePricing(selectedVendor, reviewerName))}>
+                  Finalize Pricing
                 </button>
-              )}
-            </div>
+                {submissionDetails.evaluation?.status && submissionDetails.evaluation.status !== 'eligible' &&
+                  <p className="mt-1 text-xs text-amber-800">Unavailable while the evaluation is {submissionDetails.evaluation.status.replace(/_/g, ' ')}.</p>}
+              </>}
+            </div>}
+            {stageApproval(4, 'Approve Financial Proposal')}
             </div>
           </div>
         </div>
@@ -2325,219 +2433,9 @@ const RFPDetail = () => {
               </div>
             )}
 
-            {/* Approval Status */}
-            <div className="mt-6 pt-6 border-t border-gray-200">
-              {isStageApproved(5) ? (
-                <div className="space-y-2">
-                  <div className="flex items-center justify-center gap-2 text-green-600 mb-2">
-                    <CheckCircle className="w-5 h-5" />
-                    <span className="font-semibold">Approved</span>
-                  </div>
-                  <p className="text-center text-sm text-gray-500">Approved by {getRandomApprover(5)}</p>
-                </div>
-              ) : (
-                <button className="w-full flex items-center justify-center gap-2 px-5 py-3 bg-[#06AEA9] text-white rounded-lg font-medium hover:bg-[#028090] transition-all shadow-sm hover:shadow-md">
-                  <CheckCircle className="w-4 h-4" />
-                  Approve Legal Documents
-                </button>
-              )}
-            </div>
+            {stageApproval(5, 'Proceed to Award Decision')}
           </div>
         </div>
-      )}
-
-      {false && (
-        rfp.agents?.pricingAgent.completed || movedToPricing ? (
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-gray-900">Final Pricing Summary</h2>
-          </div>
-
-          {Object.keys(selectedSkuByItem).length > 0 ? (
-            <>
-              <div className="space-y-4 mb-6">
-                {Object.entries(selectedSkuByItem).map(([itemId, skuId]) => {
-                  const item = matchedItems.find(i => i.id === itemId);
-                  const sku = item?.options.find(o => o.id === skuId);
-                  const isExpanded = expandedPricingItemId === itemId;
-                  
-                  // Sample pricing breakdown data
-                  const rawMaterialCost = 1800;
-                  const executionCost = 250;
-                  const transportationCost = 150;
-                  const importDuty = 120;
-                  const gstTax = 280;
-                  const companyMargin = 400;
-                  const unitPrice = rawMaterialCost + executionCost + transportationCost + importDuty + gstTax + companyMargin;
-                  const quantity = 500;
-                  const totalValue = unitPrice * quantity;
-
-                  return (
-                    <div key={itemId} className="border border-gray-200 rounded-lg overflow-hidden bg-white shadow-sm">
-                      {/* Main Row */}
-                      <div className="flex items-center justify-between p-4 bg-gray-50 hover:bg-gray-100 transition-colors">
-                        <div className="flex items-center gap-4 flex-1">
-                          <button
-                            onClick={() => setExpandedPricingItemId(isExpanded ? null : itemId)}
-                            className="flex items-center gap-2 text-primary hover:text-secondary transition-colors"
-                          >
-                            <ChevronDown className={`w-5 h-5 transform transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
-                          </button>
-                          <div className="flex-1">
-                            <div className="text-sm font-semibold text-gray-900">{item?.name}</div>
-                            <div className="text-xs text-gray-600 mt-0.5">SKU: {sku?.id}</div>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-6">
-                          <div className="text-right">
-                            <div className="text-xs text-gray-600">Unit Price</div>
-                            <div className="text-sm font-semibold text-gray-900">₹{unitPrice.toLocaleString('en-IN')}/meter</div>
-                          </div>
-                          <div className="text-right">
-                            <div className="text-xs text-gray-600">Quantity</div>
-                            <div className="text-sm font-semibold text-gray-900">{quantity}</div>
-                          </div>
-                          <div className="text-right min-w-[140px]">
-                            <div className="text-xs text-gray-600">Total Value</div>
-                            <div className="text-base font-bold text-primary">₹{totalValue.toLocaleString('en-IN')}</div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Detailed Breakdown - Expandable */}
-                      {isExpanded && (
-                        <div className="p-4 bg-white border-t border-gray-200">
-                          <h4 className="text-sm font-semibold text-gray-800 mb-3">Cost Breakdown</h4>
-                          <div className="space-y-2">
-                            {/* Raw Material */}
-                            <div className="flex items-center justify-between py-2 px-3 bg-blue-50 rounded border border-blue-100">
-                              <div className="flex items-center gap-2">
-                                <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
-                                Raw Material Cost
-                              </div>
-                              ₹{rawMaterialCost.toLocaleString('en-IN')}/unit
-                            </div>
-
-                            {/* Execution Cost */}
-                            <div className="flex items-center justify-between py-2 px-3 bg-purple-50 rounded border border-purple-100">
-                              <div className="flex items-center gap-2">
-                                <div className="w-2 h-2 bg-purple-600 rounded-full"></div>
-                                Execution & Labor Cost
-                              </div>
-                              ₹{executionCost.toLocaleString('en-IN')}/unit
-                            </div>
-
-                            {/* Transportation */}
-                            <div className="flex items-center justify-between py-2 px-3 bg-yellow-50 rounded border border-yellow-100">
-                              <div className="flex items-center gap-2">
-                                <div className="w-2 h-2 bg-yellow-600 rounded-full"></div>
-                                Transportation & Logistics
-                              </div>
-                              ₹{transportationCost.toLocaleString('en-IN')}/unit
-                            </div>
-
-                            {/* Import Duty */}
-                            <div className="flex items-center justify-between py-2 px-3 bg-orange-50 rounded border border-orange-100">
-                              <div className="flex items-center gap-2">
-                                <div className="w-2 h-2 bg-orange-600 rounded-full"></div>
-                                Import Duty (8%)
-                              </div>
-                              ₹{importDuty.toLocaleString('en-IN')}/unit
-                            </div>
-
-                            {/* GST/Tax */}
-                            <div className="flex items-center justify-between py-2 px-3 bg-red-50 rounded border border-red-100">
-                              <div className="flex items-center gap-2">
-                                <div className="w-2 h-2 bg-red-600 rounded-full"></div>
-                                GST & Taxation (18%)
-                              </div>
-                              ₹{gstTax.toLocaleString('en-IN')}/unit
-                            </div>
-
-                            {/* Company Margin */}
-                            <div className="flex items-center justify-between py-2 px-3 bg-green-50 rounded border border-green-100">
-                              <div className="flex items-center gap-2">
-                                <div className="w-2 h-2 bg-green-600 rounded-full"></div>
-                                Project Margin (Company Policy 15%)
-                              </div>
-                              ₹{companyMargin.toLocaleString('en-IN')}/unit
-                            </div>
-
-                            {/* Total */}
-                            <div className="flex items-center justify-between py-3 px-3 bg-primary/10 rounded border-2 border-primary/30 mt-3">
-                              Final Unit Price
-                              ₹{unitPrice.toLocaleString('en-IN')}/unit
-                            </div>
-
-                            {/* Quantity Calculation */}
-                            <div className="mt-4 p-3 bg-gray-50 rounded border border-gray-200">
-                              <div className="flex items-center justify-between mb-2">
-                                Quantity Required:
-                                {quantity} meters
-                              </div>
-                              <div className="flex items-center justify-between">
-                                Total Line Item Value:
-                                ₹{totalValue.toLocaleString('en-IN')}
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Grand Total Summary */}
-              <div className="border-2 border-primary/30 rounded-lg p-4 bg-primary/5 mb-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="text-lg font-bold text-gray-900">Total Project Value</h3>
-                    <p className="text-xs text-gray-600 mt-1">Including all costs, taxes, and margins</p>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-2xl font-bold text-primary">{rfp.value}</div>
-                    <div className="text-xs text-gray-600 mt-1">{Object.keys(selectedSkuByItem).length} items selected</div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex justify-end gap-3">
-                <button
-                  onClick={() => alert('Pricing finalized! Document ready for submission.')}
-                  className="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2 shadow-md"
-                >
-                  <Check className="w-4 h-4" />
-                  Finalize Pricing
-                </button>
-              </div>
-            </>
-          ) : (
-            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 text-center">
-              <p className="text-sm text-yellow-800">No products selected yet. Please complete the previous steps first.</p>
-            </div>
-          )}
-        </div>
-        ) : (
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-12">
-            <div className="text-center">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-purple-100 rounded-full mb-4">
-                <DollarSign className="w-8 h-8 text-purple-600" />
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Pricing Agent Not Run Yet</h3>
-              <p className="text-sm text-gray-600 mb-6 max-w-md mx-auto">
-                The Pricing Agent needs to process this RFP to assign unit prices, calculate testing costs, and consolidate the final pricing.
-              </p>
-              <button
-                onClick={() => navigate('/hackathon-demo')}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-lg hover:bg-secondary transition-colors shadow-md"
-              >
-                <Play className="w-5 h-5" />
-                Open live quote demo
-              </button>
-            </div>
-          </div>
-        )
       )}
 
       {viewMode === 'generate-rfp-response' && (
@@ -2700,9 +2598,15 @@ const RFPDetail = () => {
             {/* Header */}
             <div className="mb-6">
               <h2 className="text-2xl font-bold text-gray-900 mb-1">Award Decision</h2>
-              {rfp?.simulated_award?.receipt && <p className="text-sm text-teal-800">
-                Simulated award receipt {rfp.simulated_award.receipt.id} · Submission {rfp.simulated_award.submission}
-              </p>}
+              {rfp?.award && <div className="my-3 rounded-lg border border-teal-300 bg-teal-50 p-4 text-sm text-teal-900">
+                <p className="font-semibold">Awarded · {rfp.award.award_id} · {rfp.award.supplier_name} ({rfp.award.supplier_id})</p>
+                <p>{formatPaise(rfp.award.amount_paise)} including {formatPaise(rfp.award.gst_paise)} GST · submission {rfp.award.submission_id}
+                  · quotation {rfp.award.quote_reference} · simulated PO {rfp.award.receipt_id} · approved by {rfp.award.reviewer} · {formatDate(rfp.award.at)}</p>
+              </div>}
+              {!rfp?.award && rfp?.procurement?.items_reason && !(rfp?.items?.length) && <p className="text-sm text-amber-800">
+                Tender line items: {rfp.procurement.items_reason}</p>}
+              {rfp?.items?.length > 0 && <p className="text-sm text-gray-700">Tender line items · {rfp.items.map((item: any) => `${item.quantity} × ${item.sku}`).join(', ')}
+                {rfp.items_source?.method === 'derived_from_tender_document' && ' (derived from the tender PDF)'}</p>}
               <p className="text-sm text-gray-600">Review all evaluations and select winning vendor based on comprehensive scoring</p>
             </div>
 
@@ -2756,8 +2660,8 @@ const RFPDetail = () => {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-200">
-                        {vendors.map((vendor) => {
-                          const isTopRank = vendor.rank === 1;
+                        {vendors.filter((vendor) => vendor.active).map((vendor) => {
+                          const isTopRank = vendor.category === 'eligible' && vendor.rank === 1;
                           const verificationScore = Math.round(vendor.verification || 0);
                           const eligibilityScore = Math.round(vendor.elegibility || 0);
                           const technicalScore = Math.round(vendor.technical || 0);
@@ -2775,12 +2679,17 @@ const RFPDetail = () => {
                                       ? 'bg-gray-300 text-gray-700' 
                                       : 'bg-gray-200 text-gray-600'
                                   }`}>
-                                    {vendor.rank}
+                                    {vendor.category === 'eligible' && vendor.rank != null ? vendor.rank : '–'}
                                   </div>
                                   <span className="font-medium text-gray-900">{vendor.name}</span>
+                                  <span className="ml-1 text-xs text-gray-500">{vendor.quoteReference}{vendor.source === 'negotiation' && ' (negotiated)'}</span>
                                   {vendor.tenderEvidenceStatus && <span className="ml-2 text-xs text-gray-600">
                                     Tender evidence · {vendor.tenderEvidenceStatus}
                                   </span>}
+                                  <span className="ml-2 text-xs text-gray-600">
+                                    {formatPaise(vendor.quoteTotal)} · {(vendor.evaluationStatus || vendor.evaluationState || 'not evaluated').replace(/_/g, ' ')}
+                                    {vendor.policyRank && ` · policy rank ${vendor.policyRank} (${vendor.policyScore})`}
+                                  </span>
                                 </div>
                               </td>
                               <td className="px-6 py-4 text-center">
@@ -2829,7 +2738,7 @@ const RFPDetail = () => {
                                     ? 'bg-[#06AEA9] text-white' 
                                     : 'bg-gray-200 text-gray-700'
                                 }`}>
-                                  {Math.round(vendor.score)}
+                                  {vendor.score == null ? '—' : Math.round(vendor.score)}
                                 </span>
                               </td>
                               <td className="px-6 py-4 text-center">
@@ -2900,19 +2809,18 @@ const RFPDetail = () => {
                     })}
                   </div>)}
                   {evidenceError && <p role="alert">{evidenceError}</p>}
-                  <button type="button" className="mt-2 underline" disabled={!selectedAwardVendor || evidenceBusy} onClick={async () => {
+                  <button type="button" className="mt-2 underline" disabled={!selectedAwardVendor || evidenceBusy || actionBusy || !!rfp?.award} onClick={async () => {
                     setEvidenceBusy(true);
                     setEvidenceError('');
                     try {
-                      const result = await evidenceRequest<{ evaluation: SubmissionEvidence }>(
-                        `/submissions/${encodeURIComponent(selectedAwardVendor || '')}/tender-evidence`, {});
-                      setAwardEvidence(result.evaluation);
+                      await apiService.evaluateSubmission(selectedAwardVendor || '');
+                      setRefreshKey(key => key + 1);
                     } catch (error) {
                       setEvidenceError((error as Error).message);
                     } finally {
                       setEvidenceBusy(false);
                     }
-                  }}>{evidenceBusy ? 'Checking tender clauses…' : 'Evaluate selected supplier'}</button>
+                  }}>{evidenceBusy ? 'Starting evaluation…' : 'Re-evaluate selected supplier'}</button>
                   <button type="button" className="ml-4 underline" onClick={() => navigate(`/procure-os?tender=${encodeURIComponent(id || '')}`)}>
                     Negotiate in Procure OS
                   </button>
@@ -2925,15 +2833,23 @@ const RFPDetail = () => {
                   >
                     Back to Evaluation
                   </button>
-                  <button 
-                    className="px-6 py-2.5 bg-[#06AEA9] hover:bg-[#028090] text-white rounded-lg font-medium transition-colors"
-                    disabled={indexedDocs.length > 0 && (!awardEvidence || awardEvidence.needs_review)}
-                    onClick={() => navigate(indexedDocs.length && id && selectedAwardVendor
-                      ? `/hackathon-demo?tender=${encodeURIComponent(id)}&bid=${encodeURIComponent(selectedAwardVendor)}`
-                      : '/hackathon-demo')}
-                  >
-                    Open Demo Approval
-                  </button>
+                  {(() => {
+                    const chosen = vendors.find(vendor => vendor.id === selectedAwardVendor);
+                    const ready = chosen?.evaluationStatus === 'eligible' && chosen?.evaluationRunId && !rfp?.award;
+                    return <div className="text-right">
+                      <button
+                        className="px-6 py-2.5 bg-[#06AEA9] hover:bg-[#028090] text-white rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                        disabled={!ready}
+                        onClick={() => chosen?.evaluationRunId && navigate(`/hackathon-demo?run=${encodeURIComponent(chosen.evaluationRunId)}`)}
+                      >
+                        Open Demo Approval
+                      </button>
+                      <p className="mt-1 text-xs text-gray-500">{rfp?.award ? 'This tender is already awarded.'
+                        : !chosen ? 'Select a supplier.'
+                        : chosen.evaluationStatus !== 'eligible' ? `The selected evaluation is ${(chosen.evaluationStatus || chosen.evaluationState || 'not started').replace(/_/g, ' ')}; approval needs a policy-eligible evaluation.`
+                        : 'Approve or reject this evaluation in the existing approval screen.'}</p>
+                    </div>;
+                  })()}
                 </div>
               </>
             )}
@@ -2964,11 +2880,9 @@ const RFPDetail = () => {
               </div>
               {submissionDetails?.attachments?.[0]?.url ? (
                 <iframe
-                src="https://drive.google.com/file/d/1fYa3NFOtjI-AySIGrsOOC6jJ0SQ_O6Aq/preview"
-                  // src={`${PDF_SERVER_URL}/${submissionDetails.attachments[0].url.replace(/^\/+/, '')}`}
+                  src={`${tenderApi}${submissionDetails.attachments[submissionDetails.attachments.length - 1].url}`}
                   className="w-full h-[calc(100%-52px)]"
-                  allow="autoplay"
-                  title="Tender Document PDF"
+                  title="Supplier quotation"
                 />
               ) : (
                 <div className="flex items-center justify-center h-[calc(100%-52px)] bg-gray-50">

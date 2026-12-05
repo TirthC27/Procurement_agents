@@ -22,7 +22,6 @@ interface MatchingResultsModalProps {
 export function MatchingResultsModal({
   task,
   isOpen = true,
-  tenderId,
   tenderTitle,
   organization,
   matchScore,
@@ -34,7 +33,6 @@ export function MatchingResultsModal({
   const finalMatchedItems = (matchedItems ?? (task?.matched_items || [])) as MatchedSku[];
   const finalTenderTitle = tenderTitle ?? (task?.title || 'Unknown Tender');
   const finalOrganization = organization ?? (task?.description?.split('\n')[0] || 'Unknown Organization');
-  const finalTenderId = tenderId ?? (task?._id || 'N/A');
 
   if (!isOpen) return null;
 

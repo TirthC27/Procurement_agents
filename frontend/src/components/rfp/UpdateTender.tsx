@@ -87,11 +87,11 @@ export default function UpdateTender() {
     
     setFormData({
       ...formData,
-      title: 'Supply & Installation of 33KV XLPE Power Cables for Metro Extension',
-      estimatedValue: '1000000',
-      earnestMoneyDeposit: '50000',
+      title: 'Supply of 4 sq mm FRLS copper wire for depot rewiring',
+      estimatedValue: '15000',
+      earnestMoneyDeposit: '300',
       closingDate: nextMonth.toISOString().split('T')[0],
-      description: 'Construction of new wing'
+      description: 'Supply 100 metres of 4 sq mm FRLS copper wire. Delivery within 14 days. Payment net 30 days.'
     });
   };
 

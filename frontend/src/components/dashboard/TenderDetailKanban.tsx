@@ -10,15 +10,13 @@ import {
   Phone,
   Clock,
   Calendar,
-  CheckCircle,
   AlertCircle,
-  Eye,
   ArrowRight,
   Package
 } from 'lucide-react';
 import { DocumentViewerModal } from '../modals/DocumentViewerModal';
 import apiService from '../../services/api';
-import { Tender, Submission } from '../../types';
+import { useAuth } from '../../contexts/AuthContext';
 
 interface VendorSubmission {
   id: string;
@@ -63,101 +61,76 @@ export const TenderDetailKanban = () => {
   const [tenderData, setTenderData] = useState<TenderDetail | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
+  const [moveError, setMoveError] = useState('');
+  const { user } = useAuth();
+
+  const mapKanban = (kanbanData: Record<string, any[]>) => {
+    const mapped: VendorSubmission[] = [];
+    Object.entries(kanbanData).forEach(([stageNum, rows]) => {
+      const stage = parseInt(stageNum);
+      let stageId = 'rfi';
+      if (stage === 3) stageId = 'technical';
+      if (stage === 4) stageId = 'financial';
+      if (stage >= 5) stageId = 'review';
+      (Array.isArray(rows) ? rows : []).forEach((sub: any) => mapped.push({
+        id: sub.bid_id,
+        vendorName: sub.bidder_name || 'Unknown Vendor',
+        bidAmount: `₹${sub.bid_amount?.toLocaleString('en-IN') || '0'}`,
+        contactName: sub.bidder_contact || 'N/A',
+        email: sub.bidder_email || 'N/A',
+        phone: sub.bidder_phone || 'N/A',
+        documentsCount: sub.attachments?.length || 0,
+        currentStage: stageId,
+        submissionDateTime: sub.submission_date ? new Date(sub.submission_date).toLocaleString() : 'N/A',
+        cardStatusLabel: sub.award ? 'Completed' : sub.evaluation_state === 'completed' ? 'In Evaluation'
+          : sub.evaluation_state === 'failed' ? 'Rejected' : 'Pending',
+        evalScore: sub.eval_score ?? undefined,
+        stageNumber: sub.current_stage ?? stage,
+      }));
+    });
+    return mapped;
+  };
+
+  const load = async () => {
+    if (!tenderId) return;
+    const [tender, kanbanData] = await Promise.all([
+      apiService.getTenderById(tenderId), apiService.getTenderSubmissionsKanban(tenderId)]);
+    const mappedSubmissions = mapKanban(kanbanData);
+    setSubmissions(mappedSubmissions);
+    setTenderData({
+      tender_number: tender.tender_id,
+      title: tender.title,
+      organization_name: tender.organization_name || 'Synthetic buyer organisation (demo)',
+      bidding_closing_date: tender.end_date ? new Date(tender.end_date).toLocaleDateString() : 'N/A',
+      current_stage: tender.award ? `Awarded to ${tender.award.supplier_name}` : 'Active',
+      submissionCount: mappedSubmissions.length,
+      status: tender.stage === 'live' ? 'Active' : tender.stage === 'draft' ? 'Draft' : 'Closed',
+      stages: [
+        { id: 'rfi', name: 'RFI', status: 'Pending', order: 1, description: 'Request for Information' },
+        { id: 'technical', name: 'Technical', status: 'Pending', order: 2, description: 'Technical Evaluation' },
+        { id: 'financial', name: 'Financial', status: 'Pending', order: 3, description: 'Financial Evaluation' },
+        { id: 'review', name: 'Review / Legal', status: 'Pending', order: 4, description: 'Legal Review and award' },
+      ],
+      submissions: mappedSubmissions,
+    });
+  };
+
   useEffect(() => {
-    const fetchData = async () => {
-      if (!tenderId) return;
-      setIsLoading(true);
-      try {
-        // Fetch tender details
-        const tender = await apiService.getTenderById(tenderId);
-        
-        // Fetch submissions from kanban endpoint
-        const kanbanData = await apiService.getTenderSubmissionsKanban(tenderId);
-        console.log('Kanban data:', kanbanData);
-
-        // Map submissions from kanban format
-        const mappedSubmissions: VendorSubmission[] = [];
-        
-        // Process each stage (2, 3, 4, 5)
-        Object.entries(kanbanData).forEach(([stageNum, submissions]: [string, any]) => {
-          const stage = parseInt(stageNum);
-          let stageId = 'rfi';
-          if (stage === 3) stageId = 'technical';
-          if (stage === 4) stageId = 'financial';
-          if (stage >= 5) stageId = 'review';
-
-          if (Array.isArray(submissions)) {
-            submissions.forEach((sub: any) => {
-              mappedSubmissions.push({
-                id: sub.bid_id,
-                vendorName: sub.bidder_name || 'Unknown Vendor',
-                bidAmount: `₹${sub.bid_amount?.toLocaleString('en-IN') || '0'}`,
-                contactName: sub.bidder_contact || 'N/A',
-                email: sub.bidder_email || 'N/A',
-                phone: sub.bidder_phone || 'N/A',
-                documentsCount: 0,
-                currentStage: stageId,
-                submissionDateTime: sub.submission_date ? new Date(sub.submission_date).toLocaleString() : 'N/A',
-                cardStatusLabel: 'In Evaluation',
-                evalScore: sub.eval_score,
-                stageNumber: stage
-              });
-            });
-          }
-        });
-
-        setSubmissions(mappedSubmissions);
-
-        setTenderData({
-          tender_number: tender.tender_id,
-          title: tender.title,
-          organization_name: 'Kochi Metro Rail Limited (KMRL)',
-          bidding_closing_date: tender.end_date ? new Date(tender.end_date).toLocaleDateString() : 'N/A',
-          current_stage: 'Active',
-          submissionCount: mappedSubmissions.length,
-          status: tender.stage === 'live' ? 'Active' : 'Closed',
-          stages: [
-            { 
-              id: 'rfi', 
-              name: 'RFI', 
-              status: 'Pending', 
-              order: 1,
-              description: 'Request for Information'
-            },
-            { 
-              id: 'technical', 
-              name: 'Technical', 
-              status: 'Pending', 
-              order: 2,
-              description: 'Technical Evaluation'
-            },
-            { 
-              id: 'financial', 
-              name: 'Financial', 
-              status: 'Pending', 
-              order: 3,
-              description: 'Financial Evaluation'
-            },
-            { 
-              id: 'review', 
-              name: 'Review / Legal', 
-              status: 'Pending', 
-              order: 4,
-              description: 'Legal Review'
-            }
-          ],
-          submissions: mappedSubmissions
-        });
-
-      } catch (error) {
-        console.error('Error fetching tender details:', error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchData();
+    setIsLoading(true);
+    load().catch(error => setMoveError(error instanceof Error ? error.message : 'The tender could not be loaded.'))
+      .finally(() => setIsLoading(false));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tenderId]);
+
+  const advance = async (submissionId: string) => {
+    setMoveError('');
+    try {
+      await apiService.updateSubmissionStage(submissionId, user?.fullName || 'Demo reviewer');
+      await load();
+    } catch (error) {
+      setMoveError(error instanceof Error ? error.message : 'The stage could not be updated.');
+    }
+  };
 
   if (isLoading) {
     return <div className="flex items-center justify-center h-screen">Loading...</div>;
@@ -211,22 +184,17 @@ export const TenderDetailKanban = () => {
   const handleDrop = (e: React.DragEvent, targetStageId: string) => {
     e.preventDefault();
     const submissionId = e.dataTransfer.getData('submissionId');
-    
-    setSubmissions(prev => 
-      prev.map(sub => 
-        sub.id === submissionId 
-          ? { ...sub, currentStage: targetStageId }
-          : sub
-      )
-    );
-  };
-
-  const handleVendorCardClick = (vendorId: string) => {
-    navigate(`/vendor/${vendorId}`);
+    const order = ['rfi', 'technical', 'financial', 'review'];
+    const current = submissions.find(sub => sub.id === submissionId);
+    if (!current || order.indexOf(targetStageId) !== order.indexOf(current.currentStage) + 1) {
+      setMoveError('Submissions move one evaluation stage at a time. Awards happen in the Award Decision workflow.');
+      return;
+    }
+    void advance(submissionId);
   };
 
   const handleCardClick = () => {
-    navigate(`/rfp-manager/${tenderId}`);
+    navigate(`/tender-manager/${tenderId}`);
   };
 
   const openRFPDocument = () => {
@@ -236,6 +204,7 @@ export const TenderDetailKanban = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header Section */}
+      {moveError && <p role="alert" className="mx-6 mt-3 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{moveError}</p>}
       <div className="bg-gradient-to-r from-[#06AEA9] to-[#028090] text-white px-8 py-4 shadow-lg">
         <div className="max-w-[1920px] mx-auto">
           <div className="flex items-center gap-4 mb-4">
@@ -411,57 +380,19 @@ export const TenderDetailKanban = () => {
                               </div>
                             )}
                             <button
-                              onClick={async (e) => {
+                              onClick={(e) => {
                                 e.stopPropagation();
-                                try {
-                                  const result = await apiService.updateSubmissionStage(submission.id);
-                                  console.log('Stage update result:', result);
-                                  
-                                  // Refresh the kanban data
-                                  const kanbanData = await apiService.getTenderSubmissionsKanban(tenderId!);
-                                  const mappedSubmissions: VendorSubmission[] = [];
-                                  
-                                  Object.entries(kanbanData).forEach(([stageNum, submissions]: [string, any]) => {
-                                    const stage = parseInt(stageNum);
-                                    let stageId = 'rfi';
-                                    if (stage === 3) stageId = 'technical';
-                                    if (stage === 4) stageId = 'financial';
-                                    if (stage >= 5) stageId = 'review';
-
-                                    if (Array.isArray(submissions)) {
-                                      submissions.forEach((sub: any) => {
-                                        mappedSubmissions.push({
-                                          id: sub.bid_id,
-                                          vendorName: sub.bidder_name || 'Unknown Vendor',
-                                          bidAmount: `₹${sub.bid_amount?.toLocaleString('en-IN') || '0'}`,
-                                          contactName: sub.bidder_contact || 'N/A',
-                                          email: sub.bidder_email || 'N/A',
-                                          phone: sub.bidder_phone || 'N/A',
-                                          documentsCount: 0,
-                                          currentStage: stageId,
-                                          submissionDateTime: sub.submission_date ? new Date(sub.submission_date).toLocaleString() : 'N/A',
-                                          cardStatusLabel: 'In Evaluation',
-                                          evalScore: sub.eval_score,
-                                          stageNumber: stage
-                                        });
-                                      });
-                                    }
-                                  });
-
-                                  setSubmissions(mappedSubmissions);
-                                } catch (error) {
-                                  console.error('Failed to move submission:', error);
-                                }
+                                void advance(submission.id);
                               }}
-                              disabled={submission.stageNumber === 5}
+                              disabled={(submission.stageNumber ?? 0) >= 5}
                               className={`w-full py-1.5 ${
-                                submission.stageNumber === 5
+                                (submission.stageNumber ?? 0) >= 5
                                   ? 'bg-gray-300 cursor-not-allowed'
                                   : 'bg-[#06AEA9] hover:bg-[#05928E]'
                               } text-white rounded transition-colors font-medium text-xs flex items-center justify-center gap-1.5`}
                             >
-                              {submission.stageNumber === 5 ? 'Final Stage' : 'Move to Next Stage'}
-                              {submission.stageNumber !== 5 && <ArrowRight className="w-3 h-3" />}
+                              {(submission.stageNumber ?? 0) >= 6 ? 'Awarded' : (submission.stageNumber ?? 0) === 5 ? 'Award via Award Decision' : 'Move to Next Stage'}
+                              {(submission.stageNumber ?? 0) < 5 && <ArrowRight className="w-3 h-3" />}
                             </button>
                           </div>
                         </div>

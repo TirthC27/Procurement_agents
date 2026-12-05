@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Save, FileText, FileOutput } from 'lucide-react';
 import apiService from '../../services/api';
@@ -12,7 +12,9 @@ interface TenderFormData {
   description: string;
   publishStatus: 'draft' | 'public';
   attachment: File | null;
+  items: { sku: string; quantity: string }[];
 }
+type CatalogueItem = { sku: string; name: string; unit: string };
 
 export default function CreateTender() {
   const navigate = useNavigate();
@@ -23,8 +25,14 @@ export default function CreateTender() {
     closingDate: '',
     description: '',
     publishStatus: 'draft',
-    attachment: null
+    attachment: null,
+    items: []
   });
+  const [catalogue, setCatalogue] = useState<CatalogueItem[]>([]);
+  useEffect(() => {
+    apiService.getProcurementMetadata().then((value: { catalogue: CatalogueItem[] }) => setCatalogue(value.catalogue || []))
+      .catch(() => setCatalogue([]));
+  }, []);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' | 'info' } | null>(null);
 
   const handleInputChange = (field: keyof TenderFormData, value: any) => {
@@ -44,87 +52,46 @@ export default function CreateTender() {
         earnest_money_deposit: emd,
         end_date: new Date(formData.closingDate).toISOString(),
         stage: formData.publishStatus === 'public' ? 'live' : 'draft',
+        ...(formData.items.length ? { items: formData.items
+          .filter(item => item.sku && Number(item.quantity) > 0)
+          .map(item => ({ sku: item.sku, quantity: Number(item.quantity) })) } : {}),
       };
       
       const response = await apiService.createTender(tenderData);
-      
+      let message = `Tender ${response.tender_id} created.`;
       if (response && response.tender_id && formData.attachment) {
-        await apiService.addTenderAttachment(response.tender_id, formData.attachment);
+        try {
+          const uploaded = await apiService.addTenderAttachment(response.tender_id, formData.attachment);
+          message += uploaded.indexing_error ? ` The PDF was attached but not indexed: ${uploaded.indexing_error}`
+            : uploaded.document_id ? ' Its PDF is being indexed with Superlinked SIE.' : ' The attachment was saved.';
+        } catch (error) {
+          setToast({ message: `Tender ${response.tender_id} created, but the attachment failed: ${(error as Error).message}`, type: 'error' });
+          return;
+        }
       }
 
-      setToast({ message: 'Tender created successfully!', type: 'success' });
+      setToast({ message, type: 'success' });
       
-      // Redirect after showing toast
       setTimeout(() => {
         navigate('/tender-manager');
       }, 1500);
     } catch (error) {
       console.error('Failed to create tender:', error);
-      setToast({ message: 'Failed to create tender. Please try again.', type: 'error' });
+      setToast({ message: `Failed to create tender: ${(error as Error).message || 'please try again.'}`, type: 'error' });
     }
   };
 
+  // Synthetic tenders whose line items are in the shared demo catalogue, so supplier quotes can be evaluated end to end.
   const sampleTenders = [
-    {
-      title: 'Supply & Installation of 33KV XLPE Power Cables for Metro Extension',
-      estimatedValue: '45000000',
-      earnestMoneyDeposit: '2250000',
-      description: 'Supply, installation and commissioning of 33KV XLPE underground power cables including civil works, jointing kits, and testing equipment for metro rail extension project Phase-II.'
-    },
-    {
-      title: 'Procurement of Rolling Stock - 6 Coach Metro Train Sets',
-      estimatedValue: '125000000',
-      earnestMoneyDeposit: '6250000',
-      description: 'Design, manufacture, supply, testing and commissioning of standard gauge metro train sets with modern signaling systems, CBTC compatibility, and 5-year maintenance contract.'
-    },
-    {
-      title: 'Construction of Elevated Viaduct for Metro Line Extension',
-      estimatedValue: '850000000',
-      earnestMoneyDeposit: '42500000',
-      description: 'Civil construction of 5.2 km elevated viaduct structure including pier foundations, launching girders, u-girders, architectural finishes, and drainage systems compliant with IRS standards.'
-    },
-    {
-      title: 'Supply of Overhead Equipment (OHE) for Electrification',
-      estimatedValue: '32000000',
-      earnestMoneyDeposit: '1600000',
-      description: 'Complete overhead electrification system including catenary wire, contact wire, droppers, insulators, section insulators, and all accessories for 25KV AC single phase system.'
-    },
-    {
-      title: 'Station Finishing Works - Interior & Architectural Services',
-      estimatedValue: '18500000',
-      earnestMoneyDeposit: '925000',
-      description: 'Complete interior finishing, false ceiling, wall cladding, flooring (granite/vitrified tiles), signage, tactile tiles, handrails, and architectural lighting for 3 metro stations.'
-    },
-    {
-      title: 'SCADA & Telecommunication System Integration',
-      estimatedValue: '67000000',
-      earnestMoneyDeposit: '3350000',
-      description: 'Design, supply, installation and commissioning of integrated SCADA system, fiber optic network, radio communication system, CCTV surveillance, and public address system for entire corridor.'
-    },
-    {
-      title: 'Track Works - Ballastless Track System Installation',
-      estimatedValue: '42000000',
-      earnestMoneyDeposit: '2100000',
-      description: 'Supply and installation of ballastless track system including rail fastening system, LWR rails (60E1), rail grinding, welding works, and geometric corrections as per IRS specifications.'
-    },
-    {
-      title: 'AFC System - Automatic Fare Collection Equipment',
-      estimatedValue: '28000000',
-      earnestMoneyDeposit: '1400000',
-      description: 'Design, supply, installation, testing and commissioning of complete AFC system including ticket vending machines, gates, validators, token dispensers, with contactless smart card technology.'
-    },
-    {
-      title: 'Fire Fighting & Safety Equipment for Metro Stations',
-      estimatedValue: '15500000',
-      earnestMoneyDeposit: '775000',
-      description: 'Supply and installation of complete fire safety system including hydrant systems, sprinklers, smoke detectors, fire alarm panels, emergency lighting, PA systems, and firefighting equipment.'
-    },
-    {
-      title: 'Substation Equipment - 33/11KV Traction Substations',
-      estimatedValue: '95000000',
-      earnestMoneyDeposit: '4750000',
-      description: 'Design, engineering, supply, erection, testing and commissioning of 33/11KV outdoor/indoor substations including transformers, switchgear, protection relays, SCADA integration and auxiliary systems.'
-    }
+    { title: 'Supply of 4 sq mm FRLS copper wire for depot rewiring', estimatedValue: '15000', earnestMoneyDeposit: '300',
+      description: 'Supply 100 metres of 4 sq mm FRLS copper wire. Delivery within 14 days. Payment net 30 days.',
+      items: [{ sku: 'CBL-4-FRLS', quantity: '100' }] },
+    { title: 'Supply of 20 mm PPR potable water pipe for pump house', estimatedValue: '4000', earnestMoneyDeposit: '100',
+      description: 'Supply 50 metres of 20 mm PPR potable water pipe. Delivery within 14 days.',
+      items: [{ sku: 'PPR-20', quantity: '50' }] },
+    { title: 'Supply of 18 W LED batten lights for station retrofit', estimatedValue: '30000', earnestMoneyDeposit: '600',
+      description: 'Supply 60 pieces of 18 W LED batten lights. Delivery within 14 days.',
+      items: [{ sku: 'LED-18', quantity: '60' }] },
   ];
 
   const fillDemoData = () => {
@@ -142,7 +109,8 @@ export default function CreateTender() {
       earnestMoneyDeposit: randomTender.earnestMoneyDeposit,
       closingDate: nextMonth.toISOString().split('T')[0],
       description: randomTender.description,
-      publishStatus: 'draft'
+      publishStatus: 'draft',
+      items: randomTender.items
     });
   };
 
@@ -192,7 +160,7 @@ export default function CreateTender() {
                   type="text"
                   value={formData.title}
                   onChange={(e) => handleInputChange('title', e.target.value)}
-                  placeholder="e.g., Supply & Installation of 11KV Underground Cables"
+                  placeholder="e.g., Supply of 4 sq mm FRLS copper wire"
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#06AEA9]"
                   required
                 />
@@ -252,6 +220,22 @@ export default function CreateTender() {
                 />
               </div>
               <div className="col-span-2">
+                <label className="block text-sm font-medium text-gray-700 mb-2">Catalogue line items (optional)</label>
+                <p className="text-xs text-gray-500 mb-2">Quotes are checked against these items. If you leave them empty, BidTrust derives them from the indexed tender PDF when a supplier is evaluated.</p>
+                {formData.items.map((item, index) => <div key={index} className="flex gap-2 mb-2">
+                  <select className="flex-1 px-3 py-2 border border-gray-300 rounded-lg" value={item.sku}
+                    onChange={e => handleInputChange('items', formData.items.map((row, i) => i === index ? { ...row, sku: e.target.value } : row))}>
+                    <option value="">Select a catalogue item</option>
+                    {catalogue.map(product => <option key={product.sku} value={product.sku}>{product.sku} · {product.name} ({product.unit})</option>)}
+                  </select>
+                  <input type="number" min="1" className="w-32 px-3 py-2 border border-gray-300 rounded-lg" placeholder="Quantity" value={item.quantity}
+                    onChange={e => handleInputChange('items', formData.items.map((row, i) => i === index ? { ...row, quantity: e.target.value } : row))} />
+                  <button type="button" className="px-3 text-red-600" onClick={() => handleInputChange('items', formData.items.filter((_, i) => i !== index))}>Remove</button>
+                </div>)}
+                <button type="button" className="text-sm text-[#06AEA9] underline" disabled={formData.items.length >= 8}
+                  onClick={() => handleInputChange('items', [...formData.items, { sku: '', quantity: '' }])}>Add line item</button>
+              </div>
+              <div className="col-span-2">
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Tender Documents (Optional)
                 </label>
@@ -279,7 +263,7 @@ export default function CreateTender() {
                       <p className="pl-1">or drag and drop</p>
                     </div>
                     <p className="text-xs text-gray-500">
-                      PDF, DOCX, XLS up to 10MB
+                      PDF (indexed, up to 24 MiB and 250 pages), DOCX, XLSX, CSV or images
                     </p>
                     {formData.attachment && (
                       <p className="text-sm text-[#06AEA9] font-medium mt-2">
