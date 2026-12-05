@@ -1,0 +1,20 @@
+﻿# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Local databases and virtual environments
+.local-mongodb/
+.venv/
+venv/
+
+# Dependencies and build output
+node_modules/
+dist/
+__pycache__/
+*.pyc
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
