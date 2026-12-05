@@ -8,8 +8,10 @@ from datetime import datetime
 from pathlib import Path
 from functools import lru_cache
 
-from demo_models import DemoModels, ModelFailure
+from demo_models import ModelFailure
+from procurement import procurement_tender, validate_items
 from routes.demo import enqueue
+from spend_guard import check as spend_check
 from tender_evidence import (
     GROUPS, MAX_PDF_BYTES, answer_question, fingerprint, index_document, prepare_index, retrieve, tender_models,
     tenders_requirements,
@@ -17,6 +19,14 @@ from tender_evidence import (
 
 tenders_bp = Blueprint('tenders', __name__)
 BENCHMARK = Path(__file__).resolve().parents[1] / "evaluation" / "tender-held.json"
+PROTECTED = {"intelligence_documents", "simulated_award", "award", "attachments", "tender_id", "items_source", "items_derivation"}
+ATTACHMENT_TYPES = {".pdf", ".png", ".jpg", ".jpeg", ".xlsx", ".xls", ".csv", ".docx", ".doc", ".txt"}
+
+
+def accept_items(data):
+    if "items" in data:
+        data["items"] = validate_items(data["items"])
+        data["items_source"] = {"method": "entered_in_tender_manager"}
 
 
 def link_document(db, tender_key, attachment, path):
@@ -74,7 +84,9 @@ def get_tenders():
         'stage': 1,
         'end_date': 1,
         'amount': 1,
-        'earnest_money_deposit': 1
+        'earnest_money_deposit': 1,
+        'items': 1,
+        'award': 1,
     }))
     return jsonify(tenders), 200
 
@@ -108,11 +120,8 @@ def get_tender(id):
     db = get_db()
     tender = db.tenders.find_one({'tender_id': id}, {'_id': 0})
     if tender:
-        award = db.demo_runs.find_one({"linked_tender": id, "submission": {"$type": "string"},
-                                      "decision.status": "approved", "receipt.simulated": True},
-                                     {"_id": 0, "submission": 1, "receipt": 1}, sort=[("receipt.at", -1)])
-        if award:
-            tender["simulated_award"] = award
+        tender["procurement"] = {"items_reason": procurement_tender(tender)["items_reason"],
+                                 "submissions": db.submissions.count_documents({"tender_id": id})}
         return jsonify(tender), 200
     return jsonify({'error': 'Tender not found'}), 404
 
@@ -125,8 +134,12 @@ def create_tender():
         return jsonify({'error': 'No data provided'}), 400
     if data.get("stage") == "awarded":
         return jsonify(error="Use the award decision workflow to award a tender."), 409
-    for key in ("intelligence_documents", "simulated_award", "attachments"):
+    for key in PROTECTED - {"tender_id"}:
         data.pop(key, None)
+    try:
+        accept_items(data)
+    except ValueError as error:
+        return jsonify(error=str(error)), 400
     
     # get last tender_id and increment
     last = db.tenders.find_one(sort=[("tender_id", -1)])
@@ -154,8 +167,12 @@ def update_tender(id):
         return jsonify({'error': 'No data provided'}), 400
     if data.get("stage") == "awarded":
         return jsonify(error="Use the award decision workflow to award a tender."), 409
-    if any(key.split(".", 1)[0] in {"intelligence_documents", "simulated_award", "attachments", "tender_id"} for key in data):
+    if any(key.split(".", 1)[0] in PROTECTED for key in data):
         return jsonify(error="Use the attachment and award workflows to change those fields."), 400
+    try:
+        accept_items(data)
+    except ValueError as error:
+        return jsonify(error=str(error)), 400
     
     # if stage is live/awarded, then edit is restricted
     existing_tender = db.tenders.find_one({'tender_id': id})
@@ -178,6 +195,8 @@ def update_tender(id):
 def delete_tender(id):
     """Delete a tender by id"""
     db = get_db()
+    if db.tenders.find_one({'tender_id': id, 'award': {'$exists': True}}, {'_id': 1}):
+        return jsonify(error="An awarded tender is kept as an audit record and cannot be deleted."), 409
     result = db.tenders.delete_one({'tender_id': id})
     if result.deleted_count:
         return jsonify({'message': 'Tender deleted'}), 200
@@ -202,8 +221,13 @@ def add_attachment(id):
         filename = secure_filename(file.filename)
         if not filename:
             return jsonify(error="Expected a valid attachment name."), 400
+        if Path(filename).suffix.lower() not in ATTACHMENT_TYPES:
+            return jsonify(error="Unsupported attachment type."), 400
         is_pdf = filename.lower().endswith(".pdf")
         if is_pdf:
+            refused = spend_check("tender-indexing")
+            if refused is not None:
+                return refused
             header = file.stream.read(5)
             file.stream.seek(0)
             if header != b"%PDF-":
@@ -270,6 +294,9 @@ def intelligence(id):
         name = body.get("filename") if isinstance(body, dict) else None
         if not isinstance(name, str) or name not in attachments or secure_filename(name) != name:
             return jsonify(error="Select a PDF attached to this tender."), 400
+        refused = spend_check("tender-indexing")
+        if refused is not None:
+            return refused
         path = attachment_path(id, attachments[name])
         if not path.is_file():
             return jsonify(error="The tender attachment is unavailable."), 404
@@ -287,7 +314,11 @@ def intelligence(id):
     comparison = reference_comparison(BENCHMARK.stat().st_mtime_ns) if BENCHMARK.is_file() else None
     if comparison and not any(doc["fingerprint"] in comparison["fingerprints"] for doc in documents):
         comparison = None
-    return jsonify(documents=documents, attachments=list(attachments.values()),
+    full = db.tenders.find_one({"_id": tender["_id"]}, {"tender_id": 1, "items": 1, "items_source": 1,
+                                                       "items_derivation": 1, "title": 1, "award": 1})
+    return jsonify(documents=documents, attachments=list(attachments.values()), title=full.get("title"),
+                   items=full.get("items", []), items_source=full.get("items_source"), award=full.get("award"),
+                   items_reason=procurement_tender(full)["items_reason"],
                    publisher_url=tender.get("external_source_url"), benchmark=comparison)
 
 
@@ -331,6 +362,10 @@ def query_intelligence(id, document_id):
                 tables = [table[:150] for table in pdf.pages[page-1].extract_tables()][:20]
             db.tender_pages.update_one({"document_id": document_id, "page": page}, {"$set": {"tables": tables}})
             return jsonify(tables=tables)
+        if mode in (None, "answer", "search", "requirements"):
+            refused = spend_check(f"tender-{mode or 'answer'}")
+            if refused is not None:
+                return refused
         if mode == "requirements":
             group = data.get("group")
             if not isinstance(group, str) or group not in GROUPS:
