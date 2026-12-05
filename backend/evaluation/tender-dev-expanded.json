@@ -1,0 +1,1849 @@
+{
+  "labels_sha256": "078f6ab5b90c48b111b0982c58a500600d471a2f3e93c9d44742b8d5ac4ade91",
+  "configuration": {
+    "split": "dev",
+    "profile": "optimized",
+    "k": 8,
+    "pool": 18,
+    "no_neighbor": false,
+    "pages": null
+  },
+  "corpus": {
+    "esic": {
+      "fingerprint": "ac12e9bb9dc9ff6a9479f52907af2bd819d799c8d01d257a1d257644eb12ecb7",
+      "page_count": 60,
+      "chunk_count": 236,
+      "index_ms": 6547,
+      "ocr_warnings": [],
+      "index_est_usd": 0.00127709
+    },
+    "iitd": {
+      "fingerprint": "10acc1f5b01c2151077644c40f3e555986811f2bc649b87ab12176310f22d470",
+      "page_count": 50,
+      "chunk_count": 185,
+      "index_ms": 5828,
+      "ocr_warnings": [],
+      "index_est_usd": 0.00119728
+    }
+  },
+  "batches": [
+    {
+      "profile": "optimized",
+      "elapsed_ms": 82766,
+      "page_count": 60,
+      "groq_trace": [
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "running"
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "completed",
+          "duration_ms": 13829,
+          "output": {
+            "dev-01": {
+              "answer": "Rs. 45,98,034/-",
+              "evidence": [
+                {
+                  "id": "P5",
+                  "quote": "Estimated Cost Rs. 45,98,034 /-"
+                },
+                {
+                  "id": "P3",
+                  "quote": "Electrical Works Rs. 45,98,034/-"
+                }
+              ]
+            }
+          },
+          "estimated_cost_usd": 0.0028112,
+          "usage": {
+            "completion_tokens": 121,
+            "prompt_tokens": 2909,
+            "total_tokens": 3030,
+            "completion_time": 0.235081595,
+            "completion_tokens_details": null,
+            "prompt_time": 0.202568748,
+            "prompt_tokens_details": null,
+            "queue_time": 0.04850236,
+            "total_time": 0.437650343
+          },
+          "request_id": "chatcmpl-23f26745-fa87-4300-975a-7eb55e4e4d3d"
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "running"
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "completed",
+          "duration_ms": 22625,
+          "output": {
+            "dev-02": {
+              "answer": "Two",
+              "evidence": [
+                {
+                  "id": "P11",
+                  "quote": "ESIC is inviting online bids through two-bid system."
+                },
+                {
+                  "id": "P15",
+                  "quote": "invites online Percentage Rate bids in two bid system"
+                }
+              ]
+            }
+          },
+          "estimated_cost_usd": 0.0025488,
+          "usage": {
+            "completion_tokens": 101,
+            "prompt_tokens": 2681,
+            "total_tokens": 2782,
+            "completion_time": 0.197946582,
+            "completion_tokens_details": null,
+            "prompt_time": 0.19049413,
+            "prompt_tokens_details": null,
+            "queue_time": 0.134336859,
+            "total_time": 0.388440712
+          },
+          "request_id": "chatcmpl-0834bd40-de92-466f-8485-6831cfd0821e"
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "running"
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "completed",
+          "duration_ms": 18625,
+          "output": {
+            "dev-03": {
+              "answer": "1 year",
+              "evidence": [
+                {
+                  "id": "P19",
+                  "quote": "Assistance for familiarization and operation of the installed system & services for 1 year after acceptance of system."
+                }
+              ]
+            }
+          },
+          "estimated_cost_usd": 0.0020744,
+          "usage": {
+            "completion_tokens": 79,
+            "prompt_tokens": 2198,
+            "total_tokens": 2277,
+            "completion_time": 0.154409769,
+            "completion_tokens_details": null,
+            "prompt_time": 0.162212525,
+            "prompt_tokens_details": null,
+            "queue_time": 0.181544543,
+            "total_time": 0.316622294
+          },
+          "request_id": "chatcmpl-58cc757f-7081-4df3-8e48-71b469639a94"
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "running"
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "completed",
+          "duration_ms": 18453,
+          "output": {
+            "dev-04": {
+              "answer": null,
+              "evidence": []
+            }
+          },
+          "estimated_cost_usd": 0.0018552,
+          "usage": {
+            "completion_tokens": 35,
+            "prompt_tokens": 2144,
+            "total_tokens": 2179,
+            "completion_time": 0.066676384,
+            "completion_tokens_details": null,
+            "prompt_time": 0.149015629,
+            "prompt_tokens_details": null,
+            "queue_time": 0.053627635,
+            "total_time": 0.215692013
+          },
+          "request_id": "chatcmpl-0f58bf40-82b5-4f8b-8c72-9af7f5b4739b"
+        }
+      ],
+      "results": [
+        {
+          "id": "dev-01",
+          "doc": "esic",
+          "question": "What is the estimated cost in rupees?",
+          "pages": [
+            1
+          ],
+          "terms": [
+            "4598034"
+          ],
+          "answer": "Rs. 45,98,034/-",
+          "evidence": [
+            {
+              "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+              "page": 1,
+              "section": "Opening pages",
+              "quote": "Estimated Cost Rs. 45,98,034 /-"
+            },
+            {
+              "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+              "page": 11,
+              "section": "PRESS NOTICE",
+              "quote": "Electrical Works Rs. 45,98,034/-"
+            }
+          ],
+          "correct": true,
+          "abstention": false,
+          "unsupported": false,
+          "source_correct": false,
+          "recall": 1.0,
+          "rr": 0.2,
+          "ranked_pages": [
+            48,
+            12,
+            11,
+            11,
+            1,
+            14,
+            14,
+            55,
+            48
+          ],
+          "retrieval_trace": [
+            {
+              "stage": "Embed tender question",
+              "provider": "Superlinked SIE",
+              "model": "BAAI/bge-m3",
+              "status": "running"
+            },
+            {
+              "stage": "Embed tender question",
+              "provider": "Superlinked SIE",
+              "model": "BAAI/bge-m3",
+              "status": "completed",
+              "duration_ms": 1094,
+              "output": {
+                "vectors": 1,
+                "dimensions": 1024
+              },
+              "estimated_cost_usd": 4.5e-07,
+              "request_id": null,
+              "served_by": "local",
+              "usage": {
+                "input_tokens": 12,
+                "credits_charged": 1,
+                "credits_charged_decimal": "1.000000",
+                "rate_book_version": "2026-12-03-production-bootstrap-v70"
+              }
+            },
+            {
+              "stage": "Rerank tender passages",
+              "provider": "Superlinked SIE",
+              "model": "Qwen/Qwen3-Reranker-0.6B",
+              "status": "running"
+            },
+            {
+              "stage": "Rerank tender passages",
+              "provider": "Superlinked SIE",
+              "model": "Qwen/Qwen3-Reranker-0.6B",
+              "status": "completed",
+              "duration_ms": 718,
+              "output": [
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:194",
+                  "score": 0.8434967994689941,
+                  "rank": 0
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:27",
+                  "score": 0.3981742262840271,
+                  "rank": 1
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:24",
+                  "score": 0.14436712861061096,
+                  "rank": 2
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:25",
+                  "score": 0.12821663916110992,
+                  "rank": 3
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:0",
+                  "score": 0.0994090661406517,
+                  "rank": 4
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:32",
+                  "score": 0.03696943819522858,
+                  "rank": 5
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:33",
+                  "score": 0.027856195345520973,
+                  "rank": 6
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:223",
+                  "score": 0.02285017818212509,
+                  "rank": 7
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:28",
+                  "score": 0.022230561822652817,
+                  "rank": 8
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:26",
+                  "score": 0.020458947867155075,
+                  "rank": 9
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:21",
+                  "score": 0.01963391900062561,
+                  "rank": 10
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:20",
+                  "score": 0.016780924052000046,
+                  "rank": 11
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:225",
+                  "score": 0.007268708199262619,
+                  "rank": 12
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:46",
+                  "score": 0.00296836462803185,
+                  "rank": 13
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:42",
+                  "score": 0.002224392257630825,
+                  "rank": 14
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:55",
+                  "score": 0.0011202917667105794,
+                  "rank": 15
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:65",
+                  "score": 0.001095311832614243,
+                  "rank": 16
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:64",
+                  "score": 0.0007696290849708021,
+                  "rank": 17
+                }
+              ],
+              "estimated_cost_usd": 0.00010302,
+              "request_id": null,
+              "served_by": "local",
+              "usage": {
+                "input_tokens": 6060,
+                "input_tokens_details": {
+                  "content_tokens": 5016
+                },
+                "credits_charged": 9,
+                "credits_charged_decimal": "9.000000",
+                "rate_book_version": "2026-12-03-production-bootstrap-v70"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dev-02",
+          "doc": "esic",
+          "question": "How many bid components are used for the ESIC tender?",
+          "pages": [
+            3
+          ],
+          "terms": [
+            "two~2"
+          ],
+          "answer": "Two",
+          "evidence": [
+            {
+              "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+              "page": 3,
+              "section": "1. INTRODUCTION",
+              "quote": "ESIC is inviting online bids through two-bid system."
+            },
+            {
+              "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+              "page": 8,
+              "section": "PRESS NOTICE",
+              "quote": "invites online Percentage Rate bids in two bid system"
+            }
+          ],
+          "correct": true,
+          "abstention": false,
+          "unsupported": false,
+          "source_correct": false,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ranked_pages": [
+            3,
+            3,
+            38,
+            52,
+            15,
+            8,
+            12,
+            15,
+            3,
+            4
+          ],
+          "retrieval_trace": [
+            {
+              "stage": "Embed tender question",
+              "provider": "Superlinked SIE",
+              "model": "BAAI/bge-m3",
+              "status": "running"
+            },
+            {
+              "stage": "Embed tender question",
+              "provider": "Superlinked SIE",
+              "model": "BAAI/bge-m3",
+              "status": "completed",
+              "duration_ms": 1250,
+              "output": {
+                "vectors": 1,
+                "dimensions": 1024
+              },
+              "estimated_cost_usd": 5.7e-07,
+              "request_id": null,
+              "served_by": "local",
+              "usage": {
+                "input_tokens": 15,
+                "credits_charged": 1,
+                "credits_charged_decimal": "1.000000",
+                "rate_book_version": "2026-12-03-production-bootstrap-v70"
+              }
+            },
+            {
+              "stage": "Rerank tender passages",
+              "provider": "Superlinked SIE",
+              "model": "Qwen/Qwen3-Reranker-0.6B",
+              "status": "running"
+            },
+            {
+              "stage": "Rerank tender passages",
+              "provider": "Superlinked SIE",
+              "model": "Qwen/Qwen3-Reranker-0.6B",
+              "status": "completed",
+              "duration_ms": 703,
+              "output": [
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:5",
+                  "score": 0.5610635280609131,
+                  "rank": 0
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:4",
+                  "score": 0.4028756022453308,
+                  "rank": 1
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:164",
+                  "score": 0.35607725381851196,
+                  "rank": 2
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:209",
+                  "score": 0.25745466351509094,
+                  "rank": 3
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:36",
+                  "score": 0.1978246569633484,
+                  "rank": 4
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:20",
+                  "score": 0.14003588259220123,
+                  "rank": 5
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:27",
+                  "score": 0.11389981955289841,
+                  "rank": 6
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:35",
+                  "score": 0.09726046025753021,
+                  "rank": 7
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:21",
+                  "score": 0.08730391412973404,
+                  "rank": 8
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:44",
+                  "score": 0.08704027533531189,
+                  "rank": 9
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:37",
+                  "score": 0.08361850678920746,
+                  "rank": 10
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:31",
+                  "score": 0.049932871013879776,
+                  "rank": 11
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:8",
+                  "score": 0.027539346367120743,
+                  "rank": 12
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:165",
+                  "score": 0.02747144177556038,
+                  "rank": 13
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:168",
+                  "score": 0.02656271494925022,
+                  "rank": 14
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:0",
+                  "score": 0.021525727584958076,
+                  "rank": 15
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:32",
+                  "score": 0.02024095505475998,
+                  "rank": 16
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:22",
+                  "score": 0.010832042433321476,
+                  "rank": 17
+                }
+              ],
+              "estimated_cost_usd": 0.00010498,
+              "request_id": null,
+              "served_by": "local",
+              "usage": {
+                "input_tokens": 6175,
+                "input_tokens_details": {
+                  "content_tokens": 5131
+                },
+                "credits_charged": 9,
+                "credits_charged_decimal": "9.000000",
+                "rate_book_version": "2026-12-03-production-bootstrap-v70"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dev-03",
+          "doc": "esic",
+          "question": "How long is operational familiarization assistance required after acceptance?",
+          "pages": [
+            20
+          ],
+          "terms": [
+            "1 year~one year"
+          ],
+          "answer": "1 year",
+          "evidence": [
+            {
+              "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+              "page": 20,
+              "section": "SCOPE OF WORK",
+              "quote": "Assistance for familiarization and operation of the installed system & services for 1 year after acceptance of system."
+            }
+          ],
+          "correct": true,
+          "abstention": false,
+          "unsupported": false,
+          "source_correct": true,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ranked_pages": [
+            20,
+            15,
+            59,
+            21,
+            19,
+            48,
+            16,
+            16,
+            19
+          ],
+          "retrieval_trace": [
+            {
+              "stage": "Embed tender question",
+              "provider": "Superlinked SIE",
+              "model": "BAAI/bge-m3",
+              "status": "running"
+            },
+            {
+              "stage": "Embed tender question",
+              "provider": "Superlinked SIE",
+              "model": "BAAI/bge-m3",
+              "status": "completed",
+              "duration_ms": 1250,
+              "output": {
+                "vectors": 1,
+                "dimensions": 1024
+              },
+              "estimated_cost_usd": 5.7e-07,
+              "request_id": null,
+              "served_by": "local",
+              "usage": {
+                "input_tokens": 15,
+                "credits_charged": 1,
+                "credits_charged_decimal": "1.000000",
+                "rate_book_version": "2026-12-03-production-bootstrap-v70"
+              }
+            },
+            {
+              "stage": "Rerank tender passages",
+              "provider": "Superlinked SIE",
+              "model": "Qwen/Qwen3-Reranker-0.6B",
+              "status": "running"
+            },
+            {
+              "stage": "Rerank tender passages",
+              "provider": "Superlinked SIE",
+              "model": "Qwen/Qwen3-Reranker-0.6B",
+              "status": "completed",
+              "duration_ms": 672,
+              "output": [
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:50",
+                  "score": 0.9749322533607483,
+                  "rank": 0
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:37",
+                  "score": 0.03876440227031708,
+                  "rank": 1
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:231",
+                  "score": 0.0010317944688722491,
+                  "rank": 2
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:54",
+                  "score": 0.0007457259926013649,
+                  "rank": 3
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:49",
+                  "score": 0.0007427878445014358,
+                  "rank": 4
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:195",
+                  "score": 0.000691606430336833,
+                  "rank": 5
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:41",
+                  "score": 0.00034910847898572683,
+                  "rank": 6
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:40",
+                  "score": 0.0002624494954943657,
+                  "rank": 7
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:44",
+                  "score": 0.0002370798320043832,
+                  "rank": 8
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:38",
+                  "score": 0.0001495382166467607,
+                  "rank": 9
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:67",
+                  "score": 0.00012062645691912621,
+                  "rank": 10
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:23",
+                  "score": 5.26015974173788e-05,
+                  "rank": 11
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:46",
+                  "score": 4.534813342615962e-05,
+                  "rank": 12
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:91",
+                  "score": 2.5561828806530684e-05,
+                  "rank": 13
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:27",
+                  "score": 1.8256336261401884e-05,
+                  "rank": 14
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:18",
+                  "score": 1.3305398169904947e-05,
+                  "rank": 15
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:17",
+                  "score": 1.147173134086188e-05,
+                  "rank": 16
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:29",
+                  "score": 1.1281553270237055e-05,
+                  "rank": 17
+                }
+              ],
+              "estimated_cost_usd": 8.942e-05,
+              "request_id": null,
+              "served_by": "local",
+              "usage": {
+                "input_tokens": 5260,
+                "input_tokens_details": {
+                  "content_tokens": 4216
+                },
+                "credits_charged": 8,
+                "credits_charged_decimal": "8.000000",
+                "rate_book_version": "2026-12-03-production-bootstrap-v70"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dev-04",
+          "doc": "esic",
+          "question": "What is the WhatsApp number of the final successful bidder?",
+          "pages": [],
+          "terms": [],
+          "answer": null,
+          "evidence": [],
+          "correct": true,
+          "abstention": true,
+          "unsupported": false,
+          "source_correct": false,
+          "recall": null,
+          "rr": null,
+          "ranked_pages": [
+            7,
+            55,
+            58,
+            56,
+            13,
+            6,
+            6,
+            7,
+            8
+          ],
+          "retrieval_trace": [
+            {
+              "stage": "Embed tender question",
+              "provider": "Superlinked SIE",
+              "model": "BAAI/bge-m3",
+              "status": "running"
+            },
+            {
+              "stage": "Embed tender question",
+              "provider": "Superlinked SIE",
+              "model": "BAAI/bge-m3",
+              "status": "completed",
+              "duration_ms": 1219,
+              "output": {
+                "vectors": 1,
+                "dimensions": 1024
+              },
+              "estimated_cost_usd": 5.3e-07,
+              "request_id": null,
+              "served_by": "local",
+              "usage": {
+                "input_tokens": 14,
+                "credits_charged": 1,
+                "credits_charged_decimal": "1.000000",
+                "rate_book_version": "2026-12-03-production-bootstrap-v70"
+              }
+            },
+            {
+              "stage": "Rerank tender passages",
+              "provider": "Superlinked SIE",
+              "model": "Qwen/Qwen3-Reranker-0.6B",
+              "status": "running"
+            },
+            {
+              "stage": "Rerank tender passages",
+              "provider": "Superlinked SIE",
+              "model": "Qwen/Qwen3-Reranker-0.6B",
+              "status": "completed",
+              "duration_ms": 656,
+              "output": [
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:18",
+                  "score": 0.013361858204007149,
+                  "rank": 0
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:223",
+                  "score": 0.005930708255618811,
+                  "rank": 1
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:229",
+                  "score": 0.0022761530708521605,
+                  "rank": 2
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:225",
+                  "score": 0.0007047734688967466,
+                  "rank": 3
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:29",
+                  "score": 0.0006886315532028675,
+                  "rank": 4
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:13",
+                  "score": 0.0003172896394971758,
+                  "rank": 5
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:15",
+                  "score": 0.00024531036615371704,
+                  "rank": 6
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:17",
+                  "score": 0.00019170658197253942,
+                  "rank": 7
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:46",
+                  "score": 0.00016867235535755754,
+                  "rank": 8
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:12",
+                  "score": 0.00016146885172929615,
+                  "rank": 9
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:175",
+                  "score": 0.00011395823094062507,
+                  "rank": 10
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:87",
+                  "score": 0.00011104346049251035,
+                  "rank": 11
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:174",
+                  "score": 7.58386668167077e-05,
+                  "rank": 12
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:16",
+                  "score": 5.0825245125452057e-05,
+                  "rank": 13
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:31",
+                  "score": 3.445484981057234e-05,
+                  "rank": 14
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:86",
+                  "score": 3.42559433192946e-05,
+                  "rank": 15
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:41",
+                  "score": 2.3670831069466658e-05,
+                  "rank": 16
+                },
+                {
+                  "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:26",
+                  "score": 1.1274647476966493e-05,
+                  "rank": 17
+                }
+              ],
+              "estimated_cost_usd": 9.258e-05,
+              "request_id": null,
+              "served_by": "local",
+              "usage": {
+                "input_tokens": 5446,
+                "input_tokens_details": {
+                  "content_tokens": 4402
+                },
+                "credits_charged": 8,
+                "credits_charged_decimal": "8.000000",
+                "rate_book_version": "2026-12-03-production-bootstrap-v70"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "optimized",
+      "elapsed_ms": 281547,
+      "page_count": 50,
+      "groq_trace": [
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "running"
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "error",
+          "duration_ms": 16156,
+          "error": "Groq returned HTTP 429 (rate_limit_exceeded)."
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "running"
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "error",
+          "duration_ms": 23141,
+          "error": "Groq returned HTTP 429 (rate_limit_exceeded)."
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "running"
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "error",
+          "duration_ms": 27140,
+          "error": "Groq returned HTTP 429 (rate_limit_exceeded)."
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "running"
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "error",
+          "duration_ms": 13157,
+          "error": "Groq returned HTTP 429 (rate_limit_exceeded)."
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "running"
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "error",
+          "duration_ms": 25109,
+          "error": "Groq returned HTTP 429 (rate_limit_exceeded)."
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "running"
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "completed",
+          "duration_ms": 24687,
+          "output": {
+            "dev-06": {
+              "answer": "5% of the tendered amount",
+              "evidence": [
+                {
+                  "id": "P6",
+                  "quote": "Performance Bank Guarantee : 5% of the tendered amount"
+                },
+                {
+                  "id": "P11",
+                  "quote": "submit a performance guarantee of 5% of the tendered amount"
+                }
+              ]
+            }
+          },
+          "estimated_cost_usd": 0.0027832,
+          "usage": {
+            "completion_tokens": 110,
+            "prompt_tokens": 2929,
+            "total_tokens": 3039,
+            "completion_time": 0.219162597,
+            "completion_tokens_details": null,
+            "prompt_time": 0.211980055,
+            "prompt_tokens_details": null,
+            "queue_time": 0.050455367,
+            "total_time": 0.431142652
+          },
+          "request_id": "chatcmpl-ae83fcee-15e2-43b2-96c9-8207d46cb5db"
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "running"
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "completed",
+          "duration_ms": 21500,
+          "output": {
+            "dev-07": {
+              "answer": "02 Set",
+              "evidence": [
+                {
+                  "id": "P18",
+                  "quote": "10. L.N. key set mm. Size 02 Set"
+                }
+              ]
+            }
+          },
+          "estimated_cost_usd": 0.0023208,
+          "usage": {
+            "completion_tokens": 74,
+            "prompt_tokens": 2531,
+            "total_tokens": 2605,
+            "completion_time": 0.14060455,
+            "completion_tokens_details": null,
+            "prompt_time": 0.179486712,
+            "prompt_tokens_details": null,
+            "queue_time": 0.052793756,
+            "total_time": 0.320091262
+          },
+          "request_id": "chatcmpl-af13c352-bac3-4956-a529-791c9243d8fd"
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "running"
+        },
+        {
+          "stage": "Tender benchmark · same reasoning model",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "status": "completed",
+          "duration_ms": 23454,
+          "output": {
+            "dev-08": {
+              "answer": null,
+              "evidence": []
+            }
+          },
+          "estimated_cost_usd": 0.002324,
+          "usage": {
+            "completion_tokens": 35,
+            "prompt_tokens": 2730,
+            "total_tokens": 2765,
+            "completion_time": 0.066681858,
+            "completion_tokens_details": null,
+            "prompt_time": 0.193670656,
+            "prompt_tokens_details": null,
+            "queue_time": 0.053717634,
+            "total_time": 0.260352514
+          },
+          "request_id": "chatcmpl-1c1e21eb-4462-45c2-9ded-f6b78a3cc07a"
+        }
+      ],
+      "results": [
+        {
+          "id": "dev-05",
+          "doc": "iitd",
+          "question": "What is the estimated cost in rupees?",
+          "pages": [
+            1
+          ],
+          "terms": [
+            "5968632"
+          ],
+          "answer": null,
+          "evidence": [],
+          "correct": false,
+          "abstention": true,
+          "unsupported": false,
+          "source_correct": false,
+          "recall": 1.0,
+          "rr": 0.16666666666666666,
+          "ranked_pages": [
+            11,
+            11,
+            25,
+            4,
+            34,
+            1,
+            42,
+            23,
+            11
+          ],
+          "retrieval_trace": [
+            {
+              "stage": "Embed tender question",
+              "provider": "Superlinked SIE",
+              "model": "BAAI/bge-m3",
+              "status": "running"
+            },
+            {
+              "stage": "Embed tender question",
+              "provider": "Superlinked SIE",
+              "model": "BAAI/bge-m3",
+              "status": "completed",
+              "duration_ms": 1297,
+              "output": {
+                "vectors": 1,
+                "dimensions": 1024
+              },
+              "estimated_cost_usd": 4.5e-07,
+              "request_id": null,
+              "served_by": "local",
+              "usage": {
+                "input_tokens": 12,
+                "credits_charged": 1,
+                "credits_charged_decimal": "1.000000",
+                "rate_book_version": "2026-12-03-production-bootstrap-v70"
+              }
+            },
+            {
+              "stage": "Rerank tender passages",
+              "provider": "Superlinked SIE",
+              "model": "Qwen/Qwen3-Reranker-0.6B",
+              "status": "running"
+            },
+            {
+              "stage": "Rerank tender passages",
+              "provider": "Superlinked SIE",
+              "model": "Qwen/Qwen3-Reranker-0.6B",
+              "status": "completed",
+              "duration_ms": 734,
+              "output": [
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:53",
+                  "score": 0.7330629825592041,
+                  "rank": 0
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:52",
+                  "score": 0.6235185861587524,
+                  "rank": 1
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:101",
+                  "score": 0.2686445415019989,
+                  "rank": 2
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:26",
+                  "score": 0.20625270903110504,
+                  "rank": 3
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:135",
+                  "score": 0.03030405379831791,
+                  "rank": 4
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:4",
+                  "score": 0.029195504263043404,
+                  "rank": 5
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:157",
+                  "score": 0.013219116255640984,
+                  "rank": 6
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:92",
+                  "score": 0.013205709867179394,
+                  "rank": 7
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:43",
+                  "score": 0.009355132468044758,
+                  "rank": 8
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:42",
+                  "score": 0.00889626145362854,
+                  "rank": 9
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:158",
+                  "score": 0.008288346230983734,
+                  "rank": 10
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:159",
+                  "score": 0.00781219033524394,
+                  "rank": 11
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:170",
+                  "score": 0.005272157955914736,
+                  "rank": 12
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:102",
+                  "score": 0.0044976165518164635,
+                  "rank": 13
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:5",
+                  "score": 0.004453247878700495,
+                  "rank": 14
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:172",
+                  "score": 0.003949332050979137,
+                  "rank": 15
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:160",
+                  "score": 0.000442069343989715,
+                  "rank": 16
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:138",
+                  "score": 6.1014670791337267e-05,
+                  "rank": 17
+                }
+              ],
+              "estimated_cost_usd": 0.00011463,
+              "request_id": null,
+              "served_by": "local",
+              "usage": {
+                "input_tokens": 6743,
+                "input_tokens_details": {
+                  "content_tokens": 5699
+                },
+                "credits_charged": 10,
+                "credits_charged_decimal": "10.000000",
+                "rate_book_version": "2026-12-03-production-bootstrap-v70"
+              }
+            }
+          ],
+          "error": "Groq returned HTTP 429 (rate_limit_exceeded)."
+        },
+        {
+          "id": "dev-06",
+          "doc": "iitd",
+          "question": "What performance bank guarantee percentage applies?",
+          "pages": [
+            1
+          ],
+          "terms": [
+            "5%~5 percent"
+          ],
+          "answer": "5% of the tendered amount",
+          "evidence": [
+            {
+              "document_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be",
+              "page": 1,
+              "section": "IITD/WORKS (SP-2984)/2020",
+              "quote": "Performance Bank Guarantee : 5% of the tendered amount"
+            },
+            {
+              "document_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be",
+              "page": 8,
+              "section": "9729/87/EW/IITD/201",
+              "quote": "submit a performance guarantee of 5% of the tendered amount"
+            }
+          ],
+          "correct": true,
+          "abstention": false,
+          "unsupported": false,
+          "source_correct": false,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ranked_pages": [
+            1,
+            8,
+            12,
+            31,
+            12,
+            31,
+            25,
+            42,
+            1
+          ],
+          "retrieval_trace": [
+            {
+              "stage": "Embed tender question",
+              "provider": "Superlinked SIE",
+              "model": "BAAI/bge-m3",
+              "status": "running"
+            },
+            {
+              "stage": "Embed tender question",
+              "provider": "Superlinked SIE",
+              "model": "BAAI/bge-m3",
+              "status": "completed",
+              "duration_ms": 1266,
+              "output": {
+                "vectors": 1,
+                "dimensions": 1024
+              },
+              "estimated_cost_usd": 3.8e-07,
+              "request_id": null,
+              "served_by": "local",
+              "usage": {
+                "input_tokens": 10,
+                "credits_charged": 1,
+                "credits_charged_decimal": "1.000000",
+                "rate_book_version": "2026-12-03-production-bootstrap-v70"
+              }
+            },
+            {
+              "stage": "Rerank tender passages",
+              "provider": "Superlinked SIE",
+              "model": "Qwen/Qwen3-Reranker-0.6B",
+              "status": "running"
+            },
+            {
+              "stage": "Rerank tender passages",
+              "provider": "Superlinked SIE",
+              "model": "Qwen/Qwen3-Reranker-0.6B",
+              "status": "completed",
+              "duration_ms": 672,
+              "output": [
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:5",
+                  "score": 0.9849047660827637,
+                  "rank": 0
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:43",
+                  "score": 0.9733463525772095,
+                  "rank": 1
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:57",
+                  "score": 0.9476282596588135,
+                  "rank": 2
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:121",
+                  "score": 0.9167519807815552,
+                  "rank": 3
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:56",
+                  "score": 0.8428725600242615,
+                  "rank": 4
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:122",
+                  "score": 0.24661484360694885,
+                  "rank": 5
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:102",
+                  "score": 0.22172141075134277,
+                  "rank": 6
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:156",
+                  "score": 0.04844018816947937,
+                  "rank": 7
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:80",
+                  "score": 0.018069423735141754,
+                  "rank": 8
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:157",
+                  "score": 0.013318088836967945,
+                  "rank": 9
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:89",
+                  "score": 0.0108141815289855,
+                  "rank": 10
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:90",
+                  "score": 0.009163510985672474,
+                  "rank": 11
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:163",
+                  "score": 0.003976971842348576,
+                  "rank": 12
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:158",
+                  "score": 0.0031202828977257013,
+                  "rank": 13
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:159",
+                  "score": 0.0015992256812751293,
+                  "rank": 14
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:162",
+                  "score": 0.0010293870000168681,
+                  "rank": 15
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:110",
+                  "score": 0.00012934939877595752,
+                  "rank": 16
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:136",
+                  "score": 8.24010421638377e-05,
+                  "rank": 17
+                }
+              ],
+              "estimated_cost_usd": 0.00010312,
+              "request_id": null,
+              "served_by": "local",
+              "usage": {
+                "input_tokens": 6066,
+                "input_tokens_details": {
+                  "content_tokens": 5022
+                },
+                "credits_charged": 9,
+                "credits_charged_decimal": "9.000000",
+                "rate_book_version": "2026-12-03-production-bootstrap-v70"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dev-07",
+          "doc": "iitd",
+          "question": "How many millimetre-size L.N. key sets must be maintained at site?",
+          "pages": [
+            40
+          ],
+          "terms": [
+            "2~two"
+          ],
+          "answer": "02 Set",
+          "evidence": [
+            {
+              "document_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be",
+              "page": 40,
+              "section": "ANNEXURE - II",
+              "quote": "10. L.N. key set mm. Size 02 Set"
+            }
+          ],
+          "correct": true,
+          "abstention": false,
+          "unsupported": false,
+          "source_correct": true,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ranked_pages": [
+            40,
+            25,
+            50,
+            36,
+            16,
+            22,
+            26,
+            13,
+            41
+          ],
+          "retrieval_trace": [
+            {
+              "stage": "Embed tender question",
+              "provider": "Superlinked SIE",
+              "model": "BAAI/bge-m3",
+              "status": "running"
+            },
+            {
+              "stage": "Embed tender question",
+              "provider": "Superlinked SIE",
+              "model": "BAAI/bge-m3",
+              "status": "completed",
+              "duration_ms": 1250,
+              "output": {
+                "vectors": 1,
+                "dimensions": 1024
+              },
+              "estimated_cost_usd": 8.3e-07,
+              "request_id": null,
+              "served_by": "local",
+              "usage": {
+                "input_tokens": 22,
+                "credits_charged": 1,
+                "credits_charged_decimal": "1.000000",
+                "rate_book_version": "2026-12-03-production-bootstrap-v70"
+              }
+            },
+            {
+              "stage": "Rerank tender passages",
+              "provider": "Superlinked SIE",
+              "model": "Qwen/Qwen3-Reranker-0.6B",
+              "status": "running"
+            },
+            {
+              "stage": "Rerank tender passages",
+              "provider": "Superlinked SIE",
+              "model": "Qwen/Qwen3-Reranker-0.6B",
+              "status": "completed",
+              "duration_ms": 703,
+              "output": [
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:151",
+                  "score": 0.7673550248146057,
+                  "rank": 0
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:101",
+                  "score": 0.008725528605282307,
+                  "rank": 1
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:183",
+                  "score": 0.0016608592122793198,
+                  "rank": 2
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:143",
+                  "score": 0.0014297300949692726,
+                  "rank": 3
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:66",
+                  "score": 0.0010894372826442122,
+                  "rank": 4
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:88",
+                  "score": 0.0008823992102406919,
+                  "rank": 5
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:104",
+                  "score": 0.0004242325958330184,
+                  "rank": 6
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:58",
+                  "score": 0.00035303860204294324,
+                  "rank": 7
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:42",
+                  "score": 0.00028081232449039817,
+                  "rank": 8
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:105",
+                  "score": 0.00026054668705910444,
+                  "rank": 9
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:127",
+                  "score": 0.00024559732992202044,
+                  "rank": 10
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:146",
+                  "score": 0.0002452610060572624,
+                  "rank": 11
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:181",
+                  "score": 0.00015460734721273184,
+                  "rank": 12
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:44",
+                  "score": 0.0001060016656992957,
+                  "rank": 13
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:52",
+                  "score": 8.95233970368281e-05,
+                  "rank": 14
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:136",
+                  "score": 2.3404720195685513e-05,
+                  "rank": 15
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:47",
+                  "score": 9.630722161091398e-06,
+                  "rank": 16
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:37",
+                  "score": 2.7682806376105873e-06,
+                  "rank": 17
+                }
+              ],
+              "estimated_cost_usd": 0.00010598,
+              "request_id": null,
+              "served_by": "local",
+              "usage": {
+                "input_tokens": 6234,
+                "input_tokens_details": {
+                  "content_tokens": 5190
+                },
+                "credits_charged": 9,
+                "credits_charged_decimal": "9.000000",
+                "rate_book_version": "2026-12-03-production-bootstrap-v70"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dev-08",
+          "doc": "iitd",
+          "question": "What is the awarded bidder's invoice number?",
+          "pages": [],
+          "terms": [],
+          "answer": null,
+          "evidence": [],
+          "correct": true,
+          "abstention": true,
+          "unsupported": false,
+          "source_correct": false,
+          "recall": null,
+          "rr": null,
+          "ranked_pages": [
+            17,
+            12,
+            4,
+            10,
+            4,
+            12,
+            28,
+            8,
+            16
+          ],
+          "retrieval_trace": [
+            {
+              "stage": "Embed tender question",
+              "provider": "Superlinked SIE",
+              "model": "BAAI/bge-m3",
+              "status": "running"
+            },
+            {
+              "stage": "Embed tender question",
+              "provider": "Superlinked SIE",
+              "model": "BAAI/bge-m3",
+              "status": "completed",
+              "duration_ms": 1406,
+              "output": {
+                "vectors": 1,
+                "dimensions": 1024
+              },
+              "estimated_cost_usd": 6e-07,
+              "request_id": null,
+              "served_by": "local",
+              "usage": {
+                "input_tokens": 16,
+                "credits_charged": 1,
+                "credits_charged_decimal": "1.000000",
+                "rate_book_version": "2026-12-03-production-bootstrap-v70"
+              }
+            },
+            {
+              "stage": "Rerank tender passages",
+              "provider": "Superlinked SIE",
+              "model": "Qwen/Qwen3-Reranker-0.6B",
+              "status": "running"
+            },
+            {
+              "stage": "Rerank tender passages",
+              "provider": "Superlinked SIE",
+              "model": "Qwen/Qwen3-Reranker-0.6B",
+              "status": "completed",
+              "duration_ms": 672,
+              "output": [
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:68",
+                  "score": 0.04591983184218407,
+                  "rank": 0
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:56",
+                  "score": 0.04014751687645912,
+                  "rank": 1
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:26",
+                  "score": 0.02327660843729973,
+                  "rank": 2
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:47",
+                  "score": 0.021242238581180573,
+                  "rank": 3
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:27",
+                  "score": 0.020798854529857635,
+                  "rank": 4
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:55",
+                  "score": 0.006087990943342447,
+                  "rank": 5
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:109",
+                  "score": 0.00429570721462369,
+                  "rank": 6
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:42",
+                  "score": 0.0021685592364519835,
+                  "rank": 7
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:159",
+                  "score": 0.002103104954585433,
+                  "rank": 8
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:38",
+                  "score": 0.0018664640374481678,
+                  "rank": 9
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:62",
+                  "score": 0.0017528766766190529,
+                  "rank": 10
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:117",
+                  "score": 0.0014654494589194655,
+                  "rank": 11
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:53",
+                  "score": 0.001229439745657146,
+                  "rank": 12
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:70",
+                  "score": 0.0007878006435930729,
+                  "rank": 13
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:110",
+                  "score": 0.0006378121906891465,
+                  "rank": 14
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:74",
+                  "score": 9.60245233727619e-05,
+                  "rank": 15
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:78",
+                  "score": 7.481186185032129e-05,
+                  "rank": 16
+                },
+                {
+                  "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:82",
+                  "score": 6.010889774188399e-05,
+                  "rank": 17
+                }
+              ],
+              "estimated_cost_usd": 9.782e-05,
+              "request_id": null,
+              "served_by": "local",
+              "usage": {
+                "input_tokens": 5754,
+                "input_tokens_details": {
+                  "content_tokens": 4710
+                },
+                "credits_charged": 9,
+                "credits_charged_decimal": "9.000000",
+                "rate_book_version": "2026-12-03-production-bootstrap-v70"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "results": {
+    "optimized": {
+      "total": 8,
+      "scored": 7,
+      "correct": 7,
+      "errors": {
+        "Groq returned HTTP 429 (rate_limit_exceeded).": 1
+      },
+      "correct_abstentions": 2,
+      "unsupported_answers": 0,
+      "valid_source_pages": 2,
+      "recall_at_context": 1.0,
+      "mrr": 0.7278,
+      "groq_input_tokens": 18122,
+      "groq_output_tokens": 555,
+      "median_batch_ms": 182156.5,
+      "p95_batch_ms": 281547,
+      "est_usd": 0.01753353,
+      "first_batch_est_usd": 0.00968172,
+      "repeated_batch_est_usd": 0.00785181
+    }
+  }
+}

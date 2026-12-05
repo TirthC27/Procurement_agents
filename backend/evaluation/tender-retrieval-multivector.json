@@ -1,0 +1,2229 @@
+{
+  "results": {
+    "BAAI/bge-m3": {
+      "recall": 1.0,
+      "mrr": 0.5,
+      "evaluated": 6,
+      "ranks": [
+        [
+          48,
+          11,
+          8,
+          1,
+          9,
+          60
+        ],
+        [
+          8,
+          9,
+          3,
+          38,
+          15,
+          13
+        ],
+        [
+          20,
+          18,
+          10,
+          19,
+          16,
+          48
+        ],
+        [
+          60,
+          7,
+          58,
+          56,
+          41,
+          5
+        ],
+        [
+          8,
+          25,
+          11,
+          1,
+          9,
+          4
+        ],
+        [
+          8,
+          25,
+          31,
+          42,
+          12,
+          1
+        ],
+        [
+          40,
+          50,
+          8,
+          26,
+          27,
+          45
+        ],
+        [
+          8,
+          28,
+          4,
+          17,
+          14,
+          1
+        ]
+      ],
+      "index_ms": 475891,
+      "query_ms": [
+        1359,
+        844,
+        672,
+        453,
+        891,
+        640,
+        672,
+        641
+      ],
+      "index_tokens": 55486,
+      "query_tokens": 116,
+      "estimated_index_usd": 0.0027687514,
+      "estimated_query_usd": 5.7884e-06
+    },
+    "lightonai/GTE-ModernColBERT-v1": {
+      "recall": 0.6667,
+      "mrr": 0.4306,
+      "evaluated": 6,
+      "ranks": [
+        [
+          8,
+          11,
+          48,
+          1,
+          56,
+          9
+        ],
+        [
+          15,
+          16,
+          3,
+          38,
+          9,
+          14
+        ],
+        [
+          20,
+          18,
+          26,
+          13,
+          16,
+          48
+        ],
+        [
+          13,
+          5,
+          58,
+          6,
+          7,
+          18
+        ],
+        [
+          11,
+          25,
+          37,
+          8,
+          43,
+          50
+        ],
+        [
+          25,
+          42,
+          20,
+          23,
+          27,
+          43
+        ],
+        [
+          40,
+          30,
+          49,
+          13,
+          36,
+          50
+        ],
+        [
+          28,
+          6,
+          3,
+          8,
+          7,
+          14
+        ]
+      ],
+      "index_ms": 39500,
+      "query_ms": [
+        328,
+        375,
+        328,
+        375,
+        344,
+        328,
+        344,
+        344
+      ],
+      "index_tokens": 31023,
+      "query_tokens": 116,
+      "estimated_index_usd": 0.0010299636,
+      "estimated_query_usd": 3.8512e-06
+    },
+    "TomoroAI/tomoro-colqwen3-embed-4b": {
+      "error": "SIE returned HTTP 404 (REQUEST_ERROR)."
+    }
+  },
+  "trace": [
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 81360,
+      "output": {
+        "1": [
+          368,
+          1024
+        ],
+        "2": [
+          316,
+          1024
+        ],
+        "3": [
+          520,
+          1024
+        ],
+        "4": [
+          288,
+          1024
+        ],
+        "5": [
+          582,
+          1024
+        ],
+        "6": [
+          612,
+          1024
+        ],
+        "7": [
+          664,
+          1024
+        ],
+        "8": [
+          280,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 0.00013715,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 3638,
+        "credits_charged": 14,
+        "credits_charged_decimal": "14.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 41890,
+      "output": {
+        "9": [
+          400,
+          1024
+        ],
+        "10": [
+          113,
+          1024
+        ],
+        "11": [
+          547,
+          1024
+        ],
+        "12": [
+          698,
+          1024
+        ],
+        "13": [
+          671,
+          1024
+        ],
+        "14": [
+          600,
+          1024
+        ],
+        "15": [
+          609,
+          1024
+        ],
+        "16": [
+          759,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 0.00016607,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 4405,
+        "credits_charged": 17,
+        "credits_charged_decimal": "17.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 21719,
+      "output": {
+        "17": [
+          802,
+          1024
+        ],
+        "18": [
+          238,
+          1024
+        ],
+        "19": [
+          510,
+          1024
+        ],
+        "20": [
+          154,
+          1024
+        ],
+        "21": [
+          795,
+          1024
+        ],
+        "22": [
+          690,
+          1024
+        ],
+        "23": [
+          687,
+          1024
+        ],
+        "24": [
+          772,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 0.00017553,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 4656,
+        "credits_charged": 18,
+        "credits_charged_decimal": "18.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 35906,
+      "output": {
+        "25": [
+          637,
+          1024
+        ],
+        "26": [
+          546,
+          1024
+        ],
+        "27": [
+          614,
+          1024
+        ],
+        "28": [
+          340,
+          1024
+        ],
+        "29": [
+          813,
+          1024
+        ],
+        "30": [
+          696,
+          1024
+        ],
+        "31": [
+          664,
+          1024
+        ],
+        "32": [
+          625,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 0.00018635,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 4943,
+        "credits_charged": 19,
+        "credits_charged_decimal": "19.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 43406,
+      "output": {
+        "33": [
+          550,
+          1024
+        ],
+        "34": [
+          531,
+          1024
+        ],
+        "35": [
+          469,
+          1024
+        ],
+        "36": [
+          379,
+          1024
+        ],
+        "37": [
+          291,
+          1024
+        ],
+        "38": [
+          408,
+          1024
+        ],
+        "39": [
+          554,
+          1024
+        ],
+        "40": [
+          691,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 0.00014631,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 3881,
+        "credits_charged": 15,
+        "credits_charged_decimal": "15.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 24188,
+      "output": {
+        "41": [
+          706,
+          1024
+        ],
+        "42": [
+          713,
+          1024
+        ],
+        "43": [
+          500,
+          1024
+        ],
+        "44": [
+          115,
+          1024
+        ],
+        "45": [
+          437,
+          1024
+        ],
+        "46": [
+          514,
+          1024
+        ],
+        "47": [
+          87,
+          1024
+        ],
+        "48": [
+          364,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 0.00012984,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 3444,
+        "credits_charged": 13,
+        "credits_charged_decimal": "13.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 16828,
+      "output": {
+        "49": [
+          816,
+          1024
+        ],
+        "50": [
+          266,
+          1024
+        ],
+        "51": [
+          227,
+          1024
+        ],
+        "52": [
+          428,
+          1024
+        ],
+        "53": [
+          45,
+          1024
+        ],
+        "54": [
+          118,
+          1024
+        ],
+        "55": [
+          180,
+          1024
+        ],
+        "56": [
+          88,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 8.204e-05,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 2176,
+        "credits_charged": 9,
+        "credits_charged_decimal": "9.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 6047,
+      "output": {
+        "57": [
+          181,
+          1024
+        ],
+        "58": [
+          242,
+          1024
+        ],
+        "59": [
+          472,
+          1024
+        ],
+        "60": [
+          98,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 3.759e-05,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 997,
+        "credits_charged": 4,
+        "credits_charged_decimal": "4.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 23953,
+      "output": {
+        "1": [
+          672,
+          1024
+        ],
+        "2": [
+          134,
+          1024
+        ],
+        "3": [
+          203,
+          1024
+        ],
+        "4": [
+          502,
+          1024
+        ],
+        "5": [
+          743,
+          1024
+        ],
+        "6": [
+          696,
+          1024
+        ],
+        "7": [
+          579,
+          1024
+        ],
+        "8": [
+          506,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 0.00015242,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 4043,
+        "credits_charged": 16,
+        "credits_charged_decimal": "16.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 33047,
+      "output": {
+        "9": [
+          743,
+          1024
+        ],
+        "10": [
+          594,
+          1024
+        ],
+        "11": [
+          844,
+          1024
+        ],
+        "12": [
+          756,
+          1024
+        ],
+        "13": [
+          857,
+          1024
+        ],
+        "14": [
+          301,
+          1024
+        ],
+        "15": [
+          320,
+          1024
+        ],
+        "16": [
+          541,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 0.00018714,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 4964,
+        "credits_charged": 19,
+        "credits_charged_decimal": "19.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 15922,
+      "output": {
+        "17": [
+          605,
+          1024
+        ],
+        "18": [
+          853,
+          1024
+        ],
+        "19": [
+          886,
+          1024
+        ],
+        "20": [
+          790,
+          1024
+        ],
+        "21": [
+          508,
+          1024
+        ],
+        "22": [
+          879,
+          1024
+        ],
+        "23": [
+          304,
+          1024
+        ],
+        "24": [
+          196,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 0.00018959,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 5029,
+        "credits_charged": 19,
+        "credits_charged_decimal": "19.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 17906,
+      "output": {
+        "25": [
+          472,
+          1024
+        ],
+        "26": [
+          376,
+          1024
+        ],
+        "27": [
+          487,
+          1024
+        ],
+        "28": [
+          268,
+          1024
+        ],
+        "29": [
+          213,
+          1024
+        ],
+        "30": [
+          739,
+          1024
+        ],
+        "31": [
+          595,
+          1024
+        ],
+        "32": [
+          677,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 0.00014458,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 3835,
+        "credits_charged": 15,
+        "credits_charged_decimal": "15.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 50141,
+      "output": {
+        "33": [
+          905,
+          1024
+        ],
+        "34": [
+          846,
+          1024
+        ],
+        "35": [
+          659,
+          1024
+        ],
+        "36": [
+          339,
+          1024
+        ],
+        "37": [
+          482,
+          1024
+        ],
+        "38": [
+          522,
+          1024
+        ],
+        "39": [
+          511,
+          1024
+        ],
+        "40": [
+          231,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 0.00016976,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 4503,
+        "credits_charged": 17,
+        "credits_charged_decimal": "17.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 51609,
+      "output": {
+        "41": [
+          322,
+          1024
+        ],
+        "42": [
+          666,
+          1024
+        ],
+        "43": [
+          513,
+          1024
+        ],
+        "44": [
+          541,
+          1024
+        ],
+        "45": [
+          698,
+          1024
+        ],
+        "46": [
+          580,
+          1024
+        ],
+        "47": [
+          544,
+          1024
+        ],
+        "48": [
+          482,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 0.00016415,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 4354,
+        "credits_charged": 17,
+        "credits_charged_decimal": "17.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 11969,
+      "output": {
+        "49": [
+          437,
+          1024
+        ],
+        "50": [
+          179,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 2.33e-05,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 618,
+        "credits_charged": 3,
+        "credits_charged_decimal": "3.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 562,
+      "output": {
+        "q": [
+          11,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 4.5e-07,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 12,
+        "credits_charged": 1,
+        "credits_charged_decimal": "1.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 781,
+      "output": {
+        "q": [
+          14,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 5.7e-07,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 15,
+        "credits_charged": 1,
+        "credits_charged_decimal": "1.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 594,
+      "output": {
+        "q": [
+          14,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 5.7e-07,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 15,
+        "credits_charged": 1,
+        "credits_charged_decimal": "1.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 344,
+      "output": {
+        "q": [
+          13,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 5.3e-07,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 14,
+        "credits_charged": 1,
+        "credits_charged_decimal": "1.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 547,
+      "output": {
+        "q": [
+          11,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 4.5e-07,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 12,
+        "credits_charged": 1,
+        "credits_charged_decimal": "1.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 578,
+      "output": {
+        "q": [
+          9,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 3.8e-07,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 10,
+        "credits_charged": 1,
+        "credits_charged_decimal": "1.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 578,
+      "output": {
+        "q": [
+          21,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 8.3e-07,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 22,
+        "credits_charged": 1,
+        "credits_charged_decimal": "1.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "running"
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "BAAI/bge-m3",
+      "status": "completed",
+      "duration_ms": 563,
+      "output": {
+        "q": [
+          15,
+          1024
+        ]
+      },
+      "estimated_cost_usd": 6e-07,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 16,
+        "credits_charged": 1,
+        "credits_charged_decimal": "1.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 3921,
+      "output": {
+        "1": [
+          262,
+          128
+        ],
+        "2": [
+          248,
+          128
+        ],
+        "3": [
+          268,
+          128
+        ],
+        "4": [
+          267,
+          128
+        ],
+        "5": [
+          274,
+          128
+        ],
+        "6": [
+          278,
+          128
+        ],
+        "7": [
+          279,
+          128
+        ],
+        "8": [
+          257,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 2400,
+        "credits_charged": 14,
+        "credits_charged_decimal": "14.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 4969,
+      "output": {
+        "9": [
+          269,
+          128
+        ],
+        "10": [
+          135,
+          128
+        ],
+        "11": [
+          269,
+          128
+        ],
+        "12": [
+          270,
+          128
+        ],
+        "13": [
+          280,
+          128
+        ],
+        "14": [
+          270,
+          128
+        ],
+        "15": [
+          265,
+          128
+        ],
+        "16": [
+          268,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 2248,
+        "credits_charged": 13,
+        "credits_charged_decimal": "13.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 7625,
+      "output": {
+        "17": [
+          267,
+          128
+        ],
+        "18": [
+          230,
+          128
+        ],
+        "19": [
+          269,
+          128
+        ],
+        "20": [
+          152,
+          128
+        ],
+        "21": [
+          261,
+          128
+        ],
+        "22": [
+          278,
+          128
+        ],
+        "23": [
+          275,
+          128
+        ],
+        "24": [
+          274,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 2214,
+        "credits_charged": 13,
+        "credits_charged_decimal": "13.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 5266,
+      "output": {
+        "25": [
+          272,
+          128
+        ],
+        "26": [
+          273,
+          128
+        ],
+        "27": [
+          267,
+          128
+        ],
+        "28": [
+          274,
+          128
+        ],
+        "29": [
+          273,
+          128
+        ],
+        "30": [
+          284,
+          128
+        ],
+        "31": [
+          268,
+          128
+        ],
+        "32": [
+          282,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 2400,
+        "credits_charged": 14,
+        "credits_charged_decimal": "14.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 2281,
+      "output": {
+        "33": [
+          256,
+          128
+        ],
+        "34": [
+          252,
+          128
+        ],
+        "35": [
+          249,
+          128
+        ],
+        "36": [
+          246,
+          128
+        ],
+        "37": [
+          271,
+          128
+        ],
+        "38": [
+          281,
+          128
+        ],
+        "39": [
+          282,
+          128
+        ],
+        "40": [
+          265,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 2400,
+        "credits_charged": 14,
+        "credits_charged_decimal": "14.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 1688,
+      "output": {
+        "41": [
+          262,
+          128
+        ],
+        "42": [
+          270,
+          128
+        ],
+        "43": [
+          271,
+          128
+        ],
+        "44": [
+          118,
+          128
+        ],
+        "45": [
+          271,
+          128
+        ],
+        "46": [
+          284,
+          128
+        ],
+        "47": [
+          98,
+          128
+        ],
+        "48": [
+          265,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 2037,
+        "credits_charged": 12,
+        "credits_charged_decimal": "12.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 1406,
+      "output": {
+        "49": [
+          277,
+          128
+        ],
+        "50": [
+          268,
+          128
+        ],
+        "51": [
+          256,
+          128
+        ],
+        "52": [
+          277,
+          128
+        ],
+        "53": [
+          60,
+          128
+        ],
+        "54": [
+          141,
+          128
+        ],
+        "55": [
+          288,
+          128
+        ],
+        "56": [
+          117,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 1809,
+        "credits_charged": 11,
+        "credits_charged_decimal": "11.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 719,
+      "output": {
+        "57": [
+          195,
+          128
+        ],
+        "58": [
+          262,
+          128
+        ],
+        "59": [
+          271,
+          128
+        ],
+        "60": [
+          112,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 932,
+        "credits_charged": 6,
+        "credits_charged_decimal": "6.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 1578,
+      "output": {
+        "1": [
+          275,
+          128
+        ],
+        "2": [
+          123,
+          128
+        ],
+        "3": [
+          245,
+          128
+        ],
+        "4": [
+          268,
+          128
+        ],
+        "5": [
+          268,
+          128
+        ],
+        "6": [
+          274,
+          128
+        ],
+        "7": [
+          276,
+          128
+        ],
+        "8": [
+          261,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 2221,
+        "credits_charged": 13,
+        "credits_charged_decimal": "13.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 1640,
+      "output": {
+        "9": [
+          262,
+          128
+        ],
+        "10": [
+          270,
+          128
+        ],
+        "11": [
+          271,
+          128
+        ],
+        "12": [
+          267,
+          128
+        ],
+        "13": [
+          277,
+          128
+        ],
+        "14": [
+          272,
+          128
+        ],
+        "15": [
+          272,
+          128
+        ],
+        "16": [
+          272,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 2400,
+        "credits_charged": 14,
+        "credits_charged_decimal": "14.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 1703,
+      "output": {
+        "17": [
+          273,
+          128
+        ],
+        "18": [
+          256,
+          128
+        ],
+        "19": [
+          257,
+          128
+        ],
+        "20": [
+          266,
+          128
+        ],
+        "21": [
+          268,
+          128
+        ],
+        "22": [
+          258,
+          128
+        ],
+        "23": [
+          273,
+          128
+        ],
+        "24": [
+          209,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 2330,
+        "credits_charged": 13,
+        "credits_charged_decimal": "13.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 1813,
+      "output": {
+        "25": [
+          269,
+          128
+        ],
+        "26": [
+          270,
+          128
+        ],
+        "27": [
+          269,
+          128
+        ],
+        "28": [
+          282,
+          128
+        ],
+        "29": [
+          209,
+          128
+        ],
+        "30": [
+          264,
+          128
+        ],
+        "31": [
+          268,
+          128
+        ],
+        "32": [
+          270,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 2335,
+        "credits_charged": 13,
+        "credits_charged_decimal": "13.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 2141,
+      "output": {
+        "33": [
+          281,
+          128
+        ],
+        "34": [
+          276,
+          128
+        ],
+        "35": [
+          258,
+          128
+        ],
+        "36": [
+          258,
+          128
+        ],
+        "37": [
+          246,
+          128
+        ],
+        "38": [
+          262,
+          128
+        ],
+        "39": [
+          264,
+          128
+        ],
+        "40": [
+          240,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 2378,
+        "credits_charged": 14,
+        "credits_charged_decimal": "14.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 2109,
+      "output": {
+        "41": [
+          263,
+          128
+        ],
+        "42": [
+          278,
+          128
+        ],
+        "43": [
+          271,
+          128
+        ],
+        "44": [
+          272,
+          128
+        ],
+        "45": [
+          280,
+          128
+        ],
+        "46": [
+          272,
+          128
+        ],
+        "47": [
+          267,
+          128
+        ],
+        "48": [
+          280,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 2400,
+        "credits_charged": 14,
+        "credits_charged_decimal": "14.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Index late interaction pages",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 625,
+      "output": {
+        "49": [
+          274,
+          128
+        ],
+        "50": [
+          182,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 519,
+        "credits_charged": 3,
+        "credits_charged_decimal": "3.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 328,
+      "output": {
+        "q": [
+          13,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 13,
+        "credits_charged": 1,
+        "credits_charged_decimal": "1.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 359,
+      "output": {
+        "q": [
+          15,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 15,
+        "credits_charged": 1,
+        "credits_charged_decimal": "1.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 313,
+      "output": {
+        "q": [
+          14,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 14,
+        "credits_charged": 1,
+        "credits_charged_decimal": "1.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 360,
+      "output": {
+        "q": [
+          16,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 16,
+        "credits_charged": 1,
+        "credits_charged_decimal": "1.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 344,
+      "output": {
+        "q": [
+          13,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 13,
+        "credits_charged": 1,
+        "credits_charged_decimal": "1.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 312,
+      "output": {
+        "q": [
+          10,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 10,
+        "credits_charged": 1,
+        "credits_charged_decimal": "1.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 328,
+      "output": {
+        "q": [
+          22,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 22,
+        "credits_charged": 1,
+        "credits_charged_decimal": "1.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "running"
+    },
+    {
+      "stage": "Query late interaction",
+      "provider": "Superlinked SIE",
+      "model": "lightonai/GTE-ModernColBERT-v1",
+      "status": "completed",
+      "duration_ms": 344,
+      "output": {
+        "q": [
+          13,
+          128
+        ]
+      },
+      "estimated_cost_usd": null,
+      "request_id": null,
+      "served_by": "local",
+      "usage": {
+        "input_tokens": 13,
+        "credits_charged": 1,
+        "credits_charged_decimal": "1.000000",
+        "rate_book_version": "2026-12-03-production-bootstrap-v70"
+      }
+    }
+  ]
+}

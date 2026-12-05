@@ -1,0 +1,5359 @@
+{
+  "labels_sha256": "fc7b343bcb0d368b03daff499ea7389369d4103be95b18373df4da2a5fcde45d",
+  "reasoner": "openai/gpt-oss-20b",
+  "k": 5,
+  "pool": 12,
+  "rows": [
+    {
+      "id": "fresh-01",
+      "doc": "esic",
+      "pages": [
+        12
+      ],
+      "terms": [
+        "2299017",
+        "three~3"
+      ],
+      "question": "What minimum average annual turnover in rupees and how many audited years does ESIC require for electrical works?",
+      "profile": "optimized",
+      "answer": "The tender requires a minimum average annual turnover of Rs. 22,99,017/- (50 % of the estimated cost to put to tender) on electrical works, calculated over the last three consecutive years, with balance sheets duly audited by a Chartered Accountant.",
+      "evidence": [
+        {
+          "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+          "page": 12,
+          "section": "PRESS NOTICE",
+          "quote": "Average Annual Financial Turnover of Rs.22,99,017/- (50% of the estimated cost to put to tender) on Electrical works during the last three consecutive years Balance sheets duly audited by Chartered Accountant."
+        }
+      ],
+      "correct": true,
+      "abstention": false,
+      "unsupported": false,
+      "source_correct": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        12,
+        56,
+        11,
+        12,
+        14,
+        14,
+        11
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 953,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 9.8e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 26,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 437,
+          "output": [
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:26",
+              "score": 0.9907688498497009,
+              "rank": 0
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:225",
+              "score": 0.5506108999252319,
+              "rank": 1
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:25",
+              "score": 0.034910500049591064,
+              "rank": 2
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:27",
+              "score": 0.008935621939599514,
+              "rank": 3
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:33",
+              "score": 0.00311966217122972,
+              "rank": 4
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:32",
+              "score": 0.0027009514160454273,
+              "rank": 5
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:24",
+              "score": 0.00036583043402060866,
+              "rank": 6
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:20",
+              "score": 0.00014175381511449814,
+              "rank": 7
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:187",
+              "score": 0.0001354351406916976,
+              "rank": 8
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:28",
+              "score": 9.538289305055514e-05,
+              "rank": 9
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:55",
+              "score": 7.369283412117511e-05,
+              "rank": 10
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:194",
+              "score": 2.4511919036740437e-05,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 7.137e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 4198,
+            "input_tokens_details": {
+              "content_tokens": 3502
+            },
+            "credits_charged": 6,
+            "credits_charged_decimal": "6.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 750,
+          "output": {
+            "answer": "The tender requires a minimum average annual turnover of Rs. 22,99,017/- (50 % of the estimated cost to put to tender) on electrical works, calculated over the last three consecutive years, with balance sheets duly audited by a Chartered Accountant.",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "Average Annual Financial Turnover of Rs.22,99,017/- (50% of the estimated cost to put to tender) on Electrical works during the last three consecutive years Balance sheets duly audited by Chartered Accountant."
+              }
+            ]
+          },
+          "estimated_cost_usd": 0.00012,
+          "usage": {
+            "completion_tokens": 147,
+            "prompt_tokens": 1012,
+            "total_tokens": 1159,
+            "completion_time": 0.14921174,
+            "completion_tokens_details": {
+              "reasoning_tokens": 26
+            },
+            "prompt_time": 0.05322305,
+            "prompt_tokens_details": null,
+            "queue_time": 0.367775527,
+            "total_time": 0.20243479
+          },
+          "request_id": "chatcmpl-7ef7e419-bb78-4d2c-9e9c-498b4f4a24bd"
+        }
+      ],
+      "raw_answer": "The tender requires a minimum average annual turnover of Rs. 22,99,017/- (50 % of the estimated cost to put to tender) on electrical works, calculated over the last three consecutive years, with balance sheets duly audited by a Chartered Accountant.",
+      "context_chars": 2744,
+      "document_chars": 119706,
+      "elapsed_ms": 2312
+    },
+    {
+      "id": "fresh-02",
+      "doc": "esic",
+      "pages": [
+        12
+      ],
+      "terms": [
+        "1839214~40%~40percent"
+      ],
+      "question": "How much solvency must the bidder show under the financial qualification conditions?",
+      "profile": "optimized",
+      "answer": "The bidder must show a solvency of Rs. 18,39,214/- (which is 40 % of the estimated cost to put to tender).",
+      "evidence": [
+        {
+          "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+          "page": 12,
+          "section": "PRESS NOTICE",
+          "quote": "The bidder should have a solvency of Rs.18,39,214/- (40% of the estimated cost to put to tender certified by his Bankers."
+        },
+        {
+          "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+          "page": 14,
+          "section": "PRESS NOTICE",
+          "quote": "xi. Copy of solvency of Rs. 18,39,214/- (40% of the estimated cost to put to tender) certified by his banker."
+        }
+      ],
+      "correct": true,
+      "abstention": false,
+      "unsupported": false,
+      "source_correct": false,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        12,
+        45,
+        56,
+        60,
+        13,
+        14,
+        11
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 953,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 6.4e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 17,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 422,
+          "output": [
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:27",
+              "score": 0.983430027961731,
+              "rank": 0
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:186",
+              "score": 0.08985468000173569,
+              "rank": 1
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:225",
+              "score": 0.018331244587898254,
+              "rank": 2
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:235",
+              "score": 0.01612178236246109,
+              "rank": 3
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:31",
+              "score": 0.015648307278752327,
+              "rank": 4
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:33",
+              "score": 0.010312332771718502,
+              "rank": 5
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:30",
+              "score": 0.007902219891548157,
+              "rank": 6
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:35",
+              "score": 0.005672872997820377,
+              "rank": 7
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:29",
+              "score": 0.0033494781237095594,
+              "rank": 8
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:24",
+              "score": 0.0012512337416410446,
+              "rank": 9
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:15",
+              "score": 0.0004871489363722503,
+              "rank": 10
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:32",
+              "score": 0.0003926319186575711,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 6.706e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 3945,
+            "input_tokens_details": {
+              "content_tokens": 3249
+            },
+            "credits_charged": 6,
+            "credits_charged_decimal": "6.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 563,
+          "output": {
+            "answer": "The bidder must show a solvency of Rs. 18,39,214/- (which is 40 % of the estimated cost to put to tender).",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "The bidder should have a solvency of Rs.18,39,214/- (40% of the estimated cost to put to tender certified by his Bankers."
+              },
+              {
+                "id": "P6",
+                "quote": "xi. Copy of solvency of Rs. 18,39,214/- (40% of the estimated cost to put to tender) certified by his banker."
+              }
+            ]
+          },
+          "estimated_cost_usd": 0.00012187,
+          "usage": {
+            "completion_tokens": 157,
+            "prompt_tokens": 997,
+            "total_tokens": 1154,
+            "completion_time": 0.158090315,
+            "completion_tokens_details": {
+              "reasoning_tokens": 24
+            },
+            "prompt_time": 0.052092266,
+            "prompt_tokens_details": null,
+            "queue_time": 0.284911473,
+            "total_time": 0.210182581
+          },
+          "request_id": "chatcmpl-1ee2ec20-1c02-4d48-8e03-5cd71d0f9916"
+        }
+      ],
+      "raw_answer": "The bidder must show a solvency of Rs. 18,39,214/- (which is 40 % of the estimated cost to put to tender).",
+      "context_chars": 2726,
+      "document_chars": 119706,
+      "elapsed_ms": 2094
+    },
+    {
+      "id": "fresh-03",
+      "doc": "esic",
+      "pages": [
+        12
+      ],
+      "terms": [
+        "7%~7percent"
+      ],
+      "question": "What annual simple uplift applies when updating the value of completed similar works?",
+      "profile": "optimized",
+      "answer": null,
+      "evidence": [],
+      "correct": false,
+      "abstention": true,
+      "unsupported": false,
+      "source_correct": false,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        12,
+        54,
+        55,
+        11,
+        56,
+        18,
+        11
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 938,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 7.2e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 19,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 437,
+          "output": [
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:26",
+              "score": 0.8949470520019531,
+              "rank": 0
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:214",
+              "score": 0.1496255099773407,
+              "rank": 1
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:222",
+              "score": 0.1402740180492401,
+              "rank": 2
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:25",
+              "score": 0.014954421669244766,
+              "rank": 3
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:225",
+              "score": 0.0009762044646777213,
+              "rank": 4
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:46",
+              "score": 0.00024069850041996688,
+              "rank": 5
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:55",
+              "score": 0.00020753683929797262,
+              "rank": 6
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:67",
+              "score": 0.00018114222621079534,
+              "rank": 7
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:223",
+              "score": 0.00017199797730427235,
+              "rank": 8
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:32",
+              "score": 0.00013853466953150928,
+              "rank": 9
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:63",
+              "score": 6.12569201621227e-05,
+              "rank": 10
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:0",
+              "score": 1.366803189739585e-05,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 6.276e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 3692,
+            "input_tokens_details": {
+              "content_tokens": 2996
+            },
+            "credits_charged": 6,
+            "credits_charged_decimal": "6.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 438,
+          "output": {
+            "answer": null,
+            "evidence": []
+          },
+          "estimated_cost_usd": 7.41e-05,
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 816,
+            "total_tokens": 859,
+            "completion_time": 0.046691677,
+            "completion_tokens_details": {
+              "reasoning_tokens": 21
+            },
+            "prompt_time": 0.054243954,
+            "prompt_tokens_details": null,
+            "queue_time": 0.262987485,
+            "total_time": 0.100935631
+          },
+          "request_id": "chatcmpl-dccb738e-953a-494e-b215-411562cd8375"
+        }
+      ],
+      "raw_answer": null,
+      "context_chars": 2076,
+      "document_chars": 119706,
+      "elapsed_ms": 1969
+    },
+    {
+      "id": "fresh-04",
+      "doc": "esic",
+      "pages": [
+        23
+      ],
+      "terms": [
+        "contractor~hisowncost",
+        "fenc"
+      ],
+      "question": "Who must provide fencing and warning signs for site safety, and at whose cost?",
+      "profile": "optimized",
+      "answer": "The contractor must provide and maintain all fencing and warning signs, and it must be done at the contractor’s own cost.",
+      "evidence": [
+        {
+          "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+          "page": 23,
+          "section": "GENERAL CONDITIONS OF CONTRACT",
+          "quote": "Provide and maintain at his own cost all lights, guards, fencing, warning signs"
+        }
+      ],
+      "correct": true,
+      "abstention": false,
+      "unsupported": false,
+      "source_correct": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        23,
+        28,
+        31,
+        29,
+        27,
+        22,
+        22
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 906,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 7.9e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 21,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 593,
+          "output": [
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:58",
+              "score": 0.9939126372337341,
+              "rank": 0
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:75",
+              "score": 0.13764800131320953,
+              "rank": 1
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:85",
+              "score": 0.10012908279895782,
+              "rank": 2
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:79",
+              "score": 0.004958596546202898,
+              "rank": 3
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:73",
+              "score": 0.003159694839268923,
+              "rank": 4
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:56",
+              "score": 0.002043341752141714,
+              "rank": 5
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:91",
+              "score": 0.0015650411369279027,
+              "rank": 6
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:57",
+              "score": 0.0005523424479179084,
+              "rank": 7
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:60",
+              "score": 4.720345896203071e-05,
+              "rank": 8
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:43",
+              "score": 1.8385051589575596e-05,
+              "rank": 9
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:27",
+              "score": 7.771220225549769e-06,
+              "rank": 10
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:42",
+              "score": 7.458606887666974e-06,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 6.749e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 3970,
+            "input_tokens_details": {
+              "content_tokens": 3274
+            },
+            "credits_charged": 6,
+            "credits_charged_decimal": "6.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 563,
+          "output": {
+            "answer": "The contractor must provide and maintain all fencing and warning signs, and it must be done at the contractor’s own cost.",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "Provide and maintain at his own cost all lights, guards, fencing, warning signs"
+              }
+            ]
+          },
+          "estimated_cost_usd": 0.0001107,
+          "usage": {
+            "completion_tokens": 124,
+            "prompt_tokens": 980,
+            "total_tokens": 1104,
+            "completion_time": 0.138140112,
+            "completion_tokens_details": {
+              "reasoning_tokens": 59
+            },
+            "prompt_time": 0.056310724,
+            "prompt_tokens_details": null,
+            "queue_time": 0.303369415,
+            "total_time": 0.194450836
+          },
+          "request_id": "chatcmpl-3dda01db-b53d-4ad4-a32b-1c75a5f70f9a"
+        }
+      ],
+      "raw_answer": "The contractor must provide and maintain all fencing and warning signs, and it must be done at the contractor’s own cost.",
+      "context_chars": 2912,
+      "document_chars": 119706,
+      "elapsed_ms": 2234
+    },
+    {
+      "id": "fresh-05",
+      "doc": "esic",
+      "pages": [
+        26
+      ],
+      "terms": [
+        "15days~fifteendays"
+      ],
+      "question": "How long after receiving notice does the contractor have to correct unsatisfactory performance before termination?",
+      "profile": "optimized",
+      "answer": "The contractor must correct unsatisfactory performance within 15 days of receiving notice.",
+      "evidence": [
+        {
+          "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+          "page": 26,
+          "section": "20.CERTIFICATES AND PAYMENTS",
+          "quote": "If the performance of the contract is not satisfactory and not corrected within 15 days of receiving notice, then employer shall be at liberty to terminate the contract"
+        }
+      ],
+      "correct": true,
+      "abstention": false,
+      "unsupported": false,
+      "source_correct": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        26,
+        24,
+        41,
+        25,
+        16,
+        26,
+        25
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 938,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 8.7e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 23,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 640,
+          "output": [
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:68",
+              "score": 0.9956388473510742,
+              "rank": 0
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:62",
+              "score": 0.8901510238647461,
+              "rank": 1
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:176",
+              "score": 0.07348055392503738,
+              "rank": 2
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:67",
+              "score": 0.036053672432899475,
+              "rank": 3
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:41",
+              "score": 0.015131780877709389,
+              "rank": 4
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:69",
+              "score": 0.0010916534811258316,
+              "rank": 5
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:40",
+              "score": 0.0007921963697299361,
+              "rank": 6
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:29",
+              "score": 0.0005060414550825953,
+              "rank": 7
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:180",
+              "score": 0.0002482001145835966,
+              "rank": 8
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:60",
+              "score": 0.0001556290953885764,
+              "rank": 9
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:177",
+              "score": 0.00013255061639938504,
+              "rank": 10
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:27",
+              "score": 2.840783963620197e-05,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 6.836e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 4021,
+            "input_tokens_details": {
+              "content_tokens": 3325
+            },
+            "credits_charged": 6,
+            "credits_charged_decimal": "6.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 547,
+          "output": {
+            "answer": "The contractor must correct unsatisfactory performance within 15 days of receiving notice.",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "If the performance of the contract is not satisfactory and not corrected within 15 days of receiving notice, then employer shall be at liberty to terminate the contract"
+              }
+            ]
+          },
+          "estimated_cost_usd": 9.713e-05,
+          "usage": {
+            "completion_tokens": 81,
+            "prompt_tokens": 971,
+            "total_tokens": 1052,
+            "completion_time": 0.086023638,
+            "completion_tokens_details": {
+              "reasoning_tokens": 11
+            },
+            "prompt_time": 0.070950393,
+            "prompt_tokens_details": null,
+            "queue_time": 0.319939435,
+            "total_time": 0.156974031
+          },
+          "request_id": "chatcmpl-a53e46cc-8272-4b1f-8dda-f90964b327d0"
+        }
+      ],
+      "raw_answer": "The contractor must correct unsatisfactory performance within 15 days of receiving notice.",
+      "context_chars": 2934,
+      "document_chars": 119706,
+      "elapsed_ms": 2343
+    },
+    {
+      "id": "fresh-06",
+      "doc": "esic",
+      "pages": [
+        30
+      ],
+      "terms": [
+        "writtenapprov",
+        "engineer"
+      ],
+      "question": "What approval must the contractor obtain before using its arranged water for the work?",
+      "profile": "optimized",
+      "answer": "The contractor must obtain written approval from the Engineer‑in‑charge before using the arranged water for the work.",
+      "evidence": [
+        {
+          "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+          "page": 30,
+          "section": "SPECIAL CONDITIONS AND PARTICULAR SPECIFICATIONS",
+          "quote": "get written approval from the Engineer – in – charge before he proceeds with the use of same for execution of work."
+        }
+      ],
+      "correct": true,
+      "abstention": false,
+      "unsupported": false,
+      "source_correct": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        30,
+        27,
+        29,
+        29,
+        27,
+        29,
+        29
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 937,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 7.5e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 20,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 609,
+          "output": [
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:82",
+              "score": 0.9968921542167664,
+              "rank": 0
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:72",
+              "score": 0.8647860884666443,
+              "rank": 1
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:79",
+              "score": 0.6276142597198486,
+              "rank": 2
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:80",
+              "score": 0.5577224493026733,
+              "rank": 3
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:74",
+              "score": 0.17890305817127228,
+              "rank": 4
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:81",
+              "score": 0.02847215160727501,
+              "rank": 5
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:75",
+              "score": 0.022092098370194435,
+              "rank": 6
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:78",
+              "score": 0.02094997651875019,
+              "rank": 7
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:83",
+              "score": 0.014356798492372036,
+              "rank": 8
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:90",
+              "score": 0.011182430200278759,
+              "rank": 9
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:44",
+              "score": 0.010468137450516224,
+              "rank": 10
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:49",
+              "score": 0.007540434133261442,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 6.564e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 3861,
+            "input_tokens_details": {
+              "content_tokens": 3165
+            },
+            "credits_charged": 6,
+            "credits_charged_decimal": "6.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 625,
+          "output": {
+            "answer": "The contractor must obtain written approval from the Engineer‑in‑charge before using the arranged water for the work.",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "get written approval from the Engineer – in – charge before he proceeds with the use of same for execution of work."
+              }
+            ]
+          },
+          "estimated_cost_usd": 0.00010515,
+          "usage": {
+            "completion_tokens": 116,
+            "prompt_tokens": 938,
+            "total_tokens": 1054,
+            "completion_time": 0.127722288,
+            "completion_tokens_details": {
+              "reasoning_tokens": 46
+            },
+            "prompt_time": 0.204356809,
+            "prompt_tokens_details": null,
+            "queue_time": 0.232260569,
+            "total_time": 0.332079097
+          },
+          "request_id": "chatcmpl-2b836737-836c-49e4-a892-593a310bd657"
+        }
+      ],
+      "raw_answer": "The contractor must obtain written approval from the Engineer‑in‑charge before using the arranged water for the work.",
+      "context_chars": 2888,
+      "document_chars": 119706,
+      "elapsed_ms": 2328
+    },
+    {
+      "id": "fresh-07",
+      "doc": "esic",
+      "pages": [
+        54
+      ],
+      "terms": [
+        "formc~c",
+        "bank"
+      ],
+      "question": "Which form in the list of forms is the scheduled bank's bankers certificate?",
+      "profile": "optimized",
+      "answer": "3 C",
+      "evidence": [
+        {
+          "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+          "page": 54,
+          "section": "3 C FORM OF BANKER’S CERTIFICATE FROM A SCHEDULED BANK",
+          "quote": "3 C FORM OF BANKER’S CERTIFICATE FROM A SCHEDULED BANK"
+        }
+      ],
+      "correct": false,
+      "abstention": false,
+      "unsupported": true,
+      "source_correct": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        54,
+        57,
+        58,
+        51,
+        37,
+        49,
+        32
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 922,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 7.9e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 21,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 406,
+          "output": [
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:218",
+              "score": 0.9889666438102722,
+              "rank": 0
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:227",
+              "score": 0.9848427176475525,
+              "rank": 1
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:228",
+              "score": 0.9765202403068542,
+              "rank": 2
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:204",
+              "score": 0.10248721390962601,
+              "rank": 3
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:161",
+              "score": 0.02667994797229767,
+              "rank": 4
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:199",
+              "score": 0.011672100983560085,
+              "rank": 5
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:32",
+              "score": 0.010581864975392818,
+              "rank": 6
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:203",
+              "score": 0.008320805616676807,
+              "rank": 7
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:198",
+              "score": 0.006187193561345339,
+              "rank": 8
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:28",
+              "score": 0.0034383637830615044,
+              "rank": 9
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:187",
+              "score": 0.003003817517310381,
+              "rank": 10
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:33",
+              "score": 0.0011609150096774101,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 5.37e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 3159,
+            "input_tokens_details": {
+              "content_tokens": 2463
+            },
+            "credits_charged": 5,
+            "credits_charged_decimal": "5.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 579,
+          "output": {
+            "answer": "3 C",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "3 C FORM OF BANKER’S CERTIFICATE FROM A SCHEDULED BANK"
+              }
+            ]
+          },
+          "estimated_cost_usd": 7.635e-05,
+          "usage": {
+            "completion_tokens": 89,
+            "prompt_tokens": 662,
+            "total_tokens": 751,
+            "completion_time": 0.092385306,
+            "completion_tokens_details": {
+              "reasoning_tokens": 46
+            },
+            "prompt_time": 0.039262354,
+            "prompt_tokens_details": null,
+            "queue_time": 0.364825923,
+            "total_time": 0.13164766
+          },
+          "request_id": "chatcmpl-f8b4fbf1-af99-413b-bf75-4806a29847d6"
+        }
+      ],
+      "raw_answer": "3 C",
+      "context_chars": 1414,
+      "document_chars": 119706,
+      "elapsed_ms": 2079
+    },
+    {
+      "id": "fresh-08",
+      "doc": "iitd",
+      "pages": [
+        34
+      ],
+      "terms": [
+        "10~ten",
+        "stamp"
+      ],
+      "question": "What is the rupee denomination of the non-judicial stamp paper to be provided by the contractor?",
+      "profile": "optimized",
+      "answer": "Rs.10",
+      "evidence": [
+        {
+          "document_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be",
+          "page": 34,
+          "section": "SPECIAL TERMS AND CONDITIONS",
+          "quote": "Non Judicial stamp paper worth Rs.10/- (Ten Rupees only) will be submitted by the contractor"
+        }
+      ],
+      "correct": false,
+      "abstention": false,
+      "unsupported": true,
+      "source_correct": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        34,
+        23,
+        47,
+        45,
+        33,
+        42,
+        33
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 937,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 9.4e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 25,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 687,
+          "output": [
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:135",
+              "score": 0.9984256029129028,
+              "rank": 0
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:92",
+              "score": 0.023414690047502518,
+              "rank": 1
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:173",
+              "score": 0.0014785581734031439,
+              "rank": 2
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:166",
+              "score": 0.0010732096852734685,
+              "rank": 3
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:132",
+              "score": 0.0010645334841683507,
+              "rank": 4
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:157",
+              "score": 0.0006379660917446017,
+              "rank": 5
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:104",
+              "score": 0.0005072102067060769,
+              "rank": 6
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:154",
+              "score": 0.0001618894748389721,
+              "rank": 7
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:56",
+              "score": 0.0001374243583995849,
+              "rank": 8
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:76",
+              "score": 6.0011636378476396e-05,
+              "rank": 9
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:172",
+              "score": 3.081672184634954e-05,
+              "rank": 10
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:170",
+              "score": 2.51767869485775e-05,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 7.854e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 4620,
+            "input_tokens_details": {
+              "content_tokens": 3924
+            },
+            "credits_charged": 7,
+            "credits_charged_decimal": "7.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 579,
+          "output": {
+            "answer": "Rs.10",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "Non Judicial stamp paper worth Rs.10/- (Ten Rupees only) will be submitted by the contractor"
+              }
+            ]
+          },
+          "estimated_cost_usd": 9.465e-05,
+          "usage": {
+            "completion_tokens": 72,
+            "prompt_tokens": 974,
+            "total_tokens": 1046,
+            "completion_time": 0.074245963,
+            "completion_tokens_details": {
+              "reasoning_tokens": 22
+            },
+            "prompt_time": 0.058882955,
+            "prompt_tokens_details": null,
+            "queue_time": 0.367991121,
+            "total_time": 0.133128918
+          },
+          "request_id": "chatcmpl-70ce1111-59cb-4cab-9ed7-b56e08d22e98"
+        }
+      ],
+      "raw_answer": "Rs.10",
+      "context_chars": 2896,
+      "document_chars": 112811,
+      "elapsed_ms": 2360
+    },
+    {
+      "id": "fresh-09",
+      "doc": "iitd",
+      "pages": [
+        35
+      ],
+      "terms": [
+        "iit",
+        "contractor",
+        "10~ten"
+      ],
+      "question": "What happens if worker wages are more than ten days late, and who bears the cost?",
+      "profile": "optimized",
+      "answer": "If a worker’s wages are paid more than ten days late, IIT Delhi will arrange the payment, but the cost and risk of that payment are borne by the contractor.",
+      "evidence": [
+        {
+          "document_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be",
+          "page": 35,
+          "section": "particular month, which shall also be shown separately on the wage sheet of the worker.",
+          "quote": "In case of delay of payment of wages beyond 10 days as specified, IIT Delhi shall arrange for payment to the workers at the risk & cost of the contractor."
+        }
+      ],
+      "correct": true,
+      "abstention": false,
+      "unsupported": false,
+      "source_correct": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        35,
+        33,
+        35,
+        25,
+        47,
+        45,
+        34
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 1000,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 8.7e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 23,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 625,
+          "output": [
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:138",
+              "score": 0.9888606071472168,
+              "rank": 0
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:133",
+              "score": 0.05061120539903641,
+              "rank": 1
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:139",
+              "score": 0.003972154576331377,
+              "rank": 2
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:102",
+              "score": 0.0017370815621688962,
+              "rank": 3
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:172",
+              "score": 0.0006543209892697632,
+              "rank": 4
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:167",
+              "score": 0.00029442101367749274,
+              "rank": 5
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:132",
+              "score": 0.0002893057535402477,
+              "rank": 6
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:136",
+              "score": 0.0001926868426380679,
+              "rank": 7
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:168",
+              "score": 0.00015713537868577987,
+              "rank": 8
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:137",
+              "score": 0.00012849060294684023,
+              "rank": 9
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:125",
+              "score": 0.00012413194053806365,
+              "rank": 10
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:134",
+              "score": 2.6403698939247988e-05,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 7.283e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 4284,
+            "input_tokens_details": {
+              "content_tokens": 3588
+            },
+            "credits_charged": 7,
+            "credits_charged_decimal": "7.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 547,
+          "output": {
+            "answer": "If a worker’s wages are paid more than ten days late, IIT Delhi will arrange the payment, but the cost and risk of that payment are borne by the contractor.",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "In case of delay of payment of wages beyond 10 days as specified, IIT Delhi shall arrange for payment to the workers at the risk & cost of the contractor."
+              }
+            ]
+          },
+          "estimated_cost_usd": 0.00011475,
+          "usage": {
+            "completion_tokens": 133,
+            "prompt_tokens": 998,
+            "total_tokens": 1131,
+            "completion_time": 0.136651966,
+            "completion_tokens_details": {
+              "reasoning_tokens": 40
+            },
+            "prompt_time": 0.061170382,
+            "prompt_tokens_details": null,
+            "queue_time": 0.283613507,
+            "total_time": 0.197822348
+          },
+          "request_id": "chatcmpl-1bdec0ca-ef20-4ba2-8f4c-03736f70ed38"
+        }
+      ],
+      "raw_answer": "If a worker’s wages are paid more than ten days late, IIT Delhi will arrange the payment, but the cost and risk of that payment are borne by the contractor.",
+      "context_chars": 2824,
+      "document_chars": 112811,
+      "elapsed_ms": 2343
+    },
+    {
+      "id": "fresh-10",
+      "doc": "iitd",
+      "pages": [
+        35
+      ],
+      "terms": [
+        "bonus",
+        "epf",
+        "esi"
+      ],
+      "question": "Which bonus and social contribution fields are mandatory in the wage sheet?",
+      "profile": "optimized",
+      "answer": "Bonus amount, EPF contribution, and ESI contribution",
+      "evidence": [
+        {
+          "document_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be",
+          "page": 35,
+          "section": "particular month, which shall also be shown separately on the wage sheet of the worker.",
+          "quote": "[5] Bonus amount, [6] EPF contribution, [7] ESI Contribution"
+        }
+      ],
+      "correct": true,
+      "abstention": false,
+      "unsupported": false,
+      "source_correct": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        35,
+        36,
+        35,
+        34,
+        27,
+        34,
+        35
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 890,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 6.8e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 18,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 437,
+          "output": [
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:138",
+              "score": 0.9911578297615051,
+              "rank": 0
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:141",
+              "score": 0.027361439540982246,
+              "rank": 1
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:139",
+              "score": 0.006539865862578154,
+              "rank": 2
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:137",
+              "score": 0.006185175385326147,
+              "rank": 3
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:106",
+              "score": 0.003104045055806637,
+              "rank": 4
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:136",
+              "score": 0.0010641958797350526,
+              "rank": 5
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:140",
+              "score": 0.00039353573811240494,
+              "rank": 6
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:27",
+              "score": 0.00014856649795547128,
+              "rank": 7
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:151",
+              "score": 8.166627230821177e-05,
+              "rank": 8
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:121",
+              "score": 3.498622390907258e-05,
+              "rank": 9
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:56",
+              "score": 1.3381470125750639e-05,
+              "rank": 10
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:37",
+              "score": 3.1409531402459834e-06,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 6.472e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 3807,
+            "input_tokens_details": {
+              "content_tokens": 3111
+            },
+            "credits_charged": 6,
+            "credits_charged_decimal": "6.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 610,
+          "output": {
+            "answer": "Bonus amount, EPF contribution, and ESI contribution",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "[5] Bonus amount, [6] EPF contribution, [7] ESI Contribution"
+              }
+            ]
+          },
+          "estimated_cost_usd": 0.00010515,
+          "usage": {
+            "completion_tokens": 109,
+            "prompt_tokens": 966,
+            "total_tokens": 1075,
+            "completion_time": 0.12212791,
+            "completion_tokens_details": {
+              "reasoning_tokens": 53
+            },
+            "prompt_time": 0.059641863,
+            "prompt_tokens_details": null,
+            "queue_time": 0.367912103,
+            "total_time": 0.181769773
+          },
+          "request_id": "chatcmpl-09d8f72b-38a1-417b-9892-570c27551736"
+        }
+      ],
+      "raw_answer": "Bonus amount, EPF contribution, and ESI contribution",
+      "context_chars": 2484,
+      "document_chars": 112811,
+      "elapsed_ms": 2094
+    },
+    {
+      "id": "fresh-11",
+      "doc": "iitd",
+      "pages": [
+        36
+      ],
+      "terms": [
+        "firm~contractor",
+        "representative~iit"
+      ],
+      "question": "Who supplies daily plant log books and to whom are they handed for record?",
+      "profile": "optimized",
+      "answer": "The daily plant log books are supplied by the firm (contractor) and are handed over to the representative of IIT Delhi for record.",
+      "evidence": [
+        {
+          "document_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be",
+          "page": 36,
+          "section": "SCOPE OF WORKS",
+          "quote": "Log books and other related stationery shall be supplied by the firm and handed over to the representative of IIT Delhi for record"
+        }
+      ],
+      "correct": true,
+      "abstention": false,
+      "unsupported": false,
+      "source_correct": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        36,
+        38,
+        29,
+        25,
+        30,
+        35,
+        37
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 907,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 7.2e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 19,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 594,
+          "output": [
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:143",
+              "score": 0.9825822114944458,
+              "rank": 0
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:146",
+              "score": 0.000157657457748428,
+              "rank": 1
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:114",
+              "score": 3.184031447744928e-05,
+              "rank": 2
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:101",
+              "score": 1.8071817976306193e-05,
+              "rank": 3
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:116",
+              "score": 7.11393158780993e-06,
+              "rank": 4
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:139",
+              "score": 5.815154509036802e-06,
+              "rank": 5
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:136",
+              "score": 3.569196678654407e-06,
+              "rank": 6
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:181",
+              "score": 2.843772563210223e-06,
+              "rank": 7
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:70",
+              "score": 2.5828967409324832e-06,
+              "rank": 8
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:92",
+              "score": 1.6216297353821574e-06,
+              "rank": 9
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:66",
+              "score": 1.0285483540428686e-06,
+              "rank": 10
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:43",
+              "score": 8.760901550886047e-07,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 7.466e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 4392,
+            "input_tokens_details": {
+              "content_tokens": 3696
+            },
+            "credits_charged": 7,
+            "credits_charged_decimal": "7.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 625,
+          "output": {
+            "answer": "The daily plant log books are supplied by the firm (contractor) and are handed over to the representative of IIT Delhi for record.",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "Log books and other related stationery shall be supplied by the firm and handed over to the representative of IIT Delhi for record"
+              }
+            ]
+          },
+          "estimated_cost_usd": 0.00011888,
+          "usage": {
+            "completion_tokens": 139,
+            "prompt_tokens": 1029,
+            "total_tokens": 1168,
+            "completion_time": 0.142119885,
+            "completion_tokens_details": {
+              "reasoning_tokens": 64
+            },
+            "prompt_time": 0.053724566,
+            "prompt_tokens_details": null,
+            "queue_time": 0.368983931,
+            "total_time": 0.195844451
+          },
+          "request_id": "chatcmpl-ba5f4203-437c-4a9f-bba2-d424f596251c"
+        }
+      ],
+      "raw_answer": "The daily plant log books are supplied by the firm (contractor) and are handed over to the representative of IIT Delhi for record.",
+      "context_chars": 2913,
+      "document_chars": 112811,
+      "elapsed_ms": 2297
+    },
+    {
+      "id": "fresh-12",
+      "doc": "iitd",
+      "pages": [
+        38
+      ],
+      "terms": [
+        "sump",
+        "filter"
+      ],
+      "question": "During annual chiller inspection, what oil location and filter actions are required?",
+      "profile": "optimized",
+      "answer": "During the annual chiller inspection, the oil in the oil sump must be changed and the filter must be replaced.",
+      "evidence": [],
+      "correct": false,
+      "abstention": false,
+      "unsupported": true,
+      "source_correct": false,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        38,
+        37,
+        38,
+        37,
+        39,
+        39
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 922,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 6.8e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 18,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 453,
+          "output": [
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:146",
+              "score": 0.9742231369018555,
+              "rank": 0
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:144",
+              "score": 0.8099081516265869,
+              "rank": 1
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:147",
+              "score": 0.4024939239025116,
+              "rank": 2
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:145",
+              "score": 0.28803879022598267,
+              "rank": 3
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:149",
+              "score": 0.22521105408668518,
+              "rank": 4
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:148",
+              "score": 0.0031034485436975956,
+              "rank": 5
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:44",
+              "score": 0.0006600645137950778,
+              "rank": 6
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:42",
+              "score": 0.00018171544070355594,
+              "rank": 7
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:116",
+              "score": 0.00010343382746214047,
+              "rank": 8
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:151",
+              "score": 4.271836587577127e-05,
+              "rank": 9
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:73",
+              "score": 9.69947359408252e-06,
+              "rank": 10
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:136",
+              "score": 2.8125614335294813e-06,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 7.166e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 4215,
+            "input_tokens_details": {
+              "content_tokens": 3519
+            },
+            "credits_charged": 6,
+            "credits_charged_decimal": "6.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 547,
+          "output": {
+            "answer": "During the annual chiller inspection, the oil in the oil sump must be changed and the filter must be replaced.",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "Change oil in oil sump\nReplace filter"
+              }
+            ]
+          },
+          "estimated_cost_usd": 9.292e-05,
+          "usage": {
+            "completion_tokens": 83,
+            "prompt_tokens": 907,
+            "total_tokens": 990,
+            "completion_time": 0.086343822,
+            "completion_tokens_details": {
+              "reasoning_tokens": 27
+            },
+            "prompt_time": 0.056071855,
+            "prompt_tokens_details": null,
+            "queue_time": 0.314720824,
+            "total_time": 0.142415677
+          },
+          "request_id": "chatcmpl-07ee9cb4-24ee-4135-8d9d-e6896a2c89ee"
+        }
+      ],
+      "raw_answer": "During the annual chiller inspection, the oil in the oil sump must be changed and the filter must be replaced.",
+      "context_chars": 2493,
+      "document_chars": 112811,
+      "elapsed_ms": 2093
+    },
+    {
+      "id": "fresh-13",
+      "doc": "esic",
+      "pages": [],
+      "terms": [],
+      "question": "What actual purchase order number did ESIC issue to the successful contractor?",
+      "profile": "optimized",
+      "answer": null,
+      "evidence": [],
+      "correct": true,
+      "abstention": true,
+      "unsupported": false,
+      "source_correct": false,
+      "recall": null,
+      "rr": null,
+      "ranked_pages": [
+        18,
+        48,
+        16,
+        16,
+        53,
+        17,
+        17
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 890,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 6.4e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 17,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 422,
+          "output": [
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:46",
+              "score": 0.027728982269763947,
+              "rank": 0
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:194",
+              "score": 0.02344999834895134,
+              "rank": 1
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:40",
+              "score": 0.02073381282389164,
+              "rank": 2
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:41",
+              "score": 0.013613864779472351,
+              "rank": 3
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:211",
+              "score": 0.011442750692367554,
+              "rank": 4
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:44",
+              "score": 0.008808420971035957,
+              "rank": 5
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:209",
+              "score": 0.004769602324813604,
+              "rank": 6
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:70",
+              "score": 0.004473571199923754,
+              "rank": 7
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:164",
+              "score": 0.003523691091686487,
+              "rank": 8
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:87",
+              "score": 0.0026637702248990536,
+              "rank": 9
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:175",
+              "score": 3.873279274557717e-05,
+              "rank": 10
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:80",
+              "score": 2.839202352333814e-05,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 6.346e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 3733,
+            "input_tokens_details": {
+              "content_tokens": 3037
+            },
+            "credits_charged": 6,
+            "credits_charged_decimal": "6.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 562,
+          "output": {
+            "answer": null,
+            "evidence": []
+          },
+          "estimated_cost_usd": 8.167e-05,
+          "usage": {
+            "completion_tokens": 38,
+            "prompt_tokens": 937,
+            "total_tokens": 975,
+            "completion_time": 0.042033789,
+            "completion_tokens_details": {
+              "reasoning_tokens": 18
+            },
+            "prompt_time": 0.049603226,
+            "prompt_tokens_details": null,
+            "queue_time": 0.367510081,
+            "total_time": 0.091637015
+          },
+          "request_id": "chatcmpl-92d1863c-1c98-4700-a403-5a1e2c87c40b"
+        }
+      ],
+      "raw_answer": null,
+      "context_chars": 2679,
+      "document_chars": 119706,
+      "elapsed_ms": 2047
+    },
+    {
+      "id": "fresh-14",
+      "doc": "iitd",
+      "pages": [],
+      "terms": [],
+      "question": "What was the serial number of the chiller that the awarded bidder actually maintained?",
+      "profile": "optimized",
+      "answer": null,
+      "evidence": [],
+      "correct": true,
+      "abstention": true,
+      "unsupported": false,
+      "source_correct": false,
+      "recall": null,
+      "rr": null,
+      "ranked_pages": [
+        38,
+        17,
+        16,
+        37,
+        25,
+        8,
+        37
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 1485,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 7.9e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 21,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender passages",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 407,
+          "output": [
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:146",
+              "score": 0.02090425416827202,
+              "rank": 0
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:68",
+              "score": 0.005097405053675175,
+              "rank": 1
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:66",
+              "score": 0.0025770089123398066,
+              "rank": 2
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:144",
+              "score": 0.002566330833360553,
+              "rank": 3
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:101",
+              "score": 0.0009705761913210154,
+              "rank": 4
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:42",
+              "score": 0.0005284629296511412,
+              "rank": 5
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:64",
+              "score": 0.0003224027459509671,
+              "rank": 6
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:109",
+              "score": 0.00028271693736314774,
+              "rank": 7
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:117",
+              "score": 0.00011724512296495959,
+              "rank": 8
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:52",
+              "score": 7.090371218509972e-05,
+              "rank": 9
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:37",
+              "score": 1.383955532219261e-05,
+              "rank": 10
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:136",
+              "score": 3.7452407468663296e-06,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 6.312e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 3713,
+            "input_tokens_details": {
+              "content_tokens": 3017
+            },
+            "credits_charged": 6,
+            "credits_charged_decimal": "6.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 312,
+          "output": {
+            "answer": null,
+            "evidence": []
+          },
+          "estimated_cost_usd": 8.97e-05,
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 1012,
+            "total_tokens": 1058,
+            "completion_time": 0.053923905,
+            "completion_tokens_details": {
+              "reasoning_tokens": 26
+            },
+            "prompt_time": 0.054272219,
+            "prompt_tokens_details": null,
+            "queue_time": 0.157016055,
+            "total_time": 0.108196124
+          },
+          "request_id": "chatcmpl-a5edfca3-4e22-48df-8c70-266af5e0014f"
+        }
+      ],
+      "raw_answer": null,
+      "context_chars": 2578,
+      "document_chars": 112811,
+      "elapsed_ms": 2375
+    },
+    {
+      "id": "fresh-01",
+      "doc": "esic",
+      "pages": [
+        12
+      ],
+      "terms": [
+        "2299017",
+        "three~3"
+      ],
+      "question": "What minimum average annual turnover in rupees and how many audited years does ESIC require for electrical works?",
+      "profile": "evidence",
+      "answer": "Minimum average annual turnover: Rs.22,99,017/-; Audited years required: last three consecutive years",
+      "evidence": [
+        {
+          "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+          "page": 12,
+          "section": "PRESS NOTICE",
+          "quote": "Average Annual Financial Turnover of Rs.22,99,017/- (50% of the estimated cost to put to tender) on Electrical works during the last three consecutive years Balance sheets duly audited by Chartered Accountant."
+        }
+      ],
+      "correct": true,
+      "abstention": false,
+      "unsupported": false,
+      "source_correct": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        12,
+        56,
+        11,
+        14,
+        48,
+        11
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 875,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 9.8e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 26,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 422,
+          "output": [
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:26",
+              "score": 0.9918050765991211,
+              "rank": 0
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:225",
+              "score": 0.8918235898017883,
+              "rank": 1
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:25",
+              "score": 0.8164726495742798,
+              "rank": 2
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:27",
+              "score": 0.5244172811508179,
+              "rank": 3
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:32",
+              "score": 0.2126561403274536,
+              "rank": 4
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:194",
+              "score": 0.10296989977359772,
+              "rank": 5
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:33",
+              "score": 0.07823014259338379,
+              "rank": 6
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:55",
+              "score": 0.04465535283088684,
+              "rank": 7
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:187",
+              "score": 0.014110964722931385,
+              "rank": 8
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:20",
+              "score": 0.011733371764421463,
+              "rank": 9
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:28",
+              "score": 0.0043640537187457085,
+              "rank": 10
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:24",
+              "score": 0.0014309945981949568,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 7.726e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 4545,
+            "input_tokens_details": {
+              "content_tokens": 3849
+            },
+            "credits_charged": 7,
+            "credits_charged_decimal": "7.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 609,
+          "output": {
+            "answer": "Minimum average annual turnover: Rs.22,99,017/-; Audited years required: last three consecutive years",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "Average Annual Financial Turnover of Rs.22,99,017/- (50% of the estimated cost to put to tender) on Electrical works during the last three consecutive years Balance sheets duly audited by Chartered Accountant."
+              }
+            ]
+          },
+          "estimated_cost_usd": 0.00011092,
+          "usage": {
+            "completion_tokens": 118,
+            "prompt_tokens": 1007,
+            "total_tokens": 1125,
+            "completion_time": 0.122141918,
+            "completion_tokens_details": {
+              "reasoning_tokens": 26
+            },
+            "prompt_time": 0.052525095,
+            "prompt_tokens_details": null,
+            "queue_time": 0.367969181,
+            "total_time": 0.174667013
+          },
+          "request_id": "chatcmpl-85fccdd5-61ca-4e5f-a342-289db7d1f712"
+        }
+      ],
+      "raw_answer": "Minimum average annual turnover: Rs.22,99,017/-; Audited years required: last three consecutive years",
+      "context_chars": 2345,
+      "document_chars": 119706,
+      "elapsed_ms": 2078
+    },
+    {
+      "id": "fresh-02",
+      "doc": "esic",
+      "pages": [
+        12
+      ],
+      "terms": [
+        "1839214~40%~40percent"
+      ],
+      "question": "How much solvency must the bidder show under the financial qualification conditions?",
+      "profile": "evidence",
+      "answer": "Rs.18,39,214/- (40% of the estimated cost to put to tender)",
+      "evidence": [
+        {
+          "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+          "page": 12,
+          "section": "PRESS NOTICE",
+          "quote": "The bidder should have a solvency of Rs.18,39,214/- (40% of the estimated cost to put to tender certified by his Bankers."
+        },
+        {
+          "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+          "page": 14,
+          "section": "PRESS NOTICE",
+          "quote": "xi. Copy of solvency of Rs. 18,39,214/- (40% of the estimated cost to put to tender) certified by his banker."
+        }
+      ],
+      "correct": true,
+      "abstention": false,
+      "unsupported": false,
+      "source_correct": false,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        12,
+        45,
+        13,
+        60,
+        14,
+        13
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 875,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 6.4e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 17,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 406,
+          "output": [
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:27",
+              "score": 0.9793776869773865,
+              "rank": 0
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:186",
+              "score": 0.3422670066356659,
+              "rank": 1
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:30",
+              "score": 0.2277979701757431,
+              "rank": 2
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:29",
+              "score": 0.015948962420225143,
+              "rank": 3
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:235",
+              "score": 0.012279365211725235,
+              "rank": 4
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:33",
+              "score": 0.008688307367265224,
+              "rank": 5
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:225",
+              "score": 0.004943985026329756,
+              "rank": 6
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:31",
+              "score": 0.003766959300264716,
+              "rank": 7
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:35",
+              "score": 0.0020582126453518867,
+              "rank": 8
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:15",
+              "score": 0.0011509681353345513,
+              "rank": 9
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:32",
+              "score": 0.001102676149457693,
+              "rank": 10
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:24",
+              "score": 0.000989010906778276,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 7.296e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 4292,
+            "input_tokens_details": {
+              "content_tokens": 3596
+            },
+            "credits_charged": 7,
+            "credits_charged_decimal": "7.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 688,
+          "output": {
+            "answer": "Rs.18,39,214/- (40% of the estimated cost to put to tender)",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "The bidder should have a solvency of Rs.18,39,214/- (40% of the estimated cost to put to tender certified by his Bankers."
+              },
+              {
+                "id": "P5",
+                "quote": "xi. Copy of solvency of Rs. 18,39,214/- (40% of the estimated cost to put to tender) certified by his banker."
+              }
+            ]
+          },
+          "estimated_cost_usd": 0.0001197,
+          "usage": {
+            "completion_tokens": 145,
+            "prompt_tokens": 1016,
+            "total_tokens": 1161,
+            "completion_time": 0.15622361,
+            "completion_tokens_details": {
+              "reasoning_tokens": 25
+            },
+            "prompt_time": 0.088002894,
+            "prompt_tokens_details": null,
+            "queue_time": 0.369964062,
+            "total_time": 0.244226504
+          },
+          "request_id": "chatcmpl-83d2eb6c-ab13-4a93-9a9e-bb7a2dc5bc47"
+        }
+      ],
+      "raw_answer": "Rs.18,39,214/- (40% of the estimated cost to put to tender)",
+      "context_chars": 2419,
+      "document_chars": 119706,
+      "elapsed_ms": 2141
+    },
+    {
+      "id": "fresh-03",
+      "doc": "esic",
+      "pages": [
+        12
+      ],
+      "terms": [
+        "7%~7percent"
+      ],
+      "question": "What annual simple uplift applies when updating the value of completed similar works?",
+      "profile": "evidence",
+      "answer": null,
+      "evidence": [],
+      "correct": false,
+      "abstention": true,
+      "unsupported": false,
+      "source_correct": false,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        12,
+        11,
+        55,
+        54,
+        25,
+        11
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 1125,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 7.2e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 19,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 422,
+          "output": [
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:26",
+              "score": 0.9733480215072632,
+              "rank": 0
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:25",
+              "score": 0.5224325656890869,
+              "rank": 1
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:222",
+              "score": 0.24027234315872192,
+              "rank": 2
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:214",
+              "score": 0.13056857883930206,
+              "rank": 3
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:67",
+              "score": 0.09231304377317429,
+              "rank": 4
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:46",
+              "score": 0.016890529543161392,
+              "rank": 5
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:55",
+              "score": 0.009897073730826378,
+              "rank": 6
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:225",
+              "score": 0.0032734074629843235,
+              "rank": 7
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:223",
+              "score": 0.003200352191925049,
+              "rank": 8
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:63",
+              "score": 0.002556883729994297,
+              "rank": 9
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:0",
+              "score": 0.0018821123521775007,
+              "rank": 10
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:32",
+              "score": 0.0016654636710882187,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 6.866e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 4039,
+            "input_tokens_details": {
+              "content_tokens": 3343
+            },
+            "credits_charged": 6,
+            "credits_charged_decimal": "6.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 187,
+          "output": {
+            "answer": null,
+            "evidence": []
+          },
+          "estimated_cost_usd": 7.297e-05,
+          "usage": {
+            "completion_tokens": 41,
+            "prompt_tokens": 809,
+            "total_tokens": 850,
+            "completion_time": 0.043927406,
+            "completion_tokens_details": {
+              "reasoning_tokens": 21
+            },
+            "prompt_time": 0.044124422,
+            "prompt_tokens_details": null,
+            "queue_time": 0.047199657,
+            "total_time": 0.088051828
+          },
+          "request_id": "chatcmpl-af546008-6b40-4957-ad47-1268298eb240"
+        }
+      ],
+      "raw_answer": null,
+      "context_chars": 1792,
+      "document_chars": 119706,
+      "elapsed_ms": 1906
+    },
+    {
+      "id": "fresh-04",
+      "doc": "esic",
+      "pages": [
+        23
+      ],
+      "terms": [
+        "contractor~hisowncost",
+        "fenc"
+      ],
+      "question": "Who must provide fencing and warning signs for site safety, and at whose cost?",
+      "profile": "evidence",
+      "answer": "Contractor, at his own cost",
+      "evidence": [
+        {
+          "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+          "page": 23,
+          "section": "GENERAL CONDITIONS OF CONTRACT",
+          "quote": "Provide and maintain at his own cost all lights, guards, fencing, warning signs and watching"
+        }
+      ],
+      "correct": false,
+      "abstention": false,
+      "unsupported": true,
+      "source_correct": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        23,
+        28,
+        22,
+        31,
+        32,
+        22
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 922,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 7.9e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 21,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 609,
+          "output": [
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:58",
+              "score": 0.9839279055595398,
+              "rank": 0
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:75",
+              "score": 0.18825997412204742,
+              "rank": 1
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:57",
+              "score": 0.02305753342807293,
+              "rank": 2
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:85",
+              "score": 0.021164195612072945,
+              "rank": 3
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:56",
+              "score": 0.01944224163889885,
+              "rank": 4
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:91",
+              "score": 0.015080517157912254,
+              "rank": 5
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:73",
+              "score": 0.008180085569620132,
+              "rank": 6
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:79",
+              "score": 0.004670982249081135,
+              "rank": 7
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:60",
+              "score": 0.003761009545996785,
+              "rank": 8
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:43",
+              "score": 0.0033807195723056793,
+              "rank": 9
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:42",
+              "score": 0.00161317631136626,
+              "rank": 10
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:27",
+              "score": 0.00025191521854139864,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 7.341e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 4318,
+            "input_tokens_details": {
+              "content_tokens": 3622
+            },
+            "credits_charged": 7,
+            "credits_charged_decimal": "7.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 594,
+          "output": {
+            "answer": "Contractor, at his own cost",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "Provide and maintain at his own cost all lights, guards, fencing, warning signs and watching"
+              }
+            ]
+          },
+          "estimated_cost_usd": 0.00010117,
+          "usage": {
+            "completion_tokens": 94,
+            "prompt_tokens": 973,
+            "total_tokens": 1067,
+            "completion_time": 0.099881644,
+            "completion_tokens_details": {
+              "reasoning_tokens": 43
+            },
+            "prompt_time": 0.070565477,
+            "prompt_tokens_details": null,
+            "queue_time": 0.365469729,
+            "total_time": 0.170447121
+          },
+          "request_id": "chatcmpl-f10ff705-851f-48cc-b40a-34289a2fb655"
+        }
+      ],
+      "raw_answer": "Contractor, at his own cost",
+      "context_chars": 2494,
+      "document_chars": 119706,
+      "elapsed_ms": 2313
+    },
+    {
+      "id": "fresh-05",
+      "doc": "esic",
+      "pages": [
+        26
+      ],
+      "terms": [
+        "15days~fifteendays"
+      ],
+      "question": "How long after receiving notice does the contractor have to correct unsatisfactory performance before termination?",
+      "profile": "evidence",
+      "answer": "15 days",
+      "evidence": [
+        {
+          "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+          "page": 26,
+          "section": "20.CERTIFICATES AND PAYMENTS",
+          "quote": "If the performance of the contract is not satisfactory and not corrected within 15 days of receiving notice, then employer shall be at liberty to terminate the contract"
+        }
+      ],
+      "correct": true,
+      "abstention": false,
+      "unsupported": false,
+      "source_correct": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        26,
+        24,
+        41,
+        25,
+        1,
+        25
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 953,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 8.7e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 23,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 625,
+          "output": [
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:68",
+              "score": 0.9940265417098999,
+              "rank": 0
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:62",
+              "score": 0.9406890869140625,
+              "rank": 1
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:63",
+              "score": 0.8952269554138184,
+              "rank": 2
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:176",
+              "score": 0.551542341709137,
+              "rank": 3
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:67",
+              "score": 0.5468724370002747,
+              "rank": 4
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:41",
+              "score": 0.09189987182617188,
+              "rank": 5
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:0",
+              "score": 0.05855840444564819,
+              "rank": 6
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:180",
+              "score": 0.02512335777282715,
+              "rank": 7
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:40",
+              "score": 0.004185306373983622,
+              "rank": 8
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:60",
+              "score": 0.00158176280092448,
+              "rank": 9
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:69",
+              "score": 0.0014808893902227283,
+              "rank": 10
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:27",
+              "score": 0.0005352095467969775,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 7.66e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 4506,
+            "input_tokens_details": {
+              "content_tokens": 3810
+            },
+            "credits_charged": 7,
+            "credits_charged_decimal": "7.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 594,
+          "output": {
+            "answer": "15 days",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "If the performance of the contract is not satisfactory and not corrected within 15 days of receiving notice, then employer shall be at liberty to terminate the contract"
+              }
+            ]
+          },
+          "estimated_cost_usd": 9.54e-05,
+          "usage": {
+            "completion_tokens": 69,
+            "prompt_tokens": 996,
+            "total_tokens": 1065,
+            "completion_time": 0.077900092,
+            "completion_tokens_details": {
+              "reasoning_tokens": 11
+            },
+            "prompt_time": 0.077338589,
+            "prompt_tokens_details": null,
+            "queue_time": 0.366469589,
+            "total_time": 0.155238681
+          },
+          "request_id": "chatcmpl-0d5a67c4-ae56-4e70-8083-63bcd1bdb9fd"
+        }
+      ],
+      "raw_answer": "15 days",
+      "context_chars": 2499,
+      "document_chars": 119706,
+      "elapsed_ms": 2359
+    },
+    {
+      "id": "fresh-06",
+      "doc": "esic",
+      "pages": [
+        30
+      ],
+      "terms": [
+        "writtenapprov",
+        "engineer"
+      ],
+      "question": "What approval must the contractor obtain before using its arranged water for the work?",
+      "profile": "evidence",
+      "answer": "written approval from the Engineer‑in‑charge",
+      "evidence": [
+        {
+          "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+          "page": 30,
+          "section": "SPECIAL CONDITIONS AND PARTICULAR SPECIFICATIONS",
+          "quote": "get written approval from the Engineer – in – charge before he proceeds with the use of same for execution of work."
+        }
+      ],
+      "correct": true,
+      "abstention": false,
+      "unsupported": false,
+      "source_correct": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        30,
+        27,
+        29,
+        32,
+        17,
+        29
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 875,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 7.5e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 20,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 594,
+          "output": [
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:82",
+              "score": 0.9966134428977966,
+              "rank": 0
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:72",
+              "score": 0.678974986076355,
+              "rank": 1
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:80",
+              "score": 0.27579665184020996,
+              "rank": 2
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:74",
+              "score": 0.1880534291267395,
+              "rank": 3
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:90",
+              "score": 0.10377036035060883,
+              "rank": 4
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:44",
+              "score": 0.08686317503452301,
+              "rank": 5
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:79",
+              "score": 0.07614649832248688,
+              "rank": 6
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:75",
+              "score": 0.060932058840990067,
+              "rank": 7
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:83",
+              "score": 0.05116114392876625,
+              "rank": 8
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:78",
+              "score": 0.03157389163970947,
+              "rank": 9
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:81",
+              "score": 0.01846577413380146,
+              "rank": 10
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:49",
+              "score": 0.013278184458613396,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 7.155e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 4209,
+            "input_tokens_details": {
+              "content_tokens": 3513
+            },
+            "credits_charged": 6,
+            "credits_charged_decimal": "6.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 578,
+          "output": {
+            "answer": "written approval from the Engineer‑in‑charge",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "get written approval from the Engineer – in – charge before he proceeds with the use of same for execution of work."
+              }
+            ]
+          },
+          "estimated_cost_usd": 9.42e-05,
+          "usage": {
+            "completion_tokens": 80,
+            "prompt_tokens": 936,
+            "total_tokens": 1016,
+            "completion_time": 0.080872516,
+            "completion_tokens_details": {
+              "reasoning_tokens": 22
+            },
+            "prompt_time": 0.081783973,
+            "prompt_tokens_details": null,
+            "queue_time": 0.329053614,
+            "total_time": 0.162656489
+          },
+          "request_id": "chatcmpl-057a5607-9558-4674-8ae2-4f9a06c12597"
+        }
+      ],
+      "raw_answer": "written approval from the Engineer‑in‑charge",
+      "context_chars": 2473,
+      "document_chars": 119706,
+      "elapsed_ms": 2219
+    },
+    {
+      "id": "fresh-07",
+      "doc": "esic",
+      "pages": [
+        54
+      ],
+      "terms": [
+        "formc~c",
+        "bank"
+      ],
+      "question": "Which form in the list of forms is the scheduled bank's bankers certificate?",
+      "profile": "evidence",
+      "answer": "3 C",
+      "evidence": [
+        {
+          "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+          "page": 54,
+          "section": "3 C FORM OF BANKER’S CERTIFICATE FROM A SCHEDULED BANK",
+          "quote": "3 C FORM OF BANKER’S CERTIFICATE FROM A SCHEDULED BANK"
+        }
+      ],
+      "correct": false,
+      "abstention": false,
+      "unsupported": true,
+      "source_correct": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        54,
+        57,
+        58,
+        51,
+        50,
+        32
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 922,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 7.9e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 21,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 391,
+          "output": [
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:218",
+              "score": 0.994568943977356,
+              "rank": 0
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:227",
+              "score": 0.9932568073272705,
+              "rank": 1
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:228",
+              "score": 0.9890412092208862,
+              "rank": 2
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:204",
+              "score": 0.7718667984008789,
+              "rank": 3
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:203",
+              "score": 0.6263043284416199,
+              "rank": 4
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:198",
+              "score": 0.36265987157821655,
+              "rank": 5
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:161",
+              "score": 0.2755308151245117,
+              "rank": 6
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:32",
+              "score": 0.2573815584182739,
+              "rank": 7
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:199",
+              "score": 0.2153976410627365,
+              "rank": 8
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:28",
+              "score": 0.20628425478935242,
+              "rank": 9
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:33",
+              "score": 0.1828041821718216,
+              "rank": 10
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:187",
+              "score": 0.03857830539345741,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 5.962e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 3507,
+            "input_tokens_details": {
+              "content_tokens": 2811
+            },
+            "credits_charged": 5,
+            "credits_charged_decimal": "5.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 515,
+          "output": {
+            "answer": "3 C",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "3 C FORM OF BANKER’S CERTIFICATE FROM A SCHEDULED BANK"
+              }
+            ]
+          },
+          "estimated_cost_usd": 7.245e-05,
+          "usage": {
+            "completion_tokens": 88,
+            "prompt_tokens": 614,
+            "total_tokens": 702,
+            "completion_time": 0.090176367,
+            "completion_tokens_details": {
+              "reasoning_tokens": 45
+            },
+            "prompt_time": 0.034072581,
+            "prompt_tokens_details": null,
+            "queue_time": 0.316801035,
+            "total_time": 0.124248948
+          },
+          "request_id": "chatcmpl-ba986ff5-d60a-4113-bddb-2c49d184e24f"
+        }
+      ],
+      "raw_answer": "3 C",
+      "context_chars": 851,
+      "document_chars": 119706,
+      "elapsed_ms": 1984
+    },
+    {
+      "id": "fresh-08",
+      "doc": "iitd",
+      "pages": [
+        34
+      ],
+      "terms": [
+        "10~ten",
+        "stamp"
+      ],
+      "question": "What is the rupee denomination of the non-judicial stamp paper to be provided by the contractor?",
+      "profile": "evidence",
+      "answer": "Rs.10",
+      "evidence": [
+        {
+          "document_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be",
+          "page": 34,
+          "section": "SPECIAL TERMS AND CONDITIONS",
+          "quote": "Non Judicial stamp paper worth Rs.10/- (Ten Rupees only) will be submitted by the contractor"
+        }
+      ],
+      "correct": false,
+      "abstention": false,
+      "unsupported": true,
+      "source_correct": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        34,
+        23,
+        12,
+        41,
+        45,
+        33
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 875,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 9.4e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 25,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 625,
+          "output": [
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:135",
+              "score": 0.9961523413658142,
+              "rank": 0
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:92",
+              "score": 0.21045774221420288,
+              "rank": 1
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:56",
+              "score": 0.06409573554992676,
+              "rank": 2
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:154",
+              "score": 0.015019883401691914,
+              "rank": 3
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:166",
+              "score": 0.010722137056291103,
+              "rank": 4
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:132",
+              "score": 0.005959813948720694,
+              "rank": 5
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:104",
+              "score": 0.004028447438031435,
+              "rank": 6
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:157",
+              "score": 0.0015366950538009405,
+              "rank": 7
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:76",
+              "score": 0.0011222915491089225,
+              "rank": 8
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:173",
+              "score": 0.00043185969116166234,
+              "rank": 9
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:172",
+              "score": 0.0003403270966373384,
+              "rank": 10
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:170",
+              "score": 6.432086229324341e-05,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 8.446e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 4968,
+            "input_tokens_details": {
+              "content_tokens": 4272
+            },
+            "credits_charged": 8,
+            "credits_charged_decimal": "8.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 531,
+          "output": {
+            "answer": "Rs.10",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "Non Judicial stamp paper worth Rs.10/- (Ten Rupees only) will be submitted by the contractor"
+              }
+            ]
+          },
+          "estimated_cost_usd": 0.00010732,
+          "usage": {
+            "completion_tokens": 107,
+            "prompt_tokens": 1003,
+            "total_tokens": 1110,
+            "completion_time": 0.120495349,
+            "completion_tokens_details": {
+              "reasoning_tokens": 57
+            },
+            "prompt_time": 0.083670105,
+            "prompt_tokens_details": null,
+            "queue_time": 0.256990151,
+            "total_time": 0.204165454
+          },
+          "request_id": "chatcmpl-88927c9d-e521-4956-b296-bfa904ec8859"
+        }
+      ],
+      "raw_answer": "Rs.10",
+      "context_chars": 2476,
+      "document_chars": 112811,
+      "elapsed_ms": 2203
+    },
+    {
+      "id": "fresh-09",
+      "doc": "iitd",
+      "pages": [
+        35
+      ],
+      "terms": [
+        "iit",
+        "contractor",
+        "10~ten"
+      ],
+      "question": "What happens if worker wages are more than ten days late, and who bears the cost?",
+      "profile": "evidence",
+      "answer": "If worker wages are more than ten days late, IIT Delhi shall arrange for payment to the workers at the risk and cost of the contractor, meaning the contractor bears the cost.",
+      "evidence": [
+        {
+          "document_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be",
+          "page": 35,
+          "section": "particular month, which shall also be shown separately on the wage sheet of the worker.",
+          "quote": "In case of delay of payment of wages beyond 10 days as specified, IIT Delhi shall arrange for payment to the workers at the risk & cost of the contractor."
+        }
+      ],
+      "correct": true,
+      "abstention": false,
+      "unsupported": false,
+      "source_correct": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        35,
+        33,
+        25,
+        34,
+        45,
+        34
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 906,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 8.7e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 23,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 641,
+          "output": [
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:138",
+              "score": 0.9304795861244202,
+              "rank": 0
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:133",
+              "score": 0.20025022327899933,
+              "rank": 1
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:102",
+              "score": 0.05648238584399223,
+              "rank": 2
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:136",
+              "score": 0.018851058557629585,
+              "rank": 3
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:132",
+              "score": 0.016796590760350227,
+              "rank": 4
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:139",
+              "score": 0.0033341962844133377,
+              "rank": 5
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:137",
+              "score": 0.003137666266411543,
+              "rank": 6
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:167",
+              "score": 0.003046031342819333,
+              "rank": 7
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:125",
+              "score": 0.0019186543067917228,
+              "rank": 8
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:168",
+              "score": 0.0017388334963470697,
+              "rank": 9
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:172",
+              "score": 0.00045621086610481143,
+              "rank": 10
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:134",
+              "score": 0.000165719713550061,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 7.874e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 4632,
+            "input_tokens_details": {
+              "content_tokens": 3936
+            },
+            "credits_charged": 7,
+            "credits_charged_decimal": "7.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 625,
+          "output": {
+            "answer": "If worker wages are more than ten days late, IIT Delhi shall arrange for payment to the workers at the risk and cost of the contractor, meaning the contractor bears the cost.",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "In case of delay of payment of wages beyond 10 days as specified, IIT Delhi shall arrange for payment to the workers at the risk & cost of the contractor."
+              }
+            ]
+          },
+          "estimated_cost_usd": 0.00011467,
+          "usage": {
+            "completion_tokens": 133,
+            "prompt_tokens": 997,
+            "total_tokens": 1130,
+            "completion_time": 0.147430449,
+            "completion_tokens_details": {
+              "reasoning_tokens": 40
+            },
+            "prompt_time": 0.098237341,
+            "prompt_tokens_details": null,
+            "queue_time": 0.307942027,
+            "total_time": 0.24566779
+          },
+          "request_id": "chatcmpl-5cfce0de-bcab-4840-a6e3-fa07e2af3f61"
+        }
+      ],
+      "raw_answer": "If worker wages are more than ten days late, IIT Delhi shall arrange for payment to the workers at the risk and cost of the contractor, meaning the contractor bears the cost.",
+      "context_chars": 2420,
+      "document_chars": 112811,
+      "elapsed_ms": 2328
+    },
+    {
+      "id": "fresh-10",
+      "doc": "iitd",
+      "pages": [
+        35
+      ],
+      "terms": [
+        "bonus",
+        "epf",
+        "esi"
+      ],
+      "question": "Which bonus and social contribution fields are mandatory in the wage sheet?",
+      "profile": "evidence",
+      "answer": "Bonus amount, EPF contribution, ESI Contribution",
+      "evidence": [
+        {
+          "document_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be",
+          "page": 35,
+          "section": "particular month, which shall also be shown separately on the wage sheet of the worker.",
+          "quote": "[5] Bonus amount, [6] EPF contribution, [7] ESI Contribution"
+        }
+      ],
+      "correct": true,
+      "abstention": false,
+      "unsupported": false,
+      "source_correct": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        35,
+        36,
+        34,
+        12,
+        31
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 906,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 6.8e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 18,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 422,
+          "output": [
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:138",
+              "score": 0.99644535779953,
+              "rank": 0
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:141",
+              "score": 0.5951136946678162,
+              "rank": 1
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:139",
+              "score": 0.2650293707847595,
+              "rank": 2
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:137",
+              "score": 0.08074034005403519,
+              "rank": 3
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:136",
+              "score": 0.04933452606201172,
+              "rank": 4
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:56",
+              "score": 0.048792146146297455,
+              "rank": 5
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:140",
+              "score": 0.006750672589987516,
+              "rank": 6
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:121",
+              "score": 0.0031213124748319387,
+              "rank": 7
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:27",
+              "score": 0.002073445590212941,
+              "rank": 8
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:106",
+              "score": 0.002029508352279663,
+              "rank": 9
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:151",
+              "score": 0.0003642554802354425,
+              "rank": 10
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:37",
+              "score": 0.00019592963508330286,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 7.06e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 4153,
+            "input_tokens_details": {
+              "content_tokens": 3457
+            },
+            "credits_charged": 6,
+            "credits_charged_decimal": "6.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 594,
+          "output": {
+            "answer": "Bonus amount, EPF contribution, ESI Contribution",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "[5] Bonus amount, [6] EPF contribution, [7] ESI Contribution"
+              }
+            ]
+          },
+          "estimated_cost_usd": 9.667e-05,
+          "usage": {
+            "completion_tokens": 108,
+            "prompt_tokens": 857,
+            "total_tokens": 965,
+            "completion_time": 0.110772342,
+            "completion_tokens_details": {
+              "reasoning_tokens": 53
+            },
+            "prompt_time": 0.053060805,
+            "prompt_tokens_details": null,
+            "queue_time": 0.368561323,
+            "total_time": 0.163833147
+          },
+          "request_id": "chatcmpl-41df65e8-90c4-42db-ad5a-69a21a61b522"
+        }
+      ],
+      "raw_answer": "Bonus amount, EPF contribution, ESI Contribution",
+      "context_chars": 1658,
+      "document_chars": 112811,
+      "elapsed_ms": 2156
+    },
+    {
+      "id": "fresh-11",
+      "doc": "iitd",
+      "pages": [
+        36
+      ],
+      "terms": [
+        "firm~contractor",
+        "representative~iit"
+      ],
+      "question": "Who supplies daily plant log books and to whom are they handed for record?",
+      "profile": "evidence",
+      "answer": "The firm supplies the daily plant log books, and they are handed over to the representative of IIT Delhi for record.",
+      "evidence": [
+        {
+          "document_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be",
+          "page": 36,
+          "section": "SCOPE OF WORKS",
+          "quote": "Log books and other related stationery shall be supplied by the firm and handed over to the representative of IIT Delhi for record"
+        }
+      ],
+      "correct": true,
+      "abstention": false,
+      "unsupported": false,
+      "source_correct": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        36,
+        38,
+        25,
+        24,
+        29,
+        37
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 891,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 7.2e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 19,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 422,
+          "output": [
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:143",
+              "score": 0.982269823551178,
+              "rank": 0
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:146",
+              "score": 0.022005939856171608,
+              "rank": 1
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:101",
+              "score": 0.01202218234539032,
+              "rank": 2
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:98",
+              "score": 0.006755860056728125,
+              "rank": 3
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:114",
+              "score": 0.006241383962333202,
+              "rank": 4
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:70",
+              "score": 0.006191106513142586,
+              "rank": 5
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:43",
+              "score": 0.006161685101687908,
+              "rank": 6
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:92",
+              "score": 0.003361574374139309,
+              "rank": 7
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:66",
+              "score": 0.001430643955245614,
+              "rank": 8
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:116",
+              "score": 0.0005249190144240856,
+              "rank": 9
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:181",
+              "score": 0.000519384688232094,
+              "rank": 10
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:136",
+              "score": 0.00018153738346882164,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 7.616e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 4480,
+            "input_tokens_details": {
+              "content_tokens": 3784
+            },
+            "credits_charged": 7,
+            "credits_charged_decimal": "7.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 797,
+          "output": {
+            "answer": "The firm supplies the daily plant log books, and they are handed over to the representative of IIT Delhi for record.",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "Log books and other related stationery shall be supplied by the firm and handed over to the representative of IIT Delhi for record"
+              }
+            ]
+          },
+          "estimated_cost_usd": 0.00011063,
+          "usage": {
+            "completion_tokens": 133,
+            "prompt_tokens": 943,
+            "total_tokens": 1076,
+            "completion_time": 0.139788592,
+            "completion_tokens_details": {
+              "reasoning_tokens": 62
+            },
+            "prompt_time": 0.227841767,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "queue_time": 0.365943141,
+            "total_time": 0.367630359
+          },
+          "request_id": "chatcmpl-4c4e8277-0439-4410-9fca-bee981b05764"
+        }
+      ],
+      "raw_answer": "The firm supplies the daily plant log books, and they are handed over to the representative of IIT Delhi for record.",
+      "context_chars": 2190,
+      "document_chars": 112811,
+      "elapsed_ms": 2265
+    },
+    {
+      "id": "fresh-12",
+      "doc": "iitd",
+      "pages": [
+        38
+      ],
+      "terms": [
+        "sump",
+        "filter"
+      ],
+      "question": "During annual chiller inspection, what oil location and filter actions are required?",
+      "profile": "evidence",
+      "answer": "During the annual chiller inspection the oil must be changed in the oil sump and the filter must be replaced.",
+      "evidence": [
+        {
+          "document_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be",
+          "page": 38,
+          "section": "SCOPE OF WORKS",
+          "quote": "3. Change oil in oil sump\n4. Replace filter"
+        }
+      ],
+      "correct": true,
+      "abstention": false,
+      "unsupported": false,
+      "source_correct": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "ranked_pages": [
+        38,
+        37,
+        39,
+        8,
+        9,
+        37
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 907,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 6.8e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 18,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 625,
+          "output": [
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:146",
+              "score": 0.9762110114097595,
+              "rank": 0
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:144",
+              "score": 0.8368042707443237,
+              "rank": 1
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:149",
+              "score": 0.7096008062362671,
+              "rank": 2
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:145",
+              "score": 0.6925985217094421,
+              "rank": 3
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:147",
+              "score": 0.5211629867553711,
+              "rank": 4
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:148",
+              "score": 0.024142993614077568,
+              "rank": 5
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:42",
+              "score": 0.004722252953797579,
+              "rank": 6
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:44",
+              "score": 0.004624091554433107,
+              "rank": 7
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:116",
+              "score": 0.0031543702352792025,
+              "rank": 8
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:73",
+              "score": 0.0014841186348348856,
+              "rank": 9
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:151",
+              "score": 0.0008727508829906583,
+              "rank": 10
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:136",
+              "score": 0.00014273280976340175,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 7.754e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 4561,
+            "input_tokens_details": {
+              "content_tokens": 3865
+            },
+            "credits_charged": 7,
+            "credits_charged_decimal": "7.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 391,
+          "output": {
+            "answer": "During the annual chiller inspection the oil must be changed in the oil sump and the filter must be replaced.",
+            "evidence": [
+              {
+                "id": "P1",
+                "quote": "3. Change oil in oil sump\n4. Replace filter"
+              }
+            ]
+          },
+          "estimated_cost_usd": 0.0001065,
+          "usage": {
+            "completion_tokens": 103,
+            "prompt_tokens": 1008,
+            "total_tokens": 1111,
+            "completion_time": 0.106768958,
+            "completion_tokens_details": {
+              "reasoning_tokens": 44
+            },
+            "prompt_time": 0.054473648,
+            "prompt_tokens_details": null,
+            "queue_time": 0.15693335,
+            "total_time": 0.161242606
+          },
+          "request_id": "chatcmpl-fb1d9d5e-e334-4aa1-a64b-e47e95eca569"
+        }
+      ],
+      "raw_answer": "During the annual chiller inspection the oil must be changed in the oil sump and the filter must be replaced.",
+      "context_chars": 2478,
+      "document_chars": 112811,
+      "elapsed_ms": 2078
+    },
+    {
+      "id": "fresh-13",
+      "doc": "esic",
+      "pages": [],
+      "terms": [],
+      "question": "What actual purchase order number did ESIC issue to the successful contractor?",
+      "profile": "evidence",
+      "answer": null,
+      "evidence": [],
+      "correct": true,
+      "abstention": true,
+      "unsupported": false,
+      "source_correct": false,
+      "recall": null,
+      "rr": null,
+      "ranked_pages": [
+        16,
+        18,
+        48,
+        31,
+        52,
+        17
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 937,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 6.4e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 17,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 515,
+          "output": [
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:41",
+              "score": 0.8909239172935486,
+              "rank": 0
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:46",
+              "score": 0.695155143737793,
+              "rank": 1
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:40",
+              "score": 0.6920287609100342,
+              "rank": 2
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:194",
+              "score": 0.6481838822364807,
+              "rank": 3
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:87",
+              "score": 0.2111760526895523,
+              "rank": 4
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:209",
+              "score": 0.17173759639263153,
+              "rank": 5
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:164",
+              "score": 0.10303500294685364,
+              "rank": 6
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:44",
+              "score": 0.09694673866033554,
+              "rank": 7
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:70",
+              "score": 0.08818667382001877,
+              "rank": 8
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:211",
+              "score": 0.05157596617937088,
+              "rank": 9
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:175",
+              "score": 0.0030509706120938063,
+              "rank": 10
+            },
+            {
+              "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:80",
+              "score": 0.0005585367907769978,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 6.938e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 4081,
+            "input_tokens_details": {
+              "content_tokens": 3385
+            },
+            "credits_charged": 6,
+            "credits_charged_decimal": "6.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 532,
+          "output": {
+            "answer": null,
+            "evidence": []
+          },
+          "estimated_cost_usd": 8.167e-05,
+          "usage": {
+            "completion_tokens": 34,
+            "prompt_tokens": 953,
+            "total_tokens": 987,
+            "completion_time": 0.059464375,
+            "completion_tokens_details": {
+              "reasoning_tokens": 14
+            },
+            "prompt_time": 0.037360997,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "queue_time": 0.365615921,
+            "total_time": 0.096825372
+          },
+          "request_id": "chatcmpl-996951c9-d6a4-4114-9951-531f9fae5099"
+        }
+      ],
+      "raw_answer": null,
+      "context_chars": 2501,
+      "document_chars": 119706,
+      "elapsed_ms": 2141
+    },
+    {
+      "id": "fresh-14",
+      "doc": "iitd",
+      "pages": [],
+      "terms": [],
+      "question": "What was the serial number of the chiller that the awarded bidder actually maintained?",
+      "profile": "evidence",
+      "answer": null,
+      "evidence": [],
+      "correct": true,
+      "abstention": true,
+      "unsupported": false,
+      "source_correct": false,
+      "recall": null,
+      "rr": null,
+      "ranked_pages": [
+        38,
+        37,
+        17,
+        25,
+        16,
+        37
+      ],
+      "retrieval_trace": [
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "running"
+        },
+        {
+          "stage": "Embed tender question",
+          "provider": "Superlinked SIE",
+          "model": "BAAI/bge-m3",
+          "status": "completed",
+          "duration_ms": 922,
+          "output": {
+            "vectors": 1,
+            "dimensions": 1024
+          },
+          "estimated_cost_usd": 7.9e-07,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 21,
+            "credits_charged": 1,
+            "credits_charged_decimal": "1.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "running"
+        },
+        {
+          "stage": "Rerank tender evidence",
+          "provider": "Superlinked SIE",
+          "model": "Qwen/Qwen3-Reranker-0.6B",
+          "status": "completed",
+          "duration_ms": 422,
+          "output": [
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:146",
+              "score": 0.12416955828666687,
+              "rank": 0
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:144",
+              "score": 0.023993585258722305,
+              "rank": 1
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:68",
+              "score": 0.013022913597524166,
+              "rank": 2
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:101",
+              "score": 0.008938775397837162,
+              "rank": 3
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:66",
+              "score": 0.004778418689966202,
+              "rank": 4
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:64",
+              "score": 0.003788980422541499,
+              "rank": 5
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:42",
+              "score": 0.00240106089040637,
+              "rank": 6
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:52",
+              "score": 0.001955127576366067,
+              "rank": 7
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:109",
+              "score": 0.00177084153983742,
+              "rank": 8
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:117",
+              "score": 0.0016996196936815977,
+              "rank": 9
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:136",
+              "score": 0.00014712692063767463,
+              "rank": 10
+            },
+            {
+              "item_id": "0a5e4323a1079f97b6f5331757ac5b91301538f3511f1c9785027742955572be:37",
+              "score": 2.256589323224034e-05,
+              "rank": 11
+            }
+          ],
+          "estimated_cost_usd": 6.9e-05,
+          "request_id": null,
+          "served_by": "local",
+          "usage": {
+            "input_tokens": 4059,
+            "input_tokens_details": {
+              "content_tokens": 3363
+            },
+            "credits_charged": 6,
+            "credits_charged_decimal": "6.000000",
+            "rate_book_version": "2026-12-03-production-bootstrap-v70"
+          }
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "running"
+        },
+        {
+          "stage": "Validation reasoner",
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "completed",
+          "duration_ms": 484,
+          "output": {
+            "answer": null,
+            "evidence": []
+          },
+          "estimated_cost_usd": 8.4e-05,
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 996,
+            "total_tokens": 1027,
+            "completion_time": 0.032449659,
+            "completion_tokens_details": {
+              "reasoning_tokens": 11
+            },
+            "prompt_time": 0.066681867,
+            "prompt_tokens_details": null,
+            "queue_time": 0.286403,
+            "total_time": 0.099131526
+          },
+          "request_id": "chatcmpl-d1159bf6-c051-4b35-b1bd-23886c6c49e7"
+        }
+      ],
+      "raw_answer": null,
+      "context_chars": 2167,
+      "document_chars": 112811,
+      "elapsed_ms": 1984
+    }
+  ],
+  "summary": {
+    "optimized": {
+      "attempted": 14,
+      "scored": 14,
+      "provider_failures": 0,
+      "correct": 10,
+      "unsupported": 3,
+      "strict_source_page": 9,
+      "correct_abstentions": 2,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evaluated": 12,
+      "groq_prompt_tokens": 13199,
+      "groq_completion_tokens": 1377,
+      "estimated_usd": 0.00235925,
+      "context_chars": 36561,
+      "complete_document_chars": 1634514,
+      "median_query_ms": 2265.5,
+      "p95_query_ms": 2375
+    },
+    "evidence": {
+      "attempted": 14,
+      "scored": 14,
+      "provider_failures": 0,
+      "correct": 10,
+      "unsupported": 3,
+      "strict_source_page": 10,
+      "correct_abstentions": 2,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "evaluated": 12,
+      "groq_prompt_tokens": 13108,
+      "groq_completion_tokens": 1284,
+      "estimated_usd": 0.00240507,
+      "context_chars": 30763,
+      "complete_document_chars": 1634514,
+      "median_query_ms": 2148.5,
+      "p95_query_ms": 2359
+    }
+  }
+}

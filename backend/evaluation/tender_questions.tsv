@@ -1,0 +1,53 @@
+# document | split | source pages | answer markers separated by ; (alternatives by ~) | question
+esic|dev|1|4598034|What is the estimated cost in rupees?
+esic|dev|3|two~2|How many bid components are used for the ESIC tender?
+esic|dev|20|1 year~one year|How long is operational familiarization assistance required after acceptance?
+esic|dev||-|What is the WhatsApp number of the final successful bidder?
+iitd|dev|1|5968632|What is the estimated cost in rupees?
+iitd|dev|1|5%~5 percent|What performance bank guarantee percentage applies?
+iitd|dev|40|2~two|How many millimetre-size L.N. key sets must be maintained at site?
+iitd|dev||-|What is the awarded bidder's invoice number?
+esic|held|1|w17013432025pmd|What is the notice inviting re-tender reference?
+esic|held|1,37|91961|What is the EMD in rupees?
+esic|held|1|2.5%~2.5 percent|What percentage of the tendered value is the security deposit?
+esic|held|1|2 months~two months|What completion period is allowed?
+esic|held|1|21032026~21 march 2026|What is the final bid submission date?
+esic|held|1|24032026~24 march 2026|What is the technical bid opening date?
+esic|held|1|06032026~6 march 2026|What is the pre-bid meeting date?
+esic|held|5|class iii~class 3|Which class of Digital Signature Certificate is specified for e-procurement registration?
+esic|held|19|bidder~contractor|Who must provide the materials and equipment required to make the complete system operable?
+esic|held|20|bidder~contractor|Who brings the testing tools and instruments to the site?
+esic|held|22|2025;202425|Which two schedule-of-rates vintages can be used for extra work items?
+esic|held|25|three~3;7th~seventh|How many copies of the monthly bill are required and by what day are they due?
+esic|held|28|contractor|Who arranges and pays for water and electricity at the site?
+esic|held|31|is3696|Which Indian Standard cited on the safety page concerns scaffolds and ladders?
+esic|held|2,37|blacklist;g|Which annexure contains the bidder undertaking and what does it declare about past blacklisting?
+esic|held|2,49|annexure m~annexurem;irrevocable|Locate the performance security bond form and state whether the guarantee is irrevocable.
+esic|held|49,50|six months~6 months|Under the specimen bank guarantee, what is the time given for lodging a written claim after expiry?
+esic|held|37|blacklist;no~cannot~ineligible~does not|A bidder states it was previously blacklisted by a government institution. Can it truthfully provide the undertaking as written?
+esic|held||-|What is the executed final contract amount after negotiation?
+esic|held||-|What is the final awardee's GST identification number?
+esic|held|1|no~exceed~not comply;2 months~two months|Would a quoted 90-calendar-day completion period fit the limit on the notice?
+esic|held|19|no~not~prohibit|Does the scope allow the supplier to leave installed wires hanging and uncovered?
+iitd|held|1|972987ewiitd201920|What is the NIT number on the cover notice?
+iitd|held|1|119373|What earnest money amount does the notice specify in rupees?
+iitd|held|1|12 months~twelve months|How many months are allowed for completion?
+iitd|held|1|07052020~7 may 2020|What is the last date for submission of bids?
+iitd|held|1|no~cannot~prohibit|Can an OEM and its authorized dealer submit bids simultaneously under the notice?
+iitd|held|1|no~only|Can a bid be submitted manually instead of through the e-procurement portal?
+iitd|held|40|100;day|What daily compensation applies for each missing set of tools and plant?
+iitd|held|40|1~one|How many drill machines are specified in the tools and plant annexure?
+iitd|held|40|20w40|What oil grade is specified for the lubricating oil cane?
+iitd|held|41|single pdf~one pdf|How must the documents belonging to Envelope 1 be packaged?
+iitd|held|41|annexure i~annexure1|Which annexure supplies the Technical Bid Organization Declaration Sheet?
+iitd|held|41|yes~required~must|Does Envelope 1 require a GST registration certificate?
+iitd|held|41,16|disqualif;integrity|Which undertaking links the Envelope 1 integrity pact requirement with disqualification for failing to sign?
+iitd|held|39|all~every~fan|Under the ventilation checks, which fan bearings should be checked and lubricated?
+iitd|held|42|110%~110 percent|What percentage of an advance does the modified bank guarantee clause require?
+iitd|held|43|reject|How does the correction slip treat a bid that alters the time allowed for carrying out the work?
+iitd|held|40|no~penalty~compensation;100|A contractor supplies no drill machine. Does it satisfy Annexure II and what compensation rate applies?
+iitd|held||-|What is the amount of the first monthly invoice paid under the awarded contract?
+iitd|held||-|What serial number was recorded for the drill machine actually provided by the successful contractor?
+iitd|held|1|carrier;blue star;voltas|Which HVAC manufacturers are named as eligible OEM bidders in the notice?
+iitd|held|1,42|5%~5 percent;110%~110 percent|How do the cover-page performance guarantee and the advance guarantee percentage in the correction slip differ?
+iitd|held|41|epfo;esic|Which two registrations require proof with up-to-date challan in Envelope 1?

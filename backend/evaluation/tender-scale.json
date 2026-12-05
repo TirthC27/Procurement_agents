@@ -1,0 +1,1338 @@
+{
+  "labels_sha256": "078f6ab5b90c48b111b0982c58a500600d471a2f3e93c9d44742b8d5ac4ade91",
+  "configuration": {
+    "split": "dev",
+    "profile": "all",
+    "k": 6,
+    "pool": 12,
+    "no_neighbor": false,
+    "pages": null,
+    "scale": true
+  },
+  "corpus": {
+    "esic": {
+      "fingerprint": "ac12e9bb9dc9ff6a9479f52907af2bd819d799c8d01d257a1d257644eb12ecb7",
+      "page_count": 60,
+      "chunk_count": 236,
+      "index_ms": 6547,
+      "ocr_warnings": [],
+      "index_est_usd": 0.00127709
+    },
+    "iitd": {
+      "fingerprint": "10acc1f5b01c2151077644c40f3e555986811f2bc649b87ab12176310f22d470",
+      "page_count": 50,
+      "chunk_count": 185,
+      "index_ms": 5828,
+      "ocr_warnings": [],
+      "index_est_usd": 0.00119728
+    }
+  },
+  "batches": [],
+  "results": {},
+  "scale": [
+    {
+      "collection_pages": 10,
+      "included_pages": {
+        "esic": 10,
+        "iitd": 0
+      },
+      "profile": "full",
+      "batch": {
+        "profile": "full",
+        "elapsed_ms": 205891,
+        "page_count": 10,
+        "groq_trace": [
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "running"
+          },
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "error",
+            "duration_ms": 38297,
+            "error": "Groq returned HTTP 429 (rate_limit_exceeded)."
+          },
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "running"
+          },
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "error",
+            "duration_ms": 24172,
+            "error": "Groq returned HTTP 429 (rate_limit_exceeded)."
+          },
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "running"
+          },
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "error",
+            "duration_ms": 45203,
+            "error": "Groq returned HTTP 429 (rate_limit_exceeded)."
+          },
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "running"
+          },
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "error",
+            "duration_ms": 20219,
+            "error": "Groq returned HTTP 429 (rate_limit_exceeded)."
+          }
+        ],
+        "results": [
+          {
+            "id": "scale-01",
+            "doc": "esic",
+            "pages": [
+              1
+            ],
+            "terms": [
+              "4598034"
+            ],
+            "question": "What estimated cost in rupees does the ESIC pump and dewatering tender state?",
+            "answer": null,
+            "evidence": [],
+            "correct": false,
+            "abstention": true,
+            "unsupported": false,
+            "source_correct": false,
+            "recall": null,
+            "rr": null,
+            "ranked_pages": null,
+            "retrieval_trace": [],
+            "error": "Groq returned HTTP 429 (rate_limit_exceeded)."
+          }
+        ]
+      },
+      "summary": {
+        "total": 1,
+        "scored": 0,
+        "correct": 0,
+        "errors": {
+          "Groq returned HTTP 429 (rate_limit_exceeded).": 1
+        },
+        "correct_abstentions": 0,
+        "unsupported_answers": 0,
+        "valid_source_pages": 0,
+        "recall_at_context": null,
+        "mrr": null,
+        "groq_input_tokens": 0,
+        "groq_output_tokens": 0,
+        "median_batch_ms": 205891,
+        "p95_batch_ms": 205891,
+        "est_usd": 0,
+        "first_batch_est_usd": null,
+        "repeated_batch_est_usd": null
+      }
+    },
+    {
+      "collection_pages": 10,
+      "included_pages": {
+        "esic": 10,
+        "iitd": 0
+      },
+      "profile": "optimized",
+      "batch": {
+        "profile": "optimized",
+        "elapsed_ms": 8672,
+        "page_count": 10,
+        "groq_trace": [
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "running"
+          },
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "completed",
+            "duration_ms": 6562,
+            "output": {
+              "scale-01": {
+                "answer": "Rs. 45,98,034/-",
+                "evidence": [
+                  {
+                    "id": "P3",
+                    "quote": "Estimated Cost Rs. 45,98,034 /-"
+                  },
+                  {
+                    "id": "P2",
+                    "quote": "Estimated Cost Put to Bid (Including Cost Index wherever Applicable) Rs. 45,98,034 /-"
+                  }
+                ]
+              }
+            },
+            "estimated_cost_usd": 0.0014,
+            "usage": {
+              "completion_tokens": 131,
+              "prompt_tokens": 1095,
+              "total_tokens": 1226,
+              "completion_time": 0.276095399,
+              "completion_tokens_details": null,
+              "prompt_time": 0.080039624,
+              "prompt_tokens_details": null,
+              "queue_time": 0.052907272,
+              "total_time": 0.356135023
+            },
+            "request_id": "chatcmpl-639393e0-cc1d-42fe-93fc-f1154e39ec96"
+          }
+        ],
+        "results": [
+          {
+            "id": "scale-01",
+            "doc": "esic",
+            "pages": [
+              1
+            ],
+            "terms": [
+              "4598034"
+            ],
+            "question": "What estimated cost in rupees does the ESIC pump and dewatering tender state?",
+            "answer": "Rs. 45,98,034/-",
+            "evidence": [
+              {
+                "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+                "page": 1,
+                "section": "Opening pages",
+                "quote": "Estimated Cost Rs. 45,98,034 /-"
+              },
+              {
+                "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+                "page": 9,
+                "section": "PRESS NOTICE",
+                "quote": "Estimated Cost Put to Bid (Including Cost Index wherever Applicable) Rs. 45,98,034 /-"
+              }
+            ],
+            "correct": true,
+            "abstention": false,
+            "unsupported": false,
+            "source_correct": false,
+            "recall": 1.0,
+            "rr": 0.3333333333333333,
+            "ranked_pages": [
+              8,
+              9,
+              1,
+              4,
+              3,
+              3,
+              9
+            ],
+            "retrieval_trace": [
+              {
+                "stage": "Embed tender question",
+                "provider": "Superlinked SIE",
+                "model": "BAAI/bge-m3",
+                "status": "running"
+              },
+              {
+                "stage": "Embed tender question",
+                "provider": "Superlinked SIE",
+                "model": "BAAI/bge-m3",
+                "status": "completed",
+                "duration_ms": 1187,
+                "output": {
+                  "vectors": 1,
+                  "dimensions": 1024
+                },
+                "estimated_cost_usd": 7.9e-07,
+                "request_id": null,
+                "served_by": "local",
+                "usage": {
+                  "input_tokens": 21,
+                  "credits_charged": 1,
+                  "credits_charged_decimal": "1.000000",
+                  "rate_book_version": "2026-12-03-production-bootstrap-v70"
+                }
+              },
+              {
+                "stage": "Rerank tender passages",
+                "provider": "Superlinked SIE",
+                "model": "Qwen/Qwen3-Reranker-0.6B",
+                "status": "running"
+              },
+              {
+                "stage": "Rerank tender passages",
+                "provider": "Superlinked SIE",
+                "model": "Qwen/Qwen3-Reranker-0.6B",
+                "status": "completed",
+                "duration_ms": 391,
+                "output": [
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:20",
+                    "score": 0.992049515247345,
+                    "rank": 0
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:21",
+                    "score": 0.9901993870735168,
+                    "rank": 1
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:0",
+                    "score": 0.9813618063926697,
+                    "rank": 2
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:8",
+                    "score": 0.0695587769150734,
+                    "rank": 3
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:3",
+                    "score": 0.02358938567340374,
+                    "rank": 4
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:4",
+                    "score": 0.009130985476076603,
+                    "rank": 5
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:5",
+                    "score": 0.007533918600529432,
+                    "rank": 6
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:6",
+                    "score": 0.001458127168007195,
+                    "rank": 7
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:22",
+                    "score": 0.0009001046419143677,
+                    "rank": 8
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:23",
+                    "score": 0.0008772201254032552,
+                    "rank": 9
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:1",
+                    "score": 4.217396053718403e-05,
+                    "rank": 10
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:18",
+                    "score": 4.1863244405249134e-05,
+                    "rank": 11
+                  }
+                ],
+                "estimated_cost_usd": 6.004e-05,
+                "request_id": null,
+                "served_by": "local",
+                "usage": {
+                  "input_tokens": 3532,
+                  "input_tokens_details": {
+                    "content_tokens": 2836
+                  },
+                  "credits_charged": 5,
+                  "credits_charged_decimal": "5.000000",
+                  "rate_book_version": "2026-12-03-production-bootstrap-v70"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "summary": {
+        "total": 1,
+        "scored": 1,
+        "correct": 1,
+        "errors": {},
+        "correct_abstentions": 0,
+        "unsupported_answers": 0,
+        "valid_source_pages": 0,
+        "recall_at_context": 1.0,
+        "mrr": 0.3333,
+        "groq_input_tokens": 1095,
+        "groq_output_tokens": 131,
+        "median_batch_ms": 8672,
+        "p95_batch_ms": 8672,
+        "est_usd": 0.00146083,
+        "first_batch_est_usd": 0.00146083,
+        "repeated_batch_est_usd": null
+      }
+    },
+    {
+      "collection_pages": 25,
+      "included_pages": {
+        "esic": 25,
+        "iitd": 0
+      },
+      "profile": "full",
+      "batch": {
+        "profile": "full",
+        "elapsed_ms": 125,
+        "page_count": 25,
+        "groq_trace": [
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "running"
+          },
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "error",
+            "duration_ms": 125,
+            "error": "Groq returned HTTP 413 (rate_limit_exceeded)."
+          }
+        ],
+        "results": [
+          {
+            "id": "scale-01",
+            "doc": "esic",
+            "pages": [
+              1
+            ],
+            "terms": [
+              "4598034"
+            ],
+            "question": "What estimated cost in rupees does the ESIC pump and dewatering tender state?",
+            "answer": null,
+            "evidence": [],
+            "correct": false,
+            "abstention": true,
+            "unsupported": false,
+            "source_correct": false,
+            "recall": null,
+            "rr": null,
+            "ranked_pages": null,
+            "retrieval_trace": [],
+            "error": "Groq returned HTTP 413 (rate_limit_exceeded)."
+          }
+        ]
+      },
+      "summary": {
+        "total": 1,
+        "scored": 0,
+        "correct": 0,
+        "errors": {
+          "Groq returned HTTP 413 (rate_limit_exceeded).": 1
+        },
+        "correct_abstentions": 0,
+        "unsupported_answers": 0,
+        "valid_source_pages": 0,
+        "recall_at_context": null,
+        "mrr": null,
+        "groq_input_tokens": 0,
+        "groq_output_tokens": 0,
+        "median_batch_ms": 125,
+        "p95_batch_ms": 125,
+        "est_usd": 0,
+        "first_batch_est_usd": null,
+        "repeated_batch_est_usd": null
+      }
+    },
+    {
+      "collection_pages": 25,
+      "included_pages": {
+        "esic": 25,
+        "iitd": 0
+      },
+      "profile": "optimized",
+      "batch": {
+        "profile": "optimized",
+        "elapsed_ms": 10172,
+        "page_count": 25,
+        "groq_trace": [
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "running"
+          },
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "completed",
+            "duration_ms": 8531,
+            "output": {
+              "scale-01": {
+                "answer": "Rs. 45,98,034/-",
+                "evidence": [
+                  {
+                    "id": "P3",
+                    "quote": "Estimated Cost Rs. 45,98,034 /-"
+                  },
+                  {
+                    "id": "P2",
+                    "quote": "Estimated Cost Put to Bid (Including Cost Index wherever Applicable) Rs. 45,98,034 /-"
+                  }
+                ]
+              }
+            },
+            "estimated_cost_usd": 0.0014744,
+            "usage": {
+              "completion_tokens": 131,
+              "prompt_tokens": 1188,
+              "total_tokens": 1319,
+              "completion_time": 0.257518983,
+              "completion_tokens_details": null,
+              "prompt_time": 0.084135356,
+              "prompt_tokens_details": null,
+              "queue_time": 0.048449953,
+              "total_time": 0.341654339
+            },
+            "request_id": "chatcmpl-f068bee0-4acc-44bd-8903-dcab4c8bf190"
+          }
+        ],
+        "results": [
+          {
+            "id": "scale-01",
+            "doc": "esic",
+            "pages": [
+              1
+            ],
+            "terms": [
+              "4598034"
+            ],
+            "question": "What estimated cost in rupees does the ESIC pump and dewatering tender state?",
+            "answer": "Rs. 45,98,034/-",
+            "evidence": [
+              {
+                "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+                "page": 1,
+                "section": "Opening pages",
+                "quote": "Estimated Cost Rs. 45,98,034 /-"
+              },
+              {
+                "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+                "page": 9,
+                "section": "PRESS NOTICE",
+                "quote": "Estimated Cost Put to Bid (Including Cost Index wherever Applicable) Rs. 45,98,034 /-"
+              }
+            ],
+            "correct": true,
+            "abstention": false,
+            "unsupported": false,
+            "source_correct": false,
+            "recall": 1.0,
+            "rr": 0.3333333333333333,
+            "ranked_pages": [
+              8,
+              9,
+              1,
+              11,
+              12,
+              14,
+              9
+            ],
+            "retrieval_trace": [
+              {
+                "stage": "Embed tender question",
+                "provider": "Superlinked SIE",
+                "model": "BAAI/bge-m3",
+                "status": "running"
+              },
+              {
+                "stage": "Embed tender question",
+                "provider": "Superlinked SIE",
+                "model": "BAAI/bge-m3",
+                "status": "completed",
+                "duration_ms": 859,
+                "output": {
+                  "vectors": 1,
+                  "dimensions": 1024
+                },
+                "estimated_cost_usd": 7.9e-07,
+                "request_id": null,
+                "served_by": "local",
+                "usage": {
+                  "input_tokens": 21,
+                  "credits_charged": 1,
+                  "credits_charged_decimal": "1.000000",
+                  "rate_book_version": "2026-12-03-production-bootstrap-v70"
+                }
+              },
+              {
+                "stage": "Rerank tender passages",
+                "provider": "Superlinked SIE",
+                "model": "Qwen/Qwen3-Reranker-0.6B",
+                "status": "running"
+              },
+              {
+                "stage": "Rerank tender passages",
+                "provider": "Superlinked SIE",
+                "model": "Qwen/Qwen3-Reranker-0.6B",
+                "status": "completed",
+                "duration_ms": 625,
+                "output": [
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:20",
+                    "score": 0.992049515247345,
+                    "rank": 0
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:21",
+                    "score": 0.9901993870735168,
+                    "rank": 1
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:0",
+                    "score": 0.9813618063926697,
+                    "rank": 2
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:24",
+                    "score": 0.9800968766212463,
+                    "rank": 3
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:27",
+                    "score": 0.9619441628456116,
+                    "rank": 4
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:33",
+                    "score": 0.39563754200935364,
+                    "rank": 5
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:28",
+                    "score": 0.19132636487483978,
+                    "rank": 6
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:42",
+                    "score": 0.17371898889541626,
+                    "rank": 7
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:25",
+                    "score": 0.010374477133154869,
+                    "rank": 8
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:44",
+                    "score": 0.005057970993220806,
+                    "rank": 9
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:48",
+                    "score": 0.002585427835583687,
+                    "rank": 10
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:49",
+                    "score": 0.0013172717299312353,
+                    "rank": 11
+                  }
+                ],
+                "estimated_cost_usd": 7.726e-05,
+                "request_id": null,
+                "served_by": "local",
+                "usage": {
+                  "input_tokens": 4545,
+                  "input_tokens_details": {
+                    "content_tokens": 3849
+                  },
+                  "credits_charged": 7,
+                  "credits_charged_decimal": "7.000000",
+                  "rate_book_version": "2026-12-03-production-bootstrap-v70"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "summary": {
+        "total": 1,
+        "scored": 1,
+        "correct": 1,
+        "errors": {},
+        "correct_abstentions": 0,
+        "unsupported_answers": 0,
+        "valid_source_pages": 0,
+        "recall_at_context": 1.0,
+        "mrr": 0.3333,
+        "groq_input_tokens": 1188,
+        "groq_output_tokens": 131,
+        "median_batch_ms": 10172,
+        "p95_batch_ms": 10172,
+        "est_usd": 0.00155245,
+        "first_batch_est_usd": 0.00155245,
+        "repeated_batch_est_usd": null
+      }
+    },
+    {
+      "collection_pages": 50,
+      "included_pages": {
+        "esic": 50,
+        "iitd": 0
+      },
+      "profile": "full",
+      "batch": {
+        "profile": "full",
+        "elapsed_ms": 204,
+        "page_count": 50,
+        "groq_trace": [
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "running"
+          },
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "error",
+            "duration_ms": 204,
+            "error": "Groq returned HTTP 413 (rate_limit_exceeded)."
+          }
+        ],
+        "results": [
+          {
+            "id": "scale-01",
+            "doc": "esic",
+            "pages": [
+              1
+            ],
+            "terms": [
+              "4598034"
+            ],
+            "question": "What estimated cost in rupees does the ESIC pump and dewatering tender state?",
+            "answer": null,
+            "evidence": [],
+            "correct": false,
+            "abstention": true,
+            "unsupported": false,
+            "source_correct": false,
+            "recall": null,
+            "rr": null,
+            "ranked_pages": null,
+            "retrieval_trace": [],
+            "error": "Groq returned HTTP 413 (rate_limit_exceeded)."
+          }
+        ]
+      },
+      "summary": {
+        "total": 1,
+        "scored": 0,
+        "correct": 0,
+        "errors": {
+          "Groq returned HTTP 413 (rate_limit_exceeded).": 1
+        },
+        "correct_abstentions": 0,
+        "unsupported_answers": 0,
+        "valid_source_pages": 0,
+        "recall_at_context": null,
+        "mrr": null,
+        "groq_input_tokens": 0,
+        "groq_output_tokens": 0,
+        "median_batch_ms": 204,
+        "p95_batch_ms": 204,
+        "est_usd": 0,
+        "first_batch_est_usd": null,
+        "repeated_batch_est_usd": null
+      }
+    },
+    {
+      "collection_pages": 50,
+      "included_pages": {
+        "esic": 50,
+        "iitd": 0
+      },
+      "profile": "optimized",
+      "batch": {
+        "profile": "optimized",
+        "elapsed_ms": 9218,
+        "page_count": 50,
+        "groq_trace": [
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "running"
+          },
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "completed",
+            "duration_ms": 7562,
+            "output": {
+              "scale-01": {
+                "answer": "Rs. 45,98,034/-",
+                "evidence": [
+                  {
+                    "id": "P4",
+                    "quote": "Estimated Cost Rs. 45,98,034 /-"
+                  },
+                  {
+                    "id": "P2",
+                    "quote": "Estimated Cost Put to Bid (Including Cost Index wherever Applicable) Rs. 45,98,034 /-"
+                  }
+                ]
+              }
+            },
+            "estimated_cost_usd": 0.0014712,
+            "usage": {
+              "completion_tokens": 131,
+              "prompt_tokens": 1184,
+              "total_tokens": 1315,
+              "completion_time": 0.26952074,
+              "completion_tokens_details": null,
+              "prompt_time": 0.081214317,
+              "prompt_tokens_details": null,
+              "queue_time": 0.048297569,
+              "total_time": 0.350735057
+            },
+            "request_id": "chatcmpl-7138b8ad-121b-494e-8e14-9a2ccb6976a1"
+          }
+        ],
+        "results": [
+          {
+            "id": "scale-01",
+            "doc": "esic",
+            "pages": [
+              1
+            ],
+            "terms": [
+              "4598034"
+            ],
+            "question": "What estimated cost in rupees does the ESIC pump and dewatering tender state?",
+            "answer": "Rs. 45,98,034/-",
+            "evidence": [
+              {
+                "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+                "page": 1,
+                "section": "Opening pages",
+                "quote": "Estimated Cost Rs. 45,98,034 /-"
+              },
+              {
+                "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+                "page": 9,
+                "section": "PRESS NOTICE",
+                "quote": "Estimated Cost Put to Bid (Including Cost Index wherever Applicable) Rs. 45,98,034 /-"
+              }
+            ],
+            "correct": true,
+            "abstention": false,
+            "unsupported": false,
+            "source_correct": false,
+            "recall": 1.0,
+            "rr": 0.25,
+            "ranked_pages": [
+              8,
+              9,
+              48,
+              1,
+              11,
+              12,
+              9
+            ],
+            "retrieval_trace": [
+              {
+                "stage": "Embed tender question",
+                "provider": "Superlinked SIE",
+                "model": "BAAI/bge-m3",
+                "status": "running"
+              },
+              {
+                "stage": "Embed tender question",
+                "provider": "Superlinked SIE",
+                "model": "BAAI/bge-m3",
+                "status": "completed",
+                "duration_ms": 875,
+                "output": {
+                  "vectors": 1,
+                  "dimensions": 1024
+                },
+                "estimated_cost_usd": 7.9e-07,
+                "request_id": null,
+                "served_by": "local",
+                "usage": {
+                  "input_tokens": 21,
+                  "credits_charged": 1,
+                  "credits_charged_decimal": "1.000000",
+                  "rate_book_version": "2026-12-03-production-bootstrap-v70"
+                }
+              },
+              {
+                "stage": "Rerank tender passages",
+                "provider": "Superlinked SIE",
+                "model": "Qwen/Qwen3-Reranker-0.6B",
+                "status": "running"
+              },
+              {
+                "stage": "Rerank tender passages",
+                "provider": "Superlinked SIE",
+                "model": "Qwen/Qwen3-Reranker-0.6B",
+                "status": "completed",
+                "duration_ms": 625,
+                "output": [
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:20",
+                    "score": 0.992049515247345,
+                    "rank": 0
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:21",
+                    "score": 0.9901993870735168,
+                    "rank": 1
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:194",
+                    "score": 0.983326256275177,
+                    "rank": 2
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:0",
+                    "score": 0.9813618063926697,
+                    "rank": 3
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:24",
+                    "score": 0.9800968766212463,
+                    "rank": 4
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:27",
+                    "score": 0.9619441628456116,
+                    "rank": 5
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:186",
+                    "score": 0.5153774619102478,
+                    "rank": 6
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:33",
+                    "score": 0.39563754200935364,
+                    "rank": 7
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:168",
+                    "score": 0.09830328077077866,
+                    "rank": 8
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:164",
+                    "score": 0.08769155293703079,
+                    "rank": 9
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:44",
+                    "score": 0.005057970993220806,
+                    "rank": 10
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:49",
+                    "score": 0.0013172717299312353,
+                    "rank": 11
+                  }
+                ],
+                "estimated_cost_usd": 7.83e-05,
+                "request_id": null,
+                "served_by": "local",
+                "usage": {
+                  "input_tokens": 4606,
+                  "input_tokens_details": {
+                    "content_tokens": 3910
+                  },
+                  "credits_charged": 7,
+                  "credits_charged_decimal": "7.000000",
+                  "rate_book_version": "2026-12-03-production-bootstrap-v70"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "summary": {
+        "total": 1,
+        "scored": 1,
+        "correct": 1,
+        "errors": {},
+        "correct_abstentions": 0,
+        "unsupported_answers": 0,
+        "valid_source_pages": 0,
+        "recall_at_context": 1.0,
+        "mrr": 0.25,
+        "groq_input_tokens": 1184,
+        "groq_output_tokens": 131,
+        "median_batch_ms": 9218,
+        "p95_batch_ms": 9218,
+        "est_usd": 0.00155029,
+        "first_batch_est_usd": 0.00155029,
+        "repeated_batch_est_usd": null
+      }
+    },
+    {
+      "collection_pages": 100,
+      "included_pages": {
+        "esic": 60,
+        "iitd": 40
+      },
+      "profile": "full",
+      "batch": {
+        "profile": "full",
+        "elapsed_ms": 196000,
+        "page_count": 100,
+        "groq_trace": [
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "running"
+          },
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "error",
+            "duration_ms": 234,
+            "error": "Groq returned HTTP 429 (rate_limit_exceeded)."
+          },
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "running"
+          },
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "error",
+            "duration_ms": 266,
+            "error": "Groq returned HTTP 429 (rate_limit_exceeded)."
+          },
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "running"
+          },
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "error",
+            "duration_ms": 266,
+            "error": "Groq returned HTTP 429 (rate_limit_exceeded)."
+          },
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "running"
+          },
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "error",
+            "duration_ms": 234,
+            "error": "Groq returned HTTP 429 (rate_limit_exceeded)."
+          }
+        ],
+        "results": [
+          {
+            "id": "scale-01",
+            "doc": "esic",
+            "pages": [
+              1
+            ],
+            "terms": [
+              "4598034"
+            ],
+            "question": "What estimated cost in rupees does the ESIC pump and dewatering tender state?",
+            "answer": null,
+            "evidence": [],
+            "correct": false,
+            "abstention": true,
+            "unsupported": false,
+            "source_correct": false,
+            "recall": null,
+            "rr": null,
+            "ranked_pages": null,
+            "retrieval_trace": [],
+            "error": "Groq returned HTTP 429 (rate_limit_exceeded)."
+          }
+        ]
+      },
+      "summary": {
+        "total": 1,
+        "scored": 0,
+        "correct": 0,
+        "errors": {
+          "Groq returned HTTP 429 (rate_limit_exceeded).": 1
+        },
+        "correct_abstentions": 0,
+        "unsupported_answers": 0,
+        "valid_source_pages": 0,
+        "recall_at_context": null,
+        "mrr": null,
+        "groq_input_tokens": 0,
+        "groq_output_tokens": 0,
+        "median_batch_ms": 196000,
+        "p95_batch_ms": 196000,
+        "est_usd": 0,
+        "first_batch_est_usd": null,
+        "repeated_batch_est_usd": null
+      }
+    },
+    {
+      "collection_pages": 100,
+      "included_pages": {
+        "esic": 60,
+        "iitd": 40
+      },
+      "profile": "optimized",
+      "batch": {
+        "profile": "optimized",
+        "elapsed_ms": 6172,
+        "page_count": 60,
+        "groq_trace": [
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "running"
+          },
+          {
+            "stage": "Tender benchmark · same reasoning model",
+            "provider": "Groq",
+            "model": "qwen/qwen3.8-27b",
+            "status": "completed",
+            "duration_ms": 4484,
+            "output": {
+              "scale-01": {
+                "answer": "Rs. 45,98,034/-",
+                "evidence": [
+                  {
+                    "id": "P4",
+                    "quote": "Estimated Cost Rs. 45,98,034 /-"
+                  },
+                  {
+                    "id": "P2",
+                    "quote": "Estimated Cost Put to Bid (Including Cost Index wherever Applicable) Rs. 45,98,034 /-"
+                  }
+                ]
+              }
+            },
+            "estimated_cost_usd": 0.0014712,
+            "usage": {
+              "completion_tokens": 131,
+              "prompt_tokens": 1184,
+              "total_tokens": 1315,
+              "completion_time": 0.250152144,
+              "completion_tokens_details": null,
+              "prompt_time": 0.083858088,
+              "prompt_tokens_details": null,
+              "queue_time": 0.050475567,
+              "total_time": 0.334010232
+            },
+            "request_id": "chatcmpl-47a38845-8a38-46c5-a61b-3d9278e719b5"
+          }
+        ],
+        "results": [
+          {
+            "id": "scale-01",
+            "doc": "esic",
+            "pages": [
+              1
+            ],
+            "terms": [
+              "4598034"
+            ],
+            "question": "What estimated cost in rupees does the ESIC pump and dewatering tender state?",
+            "answer": "Rs. 45,98,034/-",
+            "evidence": [
+              {
+                "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+                "page": 1,
+                "section": "Opening pages",
+                "quote": "Estimated Cost Rs. 45,98,034 /-"
+              },
+              {
+                "document_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687",
+                "page": 9,
+                "section": "PRESS NOTICE",
+                "quote": "Estimated Cost Put to Bid (Including Cost Index wherever Applicable) Rs. 45,98,034 /-"
+              }
+            ],
+            "correct": true,
+            "abstention": false,
+            "unsupported": false,
+            "source_correct": false,
+            "recall": 1.0,
+            "rr": 0.25,
+            "ranked_pages": [
+              8,
+              9,
+              48,
+              1,
+              11,
+              12,
+              9
+            ],
+            "retrieval_trace": [
+              {
+                "stage": "Embed tender question",
+                "provider": "Superlinked SIE",
+                "model": "BAAI/bge-m3",
+                "status": "running"
+              },
+              {
+                "stage": "Embed tender question",
+                "provider": "Superlinked SIE",
+                "model": "BAAI/bge-m3",
+                "status": "completed",
+                "duration_ms": 890,
+                "output": {
+                  "vectors": 1,
+                  "dimensions": 1024
+                },
+                "estimated_cost_usd": 7.9e-07,
+                "request_id": null,
+                "served_by": "local",
+                "usage": {
+                  "input_tokens": 21,
+                  "credits_charged": 1,
+                  "credits_charged_decimal": "1.000000",
+                  "rate_book_version": "2026-12-03-production-bootstrap-v70"
+                }
+              },
+              {
+                "stage": "Rerank tender passages",
+                "provider": "Superlinked SIE",
+                "model": "Qwen/Qwen3-Reranker-0.6B",
+                "status": "running"
+              },
+              {
+                "stage": "Rerank tender passages",
+                "provider": "Superlinked SIE",
+                "model": "Qwen/Qwen3-Reranker-0.6B",
+                "status": "completed",
+                "duration_ms": 641,
+                "output": [
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:20",
+                    "score": 0.9910945892333984,
+                    "rank": 0
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:21",
+                    "score": 0.9902597069740295,
+                    "rank": 1
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:194",
+                    "score": 0.9833285808563232,
+                    "rank": 2
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:0",
+                    "score": 0.9815323352813721,
+                    "rank": 3
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:24",
+                    "score": 0.9784039258956909,
+                    "rank": 4
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:27",
+                    "score": 0.9575043320655823,
+                    "rank": 5
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:186",
+                    "score": 0.5182523727416992,
+                    "rank": 6
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:33",
+                    "score": 0.36988282203674316,
+                    "rank": 7
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:168",
+                    "score": 0.08916567265987396,
+                    "rank": 8
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:164",
+                    "score": 0.08224451541900635,
+                    "rank": 9
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:209",
+                    "score": 0.05679570883512497,
+                    "rank": 10
+                  },
+                  {
+                    "item_id": "3b44ec477001e2117dad5b8ecf1829a9a57626f616ea87126367678673718687:44",
+                    "score": 0.004358981736004353,
+                    "rank": 11
+                  }
+                ],
+                "estimated_cost_usd": 7.905e-05,
+                "request_id": null,
+                "served_by": "local",
+                "usage": {
+                  "input_tokens": 4650,
+                  "input_tokens_details": {
+                    "content_tokens": 3954
+                  },
+                  "credits_charged": 7,
+                  "credits_charged_decimal": "7.000000",
+                  "rate_book_version": "2026-12-03-production-bootstrap-v70"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "summary": {
+        "total": 1,
+        "scored": 1,
+        "correct": 1,
+        "errors": {},
+        "correct_abstentions": 0,
+        "unsupported_answers": 0,
+        "valid_source_pages": 0,
+        "recall_at_context": 1.0,
+        "mrr": 0.25,
+        "groq_input_tokens": 1184,
+        "groq_output_tokens": 131,
+        "median_batch_ms": 6172,
+        "p95_batch_ms": 6172,
+        "est_usd": 0.00155104,
+        "first_batch_est_usd": 0.00155104,
+        "repeated_batch_est_usd": null
+      }
+    }
+  ]
+}
