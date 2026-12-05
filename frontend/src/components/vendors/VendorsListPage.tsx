@@ -1,141 +1,79 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  Users,
-  Search,
-  Filter,
-  Shield,
-  CheckCircle,
-  AlertTriangle,
-  XCircle,
-  Eye,
-  Download,
-  Building2
-} from 'lucide-react';
+import { Users, Search, CheckCircle, AlertTriangle, XCircle, Eye, Download, Building2 } from 'lucide-react';
+import apiService from '../../services/api';
+import { formatDate } from '../../services/http';
 
+type VendorStatus = 'Verified' | 'Delivery risk' | 'Compliance hold';
 interface VendorListItem {
-  vendorId: string;
-  vendorName: string;
-  legalEntityType: string;
-  status: 'Verified' | 'Pending Verification' | 'Blacklisted' | 'High Risk';
-  riskScore: number;
-  tendersParticipated: number;
-  tendersWon: number;
-  lastSubmission: string;
+  id: string;
+  name: string;
+  language: string;
+  status: VendorStatus;
+  gst_verified: boolean;
+  company_registered: boolean;
+  on_time_pct: number;
+  quotes: number;
+  negotiations: number;
+  tenders_participated: number;
+  awards: number;
+  historical_quotes: number;
+  last_activity: string | null;
 }
+
+const languageNames: Record<string, string> = { en: 'English', hi: 'Hindi', hinglish: 'Hinglish' };
 
 export default function VendorsListPage() {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [filterStatus, setFilterStatus] = useState<string>('all');
+  const [vendors, setVendors] = useState<VendorListItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
-  // Mock vendors data
-  const vendors: VendorListItem[] = [
-    {
-      vendorId: 'vendor-1',
-      vendorName: 'Tech Solutions Pvt Ltd',
-      legalEntityType: 'Pvt Ltd',
-      status: 'Verified',
-      riskScore: 25,
-      tendersParticipated: 5,
-      tendersWon: 3,
-      lastSubmission: '10 Dec 2024'
-    },
-    {
-      vendorId: 'vendor-2',
-      vendorName: 'Metro Builders Inc',
-      legalEntityType: 'Pvt Ltd',
-      status: 'Verified',
-      riskScore: 18,
-      tendersParticipated: 8,
-      tendersWon: 4,
-      lastSubmission: '11 Dec 2024'
-    },
-    {
-      vendorId: 'vendor-3',
-      vendorName: 'Infrastructure Corp',
-      legalEntityType: 'Public Limited',
-      status: 'Pending Verification',
-      riskScore: 45,
-      tendersParticipated: 2,
-      tendersWon: 0,
-      lastSubmission: '12 Dec 2024'
-    },
-    {
-      vendorId: 'vendor-4',
-      vendorName: 'BuildTech Engineers',
-      legalEntityType: 'LLP',
-      status: 'Verified',
-      riskScore: 22,
-      tendersParticipated: 6,
-      tendersWon: 2,
-      lastSubmission: '09 Dec 2024'
-    },
-    {
-      vendorId: 'vendor-5',
-      vendorName: 'Smart Infrastructure Ltd',
-      legalEntityType: 'Pvt Ltd',
-      status: 'High Risk',
-      riskScore: 72,
-      tendersParticipated: 3,
-      tendersWon: 0,
-      lastSubmission: '13 Dec 2024'
-    }
-  ];
+  useEffect(() => {
+    apiService.getVendors()
+      .then((value: { vendors: VendorListItem[] }) => setVendors(value.vendors))
+      .catch((failure: Error) => setError(failure.message || 'The supplier register is unavailable.'))
+      .finally(() => setLoading(false));
+  }, []);
 
-  const getStatusIcon = (status: string) => {
-    switch (status) {
-      case 'Verified':
-        return <CheckCircle className="w-5 h-5 text-green-600" />;
-      case 'Pending Verification':
-        return <AlertTriangle className="w-5 h-5 text-yellow-600" />;
-      case 'High Risk':
-        return <AlertTriangle className="w-5 h-5 text-orange-600" />;
-      case 'Blacklisted':
-        return <XCircle className="w-5 h-5 text-red-600" />;
-      default:
-        return null;
-    }
+  const getStatusIcon = (status: VendorStatus) => {
+    if (status === 'Verified') return <CheckCircle className="w-5 h-5 text-green-600" />;
+    if (status === 'Delivery risk') return <AlertTriangle className="w-5 h-5 text-orange-600" />;
+    return <XCircle className="w-5 h-5 text-red-600" />;
   };
+  const getStatusColor = (status: VendorStatus) => status === 'Verified'
+    ? 'bg-green-100 text-green-700 border-green-300'
+    : status === 'Delivery risk' ? 'bg-orange-100 text-orange-700 border-orange-300' : 'bg-red-100 text-red-700 border-red-300';
+  const onTimeColor = (value: number) => value >= 90 ? 'text-green-600' : value >= 75 ? 'text-yellow-600' : 'text-red-600';
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'Verified':
-        return 'bg-green-100 text-green-700 border-green-300';
-      case 'Pending Verification':
-        return 'bg-yellow-100 text-yellow-700 border-yellow-300';
-      case 'High Risk':
-        return 'bg-orange-100 text-orange-700 border-orange-300';
-      case 'Blacklisted':
-        return 'bg-red-100 text-red-700 border-red-300';
-      default:
-        return 'bg-gray-100 text-gray-700 border-gray-300';
-    }
+  const filteredVendors = vendors.filter(vendor =>
+    vendor.name.toLowerCase().includes(searchQuery.toLowerCase()) && (filterStatus === 'all' || vendor.status === filterStatus));
+
+  const exportCsv = () => {
+    const header = ['supplier_id', 'name', 'status', 'gst_verified', 'company_registered', 'on_time_pct', 'quotes', 'negotiations', 'tenders', 'awards'];
+    const rows = filteredVendors.map(v => [v.id, v.name, v.status, v.gst_verified, v.company_registered, v.on_time_pct,
+      v.quotes, v.negotiations, v.tenders_participated, v.awards].map(value => `"${String(value).replace(/"/g, '""')}"`).join(','));
+    const url = URL.createObjectURL(new Blob([[header.join(','), ...rows].join('\n')], { type: 'text/csv' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'bidtrust-synthetic-suppliers.csv';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
-
-  const getRiskScoreColor = (score: number) => {
-    if (score < 30) return 'text-green-600';
-    if (score < 60) return 'text-yellow-600';
-    return 'text-red-600';
-  };
-
-  const filteredVendors = vendors.filter(vendor => {
-    const matchesSearch = vendor.vendorName.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesFilter = filterStatus === 'all' || vendor.status === filterStatus;
-    return matchesSearch && matchesFilter;
-  });
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Header */}
       <div className="bg-gradient-to-r from-[#06AEA9] to-[#028090] text-white px-8 py-6 shadow-sm">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-2xl font-bold mb-1">Vendor Management</h1>
-              <p className="text-white/90 text-sm">Manage and track all registered vendors</p>
+              <p className="text-white/90 text-sm">Synthetic supplier register used by the procurement engine · mock GST and company checks</p>
             </div>
-            <button className="px-5 py-2.5 bg-white text-[#06AEA9] rounded-lg hover:bg-gray-50 transition-colors font-medium flex items-center gap-2">
+            <button onClick={exportCsv} disabled={!filteredVendors.length}
+              className="px-5 py-2.5 bg-white text-[#06AEA9] rounded-lg hover:bg-gray-50 transition-colors font-medium flex items-center gap-2 disabled:opacity-50">
               <Download className="w-4 h-4" />
               Export
             </button>
@@ -143,102 +81,64 @@ export default function VendorsListPage() {
         </div>
       </div>
 
-      {/* Filters & Search */}
       <div className="bg-white border-b border-gray-200 px-8 py-5">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center gap-4">
-            {/* Search */}
             <div className="flex-1 relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-              <input
-                type="text"
-                placeholder="Search vendors..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:border-[#06AEA9] focus:outline-none text-sm"
-              />
+              <input type="text" placeholder="Search vendors..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:border-[#06AEA9] focus:outline-none text-sm" />
             </div>
-
-            {/* Status Filter */}
-            <select
-              value={filterStatus}
-              onChange={(e) => setFilterStatus(e.target.value)}
-              className="px-4 py-2.5 border border-gray-300 rounded-lg focus:border-[#06AEA9] focus:outline-none text-sm bg-white min-w-[200px]"
-            >
+            <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}
+              className="px-4 py-2.5 border border-gray-300 rounded-lg focus:border-[#06AEA9] focus:outline-none text-sm bg-white min-w-[200px]">
               <option value="all">All Status</option>
               <option value="Verified">Verified</option>
-              <option value="Pending Verification">Pending Verification</option>
-              <option value="High Risk">High Risk</option>
-              <option value="Blacklisted">Blacklisted</option>
+              <option value="Delivery risk">Delivery risk</option>
+              <option value="Compliance hold">Compliance hold</option>
             </select>
           </div>
         </div>
       </div>
 
-      {/* Vendors List */}
       <div className="px-8 py-6">
         <div className="max-w-7xl mx-auto">
+          {error && <p role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
           <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
             <table className="w-full">
               <thead className="bg-gray-50 border-b border-gray-200">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Vendor</th>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Type</th>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Status</th>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Risk</th>
-                  <th className="px-6 py-3 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider">Participated</th>
-                  <th className="px-6 py-3 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider">Won</th>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Last Activity</th>
-                  <th className="px-6 py-3 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider">Actions</th>
+                  {['Vendor', 'Language', 'Status', 'On-time', 'Quotes', 'Negotiations', 'Tenders', 'Won', 'Last Activity', 'Actions'].map(title =>
+                    <th key={title} className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">{title}</th>)}
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
                 {filteredVendors.map((vendor) => (
-                  <tr
-                    key={vendor.vendorId}
-                    className="hover:bg-gray-50 transition-colors cursor-pointer"
-                    onClick={() => navigate(`/vendor/${vendor.vendorId}`)}
-                  >
+                  <tr key={vendor.id} className="hover:bg-gray-50 transition-colors cursor-pointer" onClick={() => navigate(`/vendor/${vendor.id}`)}>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-lg bg-gray-100 flex items-center justify-center">
-                          <Building2 className="w-5 h-5 text-gray-600" />
-                        </div>
+                        <div className="w-9 h-9 rounded-lg bg-gray-100 flex items-center justify-center"><Building2 className="w-5 h-5 text-gray-600" /></div>
                         <div>
-                          <p className="text-sm font-medium text-gray-900">{vendor.vendorName}</p>
-                          <p className="text-xs text-gray-500">{vendor.vendorId}</p>
+                          <p className="text-sm font-medium text-gray-900">{vendor.name}</p>
+                          <p className="text-xs text-gray-500">{vendor.id}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-600">{vendor.legalEntityType}</td>
+                    <td className="px-6 py-4 text-sm text-gray-600">{languageNames[vendor.language] || vendor.language}</td>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2">
                         {getStatusIcon(vendor.status)}
-                        <span className={`px-3 py-1 rounded-full text-xs font-semibold border ${getStatusColor(vendor.status)}`}>
-                          {vendor.status}
-                        </span>
+                        <span className={`px-3 py-1 rounded-full text-xs font-semibold border ${getStatusColor(vendor.status)}`}>{vendor.status}</span>
                       </div>
                     </td>
+                    <td className="px-6 py-4"><span className={`text-sm font-semibold ${onTimeColor(vendor.on_time_pct)}`}>{vendor.on_time_pct}%</span></td>
+                    <td className="px-6 py-4 text-sm text-gray-900">{vendor.quotes}</td>
+                    <td className="px-6 py-4 text-sm text-gray-900">{vendor.negotiations}</td>
+                    <td className="px-6 py-4 text-sm text-gray-900">{vendor.tenders_participated}</td>
+                    <td className="px-6 py-4"><span className="text-sm font-semibold text-green-600">{vendor.awards}</span></td>
+                    <td className="px-6 py-4 text-sm text-gray-500">{formatDate(vendor.last_activity)}</td>
                     <td className="px-6 py-4">
-                      <span className={`text-sm font-semibold ${getRiskScoreColor(vendor.riskScore)}`}>
-                        {vendor.riskScore}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 text-center">
-                      <span className="text-sm font-medium text-gray-900">{vendor.tendersParticipated}</span>
-                    </td>
-                    <td className="px-6 py-4 text-center">
-                      <span className="text-sm font-semibold text-green-600">{vendor.tendersWon}</span>
-                    </td>
-                    <td className="px-6 py-4 text-sm text-gray-500">{vendor.lastSubmission}</td>
-                    <td className="px-6 py-4 text-center">
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          navigate(`/vendor/${vendor.vendorId}`);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#06AEA9] text-white rounded-lg hover:bg-[#028090] transition-colors text-sm font-medium"
-                      >
+                      <button onClick={(e) => { e.stopPropagation(); navigate(`/vendor/${vendor.id}`); }}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#06AEA9] text-white rounded-lg hover:bg-[#028090] transition-colors text-sm font-medium">
                         <Eye className="w-4 h-4" />
                         View
                       </button>
@@ -247,8 +147,8 @@ export default function VendorsListPage() {
                 ))}
               </tbody>
             </table>
-
-            {filteredVendors.length === 0 && (
+            {loading && <p className="p-8 text-center text-sm text-gray-500">Loading the supplier register…</p>}
+            {!loading && filteredVendors.length === 0 && (
               <div className="p-12 text-center">
                 <Users className="w-16 h-16 text-gray-300 mx-auto mb-4" />
                 <p className="text-lg font-semibold text-gray-600">No vendors found</p>
@@ -256,6 +156,7 @@ export default function VendorsListPage() {
               </div>
             )}
           </div>
+          <p className="mt-3 text-xs text-gray-500">Counts come from evaluated quotations, voice negotiations, tender submissions and simulated awards stored in MongoDB.</p>
         </div>
       </div>
     </div>

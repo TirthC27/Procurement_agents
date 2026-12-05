@@ -4,6 +4,7 @@ import { Mic, PhoneCall, ReceiptText, Square } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { TraceView, type Trace } from '../demo/HackathonDemo';
 import { evidenceRequest, TenderDocument, tenderApi, TenderFinding } from '../../services/tenderEvidence';
+import { accessHeaders, API_ROOT } from '../../services/http';
 
 type Language = 'en' | 'hi' | 'hinglish';
 type Mode = 'note' | 'call';
@@ -12,11 +13,19 @@ type Config = {
   tenders: { id: string; title: string; items: { name: string; quantity: number }[] }[];
   samples: Record<string, { supplier: string; tender: string; language: Language }>;
   vapi_available: boolean;
+  linked_tender: { id: string; title: string; items: { name: string; quantity: number }[]; items_reason: string | null } | null;
 };
+type Offer = { unit_price_inr: number; offer_type: string; speaker: string; evidence: string; binding: boolean;
+  tax_included: boolean | null; condition: string | null };
 type Price = {
   product: string | null; opening_inr: number | null; negotiated_inr: number | null;
   potential_savings_paise: number | null; opening_evidence: string | null; negotiated_evidence: string | null;
+  potential_savings_gross_paise?: number | null; reduction_pct?: number | null; opening_source?: string | null;
+  submitted_unit_net_inr?: number; negotiated_offer_type?: string | null; offers?: Offer[]; gst_pct?: number | null;
 };
+type Revision = { status: string; submission_id?: string; run_id?: string; revision_number?: number; original_submission?: string;
+  original_reference?: string; revised_reference?: string; evaluation_status?: string; original_gross_paise?: number;
+  revised_gross_paise?: number; savings_net_paise?: number; savings_gross_paise?: number; reduction_pct?: number; reason?: string };
 type Transcript = { text: string; language?: string };
 type VoiceRun = {
   _id: string; state: string; trace: Trace[]; error?: string;
@@ -27,7 +36,11 @@ type VoiceRun = {
     live_model?: string; live_transcriber?: string; processing_ms?: number;
     call?: { status: string; cost_usd?: number; vapi_transcript?: string; started_at?: string; ended_at?: string };
     commitments?: string[];
-    summary?: { prices: Price[]; potential_savings_paise: number | null; delivery_days: number | null; payment_days: number | null };
+    submission?: string | null; submission_reference?: string | null;
+    revision?: Revision; revision_note?: Revision;
+    summary?: { prices: Price[]; potential_savings_paise: number | null; delivery_days: number | null; payment_days: number | null;
+      potential_savings_gross_paise?: number | null; opening_gross_paise?: number | null; revised_gross_paise?: number | null;
+      reduction_pct?: number | null };
   };
   decision?: {
     status: string; recommendation: { supplier: string; total_paise: number; items: {sku: string; quantity: number; unit: string}[] } | null;
@@ -40,7 +53,7 @@ type VoiceRun = {
   receipt?: { id: string; total_paise: number };
 };
 
-const API = import.meta.env.VITE_SERVER_URL || (import.meta.env.DEV ? 'http://127.0.0.1:8000' : '');
+const API = API_ROOT;
 const card = 'rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5';
 const button = 'inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50';
 const primary = `${button} bg-teal-700 text-white hover:bg-teal-800`;
@@ -53,7 +66,7 @@ const paise = (amount: number | null | undefined) => rupees(amount == null ? nul
 const label = (status: string) => status.replace(/_/g, ' ');
 
 async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API}${path}`, init);
+  const response = await fetch(`${API}${path}`, { ...init, headers: accessHeaders((init?.headers || {}) as Record<string, string>) });
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
     throw new Error(body.error || `Request failed (HTTP ${response.status}).`);
@@ -102,23 +115,50 @@ function VoiceResults({ run, review }: { run: VoiceRun; review: (action: 'approv
       <h2 className="text-lg font-semibold">Negotiation summary</h2>
       <div className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[480px] text-left text-sm">
-          <thead className="bg-slate-50"><tr>{['Product', 'Opening / unit', 'Final / unit', 'Potential savings'].map(x => <th className="p-2" key={x}>{x}</th>)}</tr></thead>
+          <thead className="bg-slate-50"><tr>{['Product', 'Opening / unit', 'Final / unit', 'Savings before GST', 'Savings incl. GST'].map(x => <th className="p-2" key={x}>{x}</th>)}</tr></thead>
           <tbody>{summary.prices.map((price, index) => <tr className="border-b border-slate-100" key={index}>
             <td className="p-2">{price.product || 'Unclear'}{(price.opening_evidence || price.negotiated_evidence) && <details>
               <summary className="cursor-pointer text-xs text-teal-800">Spoken evidence</summary>
               <p className="max-w-xs text-xs text-slate-600">{price.opening_evidence}</p>
               <p className="max-w-xs text-xs text-slate-600">{price.negotiated_evidence}</p>
             </details>}</td>
-            <td className="p-2">{rupees(price.opening_inr)}</td><td className="p-2">{rupees(price.negotiated_inr)}</td>
+            <td className="p-2">{rupees(price.submitted_unit_net_inr ?? price.opening_inr)}
+              {price.opening_source && <span className="block text-xs text-slate-500">{price.opening_source}</span>}</td>
+            <td className="p-2">{rupees(price.negotiated_inr)}
+              {price.negotiated_offer_type && <span className="block text-xs text-slate-500">{label(price.negotiated_offer_type)} supplier offer</span>}</td>
             <td className="p-2">{paise(price.potential_savings_paise)}</td>
+            <td className="p-2">{paise(price.potential_savings_gross_paise)}</td>
           </tr>)}</tbody>
         </table>
       </div>
-      <p className="mt-3 text-sm">Potential savings before GST {paise(summary.potential_savings_paise)} · Delivery {summary.delivery_days ?? '—'} days · Payment {summary.payment_days ?? '—'} days</p>
-      {summary.potential_savings_paise == null && <p className="mt-1 text-xs text-slate-600">Savings appear when both unit prices, quantity, and both tax bases are supported by the recording.</p>}
+      <p className="mt-3 text-sm" data-testid="savings-line">Potential savings before GST {paise(summary.potential_savings_paise)} · including GST {paise(summary.potential_savings_gross_paise)}
+        {summary.reduction_pct != null && ` · ${summary.reduction_pct}% lower`}
+        {summary.opening_gross_paise != null && ` · gross ${paise(summary.opening_gross_paise)} → ${paise(summary.revised_gross_paise)}`}
+        {' '}· Delivery {summary.delivery_days ?? '—'} days · Payment {summary.payment_days ?? '—'} days</p>
+      {summary.potential_savings_paise == null && <p className="mt-1 text-xs text-slate-600">Savings appear when a supplier-established revised price, the quantity, GST rate and both tax bases are supported by the recording or the linked quotation.</p>}
+      {summary.prices.some(price => price.offers?.length) && <details className="mt-3 text-sm" open>
+        <summary className="cursor-pointer font-semibold">Price offers in the conversation</summary>
+        <ul className="mt-1 space-y-1">{summary.prices.flatMap(price => price.offers || []).map((offer, index) =>
+          <li key={index} className="text-xs" data-testid="voice-offer">{rupees(offer.unit_price_inr)} · {label(offer.offer_type)} · {offer.speaker}
+            {offer.tax_included != null && ` · ${offer.tax_included ? 'incl.' : 'excl.'} GST`} · {offer.binding ? 'binding supplier offer' : 'not a commitment'}
+            <span className="text-slate-500"> · “{offer.evidence}”</span></li>)}</ul>
+      </details>}
       <h3 className="mt-3 text-sm font-semibold">Extracted supplier commitments</h3>
       {run.voice.commitments?.length ? <ul className="ml-4 mt-1 list-disc space-y-1 text-sm">{run.voice.commitments.map((item, index) => <li key={index}>{item}</li>)}</ul>
         : <p className="mt-1 text-sm text-slate-600">No verbatim commitment extracted.</p>}
+    </section>}
+    {run.linked_tender && run.state === 'completed' && <section className={card} data-testid="tender-link">
+      <h2 className="text-lg font-semibold">Tender submission link</h2>
+      {run.voice.submission ? <p className="mt-2 text-sm">Negotiated against submission {run.voice.submission}
+        {run.voice.submission_reference && ` (${run.voice.submission_reference})`} on tender {run.linked_tender}. The original quotation is preserved.</p>
+        : <p className="mt-2 text-sm">This supplier has no submission on tender {run.linked_tender}; no revised quotation was created.</p>}
+      {run.voice.revision && <div className="mt-2 rounded-lg bg-teal-50 p-3 text-sm" data-testid="revision-created">
+        <p className="font-semibold">Revised quotation {run.voice.revision.revised_reference} · submission {run.voice.revision.submission_id}</p>
+        <p>Evaluation {label(run.voice.revision.evaluation_status || 'pending')} · {paise(run.voice.revision.original_gross_paise)} → {paise(run.voice.revision.revised_gross_paise)}
+          {run.voice.revision.savings_net_paise != null && ` · saves ${paise(run.voice.revision.savings_net_paise)} before GST and ${paise(run.voice.revision.savings_gross_paise)} including GST (${run.voice.revision.reduction_pct}%)`}</p>
+        <a className="text-teal-800 underline" href={`/tender-manager/${encodeURIComponent(run.linked_tender)}`}>Open the tender comparison</a>
+      </div>}
+      {run.voice.revision_note && <p className="mt-2 text-sm text-amber-800" data-testid="revision-not-created">No revised quotation: {run.voice.revision_note.reason}</p>}
     </section>}
     {verdict && <section className={card}>
       <h2 className="text-lg font-semibold">Procurement decision · {label(verdict)}</h2>
@@ -145,7 +185,9 @@ function VoiceResults({ run, review }: { run: VoiceRun; review: (action: 'approv
       {proposal && <div className="mt-4 rounded-lg bg-teal-50 p-3">
         <h3 className="font-semibold">Simulated quotation · {proposal.supplier} · {paise(proposal.total_paise)}</h3>
         {proposal.items.map((item, index) => <p className="text-sm" key={index}>{item.sku} · {item.quantity} {item.unit}</p>)}
-        {verdict === 'ready_for_approval' && <>
+        {verdict === 'ready_for_approval' && run.voice.revision && <p className="mt-2 text-sm text-teal-900">
+          This negotiation is linked to the tender. Approve the revised quotation in the tender's Award Decision, not here.</p>}
+        {verdict === 'ready_for_approval' && !run.voice.revision && <>
           <label className="my-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)} /> I reviewed the supplier's evidence and approve or reject only a simulated purchase order.</label>
           <div className="flex flex-wrap gap-2">
             {(['approve', 'reject'] as const).map(action => <button className={action === 'approve' ? primary : secondary}
@@ -210,7 +252,7 @@ export default function VendorCallingPage() {
 
   useEffect(() => {
     let disposed = false;
-    api<Config>('/voice-api/config').then(value => { if (!disposed) setConfig(value); })
+    api<Config>(`/voice-api/config${linkedTender ? `?tender=${encodeURIComponent(linkedTender)}` : ''}`).then(value => { if (!disposed) setConfig(value); })
       .catch(failure => { if (!disposed) setError(failure.message); });
     return () => {
       disposed = true;
@@ -253,7 +295,7 @@ export default function VendorCallingPage() {
     const defaults = config?.samples[name];
     if (!defaults) return;
     setSupplier(defaults.supplier);
-    setTender(defaults.tender);
+    if (!linkedTender) setTender(defaults.tender);
     setLanguage(defaults.language);
   }
 
@@ -386,7 +428,7 @@ export default function VendorCallingPage() {
 
   const awaitingCall = mode === 'call' && run?.state === 'awaiting_call';
   const locked = busy || recording || isProcessing || callActive || awaitingCall;
-  const context = config?.tenders.find(item => item.id === tender);
+  const context = linkedTender ? config?.linked_tender : config?.tenders.find(item => item.id === tender);
   return <main className="mx-auto max-w-6xl space-y-4 px-4 py-6 text-slate-900 sm:px-6">
     <header className="rounded-xl bg-[#123739] p-5 text-white sm:p-6">
       <h1 className="text-2xl font-semibold">Vendor voice intelligence</h1>
@@ -404,14 +446,17 @@ export default function VendorCallingPage() {
         <label className="text-sm font-medium">Synthetic supplier<select className={field} value={supplier} disabled={locked || (mode === 'note' && !!sample)} onChange={e => setSupplier(e.target.value)}>
           {config?.suppliers.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
         </select></label>
-        <label className="text-sm font-medium">Tender<select className={field} value={tender} disabled={locked || (mode === 'note' && !!sample)} onChange={e => setTender(e.target.value)}>
+        {linkedTender ? <label className="text-sm font-medium">Tender<input className={field} disabled value={`${linkedTender} · ${config?.linked_tender?.title || ''}`} /></label>
+        : <label className="text-sm font-medium">Tender<select className={field} value={tender} disabled={locked || (mode === 'note' && !!sample)} onChange={e => setTender(e.target.value)}>
           {config?.tenders.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
-        </select></label>
+        </select></label>}
         <label className="text-sm font-medium">Supplier language<select className={field} value={language} disabled={locked || (mode === 'note' && !!sample)} onChange={e => setLanguage(e.target.value as Language)}>
           {Object.entries(languageNames).map(([key, title]) => <option key={key} value={key}>{title}</option>)}
         </select></label>
       </div>
-      {context && <p className="mt-2 text-sm text-slate-600">Tender scope · {context.items.map(item => `${item.quantity} × ${item.name}`).join(', ')}</p>}
+      {context && <p className="mt-2 text-sm text-slate-600">Tender scope · {context.items.length
+        ? context.items.map(item => `${item.quantity} × ${item.name}`).join(', ')
+        : (config?.linked_tender?.items_reason || 'No catalogue line items are recorded; they are derived from the indexed tender document during evaluation.')}</p>}
       <label className="mt-4 flex items-center gap-2 text-sm"><input type="checkbox" checked={consent} disabled={locked}
         onChange={e => setConsent(e.target.checked)} /> This is synthetic audio or all participants consent to recording and analysis.</label>
       {mode === 'note' ? <div className="mt-4 space-y-3">
