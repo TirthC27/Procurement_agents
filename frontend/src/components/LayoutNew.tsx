@@ -4,9 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import Joyride, { Step, CallBackProps, STATUS } from 'react-joyride';
 import { 
   Home,
-  Settings,
   Folder,
-  Database,
   Bell,
   User,
   LogOut,
@@ -14,12 +12,8 @@ import {
   X,
   ChevronDown,
   ChevronRight,
-  Clock,
   Activity,
-  ArrowRightLeft,
   Compass,
-  FileText,
-  GitCompare,
   Users,
   Layers,
   PhoneCall
@@ -551,11 +545,11 @@ export default function LayoutNew() {
                       </p>
                     </div>
                     <Link
-                      to="/profile"
+                      to="/admin"
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                       onClick={() => setProfileDropdownOpen(false)}
                     >
-                      Your Profile
+                      Account &amp; administration
                     </Link>
                     {user?.role === 'admin' && (
                       <Link

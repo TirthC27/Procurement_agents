@@ -125,7 +125,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
         fullName: name,
         email: email,
         role: role,
-        employeeId: `KMRL${String(Date.now()).slice(-4)}`,
+        employeeId: `DEMO${String(Date.now()).slice(-4)}`,
         department: role === 'admin' ? 'Administration' : 
                    role === 'manager' ? 'Management' : 
                    role === 'employee' ? 'Operations' : 'General',

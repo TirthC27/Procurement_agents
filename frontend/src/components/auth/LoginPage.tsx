@@ -17,28 +17,28 @@ export const LoginPageNew = () => {
 const images = [
   {
     src: "https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?q=80&w=1600&auto=format&fit=crop",
-    title: "Industrial Wires & Cables",
-    subtitle: "Premium quality cables for railway, metro, and infrastructure projects",
+    title: "Supplier quotations in any format",
+    subtitle: "PDF, scanned photos and WhatsApp-style text in English, Hindi and Hinglish",
   },
   {
     src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=1600&auto=format&fit=crop",
-    title: "RFP Data Ingestion",
-    subtitle: "Automated scanning of procurement portals and tender websites",
+    title: "Tender document evidence",
+    subtitle: "Every answer and finding cites the exact page of the indexed tender PDF",
   },
   {
     src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1600&auto=format&fit=crop",
-    title: "Smart SKU Matching",
-    subtitle: "AI-powered technical specification matching for accurate proposals",
+    title: "Semantic catalogue matching",
+    subtitle: "Superlinked SIE embeddings and reranking, with abstention when a match is unsafe",
   },
   {
     src: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1600&auto=format&fit=crop",
-    title: "Testing & Compliance",
-    subtitle: "Comprehensive test requirements tracking (Acceptance, Quality, Routine, Safety)",
+    title: "Policy holds and clarifications",
+    subtitle: "Deterministic GST, delivery, payment and history rules with guarded supplier notices",
   },
   {
     src: "https://images.unsplash.com/photo-1526378722484-bd91ca387e72?q=80&w=1600&auto=format&fit=crop",
-    title: "End-to-End Workflow",
-    subtitle: "Sales Agent → Technical Agent → Pricing Agent orchestration",
+    title: "Human approval before any order",
+    subtitle: "Simulated purchase orders and tender awards are issued only after explicit review",
   }
 ];
 
@@ -192,9 +192,7 @@ const images = [
            
 
               <div className="text-sm">
-                <a href="#" className="font-medium text-primary hover:text-primary/80">
-                  Forgot password?
-                </a>
+                <p className="text-gray-600">Demo sign-in: admin@demo.com · demo123 (built-in sandbox account; no password reset)</p>
               </div>
             </div>
 

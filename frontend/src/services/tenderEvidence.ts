@@ -1,4 +1,6 @@
-export const tenderApi = (import.meta.env.VITE_SERVER_URL || (import.meta.env.DEV ? 'http://127.0.0.1:8000' : '')).replace(/\/$/, '');
+import { accessHeaders, API_ROOT } from './http';
+
+export const tenderApi = API_ROOT;
 
 export interface TenderSource {
   document_id: string;
@@ -23,11 +25,11 @@ export async function evidenceRequest<T>(resource: string, data?: object | FormD
   const multipart = data instanceof FormData;
   const response = await fetch(tenderApi + resource, data ? {
     method: 'POST',
-    headers: multipart ? undefined : { 'Content-Type': 'application/json' },
+    headers: accessHeaders(multipart ? {} : { 'Content-Type': 'application/json' }),
     body: multipart ? data : JSON.stringify(data),
   } : {});
-  const body = await response.json();
-  if (!response.ok) throw new Error(body.error || 'Tender evidence is unavailable.');
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.error || `Tender evidence is unavailable (HTTP ${response.status}).`);
   return body as T;
 }
 

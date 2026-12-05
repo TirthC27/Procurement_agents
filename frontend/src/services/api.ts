@@ -1,11 +1,11 @@
 // @ts-ignore - util.js is a JavaScript file
 import { SERVER_URL } from '../utils/util';
+import { accessHeaders } from './http';
 
 // API Configuration
 // Use relative paths to leverage Vite proxy in development
 const API_BASE_URL = '/api';
 // Scraper microservice for RFP/tender ingestion
-const SCRAPER_API_BASE_URL = import.meta.env.VITE_SCRAPER_API_BASE_URL || 'http://localhost:5002/api';
 
 class ApiService {
   private token: string | null = null;
@@ -16,10 +16,10 @@ class ApiService {
   }
 
   private getHeaders(): Record<string, string> {
-    const headers: Record<string, string> = {
+    const headers: Record<string, string> = accessHeaders({
       'Content-Type': 'application/json',
       'ngrok-skip-browser-warning': 'true',
-    };
+    });
 
     if (this.token) {
       headers.Authorization = `Bearer ${this.token}`;
@@ -39,7 +39,7 @@ class ApiService {
           // Don't redirect automatically, let components handle it
           throw new Error('Authentication required');
         }
-        throw new Error(data.message || `HTTP ${response.status}: ${response.statusText}`);
+        throw new Error(data.error || data.message || `HTTP ${response.status}: ${response.statusText}`);
       }
       
       return data;
@@ -813,45 +813,7 @@ class ApiService {
     }
   }
 
-  // Consultation API
-  async startConsultation(title: string, prompt: string) {
-    try {
-      const response = await fetch(`${SERVER_URL}/consult`, {
-        method: 'POST',
-        headers: this.getHeaders(),
-        body: JSON.stringify({ title, prompt }),
-      });
-      
-      // Log response details for debugging
-      console.log('Consultation response status:', response.status);
-      
-      const data = await this.handleResponse(response);
-      return data;
-    } catch (error: any) {
-      console.error('Start consultation failed:', error);
-      console.error('Error details:', error.message);
-      throw error;
-    }
-  }
-
-  async consultChat(prompt: string) {
-    try {
-      const response = await fetch(`${SERVER_URL}/consult-chat`, {
-        method: 'POST',
-        headers: this.getHeaders(),
-        body: JSON.stringify({ prompt }),
-      });
-      
-      console.log('Consult chat response status:', response.status);
-      
-      const data = await this.handleResponse(response);
-      return data;
-    } catch (error: any) {
-      console.error('Consult chat failed:', error);
-      console.error('Error details:', error.message);
-      throw error;
-    }
-  }
+  // Consultation runs through the tender intelligence endpoints (services/tenderEvidence.ts).
 
   // Tender Submissions Kanban API
   async getTenderSubmissionsKanban(tenderId: string) {
@@ -872,12 +834,12 @@ class ApiService {
     }
   }
 
-  async updateSubmissionStage(submissionId: string) {
+  async updateSubmissionStage(submissionId: string, reviewer?: string) {
     try {
       const response = await fetch(`${SERVER_URL}/submissions/${submissionId}/update_stage`, {
         method: 'POST',
         headers: this.getHeaders(),
-        body: JSON.stringify({}),
+        body: JSON.stringify(reviewer ? { reviewer } : {}),
       });
       
       console.log('Update stage response status:', response.status);
@@ -931,7 +893,7 @@ class ApiService {
   }
 
   // Scraper RFPs
-  async getScraperRfps(params?: { daysBack?: number }) {
+  async getScraperRfps(_params?: { daysBack?: number }) {
     try {
       const response = await fetch(`${API_BASE_URL}/scraped_rfps`, {
         headers: this.getHeaders(),
@@ -1496,57 +1458,95 @@ class ApiService {
     }
   }
 
-  async updateEvaluation(bidId: string, data: any) {
-    try {
-      const response = await fetch(`${SERVER_URL}/submissions/${bidId}/evaluation`, {
-        method: 'PUT',
-        headers: this.getHeaders(),
-        body: JSON.stringify(data),
-      });
-      return this.handleResponse(response);
-    } catch (error: any) {
-      console.error('Update evaluation failed:', error);
-      throw error;
-    }
+  /** Re-run the shared SIE evaluation for a submission against its own tender. */
+  async evaluateSubmission(bidId: string) {
+    const response = await fetch(`${SERVER_URL}/submissions/${encodeURIComponent(bidId)}/evaluate`, {
+      method: 'POST',
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(response);
   }
 
-  async getEvaluation(bidId: string) {
-    try {
-      const response = await fetch(`${SERVER_URL}/submissions/${bidId}/evaluation`, {
-        headers: this.getHeaders(),
-      });
-      return this.handleResponse(response);
-    } catch (error: any) {
-      console.error('Get evaluation failed:', error);
-      throw error;
-    }
+  /** Persist finalized pricing for a policy-eligible evaluated quotation. Does not award or commit funds. */
+  async finalizePricing(bidId: string, reviewer: string) {
+    const response = await fetch(`${SERVER_URL}/submissions/${encodeURIComponent(bidId)}/pricing`, {
+      method: 'POST',
+      headers: this.getHeaders(),
+      body: JSON.stringify({ reviewer }),
+    });
+    return this.handleResponse(response);
   }
 
-  async triggerEvaluation(tenderId: string) {
-    try {
-      const response = await fetch(`${SERVER_URL}/tenders/${tenderId}/evaluate`, {
-        method: 'POST',
-        headers: this.getHeaders(),
-      });
-      return this.handleResponse(response);
-    } catch (error: any) {
-      console.error('Trigger evaluation failed:', error);
-      throw error;
-    }
-  }
+  // --- Vendor APIs (synthetic supplier register shared with the procurement engine) ---
 
-  // --- Vendor APIs ---
+  async getVendors() {
+    const response = await fetch(`${SERVER_URL}/vendors`, { headers: this.getHeaders() });
+    return this.handleResponse(response);
+  }
 
   async getVendor(vendorId: string) {
-    try {
-      const response = await fetch(`${SERVER_URL}/vendors/${vendorId}`, {
-        headers: this.getHeaders(),
-      });
-      return this.handleResponse(response);
-    } catch (error: any) {
-      console.error('Get vendor failed:', error);
-      throw error;
-    }
+    const response = await fetch(`${SERVER_URL}/vendors/${encodeURIComponent(vendorId)}`, {
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(response);
+  }
+
+  async addVendorNote(vendorId: string, note: string, reviewer: string) {
+    const response = await fetch(`${SERVER_URL}/vendors/${encodeURIComponent(vendorId)}/notes`, {
+      method: 'POST',
+      headers: this.getHeaders(),
+      body: JSON.stringify({ note, reviewer }),
+    });
+    return this.handleResponse(response);
+  }
+
+  // --- ERP and administration (simulated records) ---
+
+  async getPurchaseOrders() {
+    const response = await fetch(`${SERVER_URL}/operations/purchase-orders`, { headers: this.getHeaders() });
+    return this.handleResponse(response);
+  }
+
+  async advancePurchaseOrder(poId: string, actor: string) {
+    const response = await fetch(`${SERVER_URL}/operations/purchase-orders/${encodeURIComponent(poId)}/advance`, {
+      method: 'POST',
+      headers: this.getHeaders(),
+      body: JSON.stringify({ actor }),
+    });
+    return this.handleResponse(response);
+  }
+
+  async getOperationsStatus() {
+    const response = await fetch(`${SERVER_URL}/operations/status`, { headers: this.getHeaders() });
+    return this.handleResponse(response);
+  }
+
+  async setInferencePaused(paused: boolean, actor: string) {
+    const response = await fetch(`${SERVER_URL}/operations/inference`, {
+      method: 'POST',
+      headers: this.getHeaders(),
+      body: JSON.stringify({ paused, actor }),
+    });
+    return this.handleResponse(response);
+  }
+
+  async getPreferences(section: 'notifications' | 'system') {
+    const response = await fetch(`${SERVER_URL}/operations/preferences/${section}`, { headers: this.getHeaders() });
+    return this.handleResponse(response);
+  }
+
+  async savePreferences(section: 'notifications' | 'system', values: object) {
+    const response = await fetch(`${SERVER_URL}/operations/preferences/${section}`, {
+      method: 'PUT',
+      headers: this.getHeaders(),
+      body: JSON.stringify(values),
+    });
+    return this.handleResponse(response);
+  }
+
+  async getProcurementMetadata() {
+    const response = await fetch(`${SERVER_URL}/demo-api/scenarios`, { headers: this.getHeaders() });
+    return this.handleResponse(response);
   }
 
 }

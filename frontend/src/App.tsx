@@ -1,5 +1,4 @@
 import React from 'react';
-import KanbanPage from "./components/kanban/KanbanPage";
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import LayoutNew from './components/LayoutNew';
@@ -7,7 +6,6 @@ import { LoginPageNew } from './components/auth/LoginPage';
 import { DashboardClean } from './components/dashboard/DashboardClean2';
 import { ConfigurationPage } from './components/config/ConfigurationPage';
 import { AdminDashboard } from './components/admin/AdminDashboard';
-import ChatbotPage from './components/chatbot/ChatbotPage';
 import RFPManager from './components/rfp/RFPManager';
 import RFPDetail from './components/rfp/RFPDetail';
 import CreateTender from './components/rfp/CreateTender';
@@ -45,8 +43,9 @@ function AppRoutes() {
       
       <Route path="/" element={<ProtectedRoute><LayoutNew /></ProtectedRoute>}>
         <Route index element={<Navigate to="/dashboard" replace />} />
-        <Route path="chatbot" element={<ChatbotPage />} />
-        <Route path="chat" element={<ChatbotPage />} />
+        {/* The legacy metro-operations chatbot was replaced by evidence-grounded tender consultation. */}
+        <Route path="chatbot" element={<Navigate to="/consult-os" replace />} />
+        <Route path="chat" element={<Navigate to="/consult-os" replace />} />
         <Route path="dashboard" element={<DashboardClean />} />
         <Route path="hackathon-demo" element={<HackathonDemo />} />
         <Route path="admin" element={<AdminDashboard />} />
@@ -89,15 +88,8 @@ function AppRoutes() {
         } 
       />
       
-      {/* Kanban page as a separate full-screen route */}
-      <Route 
-        path="/kanban" 
-        element={
-          <ProtectedRoute>
-            <KanbanPage />
-          </ProtectedRoute>
-        } 
-      />
+      {/* Submission boards live under each tender (Dashboard › tender). */}
+      <Route path="/kanban" element={<Navigate to="/dashboard" replace />} />
       
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
