@@ -63,8 +63,8 @@ _NUMBERS = {
 _SCALES = {"hundred": 100, "thousand": 1000, "lakh": 100000, "सौ": 100, "हजार": 1000,
            "हज़ार": 1000, "लाख": 100000, "sau": 100, "hazaar": 1000}
 _FINAL = r"\b(?:final|confirm(?:ed)?|agreed|can do|can offer|pakka)\b|अंतिम|पुष्ट[िी]|फाइनल|कंफ(?:र्म|रम)|पक्का|मान्य"
-_DELIVERY = r"deliver|dispatch|ड[िी]ल[िी]वरी|वितरण|भेज"
-_PAYMENT = r"payment|\bnet\b|भुगतान|पेमेंट"
+_DELIVERY = r"deliver|dispatch|ड[िी]ल[िी]वर[िी]|वितरण|भेज"
+_PAYMENT = r"payment|\bnet\b|भुगतान|प[ेै]म[ेै]ंट"
 _RUPEES = r"\b(?:inr|rupees?|rs)\b|₹|रुपये|रुपए|रुपे|रुपै|रुपया|रुपया|रूपए|रूपये|रुपी"
 _EXCLUDES = r"exclud|exclusive|gst extra|plus gst|tax extra|अलग|जीएसटी अतिरिक्त"
 _INCLUDES = r"includ|inclusive|जीएसटी सहित|जीएसटी समेत|gst samet"
@@ -115,9 +115,19 @@ def spoken_numbers(text):
     return numbers
 
 
+# Whisper and the extractor sometimes disagree only on Devanagari vowel length (डिलीवरी / डिलिवरि).
+# Folding long and short vowel signs keeps excerpts literal in every other respect; numbers and cue words
+# are still checked against the excerpt, which must occur in the transcript.
+_VOWEL_LENGTH = str.maketrans({"ी": "ि", "ू": "ु", "ै": "े", "ौ": "ो", "ँ": "ं", "ई": "इ", "ऊ": "उ"})
+
+
+def _folded(text):
+    return normalize(text).translate(_VOWEL_LENGTH)
+
+
 def exact_excerpt(source, excerpt):
-    evidence = normalize(excerpt)
-    return bool(evidence and f" {evidence} " in f" {normalize(source)} ")
+    evidence = _folded(excerpt) if isinstance(excerpt, str) else ""
+    return bool(evidence and f" {evidence} " in f" {_folded(source)} ")
 
 
 def grounded_number(source, value, excerpt, cue=None):

@@ -70,3 +70,15 @@ class TenderEvidenceTests(unittest.TestCase):
         negated = tender_evaluation(models, passages,
             "Our company was not blacklisted. We will not leave wires hanging or uncovered.", 61)
         self.assertEqual([row["status"] for row in negated["findings"]], ["unknown"])
+
+    def test_reasoner_duration_findings_defer_to_the_deterministic_delivery_check(self):
+        passage = {"_id": "p1", "document_id": "d", "page": 1, "section": "Cover",
+                   "content": "Delivery period shall be 14 days. Payment term: net 30 days."}
+        models = Mock()
+        models.groq_json.return_value = {"findings": [{
+            "topic": "Delivery Period", "finding": "Bid offers 7 days against 14 days.", "status": "conflict",
+            "criterion": "Delivery period shall be 14 days", "bid_quote": "Delivery in 7 days.",
+            "evidence": [{"id": "P1", "quote": "Delivery period shall be 14 days"}]}]}
+        result = tender_evaluation(models, [passage], "Delivery in 7 days. Payment due in 30 days.", 7)
+        self.assertEqual([row["status"] for row in result["findings"]], ["verified"])
+        self.assertFalse(result["needs_review"])

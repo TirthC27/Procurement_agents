@@ -20,8 +20,18 @@ VAPI_MODEL = "openai/gpt-oss-120b"
 LIVE_TRANSCRIBER = "Deepgram Nova-3 (multi)"
 
 
+DEFAULT_ORIGINS = "http://127.0.0.1:5173,http://localhost:5173"
+
+
 def vapi_key():
     return os.getenv("VAPI_PRIVATE_API_KEY", "").strip()
+
+
+def allowed_origins():
+    """Browser origins allowed to start paid calls. Configure with APP_ORIGINS (comma-separated)."""
+    configured = os.getenv("APP_ORIGINS") or DEFAULT_ORIGINS
+    return {value.strip().rstrip("/") for value in configured.split(",")
+            if value.strip().startswith(("http://", "https://"))}
 
 
 def safe_provider_url(url, domains):
@@ -94,7 +104,7 @@ def public_call_token(origin):
 def assistant_config(supplier, tender, products, language, clauses=()):
     preference = {"en": "English", "hi": "Hindi", "hinglish": "Hinglish (natural Hindi and English)"}[language]
     items = "; ".join(f"{line['quantity']} {products[line['sku']]['unit']} of {products[line['sku']]['name']}"
-                      for line in tender["items"])
+                      for line in tender["items"]) or "the products stated in the tender passages below (no catalogue items are recorded)"
     first = {
         "en": "Hello. I'm BidTrust's AI demo buyer, and this call is recorded. Please role-play the selected synthetic supplier. What's your opening quotation?",
         "hi": "नमस्ते। मैं बिडट्रस्ट का एआई डेमो खरीदार हूँ। यह कॉल रिकॉर्ड की जा रही है। कृपया चुने हुए काल्पनिक आपूर्तिकर्ता की भूमिका में अपनी शुरुआती दर बताएं।",
@@ -127,8 +137,10 @@ def assistant_config(supplier, tender, products, language, clauses=()):
     }
 
 
-def start_web_call(supplier, tender, products, language, clauses=()):
-    origin = "http://127.0.0.1:5173"
+def start_web_call(supplier, tender, products, language, clauses=(), *, origin=None):
+    origin = (origin or "").rstrip("/")
+    if origin not in allowed_origins():
+        raise ModelFailure("The browser origin is not configured in APP_ORIGINS.")
     response = vapi_request("POST", "call/web", token=public_call_token(origin), origin=origin, json={
         "assistant": assistant_config(supplier, tender, products, language, clauses),
     }).json()

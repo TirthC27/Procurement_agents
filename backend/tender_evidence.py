@@ -242,6 +242,9 @@ def tender_evaluation(models, passages, bid_text, delivery_days=None):
     for row in entries if isinstance(entries, list) else []:
         if not isinstance(row, dict) or not isinstance(row.get("finding"), str) or row.get("status") not in ("conflict", "unknown"):
             continue
+        if limits and re.search(r"deliver|complet", f"{row.get('topic', '')} {row.get('criterion', '')}", re.I):
+            # Durations are compared deterministically above; the reasoner is instructed not to compare them.
+            continue
         refs = evidence_refs(row.get("evidence"), supplied)
         criterion = row.get("criterion")
         if not refs or not isinstance(criterion, str) or len(criterion) < 5 or not any(

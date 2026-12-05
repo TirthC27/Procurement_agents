@@ -35,6 +35,18 @@ class VoiceTests(unittest.TestCase):
         grounded, _, _, _ = ground_voice_quote(quote, SUPPLIER_BY_ID["SUP-01"], "VOICE-2", altered)
         self.assertIsNone(grounded["lines"][0]["unit_price_inr"])
 
+    def test_devanagari_vowel_length_variants_still_ground_terms(self):
+        transcript = "डिलीवरी 7 दिन में पेमेंट 30 दिन में"
+        quote = SpokenQuote.model_validate({
+            "currency": None, "total_inr": None, "total_evidence": None, "lines": [], "commitments": [],
+            "delivery_days": 7, "delivery_evidence": "डिलिवरि 7 दिन में",
+            "payment_days": 30, "payment_evidence": "पेमैंट 30 दिन में",
+        })
+        grounded, _, _, _ = ground_voice_quote(quote, SUPPLIER_BY_ID["SUP-02"], "VOICE-3", transcript)
+        self.assertEqual((grounded["delivery_days"], grounded["payment_days"]), (7, 30))
+        wrong = quote.model_copy(update={"delivery_evidence": "डिलिवरि 9 दिन में", "delivery_days": 9})
+        self.assertIsNone(ground_voice_quote(wrong, SUPPLIER_BY_ID["SUP-02"], "VOICE-4", transcript)[0]["delivery_days"])
+
     @patch("vapi_voice.public_call_token", return_value="synthetic-public-token")
     @patch("vapi_voice.vapi_request")
     def test_browser_call_uses_groq_and_no_phone_number(self, request, _token):
