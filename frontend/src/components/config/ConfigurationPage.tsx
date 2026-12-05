@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AIRulesConfig } from './AIRulesConfig';
 import { SystemSettings } from './SystemSettings';
 import { NotificationSettings } from './NotificationSettings';
-import { AccessControl, RoleBasedUI } from '../common/AccessControl';
+import { AccessControl } from '../common/AccessControl';
 import { useAuth } from '../../contexts/AuthContext';
 import { Settings, Brain, Bell, Shield, Lock } from 'lucide-react';
 
@@ -38,7 +38,7 @@ function ConfigurationContent({
   setActiveTab: (tab: 'ai-rules' | 'system' | 'notifications' | 'security') => void;
 }) {
   const tabs = [
-    { id: 'ai-rules', label: 'AI Rules', icon: Brain },
+    { id: 'ai-rules', label: 'Procurement Policy', icon: Brain },
     { id: 'system', label: 'System', icon: Settings },
     { id: 'notifications', label: 'Notifications', icon: Bell },
     { id: 'security', label: 'Security', icon: Shield },
@@ -49,7 +49,7 @@ function ConfigurationContent({
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">System Configuration</h1>
-          <p className="text-gray-600 mt-1">Government Portal Settings & System Management</p>
+          <p className="text-gray-600 mt-1">Procurement policy, stored preferences and security notes</p>
         </div>
       </div>
 
@@ -88,20 +88,22 @@ function SecuritySettings() {
   return (
     <div className="space-y-6">
       <h3 className="text-lg font-medium">Security Settings</h3>
+      <p className="text-sm text-amber-800">Unavailable in this sandbox: the demo uses one built-in account, so these controls are not enforced.
+        Inference spending limits and the pause switch are under Admin › System.</p>
       <div className="space-y-4">
         <div>
           <label className="block text-sm font-medium text-gray-700">Session Timeout (minutes)</label>
-          <input type="number" className="mt-1 block w-32 px-3 py-2 border border-gray-300 rounded-md" defaultValue={30} />
+          <input type="number" disabled className="mt-1 block w-32 px-3 py-2 border border-gray-300 rounded-md" defaultValue={30} />
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700">Password Policy</label>
           <div className="mt-2 space-y-2">
             <label className="flex items-center">
-              <input type="checkbox" className="rounded border-gray-300" defaultChecked />
+              <input type="checkbox" disabled className="rounded border-gray-300" defaultChecked />
               <span className="ml-2 text-sm text-gray-600">Require uppercase letters</span>
             </label>
             <label className="flex items-center">
-              <input type="checkbox" className="rounded border-gray-300" defaultChecked />
+              <input type="checkbox" disabled className="rounded border-gray-300" defaultChecked />
               <span className="ml-2 text-sm text-gray-600">Require numbers</span>
             </label>
           </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Train, Activity, Wrench, Shield, TrendingUp, Zap } from 'lucide-react';
+import { X, Train, Activity, Wrench, Shield, TrendingUp } from 'lucide-react';
 
 interface FleetStatusModalProps {
   onClose: () => void;

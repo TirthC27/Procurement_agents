@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
+  Award,
   ChevronRight,
   Clock,
-  Users,
   Building2
 } from 'lucide-react';
 import apiService from '../../services/api';
+import { formatPaise } from '../../services/http';
 import { Tender } from '../../types';
 
 interface Submission {
@@ -39,6 +40,7 @@ interface PublishedTender {
   legalCompliance?: ValidationStatus;
   complianceMatrix?: { item: string; status: 'Pass' | 'Fail' }[];
   allocatedTo?: string;
+  award?: { award_id: string; supplier_name: string; amount_paise: number; submission_id: string };
 }
 
 export const DashboardClean = () => {
@@ -56,17 +58,18 @@ export const DashboardClean = () => {
         const tendersArray = Array.isArray(data) ? data : [];
         // Filter for only live stage tenders and map to PublishedTender format
         const publicTenders: PublishedTender[] = tendersArray
-          .filter((tender: Tender) => tender.stage === 'live')
-          .map((tender: Tender) => ({
+          .filter((tender: Tender) => tender.stage === 'live' || tender.stage === 'awarded')
+          .map((tender: Tender & { award?: PublishedTender['award'] }) => ({
             tender_number: tender.tender_id,
             title: tender.title,
             organization_name: tender.organization_name || 'N/A',
             bidding_closing_date: tender.end_date 
               ? new Date(tender.end_date).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) 
               : 'N/A',
-            current_stage: 'Open',
-            submissionCount: 0, // This would come from submissions API if available
-            status: 'Active' as const,
+            current_stage: tender.stage === 'awarded' ? 'Awarded' : 'Open',
+            submissionCount: 0,
+            status: tender.stage === 'awarded' ? 'Closed' as const : 'Active' as const,
+            award: tender.award,
             isPublic: true,
             submissions: [],
             companyValidation: { status: 'Pending' as const },
@@ -99,8 +102,8 @@ export const DashboardClean = () => {
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold mb-2">Live Tenders</h1>
-              <p className="text-white/90">View and manage live tender submissions and validations</p>
+              <h1 className="text-3xl font-bold mb-2">Live and Awarded Tenders</h1>
+              <p className="text-white/90">Live tenders open for supplier submissions and tenders closed by a simulated award</p>
             </div>
           </div>
         </div>
@@ -115,7 +118,7 @@ export const DashboardClean = () => {
         ) : publishedTenders.length === 0 ? (
           <div className="text-center py-12">
             <Building2 className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-            <p className="text-gray-600">No public tenders available</p>
+            <p className="text-gray-600">No live or awarded tenders. Publish a tender in Tender Manager.</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -137,6 +140,10 @@ export const DashboardClean = () => {
                         <Clock className="w-4 h-4 text-[#06AEA9]" />
                         <span>Closes: {tender.bidding_closing_date}</span>
                       </div>
+                      {tender.award && <div className="flex items-center gap-2 text-teal-800 font-medium">
+                        <Award className="w-4 h-4" />
+                        <span>Awarded to {tender.award.supplier_name} · {formatPaise(tender.award.amount_paise)} · {tender.award.award_id}</span>
+                      </div>}
                     </div>
                   </div>
                   <ChevronRight className="w-6 h-6 text-gray-400 mt-1" />

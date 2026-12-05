@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
+import apiService from '../../services/api';
 import { Bell, Mail, Smartphone, AlertTriangle, CheckCircle, Info } from 'lucide-react';
 
 export function NotificationSettings() {
   const [settings, setSettings] = useState({
     email: {
       enabled: true,
-      address: 'user@metro.com',
+      address: 'admin@demo.com',
       planGenerated: true,
       maintenanceAlerts: true,
       systemUpdates: false,
@@ -37,8 +38,19 @@ export function NotificationSettings() {
     }));
   };
 
-  const saveSettings = () => {
-    alert('Notification settings saved successfully!');
+  const [message, setMessage] = useState('');
+  useEffect(() => {
+    apiService.getPreferences('notifications').then(value => { if (value) setSettings(value); })
+      .catch((failure: Error) => setMessage(failure.message));
+  }, []);
+  const saveSettings = async () => {
+    setMessage('');
+    try {
+      await apiService.savePreferences('notifications', settings);
+      setMessage('Preferences saved. This demo stores them only; it sends no email, push or in-app notifications.');
+    } catch (failure) {
+      setMessage(failure instanceof Error ? `Not saved: ${failure.message}` : 'Not saved.');
+    }
   };
 
   return (
@@ -47,10 +59,11 @@ export function NotificationSettings() {
         <div>
           <h3 className="text-lg font-semibold text-gray-900">Notification Preferences</h3>
           <p className="text-sm text-gray-600 mt-1">Configure how and when you receive notifications</p>
+          {message && <p role="status" className="text-sm text-gray-700 mt-2">{message}</p>}
         </div>
         
         <button
-          onClick={saveSettings}
+          onClick={() => void saveSettings()}
           className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700"
         >
           Save Changes
@@ -99,8 +112,8 @@ export function NotificationSettings() {
 
                 <div className="space-y-3">
                   {[
-                    { key: 'planGenerated', label: 'Plan Generated', icon: CheckCircle },
-                    { key: 'maintenanceAlerts', label: 'Maintenance Alerts', icon: AlertTriangle },
+                    { key: 'planGenerated', label: 'Evaluation completed', icon: CheckCircle },
+                    { key: 'maintenanceAlerts', label: 'Policy holds and clarifications', icon: AlertTriangle },
                     { key: 'systemUpdates', label: 'System Updates', icon: Info },
                     { key: 'weeklyReports', label: 'Weekly Reports', icon: Mail },
                   ].map(({ key, label, icon: Icon }) => (
@@ -164,8 +177,8 @@ export function NotificationSettings() {
             {settings.push.enabled && (
               <div className="space-y-3">
                 {[
-                  { key: 'planGenerated', label: 'Plan Generated', icon: CheckCircle },
-                  { key: 'maintenanceAlerts', label: 'Maintenance Alerts', icon: AlertTriangle },
+                  { key: 'planGenerated', label: 'Evaluation completed', icon: CheckCircle },
+                  { key: 'maintenanceAlerts', label: 'Policy holds and clarifications', icon: AlertTriangle },
                   { key: 'criticalAlerts', label: 'Critical Alerts', icon: AlertTriangle },
                   { key: 'systemStatus', label: 'System Status', icon: Info },
                 ].map(({ key, label, icon: Icon }) => (
@@ -220,8 +233,8 @@ export function NotificationSettings() {
             {settings.inApp.enabled && (
               <div className="space-y-3">
                 {[
-                  { key: 'planGenerated', label: 'Plan Generated', icon: CheckCircle },
-                  { key: 'maintenanceAlerts', label: 'Maintenance Alerts', icon: AlertTriangle },
+                  { key: 'planGenerated', label: 'Evaluation completed', icon: CheckCircle },
+                  { key: 'maintenanceAlerts', label: 'Policy holds and clarifications', icon: AlertTriangle },
                   { key: 'systemUpdates', label: 'System Updates', icon: Info },
                   { key: 'achievements', label: 'Achievements', icon: CheckCircle },
                 ].map(({ key, label, icon: Icon }) => (

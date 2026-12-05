@@ -48,7 +48,7 @@ type Run = {
   sources: Array<{ id: string; name: string; format: QuoteFormat; text?: string }>;
   decision?: {
     status: string; recommendation: Recommendation | null; quotes: Quote[];
-    explanation: { text: string; model: string } | null;
+    explanation: { text: string; model: string; provider?: string } | null;
     failed_inputs: Array<{ input_id: string; error: string }>;
   };
   review?: { reviewer: string; action: string };
@@ -539,7 +539,7 @@ export function HackathonDemo() {
             <section className={`${card} p-4 sm:p-5`}>
               <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-semibold">Procurement decision</h2>
                 <Tag text={decision.status} warning={!['ready_for_approval', 'approved'].includes(decision.status)} /></div>
-              {decision.explanation && <p className="mt-2 text-sm text-slate-700">{decision.explanation.text}<span className="ml-2 text-xs text-slate-500">Groq explanation</span></p>}
+              {decision.explanation && <p className="mt-2 text-sm text-slate-700">{decision.explanation.text}<span className="ml-2 text-xs text-slate-500">{decision.explanation.provider || 'Groq'} explanation</span></p>}
               {decision.failed_inputs.map(item => <p key={item.input_id} className="mt-2 text-sm text-red-700">{item.input_id}: {item.error}</p>)}
               {proposal && <div className="mt-4 rounded-lg border border-teal-200 bg-teal-50 p-4">
                 <h3 className="font-semibold">Simulated purchase order · {proposal.supplier}</h3>

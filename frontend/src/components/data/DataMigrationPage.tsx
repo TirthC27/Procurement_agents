@@ -156,10 +156,10 @@ export default function DataMigrationPage() {
     setTenderData({
       tenderName: tender.title,
       tenderId: tender.tender_number,
-      department: tender.organization_name,
+      department: tender.organization_name || '',
       estimatedCost: '',
       submissionStartDate: '',
-      submissionEndDate: tender.bidding_closing_date,
+      submissionEndDate: tender.bidding_closing_date || '',
       description: '',
       category: '',
       eligibilityCriteria: '',

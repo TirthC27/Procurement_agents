@@ -10,7 +10,6 @@ export function useFleetData() {
 
   const generateMockTrains = (): Train[] => {
     const mockTrains: Train[] = [];
-    const statuses: Train['status'][] = ['service', 'standby', 'maintenance'];
     const jobStatuses: Train['jobCardStatus'][] = ['open', 'closed', 'pending'];
     
     // Real Kochi Metro stations and depots

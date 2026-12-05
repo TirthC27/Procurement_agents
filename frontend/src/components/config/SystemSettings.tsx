@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
+import apiService from '../../services/api';
 import { Save, RefreshCw, Database, Clock } from 'lucide-react';
 
 export function SystemSettings() {
@@ -17,9 +18,19 @@ export function SystemSettings() {
     setSettings(prev => ({ ...prev, [key]: value }));
   };
 
-  const saveSettings = () => {
-    // In a real app, this would save to the backend
-    alert('Settings saved successfully!');
+  const [message, setMessage] = useState('');
+  useEffect(() => {
+    apiService.getPreferences('system').then(value => { if (value) setSettings(value); })
+      .catch((failure: Error) => setMessage(failure.message));
+  }, []);
+  const saveSettings = async () => {
+    setMessage('');
+    try {
+      await apiService.savePreferences('system', settings);
+      setMessage('Settings saved to MongoDB. Inference limits are configured in the backend environment and Admin › System.');
+    } catch (failure) {
+      setMessage(failure instanceof Error ? `Not saved: ${failure.message}` : 'Not saved.');
+    }
   };
 
   const resetToDefaults = () => {
@@ -41,6 +52,7 @@ export function SystemSettings() {
         <div>
           <h3 className="text-lg font-semibold text-gray-900">System Settings</h3>
           <p className="text-sm text-gray-600 mt-1">Configure system-wide preferences and operational parameters</p>
+          {message && <p role="status" className="text-sm text-gray-700 mt-2">{message}</p>}
         </div>
         
         <div className="flex space-x-3">
@@ -52,7 +64,7 @@ export function SystemSettings() {
             Reset
           </button>
           <button
-            onClick={saveSettings}
+            onClick={() => void saveSettings()}
             className="flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700"
           >
             <Save className="h-4 w-4 mr-2" />
@@ -82,7 +94,7 @@ export function SystemSettings() {
                   onChange={(e) => handleSettingChange('autoRefreshInterval', parseInt(e.target.value))}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 />
-                <p className="text-xs text-gray-500 mt-1">How often to refresh fleet data automatically</p>
+                <p className="text-xs text-gray-500 mt-1">How often dashboards refresh automatically</p>
               </div>
 
               <div>
@@ -105,25 +117,25 @@ export function SystemSettings() {
           <div className="bg-white border border-gray-200 rounded-lg p-6">
             <div className="flex items-center mb-4">
               <Clock className="h-5 w-5 text-green-600 mr-2" />
-              <h4 className="text-lg font-medium text-gray-900">Planning</h4>
+              <h4 className="text-lg font-medium text-gray-900">Evaluations</h4>
             </div>
             
             <div className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Max Concurrent Plans
+                  Max Concurrent Evaluations
                 </label>
                 <select
                   value={settings.maxConcurrentPlans}
                   onChange={(e) => handleSettingChange('maxConcurrentPlans', parseInt(e.target.value))}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 >
-                  <option value={1}>1 plan</option>
-                  <option value={2}>2 plans</option>
-                  <option value={3}>3 plans</option>
-                  <option value={5}>5 plans</option>
+                  <option value={1}>1 evaluation</option>
+                  <option value={2}>2 evaluations</option>
+                  <option value={3}>3 evaluations</option>
+                  <option value={5}>5 evaluations</option>
                 </select>
-                <p className="text-xs text-gray-500 mt-1">Maximum number of plans that can be generated simultaneously</p>
+                <p className="text-xs text-gray-500 mt-1">Stored preference only; the backend runs two evaluation workers</p>
               </div>
 
               <div>
