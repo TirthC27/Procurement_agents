@@ -2,3 +2,4 @@
 .local-mongodb/
 .venv/
 __pycache__/
+evaluation/tender_sources/
