@@ -4,6 +4,7 @@ from routes.tenders import tenders_bp
 from routes.submissions import submissions_bp
 from routes.vendors import vendors_bp
 from routes.files import files_bp
+from routes.demo import demo_bp
 from database import init_db
 
 # Initialize the Flask application
@@ -20,6 +21,7 @@ app.register_blueprint(tenders_bp)
 app.register_blueprint(submissions_bp)
 app.register_blueprint(vendors_bp)
 app.register_blueprint(files_bp)
+app.register_blueprint(demo_bp)
 
 @app.route('/')
 def index():
