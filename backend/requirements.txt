@@ -1,0 +1,9 @@
+flask
+flask-cors
+pymongo
+python-dotenv
+requests
+groq
+Pillow
+pypdfium2
+pydantic>=2,<3

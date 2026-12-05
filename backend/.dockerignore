@@ -1,0 +1,4 @@
+.env
+.local-mongodb/
+.venv/
+**/__pycache__/
