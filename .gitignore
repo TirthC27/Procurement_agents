@@ -1,24 +1,46 @@
-﻿# Secrets and local environment
+﻿# Secrets and local environment (keep the *.example templates)
 .env
 .env.*
 !.env.example
+*.pem
+*.key
 
 # Local databases and virtual environments
 .local-mongodb/
 .venv/
 venv/
+*.wt
+mongod.log
 
 # Dependencies and build output
 node_modules/
 dist/
+build/
 __pycache__/
 *.pyc
+.pytest_cache/
+.mypy_cache/
+coverage/
+*.tsbuildinfo
 
 # OS and editor files
 .DS_Store
+Thumbs.db
 .idea/
 .vscode/
 
-# Uploaded runtime documents
+# Runtime uploads and generated artifacts
 backend/static/
+*.log
+*.mp4
+*.mov
+*.webm
+*.m4a
+*.mp3
+
+# Browser-test output, recordings and private benchmark runs
+test-results/
+playwright-report/
+test_data/results/
+demo_output/
 audit_run_ids.json
