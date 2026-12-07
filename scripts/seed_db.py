@@ -3,8 +3,10 @@ from datetime import datetime
 from dotenv import load_dotenv
 import os
 import json
+from pathlib import Path
 
-load_dotenv()
+ROOT = Path(__file__).resolve().parents[1]
+load_dotenv(ROOT / 'backend' / '.env')
 
 # Connect to MongoDB
 client = MongoClient(os.getenv("MONGODB_URI"))
@@ -12,7 +14,7 @@ db = client['db']
 
 def seed_tenders():
     tenders_collection = db.tenders
-    with open('jsons/tender.json') as f:
+    with open(Path(__file__).resolve().parent / 'seed_data' / 'tender.json') as f:
         tender_data = json.load(f)
         # Check if tender already exists
         if not tenders_collection.find_one({'tender_id': tender_data['tender_id']}):
