@@ -1,0 +1,64 @@
+# Render Blueprint for the BidTrust backend (Docker web service, free plan).
+# Render dashboard -> New -> Blueprint -> select this repository. Values marked `sync: false` are entered in the
+# dashboard during setup and are never stored in this file. The frontend is deployed separately on Vercel and the
+# database is MongoDB Atlas (see docs/DEPLOYMENT.md).
+services:
+  - type: web
+    name: bidtrust-backend
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    autoDeploy: true
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /healthz
+    buildFilter:
+      paths:
+        - backend/**
+      ignoredPaths:
+        - backend/tests/**
+        - backend/evaluation/**/*.md
+    envVars:
+      - key: BIDTRUST_ENV
+        value: production
+      # MongoDB Atlas SRV connection string, e.g. mongodb+srv://<user>:<password>@<cluster>.mongodb.net/?retryWrites=true&w=majority
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: bidtrust
+      # The Vercel production origin(s), comma-separated, HTTPS only, no trailing slash.
+      - key: APP_ORIGINS
+        sync: false
+      # Server-side demo sign-in. The password is entered in the dashboard and never shipped to the browser.
+      - key: DEMO_LOGIN_EMAIL
+        value: admin@demo.com
+      - key: DEMO_LOGIN_PASSWORD
+        sync: false
+      - key: AUTH_SECRET_KEY
+        generateValue: true
+      - key: AUTH_TOKEN_HOURS
+        value: "12"
+      # Provider keys (server side only).
+      - key: SIE_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DEEPGRAM_API_KEY
+        sync: false
+      # Abuse and spend protection.
+      - key: INFERENCE_HOURLY_LIMIT
+        value: "60"
+      - key: INFERENCE_DAILY_LIMIT
+        value: "500"
+      - key: API_RATE_LIMIT_PER_MINUTE
+        value: "300"
+      - key: LOGIN_MAX_FAILURES
+        value: "10"
+      # Render puts the original client address first in X-Forwarded-For.
+      - key: CLIENT_IP_SOURCE
+        value: xff-first
+      - key: GUNICORN_THREADS
+        value: "32"
+      - key: WEB_CONCURRENCY
+        value: "1"
