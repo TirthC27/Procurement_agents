@@ -150,9 +150,9 @@ The frontend needs only `VITE_SERVER_URL` in `frontend/.env.local` (default `htt
 
 ### Database initialization
 
-None is required. The application creates its collections on first use, and the synthetic suppliers, catalogue and
-history are defined in code (`backend/demo_data.py`). `scripts/seed_db.py` is an optional legacy seed for sample
-tenders.
+None is required. At startup the backend creates its indexes and seeds one synthetic demo tender (`TND-2026-001`)
+once per database (`backend/bootstrap.py`). The synthetic suppliers, catalogue and history are defined in code
+(`backend/demo_data.py`). Uploaded documents are stored in MongoDB.
 
 ### Start
 
@@ -166,13 +166,13 @@ cd frontend
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Open http://127.0.0.1:5173/hackathon-demo and sign in with `admin@demo.com` / `demo123` (a demo gate, not real
-authentication). Voice features need a microphone and HTTPS or `localhost`.
+Open http://127.0.0.1:5173/hackathon-demo and sign in with `admin@demo.com` / `demo123`. The backend checks the
+sign-in and issues a token; in development the password defaults to `demo123`, in production it is `DEMO_LOGIN_PASSWORD`. Voice features need a microphone and HTTPS or `localhost`.
 
 ## Test
 
 ```powershell
-cd backend; & .venv/Scripts/python.exe -m unittest discover -s tests   # 361 tests, mocked providers, about 1 minute
+cd backend; & .venv/Scripts/python.exe -m unittest discover -s tests   # 366 tests, mocked providers, about 1 minute
 cd frontend; npm run typecheck; npm run build
 ```
 
@@ -210,9 +210,9 @@ Manual-versus-AI timing is **not measured**. The "30 days to about 7 days" figur
 
 ## Deployment
 
-See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). In short: run the backend as a container on a host that supports
-WebSockets and long requests, use a hosted MongoDB, serve the frontend over HTTPS, and set `APP_ORIGINS`. The Vercel
-configuration in this repository covers only part of the API paths (see the guide).
+Frontend on Vercel (`frontend/vercel.json`, root directory `frontend`), backend on Render as a Docker web service
+(`render.yaml`, gunicorn), database on MongoDB Atlas. Step-by-step instructions, environment variables and the
+connectivity check (`scripts/check_deployment.py`) are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Known limitations
 
@@ -220,10 +220,9 @@ configuration in this repository covers only part of the API paths (see the guid
 - Live voice was tested with synthetic speech through a fake microphone, not a human speaker.
 - Hinglish transcription is weak on synthetic audio (3/17 clips fully correct with Whisper).
 - Manual-versus-AI time savings are unmeasured.
-- The demo login is client-side and is not security. Run public demos only with data you accept sending to model
+- The demo sign-in is one shared server-side account. Run public demos only with data you accept sending to model
   providers.
-- The backend runs on the Flask development server. Heavier traffic needs a production server.
-- Vercel serverless cannot host the backend (WebSockets, long-running agents, local uploads).
+- The backend runs as one gunicorn process (in-memory negotiation sessions); it does not scale horizontally.
 - `npm run lint` fails because of a plugin version incompatibility.
 
 ## Documentation

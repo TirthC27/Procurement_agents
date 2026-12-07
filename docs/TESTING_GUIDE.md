@@ -3,7 +3,7 @@
 ## Automated tests (no paid inference)
 
 The backend suite uses `unittest` with mocked providers, so it makes no SIE, Groq or Deepgram calls. It needs the
-test dataset in `test_data/` but no running MongoDB (all 361 tests passed with the database unreachable).
+test dataset in `test_data/` but no running MongoDB (all 366 tests passed with the database unreachable).
 
 ```powershell
 cd backend
