@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { CheckCircle2, AlertCircle, HelpCircle } from 'lucide-react';
-import { tenderApi } from '../../../services/tenderEvidence';
+import { documentUrl } from '../../../services/tenderEvidence';
 import { Badge, cx } from '../../ui';
 import { CellEvidence, CellRefChips } from './SpreadsheetEvidence';
 
@@ -123,7 +123,7 @@ export function ScoreSummary({ label, score, reasoning }: { label: ReactNode; sc
 /** URL of the latest quotation attachment, or undefined. */
 export const quotationUrl = (details: any): string | undefined => {
   const files = details?.attachments;
-  return files?.length ? `${tenderApi}${files[files.length - 1].url}` : undefined;
+  return files?.length ? documentUrl(files[files.length - 1].url) : undefined;
 };
 
 /** Clickable quotation page references, e.g. "p. 1, 5". Opens the supplier PDF at that page. */

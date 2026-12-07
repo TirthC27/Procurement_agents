@@ -1,7 +1,7 @@
 import { ReactNode, useEffect, useState } from 'react';
 import { ArrowRight, ClipboardList, FileText, ReceiptText, ScrollText, ShieldCheck, Wrench } from 'lucide-react';
 import { TraceView } from '../../demo/HackathonDemo';
-import { evidenceRequest, TenderDocument, tenderApi } from '../../../services/tenderEvidence';
+import { evidenceRequest, TenderDocument, documentUrl } from '../../../services/tenderEvidence';
 import { Badge, Button, ButtonLink, Card, CardHeader, Disclosure, Notice, StatusBadge, TableFrame, Tone, cx } from '../../ui';
 import { basisLabel, label, openingNetUnit, paise, revisedNetUnit, rupees, savingsText, callSeconds, type Offer, type VoiceRun } from './types';
 
@@ -195,7 +195,7 @@ export function NegotiationResults({ run, review }: { run: VoiceRun; review: (ac
           {finding.evidence.map((source, position) => {
             const doc = documents.find(item => item.document_id === source.document_id);
             return <p key={position} className="mt-1 text-[13px] text-muted">{doc && <a className="bt-link" target="_blank" rel="noreferrer"
-              href={`${tenderApi}${doc.url}#page=${source.page}`}>Page {source.page}</a>} · {source.quote}</p>;
+              href={documentUrl(`${doc.url}#page=${source.page}`)}>Page {source.page}</a>} · {source.quote}</p>;
           })}
         </div>)}
       {flags.map((flag, index) => <Disclosure key={index} className="mt-2" title={`${label(flag.level)} · ${flag.message}`}>

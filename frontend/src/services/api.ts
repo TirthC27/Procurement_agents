@@ -1,10 +1,9 @@
 // @ts-ignore - util.js is a JavaScript file
 import { SERVER_URL } from '../utils/util';
-import { accessHeaders } from './http';
+import { accessHeaders, reportUnauthorized } from './http';
 
-// API Configuration
-// Use relative paths to leverage Vite proxy in development
-const API_BASE_URL = '/api';
+// API Configuration: every request goes to the backend origin (VITE_SERVER_URL). Sign-in is /api/auth/*.
+const API_BASE_URL = `${SERVER_URL}/api`;
 // Scraper microservice for RFP/tender ingestion
 
 class ApiService {
@@ -36,6 +35,7 @@ class ApiService {
         if (response.status === 401) {
           // Token expired or invalid
           this.clearToken();
+          reportUnauthorized(401);
           // Don't redirect automatically, let components handle it
           throw new Error('Authentication required');
         }

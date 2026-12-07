@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useEffect, ReactNode } from 'react
 import { User } from '../types';
 import apiService from '../services/api';
 import { demoEmail, demoPassword, demoToken, useBackendAuth } from '../utils/authConfig';
+import { UNAUTHORIZED_EVENT } from '../services/http';
 
 interface AuthContextType {
   user: User | null;
@@ -50,6 +51,17 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
     
     setIsLoading(false);
+    // Server-side sign-in: confirm the stored token is still valid. A 401 from any backend call (expired or revoked
+    // token) signs the user out; a network error (for example a backend that is still starting) does not.
+    if (useBackendAuth && savedToken && savedToken !== demoToken) void apiService.getCurrentUser();
+    const signOut = () => {
+      if (!useBackendAuth) return;
+      apiService.clearToken();
+      localStorage.removeItem('user');
+      setUser(null);
+    };
+    window.addEventListener(UNAUTHORIZED_EVENT, signOut);
+    return () => window.removeEventListener(UNAUTHORIZED_EVENT, signOut);
   }, []);
 
   const login = async (email: string, password: string): Promise<boolean> => {

@@ -190,7 +190,9 @@ export const LoginPageNew = () => {
               )}
 
               <p className="pt-1 text-xs text-muted">
-                Demo sign-in: admin@demo.com · demo123. This is a built-in sandbox account with no password reset.
+                {useBackendAuth
+                  ? `Demo sign-in: ${demoEmail} with the password provided by the deployment owner. The server checks it; there is no password reset.`
+                  : 'Demo sign-in: admin@demo.com · demo123. This is a built-in sandbox account with no password reset.'}
               </p>
             </form>
 

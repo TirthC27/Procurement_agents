@@ -9,6 +9,7 @@
  * the supplier's last word (Deepgram word timestamp) to the first buyer audio.
  */
 import { CAPTURE_RATE } from './voiceAudio';
+import { authUrl } from '../../../services/http';
 
 export type StreamEvent = {
   type: 'ready' | 'start' | 'speech' | 'update' | 'eager' | 'resumed' | 'end' | 'reconnecting' | 'reconnected' | 'error' | 'closed';
@@ -103,5 +104,6 @@ export class ListenSocket {
 export function streamUrl(apiRoot: string, sessionId: string, accessToken?: string) {
   const base = (apiRoot || window.location.origin).replace(/^http/, 'ws');
   const query = accessToken ? `?access=${encodeURIComponent(accessToken)}` : '';
-  return `${base}/voice-api/negotiations/${sessionId}/stream${query}`;
+  // https -> wss. Browsers cannot set headers on a WebSocket, so the sign-in token travels as access_token.
+  return authUrl(`${base}/voice-api/negotiations/${sessionId}/stream${query}`);
 }

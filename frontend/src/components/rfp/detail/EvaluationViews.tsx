@@ -2,7 +2,7 @@ import { ReactNode } from 'react';
 import { FileSearch, RotateCcw, Sparkles } from 'lucide-react';
 import { formatDate, formatPaise } from '../../../services/http';
 import { Badge, Button, cx, Disclosure, EmptyState, KeyValue, LoadingState, Notice, StatusBadge, TableFrame } from '../../ui';
-import { tenderApi } from '../../../services/tenderEvidence';
+import { documentUrl } from '../../../services/tenderEvidence';
 import { CheckBadge, CheckLine, ExtractionEvidence, human, providerText, ScoreSummary, Section, VendorRow } from './shared';
 import { CellRefChips } from './SpreadsheetEvidence';
 
@@ -404,7 +404,7 @@ function SpreadsheetAmounts({ details }: { details: any }) {
               {issue.cached != null && ` · saved ${issue.cached}`}{issue.computed != null && ` · recalculated ${issue.computed}`}
               {issue.reason && <span className="text-muted"> · {issue.reason}</span>}{issue.affects_evaluation ? '' : ' · does not affect the evaluation'}</li>
           ))}</ul>}
-        <a className="mt-3 inline-block text-xs font-semibold text-ink underline" href={`${tenderApi}/submissions/${encodeURIComponent(details.bid_id)}/quotation.csv`}>
+        <a className="mt-3 inline-block text-xs font-semibold text-ink underline" href={documentUrl(`/submissions/${encodeURIComponent(details.bid_id)}/quotation.csv`)}>
           Export extracted lines (CSV)</a>
       </Disclosure>
     </Section>

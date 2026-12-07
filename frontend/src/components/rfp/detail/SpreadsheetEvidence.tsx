@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FileSpreadsheet, Sigma, Table2 } from 'lucide-react';
-import { backend } from '../../../services/http';
+import { accessHeaders, backend } from '../../../services/http';
 import { Badge, cx, Modal, Notice, Segmented, Spinner } from '../../ui';
 
 /** Read-only workbook preview produced by the backend (spreadsheet.preview). Cell text is untrusted supplier data. */
@@ -128,7 +128,7 @@ export function AttachmentPreview({ details, apiRoot }: { details: any; apiRoot:
     setPreview(null); setText(''); setError('');
     if (!file || evaluated) return;
     if (isMessage(file)) {
-      fetch(`${apiRoot}${file.url}`).then(response => response.text()).then(setText).catch(() => setError('The message could not be loaded.'));
+      fetch(`${apiRoot}${file.url}`, { headers: accessHeaders() }).then(response => { if (!response.ok) throw new Error(); return response.text(); }).then(setText).catch(() => setError('The message could not be loaded.'));
     } else if (isSpreadsheet(file.file_name)) {
       backend<SheetPreview>(`/submissions/${encodeURIComponent(details.bid_id)}/attachments/${encodeURIComponent(file.file_name)}/preview`)
         .then(setPreview).catch((failure: Error) => setError(failure.message));

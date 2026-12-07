@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, FileText, MessageSquare, Package, ShieldCheck } from 'lucide-react';
-import { evidenceRequest, tenderApi, TenderDocument } from '../../services/tenderEvidence';
+import { evidenceRequest, documentUrl, TenderDocument } from '../../services/tenderEvidence';
+import { authUrl } from '../../services/http';
 import { Badge, Card, CardHeader, Disclosure, StatusBadge, TableFrame, cx } from '../ui';
 import { JsonBlock } from './TraceTimeline';
 import { API, inr, label, languageNames, type QuoteFormat, type Quote, type Run } from './demoShared';
@@ -150,7 +151,7 @@ export function QuoteEvidence({ run, quote }: { run: Run; quote: Quote }) {
             <h4 className="mb-2 text-[13px] font-semibold text-ink">Original input</h4>
             {source && <OriginalPreview kind={source.format} name={source.name} text={source.text} sheet={(quote as any).document?.spreadsheet}
               highlight={Object.values(((quote as any).document?.cell_refs || {}) as Record<string, { ref: string }[]>).flat().map(item => item.ref)}
-              url={`${API}/runs/${run._id}/original/${source.id}`} />}
+              url={authUrl(`${API}/runs/${run._id}/original/${source.id}`)} />}
             {(quote as any).document?.format === 'spreadsheet' && <dl className="mt-2 divide-y divide-hairline" data-testid="lab-cell-evidence">
               {Object.entries(((quote as any).document?.cell_refs || {}) as Record<string, any[]>).map(([key, refs]) => (
                 <div key={key} className="flex items-center justify-between gap-3 py-1.5"><dt className="text-xs text-ink">{fieldLabel(key)}</dt>
@@ -190,7 +191,7 @@ export function QuoteEvidence({ run, quote }: { run: Run; quote: Quote }) {
               {finding.evidence.map((ref, position) => {
                 const file = documents.find(item => item.document_id === ref.document_id);
                 return <p key={position} className="mt-1 text-muted">{file && <a className="bt-link" target="_blank" rel="noreferrer"
-                  href={`${tenderApi}${file.url}#page=${ref.page}`}>Page {ref.page}</a>} · {ref.quote}</p>;
+                  href={documentUrl(`${file.url}#page=${ref.page}`)}>Page {ref.page}</a>} · {ref.quote}</p>;
               })}
             </div>
           ))}</div>

@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, ReactNode } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
-import { evidenceRequest, tenderApi, TenderDocument, TenderSource } from '../../services/tenderEvidence';
+import { evidenceRequest, documentUrl, TenderDocument, TenderSource } from '../../services/tenderEvidence';
 import { TraceView, Trace } from '../demo/HackathonDemo';
 import { ArrowLeft, ExternalLink, FileText, Loader2, PanelLeft, Quote, Send, Sparkles, Upload, X } from 'lucide-react';
 import { Badge, Button, cx, DASH, Disclosure, IconButton, Input, Notice, StatusBadge } from '../ui';
@@ -395,7 +395,7 @@ export default function FullConsultationPage() {
             <p className="mt-1.5 whitespace-pre-wrap text-[13px] leading-relaxed text-ink">{shownSource.quote}</p>
           </div> : <p className="text-xs text-muted">Showing the PDF from the first page. Open a citation in the conversation to see its verified excerpt.</p>}
           <iframe title="Tender source page" key={`${document.document_id}-${pdfPage}`}
-            className="min-h-[420px] w-full flex-1 rounded-xl border border-hairline bg-subtle" src={`${tenderApi}${document.url}#page=${pdfPage}`} />
+            className="min-h-[420px] w-full flex-1 rounded-xl border border-hairline bg-subtle" src={documentUrl(`${document.url}#page=${pdfPage}`)} />
           <button type="button" className="bt-link self-start text-[13px]" onClick={() => {
             void evidenceRequest<{ tables: typeof tables }>(`${endpoint}/${document.document_id}/query`, { mode: 'tables', page: pdfPage })
               .then(value => setTables(value.tables)).catch(error => setDocumentError(error.message));

@@ -1,6 +1,9 @@
-import { accessHeaders, API_ROOT } from './http';
+import { accessHeaders, API_ROOT, authUrl, reportUnauthorized } from './http';
 
 export const tenderApi = API_ROOT;
+
+/** Backend document URL (tender PDF, quotation file, CSV export) for an <iframe> or link, with the sign-in token. */
+export const documentUrl = (path: string) => authUrl(tenderApi + path);
 
 export interface TenderSource {
   document_id: string;
@@ -27,9 +30,12 @@ export async function evidenceRequest<T>(resource: string, data?: object | FormD
     method: 'POST',
     headers: accessHeaders(multipart ? {} : { 'Content-Type': 'application/json' }),
     body: multipart ? data : JSON.stringify(data),
-  } : {});
+  } : { headers: accessHeaders() });
   const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(body.error || `Tender evidence is unavailable (HTTP ${response.status}).`);
+  if (!response.ok) {
+    reportUnauthorized(response.status);
+    throw new Error(body.error || `Tender evidence is unavailable (HTTP ${response.status}).`);
+  }
   return body as T;
 }
 

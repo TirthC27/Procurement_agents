@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Award, ExternalLink, FileSpreadsheet, PhoneCall, RotateCcw, ShieldCheck, Trophy, XCircle } from 'lucide-react';
 import apiService from '../../../services/api';
 import { formatDate, formatPaise } from '../../../services/http';
-import { SubmissionEvidence, tenderApi, TenderDocument } from '../../../services/tenderEvidence';
+import { SubmissionEvidence, documentUrl, TenderDocument } from '../../../services/tenderEvidence';
 import { Badge, Button, Card, cx, Disclosure, EmptyState, LoadingState, Notice, StatusBadge, TableFrame } from '../../ui';
 import { ExtractionEvidence, human, VendorRow } from './shared';
 
@@ -177,7 +177,7 @@ export default function AwardDecision(props: Props) {
                   {item.evidence.map((source, position) => {
                     const document = props.indexedDocs.find(doc => doc.document_id === source.document_id);
                     return <p key={position} className="mt-1 text-muted">{document && <a className="font-semibold text-ink underline" target="_blank" rel="noreferrer"
-                      href={`${tenderApi}${document.url}#page=${source.page}`}>Page {source.page}</a>} · {source.quote}</p>;
+                      href={documentUrl(`${document.url}#page=${source.page}`)}>Page {source.page}</a>} · {source.quote}</p>;
                   })}
                 </div>
               ))}
