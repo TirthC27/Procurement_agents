@@ -1,6 +1,7 @@
 import os
 import json
 from flask import Blueprint, request, jsonify, current_app
+import agent
 from database import get_db
 from werkzeug.utils import secure_filename
 import uuid
@@ -9,7 +10,7 @@ from pathlib import Path
 from functools import lru_cache
 
 from demo_models import ModelFailure
-from procurement import procurement_tender, validate_items
+from procurement import procurement_tender, tender_budget, validate_ceiling, validate_items
 from routes.demo import enqueue
 from spend_guard import check as spend_check
 from tender_evidence import (
@@ -19,7 +20,8 @@ from tender_evidence import (
 
 tenders_bp = Blueprint('tenders', __name__)
 BENCHMARK = Path(__file__).resolve().parents[1] / "evaluation" / "tender-held.json"
-PROTECTED = {"intelligence_documents", "simulated_award", "award", "attachments", "tender_id", "items_source", "items_derivation"}
+PROTECTED = {"intelligence_documents", "simulated_award", "award", "attachments", "tender_id", "items_source", "items_derivation",
+             "budget_history", "procurement_mode", "mode_history", "agent", "agent_lease"}
 ATTACHMENT_TYPES = {".pdf", ".png", ".jpg", ".jpeg", ".xlsx", ".xls", ".csv", ".docx", ".doc", ".txt"}
 
 
@@ -27,6 +29,9 @@ def accept_items(data):
     if "items" in data:
         data["items"] = validate_items(data["items"])
         data["items_source"] = {"method": "entered_in_tender_manager"}
+    if "budget_ceiling" in data:
+        # Optional mandatory ceiling; distinct from the estimated value (mount), which is never enforced.
+        data["budget_ceiling"] = validate_ceiling(data["budget_ceiling"])
 
 
 def link_document(db, tender_key, attachment, path):
@@ -63,8 +68,19 @@ def reference_comparison(version):
         result = json.loads(BENCHMARK.read_text(encoding="utf8"))
         if not all(row["total"] == 44 for row in result["results"].values()):
             return None
+        # Comparable subset: the questions every scored profile answered without a provider failure.
+        rows = {}
+        for batch in result.get("batches", []):
+            for row in batch.get("results", []):
+                rows.setdefault(batch["profile"], {})[row["id"]] = row
+        scored = {profile: {key for key, row in answers.items() if not row.get("error")} for profile, answers in rows.items()}
+        compared = [profile for profile, keys in scored.items() if keys]
+        common = set.intersection(*(scored[profile] for profile in compared)) if compared else set()
+        subset = {"questions": len(common),
+                  "correct": {profile: sum(bool(rows[profile][key].get("correct")) for key in common) for profile in compared}}
         return {"fingerprints": [item["fingerprint"] for item in result["corpus"].values()],
-                "profiles": result["results"]}
+                "profiles": result["results"], "matched_subset": subset,
+                "provenance": "Reproduced from the frozen tender-held.json; see evaluation/BENCHMARK_PROVENANCE.md"}
     except (OSError, ValueError, KeyError):
         return None
 
@@ -118,10 +134,12 @@ def get_tenders2():
 def get_tender(id):
     """Get a tender details by id"""
     db = get_db()
-    tender = db.tenders.find_one({'tender_id': id}, {'_id': 0})
+    tender = db.tenders.find_one({'tender_id': id}, {'_id': 0, 'agent_lease': 0})
     if tender:
+        tender["procurement_mode"] = agent.mode_of(tender)
         tender["procurement"] = {"items_reason": procurement_tender(tender)["items_reason"],
-                                 "submissions": db.submissions.count_documents({"tender_id": id})}
+                                 "submissions": db.submissions.count_documents({"tender_id": id}),
+                                 "budget": tender_budget(db, {**tender, "intelligence_documents": tender.get("intelligence_documents", [])})}
         return jsonify(tender), 200
     return jsonify({'error': 'Tender not found'}), 404
 
@@ -134,6 +152,11 @@ def create_tender():
         return jsonify({'error': 'No data provided'}), 400
     if data.get("stage") == "awarded":
         return jsonify(error="Use the award decision workflow to award a tender."), 409
+    # New tenders default to Agent Mode; "manual" may be chosen at creation.
+    explicit = "procurement_mode" in data
+    mode = data.get("procurement_mode", "agent")
+    if mode not in agent.MODES:
+        return jsonify(error="procurement_mode must be agent or manual."), 400
     for key in PROTECTED - {"tender_id"}:
         data.pop(key, None)
     try:
@@ -151,12 +174,16 @@ def create_tender():
         new_id = f"TND-{current_year}-001"
 
     data['tender_id'] = new_id
-    
-    # Basic validation could go here
+    data['procurement_mode'] = mode
+    data['mode_history'] = [{"from": None, "to": mode, "by": "Tender creation" if explicit else "Tender creation default",
+                             "at": datetime.utcnow().isoformat()}]
     
     db.tenders.insert_one(data)
+    agent.record_event(db, new_id, "mode_changed", f"Tender created in {'Agent' if mode == 'agent' else 'Manual'} Mode.",
+                       actor_type="system", actor="Tender Manager", result=mode, evidence={"mode": mode},
+                       key=f"{new_id}:created-mode")
     
-    return jsonify({"message": "Tender created successfully", "tender_id": new_id}), 201
+    return jsonify({"message": "Tender created successfully", "tender_id": new_id, "procurement_mode": mode}), 201
 
 @tenders_bp.route('/tenders/<id>', methods=['PUT'])
 def update_tender(id):
@@ -392,3 +419,89 @@ def query_intelligence(id, document_id):
         return jsonify(error=str(error), trace=trace), 502
 
 
+@tenders_bp.put("/tenders/<id>/budget-ceiling")
+def set_budget_ceiling(id):
+    """Enter, correct or clear the mandatory budget ceiling, including on a live tender. Awarded tenders are final.
+
+    Body: {"budget_ceiling": {"amount_inr", "includes_gst", "resolution_note"?} | null, "actor"}. Existing evaluations
+    are re-checked against the new ceiling wherever they are ranked, priced or approved.
+    """
+    db = get_db()
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or "budget_ceiling" not in data:
+        return jsonify(error="Send budget_ceiling (or null to clear it)."), 400
+    actor = data.get("actor")
+    if not isinstance(actor, str) or not actor.strip():
+        return jsonify(error="An actor name is required to change a mandatory budget."), 400
+    tender = db.tenders.find_one({"tender_id": id})
+    if not tender:
+        return jsonify(error="Tender not found."), 404
+    if tender.get("award") or tender.get("stage") == "awarded":
+        return jsonify(error="An awarded tender's budget cannot be changed."), 409
+    try:
+        ceiling = validate_ceiling(data["budget_ceiling"])
+    except ValueError as error:
+        return jsonify(error=str(error)), 400
+    change = {"from": tender.get("budget_ceiling"), "to": ceiling, "by": actor.strip()[:80], "at": datetime.utcnow().isoformat()}
+    db.tenders.update_one({"_id": tender["_id"]}, {"$set": {"budget_ceiling": ceiling}, "$push": {"budget_history": change}})
+    updated = db.tenders.find_one({"_id": tender["_id"]})
+    budget = tender_budget(db, updated)
+    agent.record_event(db, id, "budget_updated", "Mandatory budget ceiling " + ("cleared" if ceiling is None else
+                       f"set to ₹{ceiling['amount_inr']:,.2f} {'including' if ceiling['includes_gst'] else 'excluding'} GST")
+                       + f"; status {budget.get('status')}.", actor_type="human", actor=actor.strip()[:80],
+                       result=budget.get("status"), evidence={"from": change["from"], "to": ceiling, "status": budget.get("status")})
+    agent.wake()
+    return jsonify(budget=budget)
+
+
+@tenders_bp.put("/tenders/<id>/procurement-mode")
+def set_procurement_mode(id):
+    """Switch a tender between Agent Mode and Manual Mode. Body: {"mode": "agent"|"manual", "actor"}.
+
+    Switching keeps every stage, pricing and evaluation record. Agent Mode resumes from the current stages; it does not
+    repeat completed work. An awarded tender's mode is final.
+    """
+    db = get_db()
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or data.get("mode") not in agent.MODES:
+        return jsonify(error="Send mode: agent or manual."), 400
+    actor = data.get("actor")
+    if not isinstance(actor, str) or not actor.strip():
+        return jsonify(error="An actor name is required to change the procurement mode."), 400
+    tender = db.tenders.find_one({"tender_id": id})
+    if not tender:
+        return jsonify(error="Tender not found."), 404
+    if tender.get("award") or tender.get("stage") == "awarded":
+        return jsonify(error="An awarded tender's procurement mode cannot be changed."), 409
+    mode, previous = data["mode"], agent.mode_of(tender)
+    if mode != previous:
+        change = {"from": previous, "to": mode, "by": actor.strip()[:80], "at": datetime.utcnow().isoformat()}
+        result = db.tenders.update_one({"_id": tender["_id"], "award": {"$exists": False}},
+                                       {"$set": {"procurement_mode": mode,
+                                                 **({"agent.state": "manual"} if mode == "manual" else {})},
+                                        "$push": {"mode_history": change}})
+        if not result.matched_count:
+            return jsonify(error="The tender changed. Reload and try again."), 409
+        agent.record_event(db, id, "mode_changed", f"Switched to {'Agent' if mode == 'agent' else 'Manual'} Mode.",
+                           actor_type="human", actor=actor.strip()[:80], result=mode, evidence=change)
+        if mode == "agent":
+            agent.wake()
+    updated = db.tenders.find_one({"_id": tender["_id"]}, {"procurement_mode": 1, "agent": 1, "mode_history": 1})
+    return jsonify(procurement_mode=agent.mode_of(updated), agent=updated.get("agent"),
+                   mode_history=updated.get("mode_history", []))
+
+
+@tenders_bp.get("/tenders/<id>/activity")
+def tender_activity(id):
+    """Persisted procurement events for the tender (agent, human, supplier and engine actions), oldest first."""
+    db = get_db()
+    tender = db.tenders.find_one({"tender_id": id}, {"procurement_mode": 1, "agent": 1, "award": 1, "mode_history": 1})
+    if not tender:
+        return jsonify(error="Tender not found."), 404
+    state = (tender.get("agent") or {})
+    if tender.get("award"):
+        state = {**state, "state": "awarded"}
+    elif not agent.is_agent(tender):
+        state = {**state, "state": "manual"}
+    return jsonify(procurement_mode=agent.mode_of(tender), agent=state, mode_history=tender.get("mode_history", []),
+                   events=agent.timeline(db, id))

@@ -8,3 +8,6 @@ Pillow
 pypdfium2
 pdfplumber>=0.11,<1
 pydantic>=2,<3
+openpyxl>=3.1,<4
+xlrd>=2,<3
+defusedxml>=0.7

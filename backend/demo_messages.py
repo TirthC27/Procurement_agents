@@ -36,6 +36,21 @@ REASONS = {
     "tender_items_missing": ("the tender line items are being confirmed by the buyer", "निविदा की मदें खरीदार द्वारा पुष्टि की जा रही हैं", "tender line items buyer confirm kar raha hai"),
     "tender_evidence_pending": ("the tender document is still being indexed", "निविदा दस्तावेज़ की इंडेक्सिंग जारी है", "tender document abhi index ho raha hai"),
     "supplier_identity": ("the quotation supplier does not match the registered bidder", "कोटेशन का आपूर्तिकर्ता पंजीकृत बोलीदाता से मेल नहीं खाता", "quotation ka supplier registered bidder se match nahi karta"),
+    "supplier_code": ("the supplier code on the quotation belongs to a different supplier", "कोटेशन पर आपूर्तिकर्ता कोड किसी अन्य आपूर्तिकर्ता का है", "quotation par supplier code kisi aur supplier ka hai"),
+    "conflicting_values": ("the quotation states different values for the same term", "कोटेशन में एक ही शर्त के अलग-अलग मान हैं", "quotation mein ek hi term ke alag values hain"),
+    "unanalysed_pages": ("some quotation pages could not be processed", "कोटेशन के कुछ पृष्ठ संसाधित नहीं हो सके", "quotation ke kuch pages process nahi ho sake"),
+    "price_basis": ("whether the price is per unit or the total amount", "कीमत प्रति इकाई है या कुल राशि",
+                    "price per unit hai ya total amount"),
+    "zero_price": ("the unit price, because a zero price was received", "इकाई दर, क्योंकि शून्य दर प्राप्त हुई",
+                   "unit price, kyunki zero price mila"),
+    "fractional_quantity": ("the piece quantity as a whole number", "नग की मात्रा पूर्ण संख्या में", "pieces ki quantity poori sankhya mein"),
+    "budget_ceiling": ("the quoted total exceeds the tender's mandatory budget", "कुल राशि निविदा के अनिवार्य बजट से अधिक है",
+                       "quoted total tender ke mandatory budget se zyada hai"),
+    "budget_ceiling_unresolved": ("the tender budget is being confirmed by the buyer", "निविदा का बजट खरीदार द्वारा पुष्टि किया जा रहा है",
+                                  "tender budget buyer confirm kar raha hai"),
+    "commercial_terms": ("the amount and GST treatment of freight, charges or discounts",
+                         "माल भाड़ा, शुल्क या छूट की राशि और जीएसटी व्यवस्था", "freight, charges ya discount ki amount aur GST treatment"),
+    "delivery_period_days": ("the delivery period in calendar days", "डिलीवरी अवधि कैलेंडर दिनों में", "delivery period calendar dinon mein"),
 }
 
 TEXT = {
@@ -66,13 +81,38 @@ TEXT = {
 }
 
 
+REASONS.update({
+    "spreadsheet_formula": ("a formula in your spreadsheet could not be verified against its inputs",
+                            "आपकी स्प्रेडशीट का एक फ़ॉर्मूला उसके इनपुट से सत्यापित नहीं हो सका",
+                            "aapki spreadsheet ka ek formula inputs se verify nahi ho saka"),
+    "supplier_gstin": ("your GSTIN, because its state code differs from your registration",
+                       "आपका जीएसटीआईएन, क्योंकि उसका राज्य कोड पंजीकरण से अलग है",
+                       "aapka GSTIN, kyunki state code registration se alag hai"),
+    "gst_basis": ("whether the quoted price includes GST", "क्या उद्धृत दर में जीएसटी शामिल है",
+                  "kya quoted price mein GST shamil hai"),
+    "quote_arithmetic_total": ("your stated grand total, because it differs from the total calculated from your line items",
+                               "आपकी बताई गई कुल राशि, क्योंकि यह मदों से गणना की गई राशि से अलग है",
+                               "aapka stated grand total, kyunki yeh line items se calculate kiye total se alag hai"),
+})
+
+
+def reason_key(flag):
+    """The most specific supplier-facing reason for a flag."""
+    evidence = flag.get("evidence") or {}
+    if flag["code"] == "line_values" and evidence.get("missing") == ["price_includes_gst"]:
+        return "gst_basis"
+    if flag["code"] == "quote_arithmetic" and "printed_paise" in evidence:
+        return "quote_arithmetic_total"
+    return flag["code"]
+
+
 def guarded_notice(models, quote, decision, receipt=None):
     language = quote["language"]
     template = TEXT[language]
     level = {"needs_clarification": "clarify", "held": "hold"}.get(decision)
     language_index = {"en": 0, "hi": 1, "hinglish": 2}[language]
-    reasons = [REASONS[flag["code"]][language_index] for flag in quote["flags"]
-               if flag["level"] == level and flag["code"] in REASONS]
+    reasons = list(dict.fromkeys(REASONS[reason_key(flag)][language_index] for flag in quote["flags"]
+                                 if flag["level"] == level and reason_key(flag) in REASONS))
     ambiguous = next((flag for flag in quote["flags"] if flag["code"] == "product_ambiguity"), None)
     options = ""
     if decision == "needs_clarification" and ambiguous:

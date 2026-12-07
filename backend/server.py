@@ -9,8 +9,10 @@ from routes.files import files_bp
 from routes.demo import demo_bp
 from routes.voice import voice_bp
 from routes.operations import operations_bp
+from routes.negotiation_voice import negotiation_bp
 from database import init_db
 from vapi_voice import allowed_origins
+import agent
 
 # Initialize the Flask application
 app = Flask(__name__, static_folder='static', static_url_path='/static')
@@ -29,6 +31,18 @@ app.register_blueprint(files_bp)
 app.register_blueprint(demo_bp)
 app.register_blueprint(voice_bp)
 app.register_blueprint(operations_bp)
+app.register_blueprint(negotiation_bp)
+
+# Agent Mode supervisor: drives autonomous stage transitions in the backend (never in the browser). It resumes all
+# Agent Mode tenders on start-up. Disabled under test runners or with BIDTRUST_AGENT_SUPERVISOR=0.
+agent.start_supervisor(app)
+
+@app.errorhandler(413)
+def too_large(_error):
+    # Oversized uploads are cut off before the route runs; return the configured limits as JSON for the UI.
+    from routes.demo import limit_text
+    return jsonify(error=f"The upload is larger than the allowed size ({limit_text()})."), 413
+
 
 @app.route('/')
 def index():

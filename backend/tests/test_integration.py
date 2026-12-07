@@ -74,12 +74,14 @@ class FinalAwardTest(unittest.TestCase):
                         "quotation_net_paise": 1120000, "gst_paise": 201600, "quote_reference": "DCW-2607"}}}
         self.tender = {"_id": "t", "tender_id": "TND-1", "title": "Wire", "stage": "live", "attachments": [], "intelligence_documents": []}
         self.bid = {"_id": "s", "bid_id": "bid-1", "tender_id": "TND-1", "supplier_id": "SUP-01", "bidder_name": "Deccan Copper Works",
-                    "attachments": [{"file_name": "q.pdf"}], "evaluation_run_id": RUN_ID, "current_stage": 4}
+                    "attachments": [{"file_name": "q.pdf"}], "evaluation_run_id": RUN_ID, "current_stage": 4,
+                    "evaluation_state": "completed", "evaluation": {"status": "eligible"}}
         self.runs.find_one.return_value = self.run
         self.runs.find.return_value = [{"_id": "voice-1"}]
         self.db.tenders.find_one.return_value = self.tender
         self.db.tender_documents.find.return_value = []
         self.db.submissions.find_one.return_value = self.bid
+        self.db.submissions.find.return_value = [self.bid]
 
         def commit(query, operation, **_):
             updated = copy.deepcopy(self.run)
@@ -148,9 +150,11 @@ class SubmissionGateTest(unittest.TestCase):
         self.db.submissions.update_one.assert_not_called()
 
     def test_pricing_persists_without_awarding(self):
-        self.db.submissions.find_one.return_value = {"_id": "s", "supplier_id": "SUP-01", "evaluation_state": "completed",
-                                                     "evaluation": {"state": "completed", "status": "eligible", "evaluation_id": "e",
-                                                                    "quotation": {"gross_paise": 1321600, "quotation_id": "e:Q1"}}}
+        bid = {"_id": "s", "bid_id": "bid-1", "tender_id": "T", "supplier_id": "SUP-01", "evaluation_state": "completed",
+               "evaluation": {"state": "completed", "status": "eligible", "evaluation_id": "e",
+                              "quotation": {"gross_paise": 1321600, "quotation_id": "e:Q1"}}}
+        self.db.submissions.find_one.return_value = bid
+        self.db.submissions.find.return_value = [bid]
         self.db.submissions.update_one.return_value.modified_count = 1
         response = self.client.post("/submissions/bid-1/pricing", json={"reviewer": "R"})
         self.assertEqual(response.status_code, 200)
@@ -168,6 +172,15 @@ class SubmissionGateTest(unittest.TestCase):
         self.assertEqual(self.client.post("/submissions/bid-1/update_stage", json={"reviewer": "R"}).status_code, 200)
         operation = self.db.submissions.update_one.call_args.args[1]
         self.assertEqual((operation["$set"]["current_stage"], operation["$push"]["stage_history"]["by"]), (3, "R"))
+
+    def test_oversized_upload_returns_a_json_limit_message(self):
+        self.db.submissions.find_one.return_value = {"_id": "s", "tender_id": "T"}
+        from io import BytesIO
+        response = self.client.post("/submissions/bid-1/attachments",
+                                    data={"file": (BytesIO(b"%PDF-" + b"0" * (9 * 1024 * 1024)), "quote.pdf")},
+                                    content_type="multipart/form-data")
+        self.assertEqual(response.status_code, 413)
+        self.assertIn("up to 8 MiB", response.json["error"])
 
     def test_attachment_type_and_content_are_validated(self):
         self.db.submissions.find_one.return_value = {"_id": "s", "tender_id": "T"}

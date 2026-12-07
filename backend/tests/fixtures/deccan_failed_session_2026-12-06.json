@@ -1,0 +1,495 @@
+{
+ "source": "MongoDB db.negotiation_sessions _id d5d238d40dac4cb7bc6a3e036717fc75 (live_audio, real human speaker, Deccan Copper Works / SUP-01, tender TND-2026-146, 2026-12-06T14:22Z), exported unchanged.",
+ "limitation": "The previous version stored no per-turn audio and the browser's full recording was transcribed but not kept, so the raw audio is unavailable. The regression replays the stored SIE Whisper transcripts.",
+ "engine": "2026.12-voice-1",
+ "stt": {
+  "provider": "Superlinked SIE",
+  "model": "openai/whisper-large-v3-turbo",
+  "level": "turn (VAD-endpointed utterance)"
+ },
+ "requirements_used": {
+  "max_delivery_days": 14,
+  "delivery_source": "procurement policy IN-DEMO-2026-01",
+  "payment": {
+   "days": 15,
+   "condition": "after accepted delivery and invoice",
+   "source": "procurement policy IN-DEMO-2026-01"
+  },
+  "ceiling": {
+   "amount_inr": 15000.0,
+   "includes_gst": true
+  },
+  "budget_status": "confirmed"
+ },
+ "tender": {
+  "tender_id": "TND-2026-146",
+  "description": "",
+  "items": [
+   {
+    "sku": "CBL-4-FRLS",
+    "quantity": 100
+   }
+  ],
+  "budget_ceiling": {
+   "amount_inr": 15000.0,
+   "includes_gst": true
+  },
+  "intelligence_documents": [
+   {
+    "filename": "01_Master_Tender_60_pages.pdf",
+    "document_id": "90f37c44f3b7b14d1d8a63e1862074408f472465230fa74bdadad7e522c17ff9"
+   }
+  ]
+ },
+ "original_quotation": {
+  "submission_id": "bid-91350433c15f43b09db8ac2a9be78503",
+  "run_id": "f1eb38751838441f8c9daae534100383",
+  "reference": "Q-DECCAN-001",
+  "quotation_id": "f1eb38751838441f8c9daae534100383:Q1",
+  "revision_number": null,
+  "gross_paise": 1321600,
+  "net_paise": 1120000,
+  "lines": [
+   {
+    "sku": "CBL-4-FRLS",
+    "gst_pct": 18.0,
+    "net_unit_paise": 11200,
+    "quantity": 100.0,
+    "unit_price_inr": 112.0,
+    "price_includes_gst": false
+   }
+  ],
+  "delivery_days": 10,
+  "payment_days": 30,
+  "status": "eligible"
+ },
+ "greeting": "Hi, I'm calling from BidTrust about Cable 01, the 4 square millimetre FRLS cable. What's your best price for 100 metres?",
+ "turns": [
+  {
+   "n": 1,
+   "text": "For the best price for 100 metres.",
+   "audio_bytes": 98348,
+   "client": {
+    "endpoint_ms": "1024",
+    "speech_ms": "2040",
+    "barge_in": "false"
+   },
+   "transcription_ms": 2088.7,
+   "old_buyer_reply": "Sorry, I didn't catch the price. What's your best price per metre for 100 metres?",
+   "old_action": "repeat_price"
+  },
+  {
+   "n": 2,
+   "text": "This is Aram Soli.",
+   "audio_bytes": 106540,
+   "client": {
+    "endpoint_ms": "1024",
+    "speech_ms": "2301",
+    "barge_in": "false"
+   },
+   "transcription_ms": 2172.5,
+   "old_buyer_reply": "Sorry, I didn't catch the price. What's your best price per metre for 100 metres?",
+   "old_action": "repeat_price"
+  },
+  {
+   "n": 3,
+   "text": "Hello.",
+   "audio_bytes": 147500,
+   "client": {
+    "endpoint_ms": "1024",
+    "speech_ms": "3580",
+    "barge_in": "false"
+   },
+   "transcription_ms": 2223.5,
+   "old_buyer_reply": "Sorry, I didn't catch the price. What's your best price per metre for 100 metres?",
+   "old_action": "repeat_price"
+  },
+  {
+   "n": 4,
+   "text": "Cable 01, 5 sq mm FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS",
+   "audio_bytes": 65580,
+   "client": {
+    "endpoint_ms": "1024",
+    "speech_ms": "1030",
+    "barge_in": "false"
+   },
+   "transcription_ms": 5917.6,
+   "old_buyer_reply": "Sorry, I didn't catch that. Could you say it again?",
+   "old_action": "not_heard"
+  },
+  {
+   "n": 5,
+   "text": "It's 15 rupees per metre.",
+   "audio_bytes": 139308,
+   "client": {
+    "endpoint_ms": "1024",
+    "speech_ms": "3330",
+    "barge_in": "false"
+   },
+   "transcription_ms": 2099.0,
+   "old_buyer_reply": "Is that including or excluding GST?",
+   "old_action": "ask_gst_basis"
+  },
+  {
+   "n": 6,
+   "text": "Hello.",
+   "audio_bytes": 65580,
+   "client": {
+    "endpoint_ms": "1024",
+    "speech_ms": "1031",
+    "barge_in": "false"
+   },
+   "transcription_ms": 1806.8,
+   "old_buyer_reply": "Is that including or excluding GST?",
+   "old_action": "ask_gst_basis"
+  },
+  {
+   "n": 7,
+   "text": "Sorry, I wanna correct it. It's 150 rupees per metre.",
+   "audio_bytes": 180268,
+   "client": {
+    "endpoint_ms": "1024",
+    "speech_ms": "4610",
+    "barge_in": "false"
+   },
+   "transcription_ms": 2437.0,
+   "old_buyer_reply": "Is that including or excluding GST?",
+   "old_action": "ask_gst_basis"
+  },
+  {
+   "n": 8,
+   "text": "It is including GST.",
+   "audio_bytes": 131116,
+   "client": {
+    "endpoint_ms": "1024",
+    "speech_ms": "3070",
+    "barge_in": "false"
+   },
+   "transcription_ms": 2117.6,
+   "old_buyer_reply": "Could you offer 127 rupees per metre, including GST?",
+   "old_action": "counteroffer"
+  },
+  {
+   "n": 9,
+   "text": "Cable 01, 4 sq mm FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS",
+   "audio_bytes": 65580,
+   "client": {
+    "endpoint_ms": "1024",
+    "speech_ms": "1019",
+    "barge_in": "false"
+   },
+   "transcription_ms": 5790.2,
+   "old_buyer_reply": "Sorry, I didn't catch that. Could you say it again?",
+   "old_action": "not_heard"
+  },
+  {
+   "n": 10,
+   "text": "No, 127 rupees per metre is way lesser than what we have actually planned for the business.",
+   "audio_bytes": 262188,
+   "client": {
+    "endpoint_ms": "1024",
+    "speech_ms": "7160",
+    "barge_in": "false"
+   },
+   "transcription_ms": 2498.9,
+   "old_buyer_reply": "Is that including or excluding GST?",
+   "old_action": "ask_gst_basis"
+  },
+  {
+   "n": 11,
+   "text": "127 rupees is way lesser than our current budget.",
+   "audio_bytes": 213036,
+   "client": {
+    "endpoint_ms": "1024",
+    "speech_ms": "5641",
+    "barge_in": "true"
+   },
+   "transcription_ms": 2404.5,
+   "old_buyer_reply": "Is that including or excluding GST?",
+   "old_action": "ask_gst_basis"
+  },
+  {
+   "n": 12,
+   "text": "So 150 is the last that I can do.",
+   "audio_bytes": 147500,
+   "client": {
+    "endpoint_ms": "1024",
+    "speech_ms": "3579",
+    "barge_in": "false"
+   },
+   "transcription_ms": 2344.4,
+   "old_buyer_reply": "Is that including or excluding GST?",
+   "old_action": "ask_gst_basis"
+  },
+  {
+   "n": 13,
+   "text": "Including...",
+   "audio_bytes": 139308,
+   "client": {
+    "endpoint_ms": "1024",
+    "speech_ms": "3330",
+    "barge_in": "false"
+   },
+   "transcription_ms": 2194.3,
+   "old_buyer_reply": "Great. Can you deliver within 10 days?",
+   "old_action": "ask_delivery"
+  },
+  {
+   "n": 14,
+   "text": "Including...",
+   "audio_bytes": 81964,
+   "client": {
+    "endpoint_ms": "1024",
+    "speech_ms": "1540",
+    "barge_in": "true"
+   },
+   "transcription_ms": 2017.4,
+   "old_buyer_reply": "Great. Can you deliver within 10 days?",
+   "old_action": "ask_delivery"
+  },
+  {
+   "n": 15,
+   "text": "Yes.",
+   "audio_bytes": 65580,
+   "client": {
+    "endpoint_ms": "1024",
+    "speech_ms": "1030",
+    "barge_in": "false"
+   },
+   "transcription_ms": 1769.2,
+   "old_buyer_reply": "Is payment 15 days after accepted delivery and invoice acceptable?",
+   "old_action": "ask_payment"
+  },
+  {
+   "n": 16,
+   "text": "Yes!",
+   "audio_bytes": 90156,
+   "client": {
+    "endpoint_ms": "1024",
+    "speech_ms": "1790",
+    "barge_in": "true"
+   },
+   "transcription_ms": 2057.9,
+   "old_buyer_reply": "To confirm: 127 rupees per metre, including GST, 18% GST, 100 metres, delivery within 10 days, payment 15 days after accepted delivery and invoice. Is that your final offer?",
+   "old_action": "summary"
+  },
+  {
+   "n": 17,
+   "text": "Yes.",
+   "audio_bytes": 73772,
+   "client": {
+    "endpoint_ms": "1024",
+    "speech_ms": "1279",
+    "barge_in": "false"
+   },
+   "transcription_ms": 1915.4,
+   "old_buyer_reply": "Thank you, Deccan. I've recorded this as a provisional quotation for review. This is not an order or an award.",
+   "old_action": "close_recorded"
+  }
+ ],
+ "old_outcome": {
+  "offer": {
+   "amount_inr": "127",
+   "basis": "unit",
+   "includes_gst": true,
+   "approximate": false,
+   "colloquial": false,
+   "turn": 11,
+   "tentative": false,
+   "conditional": false,
+   "unit_price_inr": "127",
+   "amounts": {
+    "net_paise": 1076271,
+    "gst_paise": 193729,
+    "gross_paise": 1270000,
+    "gst_pct": "18.0",
+    "ceiling_check": {
+     "status": "within",
+     "ceiling_paise": 1500000,
+     "includes_gst": true,
+     "compared_basis": "gross including GST",
+     "compared_paise": 1270000,
+     "excess_paise": 0,
+     "headroom_paise": 230000
+    }
+   }
+  },
+  "counteroffers": [
+   {
+    "unit_inr": "127",
+    "includes_gst": true,
+    "round": 1,
+    "turn": 8,
+    "outcome": "countered"
+   }
+  ],
+  "delivery": {
+   "count": "10",
+   "unit": "day",
+   "days": 10,
+   "confirmed_by": "affirmation",
+   "check": {
+    "status": "within",
+    "minimum_days": 10,
+    "exact": true,
+    "max_days": 14
+   },
+   "turn": 15
+  },
+  "payment": {
+   "days": 15,
+   "unit": "day",
+   "count": "15",
+   "after_delivery": true,
+   "condition": "after accepted delivery and invoice",
+   "confirmed_by": "affirmation",
+   "turn": 16
+  },
+  "summary": {
+   "unit_price_inr": "127",
+   "includes_gst": true,
+   "gst_pct": "18.0",
+   "delivery_days": 10,
+   "payment_days": 15,
+   "gross_paise": 1270000
+  },
+  "outcome": "supplier_confirmed",
+  "supplier_confirmed": true
+ },
+ "old_verification": {
+  "state": "completed",
+  "started_at": "2026-12-06T14:25:06.373807+00:00",
+  "sie_transcription_ms": 14249.6,
+  "reconciliation": {
+   "agree": false,
+   "differences": {
+    "amounts": {
+     "live_only": [],
+     "sie_only": [
+      "15000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     ]
+    }
+   },
+   "live": {
+    "amounts": [
+     "100",
+     "127",
+     "127",
+     "15",
+     "150"
+    ],
+    "percent": [],
+    "days": [],
+    "other": [
+     "1",
+     "1",
+     "150",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4",
+     "4"
+    ]
+   },
+   "independent": {
+    "amounts": [
+     "100",
+     "100",
+     "100",
+     "127",
+     "127",
+     "15",
+     "15",
+     "15",
+     "150",
+     "15000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "percent": [],
+    "days": [],
+    "other": [
+     "150"
+    ]
+   },
+   "affirmations": {
+    "live_turns": 2,
+    "independent": 3
+   }
+  },
+  "final_offer": null,
+  "revision": {
+   "status": "not_created",
+   "reason": "The supplier has not confirmed a compliant final offer."
+  },
+  "finished_at": "2026-12-06T14:25:20.637041+00:00"
+ },
+ "old_independent_transcript_excerpt": "What's your best price for 100 meters for the best price for 100 meters is around 15,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000"
+}

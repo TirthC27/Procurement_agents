@@ -101,9 +101,49 @@ def public_call_token(origin):
     return f"{message}.{encode(signature)}"
 
 
+CHECK_OFFER_TOOL = "check_offer"
+
+
+def tool_server():
+    """Public HTTPS URL and secret for a server-side Vapi function tool, or None (then the browser relays the tool)."""
+    url, secret = os.getenv("VAPI_TOOL_SERVER_URL", "").strip(), os.getenv("VAPI_TOOL_SECRET", "").strip()
+    return {"url": url, "secret": secret} if url.startswith("https://") and secret else None
+
+
+def check_offer_tool():
+    """The function the live buyer must call whenever the supplier states a price. The backend computes the reply."""
+    tool = {
+        "type": "function",
+        "async": tool_server() is None,
+        "function": {
+            "name": CHECK_OFFER_TOOL,
+            "description": ("Call this every time the supplier states or changes a price, quantity, GST basis or delivery "
+                            "period, and before proposing any rate. Copy the supplier's figures exactly; use null for "
+                            "anything the supplier did not say. Never compute figures yourself."),
+            "parameters": {"type": "object", "properties": {
+                "amount_inr": {"type": ["number", "null"], "description": "The amount exactly as the supplier said it, in rupees."},
+                "amount_basis": {"type": "string", "enum": ["unit", "total", "unknown"],
+                                 "description": "unit if the supplier said per metre/piece, total if for the whole quantity, otherwise unknown."},
+                "includes_gst": {"type": ["boolean", "null"], "description": "true or false only if the supplier said so."},
+                "gst_pct": {"type": ["number", "null"], "description": "GST percentage the supplier stated."},
+                "quantity": {"type": ["number", "null"], "description": "Quantity the supplier quoted for, if stated."},
+                "delivery_count": {"type": ["number", "null"], "description": "Number in the offered delivery period."},
+                "delivery_unit": {"type": ["string", "null"], "enum": ["day", "week", "month", "year", None]},
+            }, "required": ["amount_inr", "amount_basis", "includes_gst", "gst_pct", "quantity", "delivery_count", "delivery_unit"]},
+        },
+        # The backend's reply is spoken verbatim (client relay) or returned as the tool result (server mode).
+        "messages": [{"type": "request-start", "content": ""}],
+    }
+    server = tool_server()
+    if server:
+        tool["server"] = {"url": server["url"], "secret": server["secret"]}
+    return tool
+
+
 def assistant_config(supplier, tender, products, language, clauses=()):
     preference = {"en": "English", "hi": "Hindi", "hinglish": "Hinglish (natural Hindi and English)"}[language]
-    items = "; ".join(f"{line['quantity']} {products[line['sku']]['unit']} of {products[line['sku']]['name']}"
+    items = "; ".join(f"{line['quantity']:g} {products[line['sku']]['unit']} of {products[line['sku']]['name']} "
+                      f"(prices per {products[line['sku']]['unit']})"
                       for line in tender["items"]) or "the products stated in the tender passages below (no catalogue items are recorded)"
     first = {
         "en": "Hello. I'm BidTrust's AI demo buyer, and this call is recorded. Please role-play the selected synthetic supplier. What's your opening quotation?",
@@ -112,19 +152,28 @@ def assistant_config(supplier, tender, products, language, clauses=()):
     }[language]
     return {
         "name": "BidTrust demo negotiation",
+        # tool-calls reach the browser relay; final buyer transcripts are checked against authorised figures.
+        "clientMessages": ["tool-calls", "transcript", "status-update"],
         "firstMessage": first,
         "maxDurationSeconds": 180,
         "silenceTimeoutSeconds": 35,
         "artifactPlan": {"recordingEnabled": True, "recordingFormat": "wav;l16"},
         "transcriber": {"provider": "deepgram", "model": "nova-3", "language": "multi"},
         "voice": {"provider": "vapi", "voiceId": "Naina", "version": 2, "language": "auto"},
-        "model": {"provider": "groq", "model": VAPI_MODEL, "messages": [{
+        "model": {"provider": "groq", "model": VAPI_MODEL, "tools": [check_offer_tool()], "messages": [{
             "role": "system", "content": (
                 f"You are a buyer in a synthetic procurement role-play. Speak in {preference}. "
                 f"Supplier: {supplier['name']} ({supplier['id']}). Tender: {tender['title']}. Needs: {items}. "
                 "Ask for the opening rate in INR per unit. Once the supplier states an opening offer, ask for a better rate "
                 "before asking about tax or other terms. If appropriate, propose a lower rate for the stated quantity and "
                 "let the supplier counter or decline. Ask one short question per turn and skip facts already answered. "
+                "Price basis rules: say every amount with its basis, either 'per metre' (or the stated unit) or 'total for "
+                "the stated quantity'. If the supplier gives an amount without saying whether it is per unit or the total, "
+                "ask which before discussing price. Never divide or multiply amounts yourself and never treat a total as "
+                "a per-unit rate; ask the supplier to state the per-unit rate. "
+                f"Whenever the supplier states or changes a price, call {CHECK_OFFER_TOOL} with their exact words. Never "
+                "say a rupee figure of your own: the backend computes every counteroffer and budget limit, and its reply "
+                "is spoken for you. Repeat only figures that the backend reply or the supplier already stated. "
                 "Collect the GST percentage and whether both rates include or exclude it, confirmed quantity, delivery days, "
                 "and payment days. Ask the supplier to say their confirmed final rate aloud. Your proposed rate or your "
                 "restatement is not a supplier commitment. Do not promise payment, award, exclusivity, or an issued purchase order. "

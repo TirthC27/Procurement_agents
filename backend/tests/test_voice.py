@@ -7,6 +7,11 @@ from vapi_voice import recording, start_web_call
 from voice_intelligence import SpokenQuote, ground_voice_quote
 
 
+def offer(price, evidence, kind, speaker="supplier", includes_gst=None, condition=None):
+    return {"unit_price_inr": price, "evidence": evidence, "offer_type": kind, "speaker": speaker,
+            "includes_gst": includes_gst, "condition": condition}
+
+
 class VoiceTests(unittest.TestCase):
     def test_hinglish_tax_fallback_and_commitments(self):
         text = ("100 मीटर केबल। ओरिजिनल रेट 120 रुपए। फाइनल रेट 110 रुपए कंफर्म है। "
@@ -17,10 +22,11 @@ class VoiceTests(unittest.TestCase):
             "commitments": ["Delivery tomorrow"],
             "lines": [{
                 "product": "केबल", "quantity": 100, "quantity_evidence": "100 मीटर", "unit": "मीटर",
-                "unit_price_inr": 110, "final_price_evidence": "फाइनल रेट 110 रुपए कंफरम है",
-                "original_unit_price_inr": 120, "opening_price_evidence": "ओरिजिनल रेट 120 रुपए",
-                "gst_pct": 18, "tax_evidence": "GST 18 परसेंट", "price_includes_gst": None,
-                "original_includes_gst": None,
+                "gst_pct": 18, "tax_evidence": "GST 18 परसेंट",
+                "offers": [
+                    offer(120, "ओरिजिनल रेट 120 रुपए", "opening"),
+                    offer(110, "फाइनल रेट 110 रुपए कंफरम है", "final"),
+                ],
             }],
         })
         grounded, prices, commitments, _ = ground_voice_quote(quote, SUPPLIER_BY_ID["SUP-01"], "VOICE-1", text)
