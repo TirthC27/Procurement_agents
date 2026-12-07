@@ -18,13 +18,14 @@ import ConsultOSPage from './components/consult/ConsultOSPage';
 import FullConsultationPage from './components/consult/FullConsultationPage';
 import { ERPSystemPage } from './components/erp/ERPSystemPage';
 import { HackathonDemo } from './components/demo/HackathonDemo';
+import { LoadingState } from './components/ui';
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, isLoading } = useAuth();
   
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+      <div className="flex min-h-screen items-center justify-center bg-canvas">
+        <LoadingState label="Signing you in…" />
       </div>
     );
   }
@@ -58,35 +59,11 @@ function AppRoutes() {
         <Route path="procure-os" element={<VendorCallingPage />} />
         <Route path="consult-os" element={<ConsultOSPage />} />
         <Route path="erp" element={<ERPSystemPage />} />
+        {/* Workspace pages share the application shell; the sidebar collapses for full width. */}
+        <Route path="consult-os/:tenderId" element={<FullConsultationPage />} />
+        <Route path="dashboard/tender/:tenderId" element={<TenderDetailKanban />} />
+        <Route path="tender-manager/:id" element={<RFPDetail />} />
       </Route>
-      
-      {/* Full-screen consultation page */}
-      <Route 
-        path="/consult-os/:tenderId" 
-        element={
-          <ProtectedRoute>
-            <FullConsultationPage />
-          </ProtectedRoute>
-        } 
-      />
-      
-      {/* Full-screen routes without sidebar */}
-      <Route 
-        path="/dashboard/tender/:tenderId" 
-        element={
-          <ProtectedRoute>
-            <TenderDetailKanban />
-          </ProtectedRoute>
-        } 
-      />
-      <Route 
-        path="/tender-manager/:id" 
-        element={
-          <ProtectedRoute>
-            <RFPDetail />
-          </ProtectedRoute>
-        } 
-      />
       
       {/* Submission boards live under each tender (Dashboard › tender). */}
       <Route path="/kanban" element={<Navigate to="/dashboard" replace />} />
