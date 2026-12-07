@@ -394,8 +394,8 @@ def finish_socket(ws):
     except Exception:  # noqa: BLE001 - already closed by the peer
         pass
     raw = getattr(ws, "sock", None)
-    if raw is None:
-        return
+    if raw is None or getattr(ws, "mode", "werkzeug") != "werkzeug":
+        return  # gunicorn closes the connection itself once the handler returns
     try:
         raw.shutdown(socket.SHUT_RDWR)
     except OSError:

@@ -1,4 +1,12 @@
 .env
+.env.*
+!.env.example
 .local-mongodb/
 .venv/
 **/__pycache__/
+*.pyc
+*.log
+# Local uploads from older versions; hosted deployments store uploads in MongoDB.
+static/
+tests/
+evaluation/tender_sources/

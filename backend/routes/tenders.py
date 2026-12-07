@@ -1,7 +1,10 @@
 import os
 import json
-from flask import Blueprint, request, jsonify, current_app
+import re
+from flask import Blueprint, request, jsonify
+from pymongo.errors import DuplicateKeyError
 import agent
+import file_store
 from database import get_db
 from werkzeug.utils import secure_filename
 import uuid
@@ -34,10 +37,8 @@ def accept_items(data):
         data["budget_ceiling"] = validate_ceiling(data["budget_ceiling"])
 
 
-def link_document(db, tender_key, attachment, path):
-    with path.open("rb") as source:
-        data = source.read(MAX_PDF_BYTES + 1)
-    if len(data) > MAX_PDF_BYTES or not data.startswith(b"%PDF-"):
+def link_document(db, tender_key, attachment, data):
+    if not data or len(data) > MAX_PDF_BYTES or not data.startswith(b"%PDF-"):
         raise ValueError("Expected a valid PDF up to 24 MiB.")
     key, needs_index = prepare_index(db, data)
     name = attachment["file_name"]
@@ -55,11 +56,18 @@ def link_document(db, tender_key, attachment, path):
 
 
 def attachment_path(tender_id, attachment):
-    root = (Path(current_app.static_folder) / "tender").resolve()
-    path = (root / tender_id / attachment.get("version", "") / attachment["file_name"]).resolve()
-    if root not in path.parents:
+    """Logical storage path of a tender attachment (see file_store); served at /static/<path>."""
+    name = attachment.get("file_name") or ""
+    if secure_filename(name) != name or secure_filename(tender_id) != tender_id:
         raise ValueError("The tender attachment path is invalid.")
-    return path
+    return file_store.tender_path(tender_id, secure_filename(attachment.get("version", "")), name)
+
+
+def attachment_bytes(db, tender_id, attachment, max_bytes=None):
+    try:
+        return file_store.get(db, attachment_path(tender_id, attachment), max_bytes)
+    except ValueError:
+        return None
 
 
 @lru_cache(maxsize=2)
@@ -164,21 +172,27 @@ def create_tender():
     except ValueError as error:
         return jsonify(error=str(error)), 400
     
-    # get last tender_id and increment
-    last = db.tenders.find_one(sort=[("tender_id", -1)])
-    current_year = datetime.now().year
-    if last:
-        last_id = int(last['tender_id'].split('-')[-1])
-        new_id = f"TND-{current_year}-{last_id + 1:03d}"
-    else: # First tender
-        new_id = f"TND-{current_year}-001"
+    # Next sequence number for this year's IDs (TND-<year>-<n>). A unique index on tender_id resolves races.
+    prefix = f"TND-{datetime.now().year}-"
+    pattern = re.compile(rf"^{re.escape(prefix)}(\d+)$")
+    numbers = [int(match.group(1)) for row in db.tenders.find({}, {"_id": 0, "tender_id": 1})
+               if isinstance(row.get("tender_id"), str) and (match := pattern.match(row["tender_id"]))]
+    sequence = max(numbers, default=0) + 1
 
-    data['tender_id'] = new_id
     data['procurement_mode'] = mode
     data['mode_history'] = [{"from": None, "to": mode, "by": "Tender creation" if explicit else "Tender creation default",
                              "at": datetime.utcnow().isoformat()}]
-    
-    db.tenders.insert_one(data)
+    for _ in range(20):
+        new_id = f"{prefix}{sequence:03d}"
+        data['tender_id'] = new_id
+        data.pop('_id', None)
+        try:
+            db.tenders.insert_one(data)
+            break
+        except DuplicateKeyError:
+            sequence += 1
+    else:
+        return jsonify(error="A tender ID could not be allocated. Try again."), 409
     agent.record_event(db, new_id, "mode_changed", f"Tender created in {'Agent' if mode == 'agent' else 'Manual'} Mode.",
                        actor_type="system", actor="Tender Manager", result=mode, evidence={"mode": mode},
                        key=f"{new_id}:created-mode")
@@ -265,9 +279,14 @@ def add_attachment(id):
             "url": f"/static/tender/{id}/{version}/{filename}",
             "version": version,
         }
-        file_path = attachment_path(id, attachment_data)
-        file_path.parent.mkdir(parents=True, exist_ok=True)
-        file.save(file_path)
+        try:
+            file_path = attachment_path(id, attachment_data)
+        except ValueError as error:
+            return jsonify(error=str(error)), 400
+        data = file.stream.read(MAX_PDF_BYTES + 1)
+        if not data or len(data) > MAX_PDF_BYTES:
+            return jsonify(error="Tender attachments must be non-empty and at most 24 MiB."), 400
+        file_store.put(db, file_path, data)
         
         result = db.tenders.update_one(
             {'tender_id': id},
@@ -281,7 +300,7 @@ def add_attachment(id):
         
         if is_pdf:
             try:
-                key, _ = link_document(db, tender["_id"], attachment_data, Path(file_path))
+                key, _ = link_document(db, tender["_id"], attachment_data, data)
                 return jsonify(**attachment_data, document_id=key), 201
             except ValueError as error:
                 return jsonify(**attachment_data, indexing_error=str(error)), 201
@@ -301,8 +320,10 @@ def remove_attachment(id, filename):
     )
     
     if result.modified_count:
-        # Remove file from disk
-        attachment_path(id, attachment).unlink(missing_ok=True)
+        try:
+            file_store.delete(db, attachment_path(id, attachment))
+        except ValueError:
+            pass
         return jsonify({'message': 'Attachment removed'}), 200
     
     return jsonify({'error': 'Attachment or Tender not found'}), 404
@@ -324,11 +345,11 @@ def intelligence(id):
         refused = spend_check("tender-indexing")
         if refused is not None:
             return refused
-        path = attachment_path(id, attachments[name])
-        if not path.is_file():
+        data = attachment_bytes(db, id, attachments[name], MAX_PDF_BYTES)
+        if data is None:
             return jsonify(error="The tender attachment is unavailable."), 404
         try:
-            key, needs_index = link_document(db, tender["_id"], attachments[name], path)
+            key, needs_index = link_document(db, tender["_id"], attachments[name], data)
         except ValueError as error:
             return jsonify(error=str(error)), 409
         return jsonify(document_id=key, cache_hit=not needs_index), 202 if needs_index else 200
@@ -377,12 +398,11 @@ def query_intelligence(id, document_id):
                 return jsonify(tables=saved["tables"])
             link = next(item for item in tender["intelligence_documents"] if item["document_id"] == document_id)
             attachment = next((item for item in tender.get("attachments", []) if item["file_name"] == link["filename"]), None)
-            path = attachment_path(id, attachment) if attachment else None
-            if path is None or not path.is_file() or path.stat().st_size > MAX_PDF_BYTES:
+            content = attachment_bytes(db, id, attachment, MAX_PDF_BYTES) if attachment else None
+            if content is None:
                 return jsonify(error="The original tender attachment is unavailable."), 404
             from io import BytesIO
             import pdfplumber
-            content = path.read_bytes()
             if fingerprint(content) != doc["fingerprint"]:
                 return jsonify(error="The file changed. Index the current attachment first."), 409
             with pdfplumber.open(BytesIO(content)) as pdf:

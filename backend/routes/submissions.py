@@ -1,12 +1,14 @@
 import math
 import uuid
 from datetime import datetime, timezone
+from io import BytesIO
 from pathlib import Path
 
-from flask import Blueprint, current_app, jsonify, request, send_from_directory
+from flask import Blueprint, current_app, jsonify, request, send_file
 from werkzeug.utils import secure_filename
 
 import agent
+import file_store
 import spreadsheet
 from database import get_db
 from demo_data import SUPPLIER_BY_ID
@@ -241,13 +243,18 @@ def get_submission(bid_id):
     return jsonify(submission), 200
 
 
+def stored_attachment(db, bid_id, filename, max_bytes=None):
+    if not secure_filename(bid_id) or secure_filename(filename) != filename:
+        return None
+    return file_store.get(db, file_store.submission_path(bid_id, filename), max_bytes)
+
+
 @submissions_bp.route('/submissions/<bid_id>/attachments/<filename>', methods=['GET'])
 def get_submission_attachment(bid_id, filename):
-    root = (Path(current_app.static_folder) / 'submissions').resolve()
-    directory = (root / secure_filename(bid_id)).resolve()
-    if directory.parent != root:
+    data = stored_attachment(get_db(), bid_id, filename)
+    if data is None:
         return jsonify(error="Attachment not found."), 404
-    return send_from_directory(directory, filename)
+    return send_file(BytesIO(data), mimetype=file_store.content_type(filename), download_name=filename, max_age=0)
 
 
 @submissions_bp.route('/submissions/<bid_id>/attachments', methods=['POST'])
@@ -285,9 +292,7 @@ def add_submission_attachment(bid_id):
     refused = spend_check("submission-evaluation")
     if refused is not None:
         return refused
-    upload_folder = (Path(current_app.static_folder) / 'submissions' / secure_filename(bid_id)).resolve()
-    upload_folder.mkdir(parents=True, exist_ok=True)
-    (upload_folder / filename).write_bytes(data)
+    file_store.put(db, file_store.submission_path(bid_id, filename), data)
     attachment_data = {"file_name": filename, "url": f"/submissions/{bid_id}/attachments/{filename}",
                        "uploaded_at": datetime.utcnow(), "bytes": len(data)}
     db.submissions.update_one({'bid_id': bid_id}, [{"$set": {"attachments": {"$concatArrays": [
@@ -323,9 +328,8 @@ def add_submission_message(bid_id):
     refused = spend_check("submission-evaluation")
     if refused is not None:
         return refused
-    folder = (Path(current_app.static_folder) / 'submissions' / secure_filename(bid_id)).resolve()
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / MESSAGE_FILE).write_text(text.strip(), encoding='utf-8')
+    file_store.put(db, file_store.submission_path(bid_id, MESSAGE_FILE), text.strip().encode('utf-8'),
+                   'text/plain; charset=utf-8')
     attachment = {"file_name": MESSAGE_FILE, "url": f"/submissions/{bid_id}/attachments/{MESSAGE_FILE}",
                   "uploaded_at": datetime.utcnow(), "bytes": len(text.encode('utf-8')), "kind": "message",
                   "channel": data.get('channel') if data.get('channel') in ('whatsapp', 'email', 'sms') else 'whatsapp'}
@@ -347,13 +351,13 @@ def add_submission_message(bid_id):
 def preview_submission_attachment(bid_id, filename):
     """Read-only workbook preview of a stored spreadsheet attachment (deterministic, no inference)."""
     from routes.demo import spreadsheet_summary
-    bid = get_db().submissions.find_one({'bid_id': bid_id, 'attachments.file_name': filename}, {'_id': 1})
-    root = (Path(current_app.static_folder) / 'submissions').resolve()
-    path = (root / secure_filename(bid_id) / secure_filename(filename)).resolve()
-    if not bid or path.parent.parent != root or not path.is_file() or path.suffix.lower() not in ('.xlsx', '.xls', '.csv'):
+    db = get_db()
+    bid = db.submissions.find_one({'bid_id': bid_id, 'attachments.file_name': filename}, {'_id': 1})
+    data = stored_attachment(db, bid_id, filename, MAX_FILE_BYTES) if bid else None
+    if data is None or Path(filename).suffix.lower() not in ('.xlsx', '.xls', '.csv'):
         return jsonify(error="Spreadsheet attachment not found."), 404
     try:
-        return jsonify(spreadsheet_summary(path.read_bytes(), filename))
+        return jsonify(spreadsheet_summary(data, filename))
     except spreadsheet.SpreadsheetError as error:
         return jsonify(error=str(error)), 400
 

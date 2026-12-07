@@ -56,8 +56,8 @@ def call_origin():
     origin = request.headers.get("Origin")
     if origin not in allowed_origins():
         return None
-    remote_ok = request.remote_addr in LOOPBACK or os.getenv("VAPI_ALLOW_REMOTE", "").lower() == "true"
-    return origin if remote_ok else None
+    from auth import remote_allowed
+    return origin if remote_allowed(LOOPBACK) else None
 
 
 def create_record(collection, mode, supplier, tender, language, name, *, state="queued", linked=None, snapshot=(), db=None):

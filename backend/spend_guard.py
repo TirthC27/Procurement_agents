@@ -15,6 +15,7 @@ from flask import jsonify, request
 from database import get_db
 
 SETTINGS_ID = "inference"
+_indexed = []  # the TTL index is created once per process (bootstrap.py also ensures it)
 
 
 def limits():
@@ -47,9 +48,12 @@ def check(kind, supplied=None):
     db = get_db()
     if settings(db).get("paused"):
         return jsonify(error="Hosted inference is paused by an administrator. Resume it in Admin › System."), 503
-    db.inference_usage.create_index("at", expireAfterSeconds=2 * 86400)
+    if not _indexed:
+        db.inference_usage.create_index("at", expireAfterSeconds=2 * 86400)
+        _indexed.append(True)
     now = datetime.now(timezone.utc)
-    client = request.remote_addr or "unknown"
+    from auth import client_ip
+    client = client_ip()
     rules = limits()
     if db.inference_usage.count_documents({"client": client, "at": {"$gte": now - timedelta(hours=1)}}) >= rules["hourly_per_client"]:
         return jsonify(error="Hourly inference limit reached for this client. Try again later."), 429

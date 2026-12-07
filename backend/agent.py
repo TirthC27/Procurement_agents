@@ -18,6 +18,7 @@ Reliability:
 * the tick derives everything from MongoDB, so a restart simply runs it again (resumable);
 * a changed or superseded quotation invalidates the preparation that was based on it.
 """
+import atexit
 import hashlib
 import json
 import logging
@@ -42,6 +43,8 @@ STAGE_LABEL = {0: "RFI", 1: "RFI", 2: "RFI", 3: "Technical", 4: "Financial", 5: 
 
 log = logging.getLogger("bidtrust.agent")
 _wake = threading.Event()
+_stop = threading.Event()
+_start_lock = threading.Lock()
 _indexes = set()
 _supervisor = {"thread": None}
 _owner = f"{uuid4().hex[:12]}"
@@ -592,24 +595,83 @@ def sweep(db):
             log.exception("Agent pass failed for %s.", tender.get("tender_id"))
 
 
+SUPERVISOR_LEASE = "agent-supervisor"
+
+
+def heartbeat(db, instance):
+    """Record that this backend process is alive (used to tell interrupted work from work still running elsewhere)."""
+    moment = datetime.now(timezone.utc)
+    db.worker_heartbeats.update_one({"_id": instance}, {"$set": {
+        "ts": moment.timestamp(), "at": moment, "pid": os.getpid(), "host": os.getenv("HOSTNAME") or os.getenv("RENDER_INSTANCE_ID"),
+    }}, upsert=True)
+
+
+def acquire_supervisor(db, seconds=None):
+    """Only one backend process sweeps at a time. The lease expires if its holder stops renewing it."""
+    seconds = seconds or max(30.0, SWEEP_SECONDS * 3)
+    moment = datetime.now(timezone.utc)
+    try:
+        return db.runtime_leases.find_one_and_update(
+            {"_id": SUPERVISOR_LEASE, "$or": [{"until": {"$lt": moment}}, {"owner": _owner}]},
+            {"$set": {"owner": _owner, "until": moment + timedelta(seconds=seconds), "pid": os.getpid()}},
+            upsert=True, return_document=ReturnDocument.AFTER) is not None
+    except DuplicateKeyError:
+        return False  # another process holds an unexpired lease (the upsert raced with its document)
+
+
+def release_supervisor(db):
+    try:
+        db.runtime_leases.delete_one({"_id": SUPERVISOR_LEASE, "owner": _owner})
+    except PyMongoError:
+        pass
+
+
 def _loop(app):
     from database import get_db
-    from routes.demo import reconcile_interrupted
+    from routes.demo import reconcile_interrupted, worker_instance
 
     with app.app_context():
-        first = True
-        while True:
+        _supervisor["state"] = "running"
+        while not _stop.is_set():
             try:
                 db = get_db()
-                if first:
-                    # Work interrupted by a previous process is marked failed (resumable) before the agent resumes.
-                    reconcile_interrupted(db)
-                    first = False
-                sweep(db)
+                heartbeat(db, worker_instance)
+                if acquire_supervisor(db):
+                    _supervisor["leader"] = True
+                    # Work left behind by a process that is no longer running is marked failed and interrupted
+                    # submission evaluations are started again, before the agent continues every Agent Mode tender.
+                    resumed = reconcile_interrupted(db, resume=True)
+                    if resumed:
+                        log.info("Resumed %d interrupted evaluation(s) after a restart.", len(resumed))
+                    sweep(db)
+                else:
+                    _supervisor["leader"] = False
+                _supervisor["last_sweep"] = now()
             except Exception:
                 log.exception("Agent sweep failed.")
             _wake.wait(SWEEP_SECONDS)
             _wake.clear()
+
+
+def stop_supervisor(app=None):
+    """Stop the loop and give up the supervisor lease so a replacement process takes over at once."""
+    if _supervisor["thread"] is None:
+        return
+    _stop.set()
+    _wake.set()
+    try:
+        from database import get_db
+        from routes.demo import worker_instance
+        db = get_db()
+        release_supervisor(db)
+        db.worker_heartbeats.delete_one({"_id": worker_instance})
+    except Exception:  # noqa: BLE001 - best effort during shutdown
+        pass
+
+
+def supervisor_status():
+    return {"enabled": supervisor_enabled(), "running": bool(_supervisor["thread"] and _supervisor["thread"].is_alive()),
+            "leader": _supervisor.get("leader"), "last_sweep": _supervisor.get("last_sweep"), "owner": _owner}
 
 
 def supervisor_enabled():
@@ -621,9 +683,13 @@ def supervisor_enabled():
 
 
 def start_supervisor(app):
-    if _supervisor["thread"] is not None or not supervisor_enabled():
-        return False
-    thread = threading.Thread(target=_loop, args=(app,), daemon=True, name="bidtrust-agent")
-    _supervisor["thread"] = thread
-    thread.start()
+    """Start the supervisor thread once per process. A process-wide lock guards against a second start (for example
+    the module imported twice); the MongoDB lease (`acquire_supervisor`) guards against a second process."""
+    with _start_lock:
+        if _supervisor["thread"] is not None or not supervisor_enabled():
+            return False
+        thread = threading.Thread(target=_loop, args=(app,), daemon=True, name="bidtrust-agent")
+        _supervisor["thread"] = thread
+        thread.start()
+    atexit.register(stop_supervisor)
     return True

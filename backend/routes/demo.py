@@ -22,6 +22,7 @@ from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
 import agent
+import file_store
 import spreadsheet
 from database import get_db
 from demo_benchmark import benchmark
@@ -93,15 +94,75 @@ def catalogue(models):
         return vectors
 
 
-def reconcile_interrupted(db):
-    """Mark work started by a previous backend process as interrupted. Completed results are kept."""
+HEARTBEAT_STALE_S = float(os.getenv("WORKER_HEARTBEAT_STALE_S", "90"))
+
+
+def live_workers(db):
+    """Backend processes that reported a heartbeat recently (agent supervisor loop). Always includes this process."""
+    alive = {worker_instance}
+    try:
+        since = datetime.now(timezone.utc).timestamp() - HEARTBEAT_STALE_S
+        alive.update(row["_id"] for row in db.worker_heartbeats.find({"ts": {"$gte": since}}, {"_id": 1}))
+    except Exception:  # noqa: BLE001 - without heartbeats every other process counts as gone (previous behaviour)
+        pass
+    return alive
+
+
+def reconcile_interrupted(db, resume=True):
+    """Mark work started by a backend process that is no longer running as interrupted. Completed results are kept.
+
+    A process that is still alive (for example the previous instance during a rolling deploy) keeps its work. With
+    `resume`, an interrupted supplier-submission evaluation is started again once (completed stages are reused from
+    the stage cache); this is how background evaluations survive a restart. Returns the resumed run IDs."""
+    alive = live_workers(db)
     stale = {"state": {"$in": ACTIVE}, "worker_instance": {"$ne": worker_instance}}
     message = "Interrupted by a backend restart. Completed results are retained; start a fresh run to retry."
-    db.demo_benchmarks.update_many(stale, {"$set": {"state": "interrupted", "error": message, "finished_at": now()}})
-    for run in db.demo_runs.find(stale, {"submission": 1}):
+    for run in db.demo_benchmarks.find(stale, {"worker_instance": 1}):
+        if run.get("worker_instance") not in alive:
+            db.demo_benchmarks.update_one({"_id": run["_id"], **stale},
+                                          {"$set": {"state": "interrupted", "error": message, "finished_at": now()}})
+    resumed = []
+    for run in db.demo_runs.find(stale, {"submission": 1, "worker_instance": 1, "resumed_from": 1}):
+        if run.get("worker_instance") in alive:
+            continue
         db.demo_runs.update_one({"_id": run["_id"], **stale}, {"$set": {"state": "failed", "error": message, "finished_at": now()}})
         if run.get("submission"):
             record_submission_evaluation(db, db.demo_runs.find_one({"_id": run["_id"]}))
+            if resume and not run.get("resumed_from"):
+                new_run = resume_submission_run(db, run)
+                if new_run:
+                    resumed.append(new_run)
+    return resumed
+
+
+def resume_submission_run(db, run):
+    """Start one fresh evaluation for a submission whose evaluation was interrupted by a restart."""
+    if os.getenv("BIDTRUST_RESUME_INTERRUPTED", "1").strip().lower() in ("0", "false", "no"):
+        return None
+    bid = db.submissions.find_one({"bid_id": run["submission"]}, {"evaluation_run_id": 1, "award": 1, "tender_id": 1,
+                                                                 "supplier_id": 1, "bidder_name": 1, "bid_id": 1})
+    if not bid or bid.get("award") or bid.get("evaluation_run_id") != run["_id"]:
+        return None  # superseded by a newer evaluation, or already awarded
+    claimed = db.demo_runs.update_one({"_id": run["_id"], "resumed_as": {"$exists": False}},
+                                      {"$set": {"resumed_as": "pending"}})
+    if not getattr(claimed, "modified_count", 0):
+        return None
+    refused = agent._internal_spend_check(db)
+    if refused:
+        db.demo_runs.update_one({"_id": run["_id"]}, {"$set": {"resumed_as": None, "resume_refused": refused}})
+        return None
+    try:
+        new_run = start_submission_evaluation(db, bid["bid_id"])
+    except ValueError as error:
+        db.demo_runs.update_one({"_id": run["_id"]}, {"$set": {"resumed_as": None, "resume_refused": str(error)}})
+        return None
+    db.demo_runs.update_one({"_id": run["_id"]}, {"$set": {"resumed_as": new_run}})
+    db.demo_runs.update_one({"_id": new_run}, {"$set": {"resumed_from": run["_id"]}})
+    agent.record_event(db, bid.get("tender_id"), "evaluation_resumed",
+                       "An evaluation interrupted by a backend restart was started again; completed stages are reused.",
+                       actor_type="system", actor="BidTrust backend", bid=bid, result="resumed",
+                       evidence={"interrupted_run": run["_id"], "new_run": new_run}, key=f"{run['_id']}:resumed")
+    return new_run
 
 
 def validate_sources(inputs):
@@ -404,24 +465,25 @@ def start_submission_evaluation(db, bid_id, expected_tender=None):
         # A negotiated revision has no new file; it re-evaluates its recorded commercial terms.
         from negotiation import start_revision_evaluation
         return start_revision_evaluation(db, bid)
-    folder = (Path(current_app.static_folder) / "submissions" / bid_id).resolve()
     language = bid.get("language") if bid.get("language") in LANGUAGES else "en"
     sources = []
     for attachment in bid.get("attachments", []):
         name = attachment.get("file_name", "")
-        path = (folder / name).resolve()
-        kind = ATTACHMENT_KINDS.get(path.suffix.lower())
-        if kind and path.parent == folder and path.is_file() and path.stat().st_size <= MAX_FILE_BYTES:
+        kind = ATTACHMENT_KINDS.get(Path(name).suffix.lower())
+        data = None
+        if kind and name and Path(name).name == name:
+            data = file_store.get(db, file_store.submission_path(bid_id, name), MAX_FILE_BYTES)
+        if data is not None:
             try:
                 if kind == "text":
                     # A supplier message (e.g. WhatsApp text) goes through the same text extraction as the AI Lab.
-                    text = path.read_text(encoding="utf-8")[:9000]
+                    text = data.decode("utf-8")[:9000]
                     if text.strip():
                         sources.append({"id": f"Q{len(sources) + 1}", "format": "text", "language": language,
                                         "name": name, "text": text})
                     continue
                 sources.append({"id": f"Q{len(sources) + 1}", "format": kind, "language": language, "name": name,
-                                **file_source(kind, path.read_bytes(), name)})
+                                **file_source(kind, data, name)})
             except (ValueError, UnicodeDecodeError):
                 continue
         if len(sources) == 3:

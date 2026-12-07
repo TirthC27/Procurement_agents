@@ -58,10 +58,9 @@ def stamp():
 
 
 def origin_ok():
-    import os
+    from auth import remote_allowed
     origin = request.headers.get("Origin")
-    remote = request.remote_addr in LOOPBACK or os.getenv("VAPI_ALLOW_REMOTE", "").lower() == "true"
-    return origin in allowed_origins() and remote
+    return origin in allowed_origins() and remote_allowed(LOOPBACK)
 
 
 def trace_into(collection, session_id):
