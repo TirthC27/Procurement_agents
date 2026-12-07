@@ -1,0 +1,153 @@
+{
+ "quotation": {
+  "quotation_id": "98d61fac568c46d7ad5c4b87560b3ff0:Q1",
+  "reference": "Q-KONKAN-001-R1",
+  "supplier_id": "SUP-03",
+  "supplier": "Konkan Industrial Supply",
+  "source_format": "spreadsheet",
+  "currency": "INR",
+  "gross_paise": 1274400,
+  "net_paise": 1080000,
+  "gst_paise": 194400,
+  "stated_total_inr": 12744.0,
+  "delivery_days": 12,
+  "payment_days": 30,
+  "validity_days": 90,
+  "gstin": "29AAFCK5678M1Z2",
+  "charges": [],
+  "freight_included": true,
+  "matched_products": [
+   {
+    "description": "4 sq mm FRLS copper wire",
+    "sku": "CBL-4-FRLS"
+   }
+  ]
+ },
+ "lines": [
+  {
+   "sku": "CBL-4-FRLS",
+   "quantity": 100.0,
+   "unit": "m",
+   "net_unit_paise": 10800,
+   "net_paise": 1080000,
+   "gst_paise": 194400,
+   "gross_paise": 1274400,
+   "gst_pct": 18.0
+  }
+ ],
+ "identity": {
+  "quoted": "Konkan Industrial Supply",
+  "quoted_code": "SUP-03",
+  "method": "exact",
+  "score": 1.0,
+  "scale": "SequenceMatcher ratio on canonical names, 0–1 (1 = identical). Not a probability of correctness.",
+  "supplier_id": "SUP-03"
+ },
+ "status": "eligible",
+ "flags": [],
+ "missing_information": [],
+ "cell_refs": {
+  "supplier": [
+   {
+    "ref": "Summary!B3",
+    "value": "Konkan Industrial Supply"
+   }
+  ],
+  "reference": [
+   {
+    "ref": "Summary!B6",
+    "value": "Q-KONKAN-001-R1"
+   }
+  ],
+  "total_inr": [
+   {
+    "ref": "Rates!E6",
+    "value": "12744",
+    "formula": "=SUM(E4:E5)",
+    "formula_status": "recalculated"
+   }
+  ],
+  "delivery_days": [
+   {
+    "ref": "Terms!B1",
+    "value": "12"
+   }
+  ],
+  "payment_days": [
+   {
+    "ref": "Terms!B2",
+    "value": "30 days after accepted delivery and invoice"
+   }
+  ],
+  "lines.0.product": [
+   {
+    "ref": "Rates!A4",
+    "value": "4 sq mm FRLS copper wire"
+   }
+  ],
+  "lines.0.quantity": [
+   {
+    "ref": "Rates!C4",
+    "value": "100"
+   }
+  ],
+  "lines.0.unit_price_inr": [
+   {
+    "ref": "Rates!B4",
+    "value": "108"
+   }
+  ],
+  "lines.0.gst_pct": [
+   {
+    "ref": "Rates!D4",
+    "value": "18%"
+   }
+  ],
+  "lines.0.stated_gross": [
+   {
+    "ref": "Rates!E4",
+    "value": "12744",
+    "formula": "=B4*C4*(1+D4)",
+    "formula_status": "recalculated"
+   }
+  ]
+ },
+ "stated_lines": [
+  {
+   "line": 0,
+   "net_inr": null,
+   "gst_inr": null,
+   "gross_inr": 12744.0,
+   "refs": {
+    "stated_net": null,
+    "stated_gst": null,
+    "stated_gross": "Rates!E4"
+   },
+   "computed": {
+    "net_paise": 1080000,
+    "gst_paise": 194400,
+    "gross_paise": 1274400
+   },
+   "differences": {
+    "gross_inr": 0
+   }
+  }
+ ],
+ "formula_issues": [],
+ "page_refs": {},
+ "agent": {
+  "evaluation_id": "98d61fac568c46d7ad5c4b87560b3ff0",
+  "state": "final_review_complete",
+  "stage": "final_review",
+  "reasons": [],
+  "at": "2026-12-06T10:45:52.700817+00:00"
+ },
+ "stage": 5,
+ "pricing": {
+  "pricing_id": "PRC-9388EBA4EEB9",
+  "total_paise": 1274400,
+  "finalized_by": "BidTrust Agent",
+  "actor_type": "agent",
+  "commits_funds": false
+ }
+}

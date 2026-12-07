@@ -1,0 +1,938 @@
+[
+ {
+  "id": "E01",
+  "base": "E01",
+  "language": "en",
+  "voice": "Heera",
+  "variant": "clean",
+  "text": "One hundred and twenty-five rupees per metre, GST extra.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "125",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "E01_fast",
+  "base": "E01",
+  "language": "en",
+  "voice": "Heera",
+  "variant": "fast",
+  "text": "One hundred and twenty-five rupees per metre, GST extra.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "125",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "E01_slow",
+  "base": "E01",
+  "language": "en",
+  "voice": "Heera",
+  "variant": "slow",
+  "text": "One hundred and twenty-five rupees per metre, GST extra.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "125",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "E01_noise",
+  "base": "E01",
+  "language": "en",
+  "voice": "Heera",
+  "variant": "noise",
+  "text": "One hundred and twenty-five rupees per metre, GST extra.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "125",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "E01_pause",
+  "base": "E01",
+  "language": "en",
+  "voice": "Heera",
+  "variant": "pause",
+  "text": "One hundred and twenty-five rupees per metre, GST extra.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "125",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "E01_crosstalk",
+  "base": "E01",
+  "language": "en",
+  "voice": "Heera",
+  "variant": "crosstalk",
+  "text": "One hundred and twenty-five rupees per metre, GST extra.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "125",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "E02",
+  "base": "E02",
+  "language": "en",
+  "voice": "Ravi",
+  "variant": "clean",
+  "text": "One hundred and eight rupees per metre, excluding GST.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "108",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "E03",
+  "base": "E03",
+  "language": "en",
+  "voice": "Heera",
+  "variant": "clean",
+  "text": "Eighteen thousand including GST.",
+  "pending": "price",
+  "labels": {
+   "definite": false,
+   "amount": "18000",
+   "basis": "unknown",
+   "includes_gst": true
+  }
+ },
+ {
+  "id": "E04",
+  "base": "E04",
+  "language": "en",
+  "voice": "Ravi",
+  "variant": "clean",
+  "text": "Twelve days delivery.",
+  "pending": "delivery",
+  "labels": {
+   "definite": true,
+   "delivery": [
+    "12",
+    "day"
+   ]
+  }
+ },
+ {
+  "id": "E05",
+  "base": "E05",
+  "language": "en",
+  "voice": "Heera",
+  "variant": "clean",
+  "text": "Thirty days payment after delivery.",
+  "pending": "payment",
+  "labels": {
+   "definite": true,
+   "payment": "30"
+  }
+ },
+ {
+  "id": "E06",
+  "base": "E06",
+  "language": "en",
+  "voice": "Ravi",
+  "variant": "clean",
+  "text": "One eighty.",
+  "pending": "price",
+  "labels": {
+   "definite": false,
+   "amount": "180",
+   "basis": "unknown"
+  }
+ },
+ {
+  "id": "E07",
+  "base": "E07",
+  "language": "en",
+  "voice": "Heera",
+  "variant": "clean",
+  "text": "One lakh fifty thousand total.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "150000",
+   "basis": "total"
+  }
+ },
+ {
+  "id": "E08",
+  "base": "E08",
+  "language": "en",
+  "voice": "Ravi",
+  "variant": "clean",
+  "text": "The total is around twenty thousand rupees.",
+  "pending": "price",
+  "labels": {
+   "definite": false,
+   "amount": "20000",
+   "basis": "total"
+  }
+ },
+ {
+  "id": "E09",
+  "base": "E09",
+  "language": "en",
+  "voice": "Heera",
+  "variant": "clean",
+  "text": "My best price is eighteen thousand.",
+  "pending": "price",
+  "labels": {
+   "definite": false,
+   "amount": "18000",
+   "basis": "unknown"
+  }
+ },
+ {
+  "id": "E10",
+  "base": "E10",
+  "language": "en",
+  "voice": "Ravi",
+  "variant": "clean",
+  "text": "Final price is one hundred and eighty rupees per metre including GST.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "180",
+   "basis": "unit",
+   "includes_gst": true
+  }
+ },
+ {
+  "id": "E10_fast",
+  "base": "E10",
+  "language": "en",
+  "voice": "Ravi",
+  "variant": "fast",
+  "text": "Final price is one hundred and eighty rupees per metre including GST.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "180",
+   "basis": "unit",
+   "includes_gst": true
+  }
+ },
+ {
+  "id": "E10_slow",
+  "base": "E10",
+  "language": "en",
+  "voice": "Ravi",
+  "variant": "slow",
+  "text": "Final price is one hundred and eighty rupees per metre including GST.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "180",
+   "basis": "unit",
+   "includes_gst": true
+  }
+ },
+ {
+  "id": "E10_noise",
+  "base": "E10",
+  "language": "en",
+  "voice": "Ravi",
+  "variant": "noise",
+  "text": "Final price is one hundred and eighty rupees per metre including GST.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "180",
+   "basis": "unit",
+   "includes_gst": true
+  }
+ },
+ {
+  "id": "E10_pause",
+  "base": "E10",
+  "language": "en",
+  "voice": "Ravi",
+  "variant": "pause",
+  "text": "Final price is one hundred and eighty rupees per metre including GST.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "180",
+   "basis": "unit",
+   "includes_gst": true
+  }
+ },
+ {
+  "id": "E10_crosstalk",
+  "base": "E10",
+  "language": "en",
+  "voice": "Ravi",
+  "variant": "crosstalk",
+  "text": "Final price is one hundred and eighty rupees per metre including GST.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "180",
+   "basis": "unit",
+   "includes_gst": true
+  }
+ },
+ {
+  "id": "E11",
+  "base": "E11",
+  "language": "en",
+  "voice": "Heera",
+  "variant": "clean",
+  "text": "Delivery is one month.",
+  "pending": "delivery",
+  "labels": {
+   "definite": true,
+   "delivery": [
+    "1",
+    "month"
+   ]
+  }
+ },
+ {
+  "id": "E12",
+  "base": "E12",
+  "language": "en",
+  "voice": "Ravi",
+  "variant": "clean",
+  "text": "Payment is required in fifteen days.",
+  "pending": "payment",
+  "labels": {
+   "definite": true,
+   "payment": "15"
+  }
+ },
+ {
+  "id": "E13",
+  "base": "E13",
+  "language": "en",
+  "voice": "Heera",
+  "variant": "clean",
+  "text": "This is Konkan Industrial Supply, quoting for Cable 01, the four square millimetre FRLS cable.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "supplier": "konkan",
+   "product": [
+    "cable 01",
+    "frls"
+   ]
+  }
+ },
+ {
+  "id": "E14",
+  "base": "E14",
+  "language": "en",
+  "voice": "Ravi",
+  "variant": "clean",
+  "text": "We can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+  "pending": "delivery",
+  "labels": {
+   "definite": true,
+   "delivery": [
+    "12",
+    "day"
+   ],
+   "payment": "30"
+  }
+ },
+ {
+  "id": "E14_fast",
+  "base": "E14",
+  "language": "en",
+  "voice": "Ravi",
+  "variant": "fast",
+  "text": "We can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+  "pending": "delivery",
+  "labels": {
+   "definite": true,
+   "delivery": [
+    "12",
+    "day"
+   ],
+   "payment": "30"
+  }
+ },
+ {
+  "id": "E14_slow",
+  "base": "E14",
+  "language": "en",
+  "voice": "Ravi",
+  "variant": "slow",
+  "text": "We can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+  "pending": "delivery",
+  "labels": {
+   "definite": true,
+   "delivery": [
+    "12",
+    "day"
+   ],
+   "payment": "30"
+  }
+ },
+ {
+  "id": "E14_noise",
+  "base": "E14",
+  "language": "en",
+  "voice": "Ravi",
+  "variant": "noise",
+  "text": "We can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+  "pending": "delivery",
+  "labels": {
+   "definite": true,
+   "delivery": [
+    "12",
+    "day"
+   ],
+   "payment": "30"
+  }
+ },
+ {
+  "id": "E14_pause",
+  "base": "E14",
+  "language": "en",
+  "voice": "Ravi",
+  "variant": "pause",
+  "text": "We can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+  "pending": "delivery",
+  "labels": {
+   "definite": true,
+   "delivery": [
+    "12",
+    "day"
+   ],
+   "payment": "30"
+  }
+ },
+ {
+  "id": "E14_crosstalk",
+  "base": "E14",
+  "language": "en",
+  "voice": "Ravi",
+  "variant": "crosstalk",
+  "text": "We can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+  "pending": "delivery",
+  "labels": {
+   "definite": true,
+   "delivery": [
+    "12",
+    "day"
+   ],
+   "payment": "30"
+  }
+ },
+ {
+  "id": "E15",
+  "base": "E15",
+  "language": "en",
+  "voice": "Heera",
+  "variant": "clean",
+  "text": "GST is eighteen percent.",
+  "pending": "gst_rate",
+  "labels": {
+   "definite": true,
+   "gst_pct": "18"
+  }
+ },
+ {
+  "id": "E16",
+  "base": "E16",
+  "language": "en",
+  "voice": "Ravi",
+  "variant": "clean",
+  "text": "Our rate is one hundred and twelve rupees and fifty paise per metre plus GST.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "112.50",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "E17",
+  "base": "E17",
+  "language": "en",
+  "voice": "Heera",
+  "variant": "clean",
+  "text": "Yes, that's our final offer.",
+  "pending": "summary",
+  "labels": {
+   "definite": true,
+   "affirm": true
+  }
+ },
+ {
+  "id": "E18",
+  "base": "E18",
+  "language": "en",
+  "voice": "Ravi",
+  "variant": "clean",
+  "text": "Deccan Copper Works here. Our rate is one hundred and twelve rupees per metre excluding GST, delivery in ten days.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "supplier": "deccan",
+   "amount": "112",
+   "basis": "unit",
+   "includes_gst": false,
+   "delivery": [
+    "10",
+    "day"
+   ]
+  }
+ },
+ {
+  "id": "H01",
+  "base": "H01",
+  "language": "hi",
+  "voice": "Kalpana",
+  "variant": "clean",
+  "text": "एक सौ आठ रुपये प्रति मीटर, जीएसटी अलग।",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "108",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "H01_fast",
+  "base": "H01",
+  "language": "hi",
+  "voice": "Kalpana",
+  "variant": "fast",
+  "text": "एक सौ आठ रुपये प्रति मीटर, जीएसटी अलग।",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "108",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "H01_slow",
+  "base": "H01",
+  "language": "hi",
+  "voice": "Kalpana",
+  "variant": "slow",
+  "text": "एक सौ आठ रुपये प्रति मीटर, जीएसटी अलग।",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "108",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "H01_noise",
+  "base": "H01",
+  "language": "hi",
+  "voice": "Kalpana",
+  "variant": "noise",
+  "text": "एक सौ आठ रुपये प्रति मीटर, जीएसटी अलग।",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "108",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "H01_pause",
+  "base": "H01",
+  "language": "hi",
+  "voice": "Kalpana",
+  "variant": "pause",
+  "text": "एक सौ आठ रुपये प्रति मीटर, जीएसटी अलग।",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "108",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "H01_crosstalk",
+  "base": "H01",
+  "language": "hi",
+  "voice": "Kalpana",
+  "variant": "crosstalk",
+  "text": "एक सौ आठ रुपये प्रति मीटर, जीएसटी अलग।",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "108",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "H02",
+  "base": "H02",
+  "language": "hi",
+  "voice": "Hemant",
+  "variant": "clean",
+  "text": "जीएसटी अलग है।",
+  "pending": "gst_basis",
+  "labels": {
+   "definite": true,
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "H03",
+  "base": "H03",
+  "language": "hi",
+  "voice": "Kalpana",
+  "variant": "clean",
+  "text": "कुल अठारह हज़ार रुपये है।",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "18000",
+   "basis": "total"
+  }
+ },
+ {
+  "id": "H04",
+  "base": "H04",
+  "language": "hi",
+  "voice": "Hemant",
+  "variant": "clean",
+  "text": "डिलीवरी बारह दिन में होगी।",
+  "pending": "delivery",
+  "labels": {
+   "definite": true,
+   "delivery": [
+    "12",
+    "day"
+   ]
+  }
+ },
+ {
+  "id": "H05",
+  "base": "H05",
+  "language": "hi",
+  "voice": "Kalpana",
+  "variant": "clean",
+  "text": "भुगतान डिलीवरी के तीस दिन बाद।",
+  "pending": "payment",
+  "labels": {
+   "definite": true,
+   "payment": "30"
+  }
+ },
+ {
+  "id": "H06",
+  "base": "H06",
+  "language": "hi",
+  "voice": "Hemant",
+  "variant": "clean",
+  "text": "एक सौ पच्चीस रुपये प्रति मीटर, जीएसटी अलग।",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "125",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "H07",
+  "base": "H07",
+  "language": "hi",
+  "voice": "Kalpana",
+  "variant": "clean",
+  "text": "हाँ, यह हमारा अंतिम दाम है।",
+  "pending": "summary",
+  "labels": {
+   "definite": true,
+   "affirm": true
+  }
+ },
+ {
+  "id": "H08",
+  "base": "H08",
+  "language": "hi",
+  "voice": "Hemant",
+  "variant": "clean",
+  "text": "एक सौ अस्सी रुपये प्रति मीटर, जीएसटी सहित।",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "180",
+   "basis": "unit",
+   "includes_gst": true
+  }
+ },
+ {
+  "id": "G01",
+  "base": "G01",
+  "language": "hinglish",
+  "voice": "Ravi",
+  "variant": "clean",
+  "text": "Ek sau aath rupaye per metre.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "108",
+   "basis": "unit"
+  }
+ },
+ {
+  "id": "G01_fast",
+  "base": "G01",
+  "language": "hinglish",
+  "voice": "Ravi",
+  "variant": "fast",
+  "text": "Ek sau aath rupaye per metre.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "108",
+   "basis": "unit"
+  }
+ },
+ {
+  "id": "G01_slow",
+  "base": "G01",
+  "language": "hinglish",
+  "voice": "Ravi",
+  "variant": "slow",
+  "text": "Ek sau aath rupaye per metre.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "108",
+   "basis": "unit"
+  }
+ },
+ {
+  "id": "G01_noise",
+  "base": "G01",
+  "language": "hinglish",
+  "voice": "Ravi",
+  "variant": "noise",
+  "text": "Ek sau aath rupaye per metre.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "108",
+   "basis": "unit"
+  }
+ },
+ {
+  "id": "G01_pause",
+  "base": "G01",
+  "language": "hinglish",
+  "voice": "Ravi",
+  "variant": "pause",
+  "text": "Ek sau aath rupaye per metre.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "108",
+   "basis": "unit"
+  }
+ },
+ {
+  "id": "G01_crosstalk",
+  "base": "G01",
+  "language": "hinglish",
+  "voice": "Ravi",
+  "variant": "crosstalk",
+  "text": "Ek sau aath rupaye per metre.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "108",
+   "basis": "unit"
+  }
+ },
+ {
+  "id": "G02",
+  "base": "G02",
+  "language": "hinglish",
+  "voice": "Heera",
+  "variant": "clean",
+  "text": "GST alag hai.",
+  "pending": "gst_basis",
+  "labels": {
+   "definite": true,
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "G03",
+  "base": "G03",
+  "language": "hinglish",
+  "voice": "Ravi",
+  "variant": "clean",
+  "text": "Atharah hazaar total hai.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "18000",
+   "basis": "total"
+  }
+ },
+ {
+  "id": "G04",
+  "base": "G04",
+  "language": "hinglish",
+  "voice": "Heera",
+  "variant": "clean",
+  "text": "Delivery baarah din mein.",
+  "pending": "delivery",
+  "labels": {
+   "definite": true,
+   "delivery": [
+    "12",
+    "day"
+   ]
+  }
+ },
+ {
+  "id": "G05",
+  "base": "G05",
+  "language": "hinglish",
+  "voice": "Ravi",
+  "variant": "clean",
+  "text": "Rate ek sau pachchees rupaye per metre, GST alag.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "125",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "G05_fast",
+  "base": "G05",
+  "language": "hinglish",
+  "voice": "Ravi",
+  "variant": "fast",
+  "text": "Rate ek sau pachchees rupaye per metre, GST alag.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "125",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "G05_slow",
+  "base": "G05",
+  "language": "hinglish",
+  "voice": "Ravi",
+  "variant": "slow",
+  "text": "Rate ek sau pachchees rupaye per metre, GST alag.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "125",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "G05_noise",
+  "base": "G05",
+  "language": "hinglish",
+  "voice": "Ravi",
+  "variant": "noise",
+  "text": "Rate ek sau pachchees rupaye per metre, GST alag.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "125",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "G05_pause",
+  "base": "G05",
+  "language": "hinglish",
+  "voice": "Ravi",
+  "variant": "pause",
+  "text": "Rate ek sau pachchees rupaye per metre, GST alag.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "125",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "G05_crosstalk",
+  "base": "G05",
+  "language": "hinglish",
+  "voice": "Ravi",
+  "variant": "crosstalk",
+  "text": "Rate ek sau pachchees rupaye per metre, GST alag.",
+  "pending": "price",
+  "labels": {
+   "definite": true,
+   "amount": "125",
+   "basis": "unit",
+   "includes_gst": false
+  }
+ },
+ {
+  "id": "G06",
+  "base": "G06",
+  "language": "hinglish",
+  "voice": "Heera",
+  "variant": "clean",
+  "text": "Payment tees din baad chalega.",
+  "pending": "payment",
+  "labels": {
+   "definite": true,
+   "payment": "30"
+  }
+ },
+ {
+  "id": "G07",
+  "base": "G07",
+  "language": "hinglish",
+  "voice": "Ravi",
+  "variant": "clean",
+  "text": "Haan, final hai.",
+  "pending": "summary",
+  "labels": {
+   "definite": true,
+   "affirm": true
+  }
+ }
+]

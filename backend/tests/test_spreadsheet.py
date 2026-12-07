@@ -22,8 +22,9 @@ from demo_workflow import CommercialQuote, compare_quotes, evaluate_quote, extra
 from routes.demo import apply_spreadsheet_checks, file_source
 from server import app
 
-DATA = Path(__file__).resolve().parents[2] / "test_data" / "excel_quotations"
-EXPECTED = json.loads((DATA / "expected.json").read_text(encoding="utf-8"))
+TEST_DATA = Path(__file__).resolve().parents[2] / "test_data"
+DATA = TEST_DATA / "quotations" / "excel"
+EXPECTED = json.loads((TEST_DATA / "expected_results" / "excel_quotations.expected.json").read_text(encoding="utf-8"))
 TENDER = {"id": "T", "items": [{"sku": "CBL-4-FRLS", "quantity": 100}], "mandatory_documents": ["quotation"],
           "budget": {"status": "confirmed", "ceiling": {"amount_inr": 15000.0, "includes_gst": True}}}
 
@@ -414,7 +415,7 @@ class PipelineTest(unittest.TestCase):
             quote, _ = evaluate(name, ScriptedModels(scripted(name, supplier="Deccan Copper Works")))
             results[name] = (quote["status"], quote["supplier"]["id"], quote["net_paise"], quote["gst_paise"], quote["gross_paise"],
                              quote["extracted"]["delivery_days"], quote["extracted"]["payment_days"])
-        text = (DATA / "13_Deccan_WhatsApp.txt").read_text(encoding="utf-8")
+        text = (TEST_DATA / "quotations" / "whatsapp" / "13_Deccan_WhatsApp.txt").read_text(encoding="utf-8")
         values = scripted("13_Deccan_WhatsApp.txt", supplier="Deccan Copper Works")
         result = extract_quotation({"id": "Q1", "format": "text", "language": "en", "text": text}, ScriptedModels(values), "Q1",
                                    CommercialQuote)

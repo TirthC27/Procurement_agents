@@ -1,0 +1,12 @@
+Supplier,Deccan Copper Works
+Quotation No,Q-DECCAN-001
+Supplier ID,SUP-01
+
+Item Description,Qty,Unit,Rate excl. GST (Rs),GST %,Line Total (Rs)
+4 sq mm FRLS copper wire,100,m,112.00,18%,"13,216.00"
+
+Grand Total incl. GST,,,,,"13,216.00"
+Delivery period,10 calendar days from PO
+Payment terms,30 days after accepted delivery and invoice
+Bid validity,90 days
+Freight,Included

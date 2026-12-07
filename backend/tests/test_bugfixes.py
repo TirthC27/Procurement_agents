@@ -22,7 +22,7 @@ from procurement import active_versions, rank_submissions
 from tender_evidence import TenderReview, apply_tender_evaluation, tender_evaluation
 from voice_intelligence import SpokenQuote, ground_voice_quote, voice_price_summary
 
-DATASET = Path(__file__).resolve().parents[2] / "test_date"
+DATASET = Path(__file__).resolve().parents[2] / "test_data" / "quotations" / "pdf"
 
 SCAN_OCR = ("# BIDTRUST / PROCUREMENT LAB\n\nQ-KONKAN-001\n\n## PRICE SCHEDULE / 03\n\n### Quotation reference\n\nQ-KONKAN-001\n\n"
             "### Commercial basis\n\nAll rates in INR. Freight and packing included; no additional charges.\n\n<table>\n  <thead>\n"
@@ -223,7 +223,7 @@ class LongQuotationTests(unittest.TestCase):
         record = {"format": "pdf", "content": (DATASET / "02_Deccan_Quotation.pdf").read_bytes()}
         models = MagicMock()
         models.extract_quote.return_value = SupplierQuote.model_validate({
-            "supplier": "Deccan Electrical Supply", "reference": "Q-DECCAN-001", "currency": "INR",
+            "supplier": "Deccan Copper Works", "reference": "Q-DECCAN-001", "currency": "INR",
             "lines": [{"product": "4 sq mm FRLS insulated copper wire", "quantity": 100, "unit": "m", "unit_price_inr": 112,
                        "gst_pct": 18, "price_includes_gst": False}],
             "total_inr": 13216, "delivery_days": 10, "payment_days": 30, "documents": ["quotation"], "evidence": []})

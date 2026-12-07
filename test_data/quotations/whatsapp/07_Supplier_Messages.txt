@@ -1,0 +1,16 @@
+SYNTHETIC TEST INPUTS — use one message at a time.
+
+DECCAN / SUP-01
+Deccan Copper Works, quote Q-DECCAN-001 for BT-LAB-2026-001. 100 metre 4 sq mm FRLS copper wire, Rs 112 per metre excluding 18% GST. Total Rs 13,216 including GST and freight. Delivery in 10 calendar days from PO, payment 30 days after accepted delivery and invoice. No advance.
+
+NARMADA / existing register entry
+Narmada Budget Materials, quote Q-NARMADA-001. 100 m 4 sq mm ordinary PVC copper wire, non-FRLS. Rate Rs 85/m plus 18% GST, gross Rs 10,030. Delivery 25 calendar days from PO, payment 30 days after accepted delivery and invoice. Freight included.
+
+KONKAN / confirm register entry
+Konkan Industrial Supply, Q-KONKAN-001, 100 metre 4 sq mm FRLS copper wire chahiye wala item supply karenge. Rate 125 rupaye per metre, GST 18% extra, total 14750 rupaye. Delivery PO ke 12 calendar days mein, payment accepted delivery aur invoice ke 30 days baad. Freight included, advance nahi chahiye. Rate negotiate kar sakte hain.
+
+REVISED KONKAN
+Konkan Industrial Supply, revised Q-KONKAN-001-R1: 100 m 4 sq mm FRLS copper wire, 108 rupaye per metre plus 18% GST, total 12,744 rupaye. Delivery 12 calendar days from PO, payment 30 days after accepted delivery and invoice. Freight included; no advance.
+
+AMBIGUITY TEST
+100 metre 4 or 6 sq mm FRLS copper wire, rate Rs 112/m plus 18% GST. Please confirm which size.

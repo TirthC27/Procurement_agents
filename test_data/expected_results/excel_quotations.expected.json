@@ -1,0 +1,320 @@
+{
+ "01_Deccan_Quotation.xlsx": {
+  "status": "eligible",
+  "supplier_id": "SUP-01",
+  "reference": "Q-DECCAN-001",
+  "delivery_days": 10,
+  "payment_days": 30,
+  "validity_days": 90,
+  "lines": [
+   {
+    "sku": "CBL-4-FRLS",
+    "quantity": 100,
+    "unit_price_inr": 112,
+    "gst_pct": 18,
+    "price_includes_gst": false
+   }
+  ],
+  "net_paise": 1120000,
+  "gst_paise": 201600,
+  "gross_paise": 1321600,
+  "stated_total_inr": 13216,
+  "formulas": "cached Excel results"
+ },
+ "02_Narmada_Quotation.xlsx": {
+  "status": "held",
+  "supplier_id": "SUP-04",
+  "reference": "Q-NARMADA-001",
+  "delivery_days": 25,
+  "payment_days": 30,
+  "lines": [
+   {
+    "sku": null,
+    "quantity": 100,
+    "unit_price_inr": 85,
+    "gst_pct": 18,
+    "price_includes_gst": false
+   }
+  ],
+  "expected_flags": [
+   "delivery_deadline",
+   "historical_delivery"
+  ],
+  "formulas": "recalculated (no cached results)"
+ },
+ "03_Konkan_Quotation.xlsx": {
+  "status": "eligible",
+  "supplier_id": "SUP-03",
+  "reference": "Q-KONKAN-001",
+  "delivery_days": 12,
+  "payment_days": 30,
+  "validity_days": 90,
+  "lines": [
+   {
+    "sku": "CBL-4-FRLS",
+    "quantity": 100,
+    "unit_price_inr": 125,
+    "gst_pct": 18,
+    "price_includes_gst": false
+   }
+  ],
+  "net_paise": 1250000,
+  "gst_paise": 225000,
+  "gross_paise": 1475000,
+  "revision": false
+ },
+ "04_Konkan_Revised_Quotation.xlsx": {
+  "status": "eligible",
+  "supplier_id": "SUP-03",
+  "reference": "Q-KONKAN-001-R1",
+  "delivery_days": 12,
+  "payment_days": 30,
+  "validity_days": 90,
+  "lines": [
+   {
+    "sku": "CBL-4-FRLS",
+    "quantity": 100,
+    "unit_price_inr": 108,
+    "gst_pct": 18,
+    "price_includes_gst": false
+   }
+  ],
+  "net_paise": 1080000,
+  "gst_paise": 194400,
+  "gross_paise": 1274400,
+  "revision": true
+ },
+ "05_Messy_Multilingual_Quotation.xlsx": {
+  "status": "eligible_or_clarification",
+  "supplier_id": "SUP-03",
+  "supplier_name_variant": true,
+  "reference": "KIS/Q/2026/051",
+  "delivery_days": 12,
+  "payment_days": 30,
+  "lines": [
+   {
+    "sku": "CBL-4-FRLS",
+    "quantity": 100,
+    "unit_price_inr": 118,
+    "gst_pct": 18,
+    "price_includes_gst": false
+   }
+  ],
+  "net_paise": 1180000,
+  "gst_paise": 212400,
+  "gross_paise": 1392400
+ },
+ "06_Incorrect_Total_Quotation.xlsx": {
+  "status": "held",
+  "supplier_id": "SUP-01",
+  "stated_total_inr": 12000,
+  "lines": [
+   {
+    "sku": "CBL-4-FRLS",
+    "quantity": 100,
+    "unit_price_inr": 112,
+    "gst_pct": 18,
+    "price_includes_gst": false
+   }
+  ],
+  "net_paise": 1120000,
+  "gst_paise": 201600,
+  "gross_paise": 1321600,
+  "expected_flags": [
+   "quote_arithmetic"
+  ]
+ },
+ "07_Ambiguous_Product_Quotation.xlsx": {
+  "status": "needs_clarification",
+  "supplier_id": "SUP-01",
+  "expected_flags": [
+   "product_ambiguity"
+  ]
+ },
+ "08_Over_Budget_Quotation.xlsx": {
+  "status": "held",
+  "supplier_id": "SUP-02",
+  "delivery_days": 7,
+  "payment_days": 30,
+  "lines": [
+   {
+    "sku": "CBL-4-FRLS",
+    "quantity": 100,
+    "unit_price_inr": 180,
+    "gst_pct": 18,
+    "price_includes_gst": true
+   }
+  ],
+  "net_paise": 1525424,
+  "gst_paise": 274576,
+  "gross_paise": 1800000,
+  "stated_total_inr": 18000,
+  "expected_flags": [
+   "budget_ceiling"
+  ]
+ },
+ "09_Multi_Item_Quotation.xlsx": {
+  "status": "computed",
+  "supplier_id": "SUP-01",
+  "no_ceiling": true,
+  "stated_total_inr": 23686.4,
+  "tender_items": [
+   {
+    "sku": "CBL-4-FRLS",
+    "quantity": 100
+   },
+   {
+    "sku": "LUG-4",
+    "quantity": 50
+   },
+   {
+    "sku": "LED-18",
+    "quantity": 20
+   }
+  ],
+  "lines": [
+   {
+    "sku": "CBL-4-FRLS",
+    "quantity": 100,
+    "unit_price_inr": 112,
+    "gst_pct": 18,
+    "price_includes_gst": false
+   },
+   {
+    "sku": "LUG-4",
+    "quantity": 50,
+    "unit_price_inr": 40,
+    "gst_pct": 18,
+    "price_includes_gst": false
+   },
+   {
+    "sku": "LED-18",
+    "quantity": 20,
+    "unit_price_inr": 390,
+    "gst_pct": 12,
+    "price_includes_gst": false
+   }
+  ],
+  "net_paise": 2045000,
+  "gst_paise": 323640,
+  "gross_paise": 2368640,
+  "charges": [
+   {
+    "kind": "discount_percent",
+    "description": "Trade discount",
+    "amount_inr": null,
+    "percent": 5,
+    "gst_pct": null,
+    "includes_gst": null,
+    "before_gst": true
+   },
+   {
+    "kind": "freight",
+    "description": "Freight",
+    "amount_inr": 500,
+    "percent": null,
+    "gst_pct": 18,
+    "includes_gst": false,
+    "before_gst": null
+   }
+  ],
+  "lines_only": {
+   "net_paise": 2100000,
+   "gst_paise": 331200,
+   "gross_paise": 2431200
+  }
+ },
+ "10_Missing_Commercial_Terms.xlsx": {
+  "status": "needs_clarification",
+  "supplier_id": "SUP-01",
+  "expected_flags": [
+   "missing_delivery_days",
+   "missing_payment_days"
+  ],
+  "net_paise": 1120000,
+  "gst_paise": 201600,
+  "gross_paise": 1321600
+ },
+ "11_Deccan_Quotation_legacy.xls": {
+  "status": "eligible",
+  "supplier_id": "SUP-01",
+  "reference": "Q-DECCAN-001",
+  "delivery_days": 10,
+  "payment_days": 30,
+  "validity_days": 90,
+  "lines": [
+   {
+    "sku": "CBL-4-FRLS",
+    "quantity": 100,
+    "unit_price_inr": 112,
+    "gst_pct": 18,
+    "price_includes_gst": false
+   }
+  ],
+  "net_paise": 1120000,
+  "gst_paise": 201600,
+  "gross_paise": 1321600,
+  "stated_total_inr": 13216
+ },
+ "12_Deccan_Quotation.csv": {
+  "status": "eligible",
+  "supplier_id": "SUP-01",
+  "reference": "Q-DECCAN-001",
+  "delivery_days": 10,
+  "payment_days": 30,
+  "validity_days": 90,
+  "lines": [
+   {
+    "sku": "CBL-4-FRLS",
+    "quantity": 100,
+    "unit_price_inr": 112,
+    "gst_pct": 18,
+    "price_includes_gst": false
+   }
+  ],
+  "net_paise": 1120000,
+  "gst_paise": 201600,
+  "gross_paise": 1321600,
+  "stated_total_inr": 13216
+ },
+ "13_Deccan_WhatsApp.txt": {
+  "status": "eligible",
+  "supplier_id": "SUP-01",
+  "reference": "Q-DECCAN-001",
+  "delivery_days": 10,
+  "payment_days": 30,
+  "lines": [
+   {
+    "sku": "CBL-4-FRLS",
+    "quantity": 100,
+    "unit_price_inr": 112,
+    "gst_pct": 18,
+    "price_includes_gst": false
+   }
+  ],
+  "net_paise": 1120000,
+  "gst_paise": 201600,
+  "gross_paise": 1321600,
+  "stated_total_inr": 13216
+ },
+ "14_Narmada_WhatsApp.txt": {
+  "status": "held",
+  "supplier_id": "SUP-04",
+  "reference": "Q-NARMADA-001",
+  "delivery_days": 25,
+  "payment_days": 30,
+  "lines": [
+   {
+    "sku": null,
+    "quantity": 100,
+    "unit_price_inr": 85,
+    "gst_pct": 18,
+    "price_includes_gst": false
+   }
+  ],
+  "expected_flags": [
+   "delivery_deadline",
+   "historical_delivery"
+  ]
+ }
+}
