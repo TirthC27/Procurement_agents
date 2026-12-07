@@ -1,0 +1,191 @@
+name: publish staged batches
+
+on:
+  schedule:
+    # 09:13 IST on 7 Dec 2026 is 03:43 UTC. Batch B2 publishes first.
+    - cron: '43 3 7 12 *'
+    # 12:03 IST on 7 Dec 2026 is 06:33 UTC. Batch C publishes after B2.
+    - cron: '33 6 7 12 *'
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: 'Batch to publish'
+        required: true
+        type: choice
+        options:
+          - B2
+          - C
+      dry_run:
+        description: 'Verify and build only. Do not commit or push.'
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: publish-batches
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Select batch
+        id: select
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_BATCH: ${{ inputs.batch }}
+          INPUT_DRY: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF_NAME" != "main" ]; then
+            echo "Run this workflow from main."
+            exit 1
+          fi
+          if [ "$EVENT" = "schedule" ]; then
+            case "$SCHEDULE" in
+              "43 3 7 12 *") batch=B2 ;;
+              "33 6 7 12 *") batch=C ;;
+              *) echo "Unknown schedule: $SCHEDULE"; exit 1 ;;
+            esac
+            dry=false
+          else
+            batch="$INPUT_BATCH"
+            dry="$INPUT_DRY"
+          fi
+          case "$batch" in
+            B2) branch=staging/b2-frontend-pages; subject="feat(frontend): add tender detail, Superlinked SIE demo panels and supplier procurement pages" ;;
+            C)  branch=staging/c-evaluation-docs; subject="docs(evaluation): add Superlinked SIE benchmark scripts, results and audit reports" ;;
+            *) echo "Unknown batch: $batch"; exit 1 ;;
+          esac
+          echo "batch=$batch" >> "$GITHUB_OUTPUT"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          echo "dry=$dry" >> "$GITHUB_OUTPUT"
+          echo "subject=$subject" >> "$GITHUB_OUTPUT"
+          echo "Batch $batch from $branch, dry run: $dry"
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check order and whether the batch is already published
+        id: state
+        env:
+          BRANCH: ${{ steps.select.outputs.branch }}
+          SUBJECT: ${{ steps.select.outputs.subject }}
+          BATCH: ${{ steps.select.outputs.batch }}
+          DRY: ${{ steps.select.outputs.dry }}
+        run: |
+          set -euo pipefail
+          git fetch -q origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+          if [ "$(git log -1 --format=%s "origin/$BRANCH")" != "$SUBJECT" ]; then
+            echo "Staging branch $BRANCH does not start with the expected commit message."
+            exit 1
+          fi
+          if git log --format=%s origin/main | grep -Fxq "$SUBJECT"; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "$BATCH is already on main. Nothing to do."
+            exit 0
+          fi
+          echo "published=false" >> "$GITHUB_OUTPUT"
+          if [ "$BATCH" = "C" ]; then
+            b2_subject="feat(frontend): add tender detail, Superlinked SIE demo panels and supplier procurement pages"
+            if ! git log --format=%s origin/main | grep -Fxq "$b2_subject"; then
+              if [ "$DRY" = "true" ]; then
+                echo "Warning: B2 is not on main yet. A real C run would stop here."
+              else
+                echo "B2 must be published before C. Stopping."
+                exit 1
+              fi
+            fi
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.state.outputs.published == 'false' && steps.select.outputs.batch == 'B2'
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - uses: actions/setup-python@v5
+        if: steps.state.outputs.published == 'false' && steps.select.outputs.batch == 'C'
+        with:
+          python-version: '3.11'
+
+      - name: Merge the staged batch without committing
+        id: merge
+        if: steps.state.outputs.published == 'false'
+        env:
+          BRANCH: ${{ steps.select.outputs.branch }}
+        run: |
+          set -euo pipefail
+          git checkout -q -B publish origin/main
+          git merge --squash --no-commit "origin/$BRANCH"
+          if git diff --cached --quiet; then
+            echo "The staged batch has no changes against main."
+            exit 1
+          fi
+          blocked=$(git diff --cached --name-only | grep -E '(^|/)\.env|node_modules|(^|/)dist/|local-mongodb|\.venv|test_data|test_date|static/|\.(zip|exe|wt|wav|mp3|mp4)$' || true)
+          if [ -n "$blocked" ]; then
+            echo "Refusing to publish blocked paths:"
+            echo "$blocked"
+            exit 1
+          fi
+          git diff --cached --name-only > "$RUNNER_TEMP/files.txt"
+          echo "Staged $(wc -l < "$RUNNER_TEMP/files.txt") files"
+
+      - name: Build the frontend
+        if: steps.state.outputs.published == 'false' && steps.select.outputs.batch == 'B2'
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Import the backend and compile the evaluation scripts
+        if: steps.state.outputs.published == 'false' && steps.select.outputs.batch == 'C'
+        working-directory: backend
+        run: |
+          pip install -q -r requirements.txt
+          python -c "import server"
+          python -m compileall -q evaluation
+
+      - name: Commit and push to main
+        if: steps.state.outputs.published == 'false' && steps.select.outputs.dry == 'false'
+        env:
+          BRANCH: ${{ steps.select.outputs.branch }}
+        run: |
+          set -euo pipefail
+          name=$(git log -1 --format=%an "origin/$BRANCH")
+          email=$(git log -1 --format=%ae "origin/$BRANCH")
+          git log -1 --format=%B "origin/$BRANCH" > "$RUNNER_TEMP/message.txt"
+          GIT_AUTHOR_NAME="$name" GIT_AUTHOR_EMAIL="$email" \
+          GIT_COMMITTER_NAME="$name" GIT_COMMITTER_EMAIL="$email" \
+            git commit -q -F "$RUNNER_TEMP/message.txt"
+          git push origin HEAD:main
+          git log -1 --format='Published %h %an <%ae> %ad %s' --date=iso-strict
+
+      - name: Dry run finished
+        if: steps.select.outputs.dry == 'true'
+        run: echo "Dry run passed. Nothing was committed or pushed."
+
+      - name: Disable the schedule once both batches are on main
+        if: always() && steps.select.outputs.dry == 'false' && steps.state.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          git fetch -q origin main
+          b2="feat(frontend): add tender detail, Superlinked SIE demo panels and supplier procurement pages"
+          c="docs(evaluation): add Superlinked SIE benchmark scripts, results and audit reports"
+          if git log --format=%s origin/main | grep -Fxq "$b2" && git log --format=%s origin/main | grep -Fxq "$c"; then
+            gh workflow disable publish-batches.yml --repo "$REPO"
+            echo "Both batches are on main. Scheduled runs are disabled."
+          else
+            echo "One batch is still missing on main. Schedule stays enabled."
+          fi
