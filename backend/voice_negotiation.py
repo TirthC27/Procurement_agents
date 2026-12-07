@@ -349,8 +349,12 @@ def parse_turn(text, pending=None, lines=()):
                 # The nearest payment or delivery cue word decides ("deliver within 12 days and payment 30 days after
                 # delivery" has both); clause-level cues and the pending question only break ties.
                 cue = _nearest_cue(toks, start, end)
-                if payment_clause and set(toks[end + 1:end + 3]) & {"बाद", "baad", "bad", "after"}:
-                    cue = "payment"  # "डिलीवरी के 30 दिन बाद" / "30 days after delivery": a payment term
+                after = set(toks[end + 1:end + 3]) & {"बाद", "baad", "bad", "after"}
+                if after and (payment_clause or any(DELIVERY_TOKEN.match(token) or token in ("invoice", "acceptance", "accepted")
+                                                    for token in toks[end + 1:end + 4])):
+                    # "डिलीवरी के 30 दिन बाद" / "30 days after delivery": a payment term, never a delivery time. The
+                    # payment cue may sit in another clause ("Thirty days after delivery, an invoice is fine.").
+                    cue = "payment"
                 if cue == "payment" or (cue is None and payment_clause and not delivery_clause):
                     record["after_delivery"] = bool(AFTER_DELIVERY.search(clause))
                     result["payment"] = record
@@ -1228,7 +1232,7 @@ def _clarify(state, kind, **extra):
     if state["clarify_streak"] >= 5:
         state["outcome"] = "unresolved"
         return {"kind": "close_unresolved"}
-    if state["clarify_streak"] >= 3 and kind in ("repeat_price", "not_heard"):
+    if state["clarify_streak"] >= 3 and kind in ("repeat_price", "not_heard", "ask_price"):
         return {"kind": "spell_amount"}
     return {"kind": kind, **extra}
 
@@ -1250,7 +1254,9 @@ def next_action(state, parsed, notes):
         if parsed and (parsed["unclassified"] or (not parsed["affirm"] and not parsed["deny"])):
             state["repeat_count"] += 1
             return _clarify(state, "repeat_price")
-        return {"kind": "ask_price"}
+        # A bare yes/no (or greeting) without a price still counts towards the clarification limit (Hinglish
+        # browser run: "Han, ..." reset the counter and the price question repeated without changing strategy).
+        return _clarify(state, "ask_price")
     if notes.get("new_price") or notes.get("rejected_counter") or (parsed and (parsed["delivery"] or parsed["payment"])):
         state["clarify_streak"] = 0
     if offer.get("tentative") or offer.get("conditional"):
@@ -1677,7 +1683,7 @@ PENDING = {"greet": "price", "ask_price": "price", "repeat_price": "price", "cla
            "ask_lowest_price": "lowest_price", "confirm_final_price": "final_price", "ask_gst_included": "gst_included",
            "ask_delivery_period": "delivery", "ask_payment_terms": "payment", "spell_amount": "price",
            "close_unresolved": "closed", "close_needs_review": "closed", "close_less_favourable": "closed"}
-CLARIFICATIONS = {"not_heard", "repeat_price", "spell_amount", "counteroffer_repeat"}
+CLARIFICATIONS = {"not_heard", "repeat_price", "spell_amount", "counteroffer_repeat", "ask_price"}
 
 
 def unheard(state, reason):

@@ -1,9 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowUp, FileSearch, Loader2 } from 'lucide-react';
+import { ArrowRight, FileSearch, FileText, Search } from 'lucide-react';
 import apiService from '../../services/api';
+import { evidenceRequest, TenderDocument } from '../../services/tenderEvidence';
+import {
+  Badge, Button, Card, CardHeader, cx, DASH, Disclosure, EmptyState, Field, Input, LoadingState, Notice, Page, PageHeader, Select,
+  Spinner, StatusBadge, TableFrame, Textarea,
+} from '../ui';
 
 type TenderOption = { tender_id: string; title: string; stage?: string };
+
+/** Read-only document summary from GET /tenders/<id>/intelligence. `undefined` while loading, `null` when unavailable. */
+type DocumentSummary = { pdfs: number; documents: TenderDocument[] } | null;
 
 const exampleQuestions = [
   'What is the earnest money deposit?',
@@ -11,6 +19,18 @@ const exampleQuestions = [
   'Which certifications must the bidder hold?',
   'What are the payment terms?',
 ];
+
+/** Index state for the tender as a whole, derived only from the documents the backend reports. */
+function indexStatus(summary: DocumentSummary | undefined) {
+  if (summary === undefined) return { status: 'loading', label: 'Checking' };
+  if (summary === null) return { status: 'unknown', label: DASH };
+  const states = summary.documents.map(item => item.state);
+  if (states.includes('ready')) return { status: 'ready', label: 'Indexed' };
+  if (states.includes('queued')) return { status: 'indexing', label: 'Indexing' };
+  if (states.includes('failed')) return { status: 'failed', label: 'Indexing failed' };
+  if (summary.pdfs) return { status: 'not_indexed', label: 'Not indexed' };
+  return { status: 'no_pdf', label: 'No PDF' };
+}
 
 /** Entry point for evidence-grounded tender consultation over the indexed tender documents. */
 export default function ConsultOSPage() {
@@ -20,6 +40,8 @@ export default function ConsultOSPage() {
   const [prompt, setPrompt] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [query, setQuery] = useState('');
+  const [summaries, setSummaries] = useState<Record<string, DocumentSummary>>({});
 
   useEffect(() => {
     apiService.getAllTenders()
@@ -32,70 +54,165 @@ export default function ConsultOSPage() {
       .finally(() => setLoading(false));
   }, []);
 
+  // Document availability per tender. GET only: this never starts indexing or inference.
+  useEffect(() => {
+    if (!tenders.length) return;
+    let cancelled = false;
+    const queue = tenders.map(item => item.tender_id);
+    const worker = async () => {
+      while (!cancelled && queue.length) {
+        const id = queue.shift() as string;
+        let summary: DocumentSummary = null;
+        try {
+          const value = await evidenceRequest<{ documents?: TenderDocument[]; attachments?: unknown[] }>(
+            `/tenders/${encodeURIComponent(id)}/intelligence`);
+          summary = { pdfs: value.attachments?.length ?? 0, documents: value.documents ?? [] };
+        } catch { summary = null; }
+        if (!cancelled) setSummaries(previous => ({ ...previous, [id]: summary }));
+      }
+    };
+    void Promise.all([worker(), worker(), worker(), worker()]);
+    return () => { cancelled = true; };
+  }, [tenders]);
+
+  const filtered = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    return needle ? tenders.filter(item => `${item.tender_id} ${item.title}`.toLowerCase().includes(needle)) : tenders;
+  }, [tenders, query]);
+
   const selected = tenders.find(item => item.tender_id === tenderId);
-  const start = () => {
-    if (!selected) return;
-    navigate(`/consult-os/${encodeURIComponent(selected.tender_id)}`, {
-      state: { tenderName: selected.title, initialQuestion: prompt.trim() || undefined },
+  const open = (tender: TenderOption | undefined, question?: string) => {
+    if (!tender) return;
+    navigate(`/consult-os/${encodeURIComponent(tender.tender_id)}`, {
+      state: { tenderName: tender.title, initialQuestion: question?.trim() || undefined },
     });
   };
+  const start = () => open(selected, prompt);
 
   return (
-    <div className="min-h-screen w-full bg-gray-50 flex items-center justify-center px-4">
-      <div className="w-full max-w-3xl">
-        <div className="text-center mb-8">
-          <h1 className="text-4xl md:text-5xl font-semibold text-gray-900 mb-3">Ask a tender</h1>
-          <p className="text-sm text-gray-600 mb-10">
-            Answers come only from the selected tender&apos;s indexed PDF, retrieved with Superlinked SIE (BGE-M3 and Qwen3
-            reranking), explained by Groq, and returned with verified page citations.
-          </p>
-          <div className="relative bg-white rounded-2xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow text-left">
-            <div className="px-5 pt-4">
-              <label className="text-xs font-semibold uppercase tracking-wide text-gray-500">Tender</label>
-              {loading ? <p className="py-2 text-sm text-gray-500">Loading tenders…</p> : (
-                <select value={tenderId} onChange={event => setTenderId(event.target.value)}
-                  className="mt-1 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900">
-                  {tenders.map(item => <option key={item.tender_id} value={item.tender_id}>{item.tender_id} · {item.title}</option>)}
-                </select>
-              )}
+    <Page>
+      <PageHeader
+        eyebrow="ConsultOS"
+        title="Understand your tenders."
+        description="Ask questions about a tender's PDF. Answers come only from the indexed document and cite the pages they rely on."
+      />
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
+        {/* Question composer */}
+        <div className="space-y-4 lg:sticky lg:top-20 lg:self-start">
+          <Card strong className="p-5">
+            <CardHeader title="Ask a tender" description="Pick a tender, then optionally type the first question." icon={<FileSearch className="h-[18px] w-[18px]" />} />
+            <div className="mt-4 space-y-4">
+              <Field label="Tender" htmlFor="consult-tender">
+                {loading ? <LoadingState className="justify-start py-2" label="Loading tenders…" /> : (
+                  <Select id="consult-tender" value={tenderId} onChange={event => setTenderId(event.target.value)} disabled={!tenders.length}>
+                    {tenders.map(item => <option key={item.tender_id} value={item.tender_id}>{item.tender_id} · {item.title}</option>)}
+                  </Select>
+                )}
+              </Field>
+              <Field label="First question" hint="Optional. It is asked once the tender PDF index is ready. Press Enter to open." htmlFor="consult-question">
+                <Textarea
+                  id="consult-question"
+                  value={prompt}
+                  onChange={event => setPrompt(event.target.value)}
+                  onKeyDown={event => {
+                    if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); start(); }
+                  }}
+                  placeholder="Ask a question about this tender (optional)"
+                  rows={2}
+                  className="min-h-[72px] resize-none"
+                />
+              </Field>
+              <div className="flex flex-wrap gap-2">
+                {exampleQuestions.map(question => (
+                  <button key={question} type="button" onClick={() => setPrompt(question)}
+                    className={cx('rounded-full border px-3 py-1 text-[13px] font-medium transition-colors',
+                      prompt === question ? 'border-line bg-accent text-ink' : 'border-hairline bg-surface text-muted hover:border-line hover:text-ink')}>
+                    {question}
+                  </button>
+                ))}
+              </div>
+              <Button variant="primary" className="w-full" onClick={start} disabled={!selected} loading={loading}
+                aria-label="Open consultation" icon={<ArrowRight className="h-4 w-4" />}>
+                Open consultation
+              </Button>
             </div>
-            <textarea
-              value={prompt}
-              onChange={event => setPrompt(event.target.value)}
-              onKeyDown={event => {
-                if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); start(); }
-              }}
-              placeholder="Ask a question about this tender (optional)"
-              rows={2}
-              className="w-full px-5 py-4 text-base text-gray-900 placeholder-gray-400 bg-transparent border-none outline-none resize-none rounded-2xl"
-            />
-            <div className="flex items-center justify-between px-5 pb-3 pt-1">
-              <span className="flex items-center gap-1.5 text-xs text-gray-500"><FileSearch className="w-4 h-4" /> Evidence-grounded answers or abstention</span>
-              <button onClick={start} disabled={!selected}
-                className="flex items-center justify-center w-9 h-9 rounded-lg bg-gray-900 text-white hover:bg-gray-800 transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-sm"
-                aria-label="Open consultation">
-                {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <ArrowUp className="w-5 h-5" />}
-              </button>
+          </Card>
+          {error && <Notice tone="error">{error}</Notice>}
+          <Disclosure title="How answers are produced">
+            <p className="text-[13px] text-muted">
+              Answers come only from the selected tender&apos;s indexed PDF, retrieved with Superlinked SIE (BGE-M3 and Qwen3
+              reranking), explained by Groq, and returned with verified page citations. The consultant abstains when the
+              indexed passages do not establish an answer. Verify cited pages before relying on them.
+            </p>
+          </Disclosure>
+        </div>
+
+        {/* Tender list */}
+        <Card strong className="overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline px-5 py-4">
+            <div>
+              <h2 className="bt-h3">Tenders</h2>
+              <p className="mt-0.5 text-[13px] text-muted">{loading ? DASH : `${filtered.length} of ${tenders.length}`}</p>
+            </div>
+            <div className="relative w-full sm:w-64">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden />
+              <Input type="search" aria-label="Search tenders" placeholder="Search title or reference" value={query}
+                onChange={event => setQuery(event.target.value)} className="pl-9" />
             </div>
           </div>
-          {error && <p role="alert" className="mt-4 text-sm text-red-700">{error}</p>}
-          {!loading && !tenders.length && !error && <p className="mt-4 text-sm text-gray-600">Create a tender in Tender Manager and attach its PDF to start a consultation.</p>}
-        </div>
-        <div className="mt-8 space-y-2">
-          <p className="text-xs text-gray-500 text-center mb-3">Example questions</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-            {exampleQuestions.map(question => (
-              <button key={question} onClick={() => setPrompt(question)}
-                className="text-left px-4 py-3 text-sm text-gray-700 bg-white border border-gray-200 rounded-lg hover:border-[#06AEA9] hover:shadow-sm transition-all">
-                {question}
-              </button>
-            ))}
-          </div>
-        </div>
-        <p className="mt-12 text-center text-xs text-gray-500">
-          The consultant abstains when the indexed passages do not establish an answer. Verify cited pages before relying on them.
-        </p>
+          {loading ? <LoadingState label="Loading tenders…" /> : !tenders.length ? (
+            <EmptyState icon={<FileText className="h-5 w-5" />} title="No tenders yet"
+              description="Create a tender in Tender Manager and attach its PDF to start a consultation." />
+          ) : !filtered.length ? (
+            <EmptyState icon={<Search className="h-5 w-5" />} title="No matching tenders" description="Try a different title or reference." />
+          ) : (
+            <TableFrame>
+              <table className="bt-table w-full min-w-[560px]">
+                <thead>
+                  <tr>
+                    <th className="text-left">Tender</th>
+                    <th className="text-left">Documents</th>
+                    <th className="text-left">Index</th>
+                    <th className="text-right" aria-label="Action" />
+                  </tr>
+                </thead>
+                <tbody>
+                  {filtered.map(item => {
+                    const summary = summaries[item.tender_id];
+                    const index = indexStatus(summary);
+                    const active = item.tender_id === tenderId;
+                    return (
+                      <tr key={item.tender_id} className={cx('bt-row-link', active && 'bg-mint/60')} onClick={() => setTenderId(item.tender_id)}>
+                        <td className="max-w-[320px]">
+                          <p className="truncate font-semibold text-ink" title={item.title}>{item.title || DASH}</p>
+                          <p className="text-xs text-muted bt-num">{item.tender_id}</p>
+                        </td>
+                        <td className="whitespace-nowrap text-[13px] text-muted">
+                          {summary === undefined ? DASH : summary === null ? DASH
+                            : summary.pdfs ? `${summary.pdfs} PDF${summary.pdfs === 1 ? '' : 's'}` : 'No PDF'}
+                        </td>
+                        <td>
+                          {index.status === 'loading' ? <span className="inline-flex items-center gap-1.5 text-xs text-muted"><Spinner className="h-3.5 w-3.5" />Checking</span>
+                            : index.status === 'unknown' ? <span className="text-muted">{DASH}</span>
+                              : index.status === 'no_pdf' ? <Badge tone="outline">No PDF</Badge>
+                                : <StatusBadge status={index.status} label={index.label} />}
+                        </td>
+                        <td className="text-right">
+                          <Button size="sm" variant={active ? 'primary' : 'secondary'} aria-label={`Open ${item.tender_id}`}
+                            onClick={event => { event.stopPropagation(); open(item, active ? prompt : undefined); }}>
+                            Open
+                          </Button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </TableFrame>
+          )}
+        </Card>
       </div>
-    </div>
+    </Page>
   );
 }

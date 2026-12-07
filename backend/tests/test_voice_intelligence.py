@@ -327,6 +327,17 @@ class GroundingTest(unittest.TestCase):
         self.assertIn("payment", current["non_compliance"])
         self.assertIsNone(vn.revision_terms_from_state(current)[0])
 
+    def test_hinglish_browser_run_unintelligible_transcripts_end_safely(self):
+        # Exact SIE Whisper outputs from the Hinglish browser run (synthetic English voice reading Roman Hindi).
+        current = state(language="hinglish")
+        kinds = [say(current, text)[0]["kind"] for text in ["Hammer out rate 6R20 per meter is GSTLN.", "Así que, esa va a jugar.",
+                                                           "Han, Dustin may delivery for Jaegi.", "Hanji, these didn't go payment fee pay.",
+                                                           "Haan."]]
+        self.assertEqual(kinds[2], "spell_amount")
+        self.assertEqual(kinds[-1], "close_unresolved")
+        self.assertIsNone(current["lines"][0]["offer"])
+        self.assertIsNone(vn.revision_terms_from_state(current)[0])
+
     def test_repeated_unclear_speech_changes_strategy_then_ends_safely(self):
         current = state()
         kinds = [say(current, "Hmm.")[0]["kind"] for _ in range(5)]

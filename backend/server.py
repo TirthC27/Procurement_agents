@@ -10,6 +10,7 @@ from routes.demo import demo_bp
 from routes.voice import voice_bp
 from routes.operations import operations_bp
 from routes.negotiation_voice import negotiation_bp
+import routes.negotiation_stream  # noqa: F401  (adds the Deepgram streaming WebSocket route to negotiation_bp)
 from database import init_db
 from vapi_voice import allowed_origins
 import agent

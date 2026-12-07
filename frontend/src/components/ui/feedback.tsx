@@ -215,13 +215,18 @@ export function Modal({ open, onClose, title, description, children, footer, sid
   side?: boolean; width?: string;
 }) {
   const panel = useRef<HTMLDivElement>(null);
+  // Callers pass inline `onClose` arrows, so keep the latest one in a ref. Depending on it would re-run the effect on
+  // every parent render and re-focus the panel, which steals focus from fields and closes an open native <select>.
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose(); };
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') closeRef.current(); };
     window.addEventListener('keydown', onKey);
-    panel.current?.focus();
+    // Focus the dialog once when it opens; never pull focus from a control inside it.
+    if (!panel.current?.contains(document.activeElement)) panel.current?.focus();
     return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  }, [open]);
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-[60] flex">

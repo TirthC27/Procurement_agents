@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Award, CheckCircle, ClipboardList, PackageCheck, ReceiptText, RefreshCw } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { CheckCircle2, ReceiptText, RefreshCw } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import apiService from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
 import { formatDate, formatPaise } from '../../services/http';
+import {
+  Badge, Button, Card, CardHeader, cx, DASH, EmptyState, KeyValue, LoadingState, Notice, Page, PageHeader, Step, Stepper, TableFrame, Tone,
+} from '../ui';
 
 interface PurchaseOrder {
   po_id: string; run_id: string; scenario: string; supplier_id: string; supplier_name: string;
@@ -15,10 +18,40 @@ interface PurchaseOrder {
 const nextAction: Record<string, string> = {
   issued: 'Record supplier acknowledgement', acknowledged: 'Record goods receipt', goods_received: 'Match invoice',
 };
-const statusColor: Record<string, string> = {
-  issued: 'bg-blue-100 text-blue-800', acknowledged: 'bg-yellow-100 text-yellow-800',
-  goods_received: 'bg-teal-100 text-teal-800', invoice_matched: 'bg-green-100 text-green-800', voided: 'bg-gray-200 text-gray-700',
+const statusBadge: Record<string, { tone: Tone; label: string }> = {
+  issued: { tone: 'neutral', label: 'Issued' },
+  acknowledged: { tone: 'neutral', label: 'Acknowledged' },
+  goods_received: { tone: 'green', label: 'Goods received' },
+  invoice_matched: { tone: 'green', label: 'Invoice matched' },
+  voided: { tone: 'outline', label: 'Voided' },
 };
+const FLOW = [
+  { id: 'issued', label: 'Issued' },
+  { id: 'acknowledged', label: 'Acknowledged' },
+  { id: 'goods_received', label: 'Goods received' },
+  { id: 'invoice_matched', label: 'Invoice' },
+];
+const humanStatus = (status: string) => statusBadge[status]?.label || status.replace(/_/g, ' ');
+
+function OrderStatus({ status }: { status: string }) {
+  const known = statusBadge[status];
+  return <Badge tone={known?.tone || 'neutral'}>{known?.label || humanStatus(status)}</Badge>;
+}
+
+/** Steps reflect the stored status only. A voided order shows no step as reached beyond what its history records. */
+function timeline(order: PurchaseOrder): Step[] {
+  const reached = new Set([order.status, ...order.history.map(event => event.to), 'issued']);
+  const index = FLOW.findIndex(step => step.id === order.status);
+  return FLOW.map((step, position) => {
+    const event = order.history.find(row => row.to === step.id);
+    const hint = step.id === 'issued' ? `Issued ${formatDate(order.issued_at)}` : event ? `${event.by} · ${formatDate(event.at)}` : undefined;
+    if (index >= 0) {
+      const done = position < index || (position === index && order.status === 'invoice_matched');
+      return { id: step.id, label: step.label, hint, state: done ? 'done' : position === index ? 'current' : 'upcoming' };
+    }
+    return { id: step.id, label: step.label, hint, state: reached.has(step.id) ? 'done' : 'upcoming' };
+  });
+}
 
 /** Simulated ERP ledger for the purchase orders issued by the human approval workflow. */
 export const ERPSystemPage = () => {
@@ -28,6 +61,7 @@ export const ERPSystemPage = () => {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
+  const [selectedId, setSelectedId] = useState('');
 
   const load = useCallback(() => {
     setLoading(true);
@@ -50,73 +84,102 @@ export const ERPSystemPage = () => {
   }
 
   const active = orders.filter(order => order.status !== 'voided');
-  const stats = [
-    { title: 'Simulated purchase orders', value: active.length, icon: ReceiptText, border: 'border-[#06AEA9]' },
-    { title: 'Final tender awards', value: active.filter(order => order.award_id).length, icon: Award, border: 'border-blue-500' },
-    { title: 'Goods received', value: active.filter(order => ['goods_received', 'invoice_matched'].includes(order.status)).length, icon: PackageCheck, border: 'border-green-500' },
-    { title: 'Committed value (simulated)', value: formatPaise(active.reduce((sum, order) => sum + order.total_paise, 0)), icon: ClipboardList, border: 'border-purple-500' },
-  ];
+  const selected = orders.find(order => order.po_id === selectedId) || orders[0];
+
+  const actionFor = (order: PurchaseOrder, size: 'sm' | 'md' = 'sm') => nextAction[order.status]
+    ? <Button size={size} variant="primary" loading={busy === order.po_id}
+      onClick={event => { event.stopPropagation(); void advance(order); }}>{nextAction[order.status]}</Button>
+    : order.status === 'invoice_matched'
+      ? <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#245A2B]"><CheckCircle2 className="h-4 w-4" /> Closed</span>
+      : <span className="text-[13px] text-muted">{DASH}</span>;
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="bg-gradient-to-r from-[#06AEA9] to-[#028090] text-white px-8 py-4 shadow-lg">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold mb-2">ERP System</h1>
-            <p className="text-white/90">Mock ERP ledger for purchase orders approved in BidTrust. No real order, payment or message is sent.</p>
-          </div>
-          <button onClick={load} className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg border border-white/20">
-            <RefreshCw className="w-5 h-5" /> Refresh
-          </button>
-        </div>
-      </div>
+    <Page>
+      <PageHeader
+        title="Purchase Orders"
+        description="Track approved procurement orders and simulated fulfilment."
+        meta={<>
+          <Badge tone="outline" dot={false}>Simulated ERP</Badge>
+          {!loading && <span>{orders.length} order{orders.length === 1 ? '' : 's'} · {active.length} not voided</span>}
+        </>}
+        actions={<Button icon={<RefreshCw className="h-4 w-4" />} onClick={load} disabled={loading}>Refresh</Button>}
+      />
 
-      <div className="max-w-7xl mx-auto px-8 py-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
-          {stats.map(item => <div key={item.title} className={`bg-white rounded-lg shadow-md p-6 border-l-4 ${item.border}`}>
-            <div className="flex items-center justify-between mb-2"><p className="text-gray-600 text-sm">{item.title}</p><item.icon className="w-5 h-5 text-[#06AEA9]" /></div>
-            <p className="text-2xl font-bold text-gray-900">{item.value}</p>
-          </div>)}
-        </div>
-        {error && <p role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
-        <div className="bg-white rounded-lg shadow-md overflow-hidden">
-          <div className="p-6 border-b border-gray-200">
-            <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2"><ReceiptText className="w-6 h-6 text-[#06AEA9]" /> Purchase orders ({orders.length})</h2>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="bg-gray-50"><tr>
-                {['PO', 'Supplier', 'Tender / award', 'Amount', 'Approved', 'Status', 'ERP action'].map(title =>
-                  <th key={title} className="text-left py-4 px-6 font-semibold text-gray-900 uppercase text-xs tracking-wider">{title}</th>)}
+      <Notice tone="info" className="mb-6">
+        These are simulated transactions in a mock ERP ledger. Recording an event only updates BidTrust; no real order, payment or message is sent.
+      </Notice>
+      {error && <Notice tone="error" className="mb-6">{error}</Notice>}
+
+      <Card strong className="overflow-hidden">
+        <CardHeader title="Order ledger" description="Select an order to see its fulfilment timeline." className="p-5" />
+        {loading && !orders.length ? <LoadingState className="border-t border-hairline" /> : orders.length === 0 ? (
+          <EmptyState className="border-t border-hairline" icon={<ReceiptText className="h-5 w-5" />} title="No simulated purchase orders yet"
+            description="Approve an eligible quotation in Hackathon Demo, Procure OS or a tender Award Decision." />
+        ) : (
+          <TableFrame className="border-t border-hairline">
+            <table className="bt-table min-w-[1040px]">
+              <thead><tr>
+                <th>PO ID</th><th>Tender</th><th>Supplier</th><th className="text-right">Approved amount</th><th>Status</th><th>Award reference</th><th>Next action</th>
               </tr></thead>
-              <tbody className="divide-y divide-gray-200">
-                {orders.map(order => <tr key={order.po_id} className="hover:bg-gray-50 align-top">
-                  <td className="py-4 px-6"><span className="inline-flex px-2.5 py-1 rounded-full text-xs font-medium bg-[#06AEA9]/10 text-[#06AEA9]">{order.po_id}</span>
-                    <p className="mt-1 text-xs text-gray-500">{order.scenario?.replace(/[_-]/g, ' ')}</p></td>
-                  <td className="py-4 px-6"><button className="font-medium text-gray-900 hover:underline" onClick={() => navigate(`/vendor/${order.supplier_id}`)}>{order.supplier_name}</button>
-                    <p className="text-xs text-gray-500">{order.supplier_id}</p></td>
-                  <td className="py-4 px-6 text-gray-700">{order.tender_id || '—'}{order.award_id && <p className="text-xs text-teal-800">{order.award_id} · {order.submission_id}</p>}</td>
-                  <td className="py-4 px-6 font-semibold">{formatPaise(order.total_paise)}</td>
-                  <td className="py-4 px-6 text-gray-600">{order.approved_by || '—'}<p className="text-xs">{formatDate(order.issued_at)}</p></td>
-                  <td className="py-4 px-6"><span className={`inline-flex px-3 py-1 rounded-full text-xs font-medium ${statusColor[order.status] || 'bg-gray-100'}`}>{order.status.replace(/_/g, ' ')}</span>
-                    {order.void_reason && <p className="mt-1 max-w-xs text-xs text-gray-500">{order.void_reason}</p>}
-                    {order.history.slice(-1).map(event => <p key={event.at} className="mt-1 text-xs text-gray-500">{event.by} · {formatDate(event.at)}</p>)}</td>
-                  <td className="py-4 px-6">{nextAction[order.status]
-                    ? <button disabled={busy === order.po_id} onClick={() => void advance(order)}
-                      className="px-3 py-1.5 bg-[#06AEA9] text-white rounded-lg hover:bg-[#028090] text-xs disabled:opacity-50">{nextAction[order.status]}</button>
-                    : order.status === 'invoice_matched' ? <span className="flex items-center gap-1 text-green-700 text-xs"><CheckCircle className="w-4 h-4" /> Closed</span> : null}</td>
-                </tr>)}
-                {!loading && orders.length === 0 && <tr><td colSpan={7} className="py-12 text-center text-gray-500">
-                  <ReceiptText className="w-12 h-12 mx-auto mb-3 text-gray-400" />
-                  <p className="text-lg font-medium">No simulated purchase orders yet</p>
-                  <p className="text-sm mt-1">Approve an eligible quotation in Hackathon Demo, Procure OS or a tender Award Decision.</p>
-                </td></tr>}
-                {loading && <tr><td colSpan={7} className="py-8 text-center text-gray-500">Loading…</td></tr>}
+              <tbody>
+                {orders.map(order => (
+                  <tr key={order.po_id} onClick={() => setSelectedId(order.po_id)}
+                    className={cx('bt-row-link', selected?.po_id === order.po_id && 'bg-canvas')}>
+                    <td>
+                      <p className="whitespace-nowrap font-semibold text-ink">{order.po_id}</p>
+                      <p className="text-xs capitalize text-muted">{order.scenario?.replace(/[_-]/g, ' ') || DASH}</p>
+                    </td>
+                    <td className="whitespace-nowrap">{order.tender_id || DASH}</td>
+                    <td className="whitespace-nowrap">
+                      <button type="button" className="text-left font-semibold text-ink hover:underline"
+                        onClick={event => { event.stopPropagation(); navigate(`/vendor/${order.supplier_id}`); }}>{order.supplier_name}</button>
+                      <p className="text-xs text-muted">{order.supplier_id}</p>
+                    </td>
+                    <td className="bt-num text-right font-semibold">{formatPaise(order.total_paise)}</td>
+                    <td><OrderStatus status={order.status} /></td>
+                    <td className="whitespace-nowrap">{order.award_id || <span className="text-muted">{DASH}</span>}</td>
+                    <td className="whitespace-nowrap">{actionFor(order)}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
-          </div>
+          </TableFrame>
+        )}
+      </Card>
+
+      {selected && <Card strong className="mt-6 p-6">
+        <CardHeader title={`Order ${selected.po_id}`} description={`Simulated purchase order for ${selected.supplier_name}`}
+          actions={<><OrderStatus status={selected.status} />{actionFor(selected, 'md')}</>} />
+
+        {selected.status === 'voided'
+          ? <Notice tone="warning" className="mt-5" title="This order was voided">{selected.void_reason || 'No reason was recorded.'}</Notice>
+          : <Stepper className="mt-5" steps={timeline(selected)} />}
+
+        <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-4">
+          <KeyValue label="Tender" value={selected.tender_id ? <Link className="hover:underline" to={`/tender-manager/${selected.tender_id}`}>{selected.tender_id}</Link> : DASH} />
+          <KeyValue label="Award reference" value={selected.award_id || DASH} />
+          <KeyValue label="Approved amount" value={formatPaise(selected.total_paise)} />
+          <KeyValue label="Approved by" value={selected.approved_by || DASH} />
+          <KeyValue label="Supplier" value={<Link className="hover:underline" to={`/vendor/${selected.supplier_id}`}>{selected.supplier_name}</Link>} />
+          <KeyValue label="Submission" value={selected.submission_id || DASH} />
+          <KeyValue label="Issued" value={formatDate(selected.issued_at)} />
+          <KeyValue label="Source" value={<span className="capitalize">{selected.scenario?.replace(/[_-]/g, ' ') || DASH}</span>} />
+        </dl>
+
+        <div className="mt-6">
+          <h3 className="bt-h3">Recorded events</h3>
+          <ol className="mt-3 space-y-2.5">
+            <li className="flex flex-wrap items-baseline gap-x-3 text-sm">
+              <span className="font-semibold text-ink">Issued</span>
+              <span className="text-[13px] text-muted">{selected.approved_by || DASH} · {formatDate(selected.issued_at)}</span>
+            </li>
+            {selected.history.map(event => <li key={`${event.at}-${event.to}`} className="flex flex-wrap items-baseline gap-x-3 text-sm">
+              <span className="font-semibold text-ink">{humanStatus(event.from)} → {humanStatus(event.to)}</span>
+              <span className="text-[13px] text-muted">{event.by} · {formatDate(event.at)}</span>
+            </li>)}
+          </ol>
         </div>
-      </div>
-    </div>
+      </Card>}
+    </Page>
   );
 };

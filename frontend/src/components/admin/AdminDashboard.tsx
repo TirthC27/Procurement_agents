@@ -1,8 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Activity, CheckCircle, Database, KeyRound, PauseCircle, PlayCircle, Shield, Users, XCircle } from 'lucide-react';
+import { Activity, AlertCircle, Cpu, Database, Globe, PauseCircle, PlayCircle, Server, User } from 'lucide-react';
 import apiService from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
 import { formatDate } from '../../services/http';
+import {
+  Badge, Button, Card, CardHeader, DASH, Disclosure, EmptyState, ErrorState, KeyValue, LoadingState, Notice, Page, PageHeader,
+  StatusBadge, TableFrame,
+} from '../ui';
 
 type Status = {
   providers: Record<'superlinked_sie' | 'groq' | 'vapi', boolean>;
@@ -20,10 +24,16 @@ const defaults: Record<string, string> = {
   SIE_WHISPER_MODEL: 'openai/whisper-large-v3-turbo', GROQ_MODEL: 'qwen/qwen3.8-27b', TENDER_GROQ_MODEL: '(GROQ_MODEL)',
 };
 
-/** Administration over the live deployment: demo account, provider configuration and spending controls. */
+const recordLabels: Record<string, string> = {
+  tenders: 'Tenders', awarded_tenders: 'Awarded tenders', submissions: 'Submissions', runs: 'Evaluation runs',
+  active_runs: 'Active runs', purchase_orders: 'Purchase orders', benchmarks: 'Benchmarks', indexed_tender_documents: 'Indexed tender documents',
+};
+const label = (key: string) => recordLabels[key] || key.replace(/_/g, ' ').replace(/^\w/, c => c.toUpperCase());
+const value = (n?: number | null) => (n == null ? DASH : n.toLocaleString('en-IN'));
+
+/** Administration over the live deployment: provider configuration, spending controls and system health. */
 export const AdminDashboard = () => {
   const { user } = useAuth();
-  const [activeTab, setActiveTab] = useState<'users' | 'integrations' | 'system'>('users');
   const [status, setStatus] = useState<Status>();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -44,98 +54,148 @@ export const AdminDashboard = () => {
     } finally { setBusy(false); }
   }
 
-  const tabs = [
-    { key: 'users', label: 'Account', icon: Users },
-    { key: 'integrations', label: 'Integrations', icon: KeyRound },
-    { key: 'system', label: 'System', icon: Shield },
-  ] as const;
   const providerRows = status ? [
     { name: 'Superlinked SIE', purpose: 'OCR, quote extraction, embeddings, reranking, guard, Whisper', on: status.providers.superlinked_sie },
     { name: 'Groq', purpose: 'Policy explanations and tender reasoning with verified excerpts', on: status.providers.groq },
     { name: 'Vapi', purpose: 'Browser negotiation calls (optional, paid)', on: status.providers.vapi },
   ] : [];
+  const failedRuns = status ? status.recent.filter(run => run.state === 'failed' || run.state === 'interrupted') : [];
+  const paused = status?.inference.paused;
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="bg-white border-b border-gray-200 px-8 py-6">
-        <h1 className="text-2xl font-bold text-gray-900">Admin Dashboard</h1>
-        <p className="text-sm text-gray-600 mt-1">Demo account, model providers and inference spending controls for this deployment</p>
-      </div>
-      <div className="bg-white border-b border-gray-200 px-8">
-        <nav className="flex space-x-8">
-          {tabs.map(tab => <button key={tab.key} onClick={() => setActiveTab(tab.key)}
-            className={`flex items-center gap-2 py-4 px-1 border-b-2 text-sm font-medium ${activeTab === tab.key ? 'border-primary text-primary' : 'border-transparent text-gray-500 hover:text-gray-700'}`}>
-            <tab.icon className="w-4 h-4" /> {tab.label}
-          </button>)}
-        </nav>
-      </div>
-      <div className="max-w-6xl mx-auto px-8 py-6 space-y-6">
-        {error && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+    <Page>
+      <PageHeader
+        title="Administration"
+        description="System health, model providers and inference spending controls for this deployment."
+        actions={status && (
+          <Button disabled={busy} loading={busy} variant={paused ? 'primary' : 'danger'} onClick={() => void togglePause()}
+            icon={paused ? <PlayCircle className="h-4 w-4" /> : <PauseCircle className="h-4 w-4" />}>
+            {paused ? 'Resume inference' : 'Pause inference'}
+          </Button>
+        )}
+      />
 
-        {activeTab === 'users' && <section className="bg-white rounded-lg border border-gray-200 p-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-4">Signed-in demo account</h2>
-          <dl className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-            <div><dt className="text-gray-500">Name</dt><dd className="font-medium">{user?.fullName}</dd></div>
-            <div><dt className="text-gray-500">Email</dt><dd className="font-medium">{user?.email}</dd></div>
-            <div><dt className="text-gray-500">Role</dt><dd className="font-medium capitalize">{user?.role}</dd></div>
-            <div><dt className="text-gray-500">Employee ID</dt><dd className="font-medium">{user?.employeeId}</dd></div>
-          </dl>
-          <p className="mt-4 text-sm text-gray-600">This sandbox has one built-in demo account. The reviewer name entered at approval is recorded on each
-            simulated purchase order and stage change; it is not an enterprise identity or authorization system.</p>
-        </section>}
+      {error && status && <Notice tone="error" className="mb-4">{error}</Notice>}
 
-        {activeTab === 'integrations' && <section className="space-y-4">
-          {!status && <p className="text-sm text-gray-500">Loading provider status…</p>}
-          {providerRows.map(row => <div key={row.name} className="bg-white rounded-lg border border-gray-200 p-5 flex items-center justify-between">
-            <div><h3 className="text-lg font-semibold text-gray-900">{row.name}</h3><p className="text-sm text-gray-600">{row.purpose}</p></div>
-            <span className={`flex items-center gap-1 text-sm font-medium ${row.on ? 'text-green-700' : 'text-red-700'}`}>
-              {row.on ? <CheckCircle className="w-5 h-5" /> : <XCircle className="w-5 h-5" />}{row.on ? 'Key configured' : 'Key missing'}</span>
-          </div>)}
-          {status && <div className="bg-white rounded-lg border border-gray-200 p-5">
-            <h3 className="font-semibold text-gray-900 mb-3">Configured models</h3>
-            <table className="w-full text-sm"><tbody>{Object.entries(status.models).map(([key, value]) => <tr key={key} className="border-b border-gray-100">
-              <td className="py-1.5 text-gray-600">{key}</td><td className="py-1.5 font-mono text-xs">{value || `${defaults[key]} (default)`}</td>
-            </tr>)}</tbody></table>
-            <p className="mt-3 text-xs text-gray-500">Allowed browser origins (APP_ORIGINS): {status.allowed_origins.join(', ')}</p>
-          </div>}
-        </section>}
+      {!status && !error && <Card><LoadingState label="Loading system status…" /></Card>}
+      {!status && error && <Card><ErrorState title="System status unavailable" message={error} /></Card>}
 
-        {activeTab === 'system' && status && <section className="space-y-4">
-          <div className="bg-white rounded-lg border border-gray-200 p-5">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="font-semibold text-gray-900">Hosted inference</h3>
-                <p className="text-sm text-gray-600">{status.inference.paused
+      {status && (
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
+            <div className="space-y-4 lg:col-span-2">
+            {/* Inference */}
+            <Card strong className="p-5">
+              <CardHeader
+                icon={<Activity className="h-[18px] w-[18px]" />}
+                title="Hosted inference"
+                description={paused
                   ? `Paused by ${status.inference.paused_by || 'an administrator'} · ${formatDate(status.inference.paused_at)}. New SIE, Groq and Vapi work is refused.`
-                  : 'Running. Every inference request counts against the limits below.'}</p>
-              </div>
-              <button disabled={busy} onClick={() => void togglePause()}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-white text-sm font-medium disabled:opacity-50 ${status.inference.paused ? 'bg-green-600 hover:bg-green-700' : 'bg-red-600 hover:bg-red-700'}`}>
-                {status.inference.paused ? <PlayCircle className="w-4 h-4" /> : <PauseCircle className="w-4 h-4" />}
-                {status.inference.paused ? 'Resume inference' : 'Pause inference'}
-              </button>
+                  : 'Running. Every inference request counts against the limits below.'}
+                actions={paused ? <Badge tone="yellow">Paused</Badge> : <Badge tone="green">Running</Badge>}
+              />
+              <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-hairline pt-4 sm:grid-cols-4">
+                <KeyValue label="Requests last hour" value={value(status.inference.last_hour)} />
+                <KeyValue label="Requests last 24 h" value={`${value(status.inference.last_day)} / ${value(status.inference.daily_total)}`} />
+                <KeyValue label="Per-client hourly limit" value={value(status.inference.hourly_per_client)} />
+                <KeyValue label="Access token required" value={status.inference.token_required ? 'Yes' : 'No'} />
+              </dl>
+            </Card>
+
+            {/* Records */}
+            <Card className="p-5">
+              <CardHeader icon={<Database className="h-[18px] w-[18px]" />} title="Records" description="Document counts in MongoDB." />
+              <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-4">
+                {Object.entries(status.records).map(([key, count]) => <KeyValue key={key} label={label(key)} value={value(count)} />)}
+              </dl>
+            </Card>
             </div>
-            <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-              <div><p className="text-gray-500">Requests last hour</p><p className="text-xl font-bold">{status.inference.last_hour}</p></div>
-              <div><p className="text-gray-500">Requests last 24 h</p><p className="text-xl font-bold">{status.inference.last_day} / {status.inference.daily_total}</p></div>
-              <div><p className="text-gray-500">Per-client hourly limit</p><p className="text-xl font-bold">{status.inference.hourly_per_client}</p></div>
-              <div><p className="text-gray-500">Access token required</p><p className="text-xl font-bold">{status.inference.token_required ? 'Yes' : 'No'}</p></div>
-            </div>
+
+            {/* Providers */}
+            <Card className="p-5">
+              <CardHeader icon={<Server className="h-[18px] w-[18px]" />} title="Model providers" description="API key presence only; keys are never shown." />
+              <ul className="mt-3 divide-y divide-hairline">
+                {providerRows.map(row => (
+                  <li key={row.name} className="flex items-start justify-between gap-3 py-3">
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-ink">{row.name}</p>
+                      <p className="text-xs text-muted">{row.purpose}</p>
+                    </div>
+                    {!row.on ? <Badge tone="yellow" title="API key is not set in the backend environment">Key missing</Badge>
+                      : paused ? <Badge tone="neutral" title="Key configured; inference is paused">Paused</Badge>
+                      : <Badge tone="green" title="Key configured">Available</Badge>}
+                  </li>
+                ))}
+              </ul>
+            </Card>
           </div>
-          <div className="bg-white rounded-lg border border-gray-200 p-5">
-            <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2"><Database className="w-4 h-4" /> MongoDB records</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">{Object.entries(status.records).map(([key, value]) =>
-              <div key={key} className="rounded border border-gray-100 p-3"><p className="text-gray-500 capitalize">{key.replace(/_/g, ' ')}</p><p className="text-lg font-bold">{value}</p></div>)}</div>
+
+          {/* Recent errors */}
+          <Card className="p-5">
+            <CardHeader icon={<AlertCircle className="h-[18px] w-[18px]" />} title="Recent errors"
+              description={`Failed or interrupted runs among the ${status.recent.length} most recent workflow runs.`} />
+            {failedRuns.length === 0
+              ? <EmptyState className="py-6" title="No failed runs" description="None of the most recent workflow runs failed." />
+              : <TableFrame className="mt-3">
+                <table className="bt-table w-full">
+                  <thead><tr><th>Run</th><th>Scenario</th><th>State</th><th>Started</th></tr></thead>
+                  <tbody>{failedRuns.map(run => <tr key={run.run_id}>
+                    <td className="font-mono text-xs">{run.run_id}</td><td>{run.scenario || DASH}</td>
+                    <td><StatusBadge status={run.state} /></td><td className="text-muted">{formatDate(run.at)}</td>
+                  </tr>)}</tbody>
+                </table>
+              </TableFrame>}
+          </Card>
+
+          {/* Diagnostics */}
+          <div className="space-y-2">
+            <Disclosure title="Configured models" icon={<Cpu className="h-4 w-4" />} summary={`${Object.keys(status.models).length} settings`}>
+              <TableFrame>
+                <table className="bt-table w-full">
+                  <thead><tr><th>Setting</th><th>Model</th></tr></thead>
+                  <tbody>{Object.entries(status.models).map(([key, model]) => <tr key={key}>
+                    <td className="text-muted">{key}</td>
+                    <td className="font-mono text-xs">{model || `${defaults[key] || DASH} (default)`}</td>
+                  </tr>)}</tbody>
+                </table>
+              </TableFrame>
+            </Disclosure>
+
+            <Disclosure title="Recent workflow runs" icon={<Activity className="h-4 w-4" />} summary={`${status.recent.length} runs`}>
+              {status.recent.length === 0 ? <p className="text-sm text-muted">No workflow runs recorded.</p> : (
+                <TableFrame>
+                  <table className="bt-table w-full">
+                    <thead><tr><th>Run</th><th>Scenario</th><th>State</th><th>Decision</th><th>Started</th></tr></thead>
+                    <tbody>{status.recent.map(run => <tr key={run.run_id}>
+                      <td className="font-mono text-xs">{run.run_id}</td><td>{run.scenario || DASH}</td>
+                      <td><StatusBadge status={run.state} /></td>
+                      <td>{run.decision ? <StatusBadge status={run.decision} /> : DASH}</td>
+                      <td className="text-muted">{formatDate(run.at)}</td>
+                    </tr>)}</tbody>
+                  </table>
+                </TableFrame>
+              )}
+            </Disclosure>
+
+            <Disclosure title="Allowed browser origins" icon={<Globe className="h-4 w-4" />} summary="APP_ORIGINS">
+              {status.allowed_origins.length === 0 ? <p className="text-sm text-muted">{DASH}</p> : (
+                <ul className="space-y-1 font-mono text-xs text-ink">{status.allowed_origins.map(origin => <li key={origin}>{origin}</li>)}</ul>
+              )}
+            </Disclosure>
+
+            <Disclosure title="Signed-in demo account" icon={<User className="h-4 w-4" />}>
+              <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <KeyValue label="Name" value={user?.fullName || DASH} />
+                <KeyValue label="Email" value={user?.email || DASH} />
+                <KeyValue label="Role" value={<span className="capitalize">{user?.role || DASH}</span>} />
+                <KeyValue label="Employee ID" value={user?.employeeId || DASH} />
+              </dl>
+              <p className="mt-4 text-[13px] text-muted">This sandbox has one built-in demo account. The reviewer name entered at approval is recorded on each
+                simulated purchase order and stage change; it is not an enterprise identity or authorization system.</p>
+            </Disclosure>
           </div>
-          <div className="bg-white rounded-lg border border-gray-200 p-5">
-            <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2"><Activity className="w-4 h-4" /> Recent workflow runs</h3>
-            <table className="w-full text-sm"><tbody>{status.recent.map(run => <tr key={run.run_id} className="border-b border-gray-100">
-              <td className="py-1.5 font-mono text-xs">{run.run_id}</td><td className="py-1.5">{run.scenario}</td>
-              <td className="py-1.5">{run.state}</td><td className="py-1.5">{run.decision || '—'}</td><td className="py-1.5 text-gray-500">{formatDate(run.at)}</td>
-            </tr>)}</tbody></table>
-          </div>
-        </section>}
-      </div>
-    </div>
+        </div>
+      )}
+    </Page>
   );
 };

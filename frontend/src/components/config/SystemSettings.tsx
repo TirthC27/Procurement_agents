@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import apiService from '../../services/api';
-import { Save, RefreshCw, Database, Clock } from 'lucide-react';
+import { Save, RefreshCw, Database, Clock, Wrench } from 'lucide-react';
+import { Button, Card, CardHeader, Input, Notice, Select, SettingRow, Switch } from '../ui';
 
 export function SystemSettings() {
   const [settings, setSettings] = useState({
@@ -32,6 +33,8 @@ export function SystemSettings() {
       setMessage(failure instanceof Error ? `Not saved: ${failure.message}` : 'Not saved.');
     }
   };
+  // Success is reported only by saveSettings after the backend confirms; everything else is a failure message.
+  const saved = message.startsWith('Settings saved');
 
   const resetToDefaults = () => {
     setSettings({
@@ -46,213 +49,98 @@ export function SystemSettings() {
     });
   };
 
+  const group = (title: string, icon: ReactNode, children: ReactNode) => (
+    <Card as="section" className="p-6">
+      <CardHeader icon={icon} title={title} />
+      <div className="mt-2">{children}</div>
+    </Card>
+  );
+  const numberInput = (key: keyof typeof settings, label: string, min: number, max: number) => (
+    <Input
+      type="number"
+      aria-label={label}
+      min={min}
+      max={max}
+      className="w-28"
+      value={settings[key] as number}
+      onChange={(e) => handleSettingChange(key, parseInt(e.target.value))}
+    />
+  );
+
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h3 className="text-lg font-semibold text-gray-900">System Settings</h3>
-          <p className="text-sm text-gray-600 mt-1">Configure system-wide preferences and operational parameters</p>
-          {message && <p role="status" className="text-sm text-gray-700 mt-2">{message}</p>}
-        </div>
-        
-        <div className="flex space-x-3">
-          <button
-            onClick={resetToDefaults}
-            className="flex items-center px-4 py-2 text-gray-600 border border-gray-300 text-sm font-medium rounded-lg hover:bg-gray-50"
-          >
-            <RefreshCw className="h-4 w-4 mr-2" />
-            Reset
-          </button>
-          <button
-            onClick={() => void saveSettings()}
-            className="flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700"
-          >
-            <Save className="h-4 w-4 mr-2" />
-            Save
-          </button>
-        </div>
-      </div>
+    <div className="space-y-4">
+      <Card strong as="section" className="p-6">
+        <CardHeader
+          title="System settings"
+          description="System-wide preferences and operational parameters, stored in MongoDB."
+          actions={<>
+            <Button icon={<RefreshCw className="h-4 w-4" />} onClick={resetToDefaults}>Reset</Button>
+            <Button variant="primary" icon={<Save className="h-4 w-4" />} onClick={() => void saveSettings()}>Save</Button>
+          </>}
+        />
+        {message && <Notice tone={saved ? 'success' : 'error'} className="mt-4">{message}</Notice>}
+      </Card>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="space-y-6">
-          <div className="bg-white border border-gray-200 rounded-lg p-6">
-            <div className="flex items-center mb-4">
-              <RefreshCw className="h-5 w-5 text-blue-600 mr-2" />
-              <h4 className="text-lg font-medium text-gray-900">Data Refresh</h4>
-            </div>
-            
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Auto Refresh Interval (seconds)
-                </label>
-                <input
-                  type="number"
-                  min="5"
-                  max="300"
-                  value={settings.autoRefreshInterval}
-                  onChange={(e) => handleSettingChange('autoRefreshInterval', parseInt(e.target.value))}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                />
-                <p className="text-xs text-gray-500 mt-1">How often dashboards refresh automatically</p>
-              </div>
+      {group('Data refresh', <RefreshCw className="h-[18px] w-[18px]" />, <>
+        <SettingRow label="Auto refresh interval (seconds)" description="How often dashboards refresh automatically."
+          control={numberInput('autoRefreshInterval', 'Auto refresh interval (seconds)', 5, 300)} />
+        <SettingRow label="API timeout (seconds)" description="Maximum time to wait for API responses."
+          control={numberInput('apiTimeout', 'API timeout (seconds)', 10, 120)} />
+      </>)}
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  API Timeout (seconds)
-                </label>
-                <input
-                  type="number"
-                  min="10"
-                  max="120"
-                  value={settings.apiTimeout}
-                  onChange={(e) => handleSettingChange('apiTimeout', parseInt(e.target.value))}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                />
-                <p className="text-xs text-gray-500 mt-1">Maximum time to wait for API responses</p>
-              </div>
-            </div>
-          </div>
+      {group('Evaluations', <Clock className="h-[18px] w-[18px]" />, <>
+        <SettingRow label="Max concurrent evaluations" description="Stored preference only; the backend runs two evaluation workers."
+          control={
+            <Select
+              aria-label="Max concurrent evaluations"
+              className="w-44"
+              value={settings.maxConcurrentPlans}
+              onChange={(e) => handleSettingChange('maxConcurrentPlans', parseInt(e.target.value))}
+            >
+              <option value={1}>1 evaluation</option>
+              <option value={2}>2 evaluations</option>
+              <option value={3}>3 evaluations</option>
+              <option value={5}>5 evaluations</option>
+            </Select>
+          } />
+        <SettingRow label="Max upload file size (MB)" description="Maximum size for CSV data uploads."
+          control={numberInput('maxFileSize', 'Max upload file size (MB)', 1, 100)} />
+      </>)}
 
-          <div className="bg-white border border-gray-200 rounded-lg p-6">
-            <div className="flex items-center mb-4">
-              <Clock className="h-5 w-5 text-green-600 mr-2" />
-              <h4 className="text-lg font-medium text-gray-900">Evaluations</h4>
-            </div>
-            
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Max Concurrent Evaluations
-                </label>
-                <select
-                  value={settings.maxConcurrentPlans}
-                  onChange={(e) => handleSettingChange('maxConcurrentPlans', parseInt(e.target.value))}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                >
-                  <option value={1}>1 evaluation</option>
-                  <option value={2}>2 evaluations</option>
-                  <option value={3}>3 evaluations</option>
-                  <option value={5}>5 evaluations</option>
-                </select>
-                <p className="text-xs text-gray-500 mt-1">Stored preference only; the backend runs two evaluation workers</p>
-              </div>
+      {group('Data management', <Database className="h-[18px] w-[18px]" />, <>
+        <SettingRow label="Data retention period (days)" description="How long to keep historical data."
+          control={numberInput('dataRetention', 'Data retention period (days)', 30, 365)} />
+        <SettingRow label="Enable auto backup" description="Automatically back up system data."
+          control={<Switch checked={settings.enableAutoBackup} label="Enable auto backup"
+            onChange={() => handleSettingChange('enableAutoBackup', !settings.enableAutoBackup)} />} />
+        {settings.enableAutoBackup && (
+          <SettingRow label="Backup frequency" description="How often a backup runs."
+            control={
+              <Select
+                aria-label="Backup frequency"
+                className="w-44"
+                value={settings.backupFrequency}
+                onChange={(e) => handleSettingChange('backupFrequency', parseInt(e.target.value))}
+              >
+                <option value={6}>Every 6 hours</option>
+                <option value={12}>Every 12 hours</option>
+                <option value={24}>Daily</option>
+                <option value={168}>Weekly</option>
+              </Select>
+            } />
+        )}
+      </>)}
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Max Upload File Size (MB)
-                </label>
-                <input
-                  type="number"
-                  min="1"
-                  max="100"
-                  value={settings.maxFileSize}
-                  onChange={(e) => handleSettingChange('maxFileSize', parseInt(e.target.value))}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                />
-                <p className="text-xs text-gray-500 mt-1">Maximum size for CSV data uploads</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="space-y-6">
-          <div className="bg-white border border-gray-200 rounded-lg p-6">
-            <div className="flex items-center mb-4">
-              <Database className="h-5 w-5 text-purple-600 mr-2" />
-              <h4 className="text-lg font-medium text-gray-900">Data Management</h4>
-            </div>
-            
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Data Retention Period (days)
-                </label>
-                <input
-                  type="number"
-                  min="30"
-                  max="365"
-                  value={settings.dataRetention}
-                  onChange={(e) => handleSettingChange('dataRetention', parseInt(e.target.value))}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                />
-                <p className="text-xs text-gray-500 mt-1">How long to keep historical data</p>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <div>
-                  <label className="text-sm font-medium text-gray-900">Enable Auto Backup</label>
-                  <p className="text-xs text-gray-500">Automatically backup system data</p>
-                </div>
-                <button
-                  onClick={() => handleSettingChange('enableAutoBackup', !settings.enableAutoBackup)}
-                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                    settings.enableAutoBackup ? 'bg-blue-600' : 'bg-gray-200'
-                  }`}
-                >
-                  <span
-                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                      settings.enableAutoBackup ? 'translate-x-6' : 'translate-x-1'
-                    }`}
-                  />
-                </button>
-              </div>
-
-              {settings.enableAutoBackup && (
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Backup Frequency (hours)
-                  </label>
-                  <select
-                    value={settings.backupFrequency}
-                    onChange={(e) => handleSettingChange('backupFrequency', parseInt(e.target.value))}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                  >
-                    <option value={6}>Every 6 hours</option>
-                    <option value={12}>Every 12 hours</option>
-                    <option value={24}>Daily</option>
-                    <option value={168}>Weekly</option>
-                  </select>
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="bg-white border border-gray-200 rounded-lg p-6">
-            <h4 className="text-lg font-medium text-gray-900 mb-4">Advanced</h4>
-            
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <label className="text-sm font-medium text-gray-900">Debug Mode</label>
-                  <p className="text-xs text-gray-500">Enable detailed logging for troubleshooting</p>
-                </div>
-                <button
-                  onClick={() => handleSettingChange('debugMode', !settings.debugMode)}
-                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                    settings.debugMode ? 'bg-yellow-600' : 'bg-gray-200'
-                  }`}
-                >
-                  <span
-                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                      settings.debugMode ? 'translate-x-6' : 'translate-x-1'
-                    }`}
-                  />
-                </button>
-              </div>
-
-              {settings.debugMode && (
-                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
-                  <p className="text-sm text-yellow-800">
-                    <strong>Warning:</strong> Debug mode may impact performance and generate large log files.
-                    Only enable when troubleshooting issues.
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
+      {group('Advanced', <Wrench className="h-[18px] w-[18px]" />, <>
+        <SettingRow label="Debug mode" description="Enable detailed logging for troubleshooting."
+          control={<Switch checked={settings.debugMode} label="Debug mode"
+            onChange={() => handleSettingChange('debugMode', !settings.debugMode)} />} />
+        {settings.debugMode && (
+          <Notice tone="warning" className="mt-3">
+            Debug mode may impact performance and generate large log files. Only enable when troubleshooting issues.
+          </Notice>
+        )}
+      </>)}
     </div>
   );
 }

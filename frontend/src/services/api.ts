@@ -1458,6 +1458,16 @@ class ApiService {
     }
   }
 
+  /** Record a supplier's WhatsApp-style text quotation; evaluated with the shared text extraction. */
+  async addSubmissionMessage(bidId: string, text: string) {
+    const response = await fetch(`${SERVER_URL}/submissions/${encodeURIComponent(bidId)}/message`, {
+      method: 'POST',
+      headers: this.getHeaders(),
+      body: JSON.stringify({ text, channel: 'whatsapp' }),
+    });
+    return this.handleResponse(response);
+  }
+
   /** Re-run the shared SIE evaluation for a submission against its own tender. */
   async evaluateSubmission(bidId: string) {
     const response = await fetch(`${SERVER_URL}/submissions/${encodeURIComponent(bidId)}/evaluate`, {
@@ -1473,6 +1483,32 @@ class ApiService {
       method: 'POST',
       headers: this.getHeaders(),
       body: JSON.stringify({ reviewer }),
+    });
+    return this.handleResponse(response);
+  }
+
+  /** Switch a tender between Agent Mode and Manual Mode (persisted in the backend). */
+  async setProcurementMode(tenderId: string, mode: 'agent' | 'manual', actor: string) {
+    const response = await fetch(`${SERVER_URL}/tenders/${encodeURIComponent(tenderId)}/procurement-mode`, {
+      method: 'PUT',
+      headers: this.getHeaders(),
+      body: JSON.stringify({ mode, actor }),
+    });
+    return this.handleResponse(response);
+  }
+
+  /** Persisted procurement activity (agent, human, supplier and engine events) for a tender. Read-only. */
+  async getTenderActivity(tenderId: string) {
+    const response = await fetch(`${SERVER_URL}/tenders/${encodeURIComponent(tenderId)}/activity`, {
+      headers: this.getHeaders(),
+    });
+    return this.handleResponse(response);
+  }
+
+  /** Stage board columns plus the tender's procurement mode and agent state. */
+  async getTenderStageBoard(tenderId: string) {
+    const response = await fetch(`${SERVER_URL}/tenders/${encodeURIComponent(tenderId)}/submissions-kanban?meta=1`, {
+      headers: this.getHeaders(),
     });
     return this.handleResponse(response);
   }

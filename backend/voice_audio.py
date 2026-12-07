@@ -123,7 +123,7 @@ def concatenate(segments, gap_ms=600, lead_ms=1000):
 STOP = set("the a an of for to is it its it's i we you your our and or in on at be this that what's what with "
            "please can could would will do does sir madam ji hai ka ki ke se".split())
 SUPPLIER_MARKERS = re.compile(r"\b(?:yes|yeah|no|nope|ok|okay|haan|nahi|theek|sorry|actually|including|excluding|"
-                              r"final|last|lowest)\b|हाँ|हां|नहीं|ठीक", re.I)
+                              r"final|last|lowest|fine|agreed)\b|हाँ|हां|नहीं|ठीक", re.I)
 SILENCE_PHRASES = re.compile(r"^\s*(?:thank you\.?|thanks for watching!?|you|bye\.?|\.+|subtitles by.*|"
                              r"please subscribe.*)\s*$", re.I)
 CODE = re.compile(r"\b[A-Z]{2,5}-\d{1,3}-[A-Z]{2,6}\b", re.I)
@@ -182,6 +182,45 @@ def prompt_echo(text, prompt):
     return sum(1 for word in said if word in source) / len(said) >= 0.75
 
 
+def _one_edit(a, b):
+    """True when a and b differ by at most one inserted, deleted or substituted character."""
+    if abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) > len(b):
+        a, b = b, a
+    i = j = edits = 0
+    while i < len(a) and j < len(b):
+        if a[i] != b[j]:
+            edits += 1
+            if edits > 1:
+                return False
+            if len(a) == len(b):
+                i += 1
+            j += 1
+            continue
+        i += 1
+        j += 1
+    return edits + (len(b) - j) <= 1
+
+
+def matched(said, source):
+    """Per-word flags: True when a transcript word is one of the buyer's words, allowing for the ways a recognizer
+    re-spells the buyer's own speech: a compound split in two ("Bid Trust" for "BidTrust") or joined, and one-letter
+    variants of longer words. Digits must match exactly (a different figure is never the buyer's)."""
+    flags = [False] * len(said)
+    for index, word in enumerate(said):
+        if flags[index]:
+            continue
+        if word in source:
+            flags[index] = True
+        elif index + 1 < len(said) and word + said[index + 1] in source:
+            flags[index] = flags[index + 1] = True
+        elif not word.isdigit() and len(word) >= 4 and any(len(other) >= 4 and not other.isdigit() and _one_edit(word, other)
+                                                           for other in source):
+            flags[index] = True
+    return flags
+
+
 def buyer_echo(text, buyer_texts):
     """(True, overlap) when the 'supplier' transcript is the buyer's own recent speech picked up by the microphone."""
     said = content_words(text)
@@ -189,13 +228,69 @@ def buyer_echo(text, buyer_texts):
         return False, 0.0
     best = 0.0
     for buyer in buyer_texts:
-        source = set(content_words(buyer))
+        source = set(content_words(buyer)) | set(words(buyer))
         if not source:
             continue
         if any(word.isdigit() and word not in source for word in said):
             continue  # a figure the buyer never said is supplier content
-        best = max(best, sum(1 for word in said if word in source) / len(said))
+        best = max(best, sum(matched(said, source)) / len(said))
     return best >= 0.8, round(best, 2)
+
+
+def strip_buyer_echo(text, buyer_texts):
+    """(supplier text, removed sentences). Removes whole sentences that are the buyer's own recent words picked up by
+    the microphone around the supplier's answer.
+
+    Deccan human session, turn 7: the stored supplier audio contains "Would you be able to meet 127 rupees per meter,
+    including GST? No, no. 127 meters is way less than my range." and turn 9 ends with the buyer's next question
+    ("Could you confirm if they can deliver within-"). A sentence is removed only when buyer_echo() matches it on its
+    own (>= 80% of its content words are buyer words, no figure the buyer did not say, no supplier marker words)."""
+    sentences = [part for part in re.split(r"(?<=[.?!।])\s+|(?<=-)\s*$", (text or "").strip()) if part.strip()]
+    if len(sentences) < 2:
+        return text, []
+    kept, removed = [], []
+    for sentence in sentences:
+        echo, _ = buyer_echo(sentence.rstrip("-"), buyer_texts)
+        if not echo and sentence.rstrip().endswith(("?", "-")):
+            # A question (or a cut-off sentence) that repeats the buyer's own question almost word for word. Marker
+            # words such as "including" do not protect it: the supplier is not asking the buyer this.
+            said = content_words(sentence.rstrip("-"))
+            for buyer in buyer_texts:
+                source = set(content_words(buyer))
+                if len(said) >= 4 and source and not any(word.isdigit() and word not in source for word in said) \
+                        and sum(1 for word in said if word in source) / len(said) >= 0.85:
+                    echo = True
+                    break
+        if not echo and not kept and buyer_texts:
+            # Echo tail: the last words of the buyer's reply caught at the start of the supplier's capture
+            # ("Invoice. Yes, ...", "Final offer? Yes, ..." in the loudspeaker browser run).
+            said = content_words(sentence)
+            tail = set(content_words(" ".join(words(buyer_texts[-1])[-8:])))
+            echo = 0 < len(said) <= 3 and all(word in tail for word in said)
+        (removed if echo else kept).append(sentence)
+    if not kept:
+        return text, []
+    return " ".join(kept), removed
+
+
+def supplier_speech(text, buyer_texts, buyer_audible):
+    """(True, novel words) when a live, partial streaming transcript is the supplier speaking, not the buyer's own reply
+    leaking into the microphone. Used to confirm a barge-in. While the buyer is silent any words are supplier speech;
+    while the buyer is audible (or the turn began while it was) the transcript needs two content words the buyer is not
+    saying, or one supplier marker word ("no", "sorry", "actually", "हाँ" ...) the buyer is not saying. Buyer words are
+    matched tolerantly (voice_audio.matched), because the recognizer re-spells the buyer's own speech."""
+    said = words(text)
+    if not said:
+        return False, []
+    if not buyer_audible:
+        return True, said
+    source = set()
+    for buyer in buyer_texts:
+        source.update(words(buyer))
+    novel = [word for word, known in zip(said, matched(said, source)) if not known]
+    marker = any(SUPPLIER_MARKERS.fullmatch(word) for word in novel)
+    content = [word for word in novel if word not in STOP]
+    return len(content) >= 2 or marker, novel
 
 
 def transcript_check(text, stats=None, prompt=None, buyer_texts=()):

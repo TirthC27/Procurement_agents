@@ -1,9 +1,13 @@
-import { useCallback, useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Award, Building2, CheckCircle, Clock, FileText, MessageSquare, PhoneCall, Shield, XCircle, Edit } from 'lucide-react';
+import { ReactNode, useCallback, useEffect, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, CheckCircle2, Edit, XCircle } from 'lucide-react';
 import apiService from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
 import { formatDate, formatPaise } from '../../services/http';
+import {
+  Badge, Button, Card, CardHeader, DASH, EmptyState, ErrorState, Field, KeyValue, LoadingState, Modal, Notice, Page,
+  PageHeader, StatusBadge, TableFrame, Tabs, Textarea, Tone,
+} from '../ui';
 
 type Check = { check: string; passed: boolean };
 type Quote = { quotation_id: string; run_id: string; scenario: string; reference: string | null; status: string; gross_paise: number | null; tender_id: string | null; at: string };
@@ -18,14 +22,35 @@ type Note = { note: string; reviewer: string; at: string };
 type Profile = {
   id: string; name: string; language: string; status: string; gst_band: string; on_time_pct: number;
   gst_verified: boolean; company_registered: boolean; compliance: Check[]; policy_id: string;
-  performance: { register_on_time_pct: number; history_on_time_pct: number | null; historical_quotes: number;
+  performance: { register_on_time_pct: number; history_on_time_pct: number | null; historical_quotes: number; history_sample_size?: number;
     quotes_evaluated: number; eligible_quotes: number; held_quotes: number; awards: number };
   history: History[]; quotes: Quote[]; negotiations: Negotiation[]; awards: AwardRow[]; participation: Participation[]; notes: Note[];
 };
-type Tab = 'overview' | 'quotations' | 'negotiations' | 'tenders' | 'history';
+type Tab = 'overview' | 'compliance' | 'quotations' | 'negotiations' | 'tenders' | 'history' | 'notes';
 
-const label = (value: string | null | undefined) => (value || '—').replace(/[_-]/g, ' ');
+const label = (value: string | null | undefined) => (value || DASH).replace(/[_-]/g, ' ');
 const languageNames: Record<string, string> = { en: 'English', hi: 'Hindi', hinglish: 'Hinglish' };
+const supplierTone: Record<string, Tone> = { Verified: 'green', 'Delivery risk': 'yellow', 'Compliance hold': 'red' };
+/** Quotation statuses use the shared badge vocabulary; the backend calls a provider outage `awaiting_provider`. */
+const quoteStatus = (status?: string | null) => status === 'awaiting_provider' ? 'provider_pending' : status;
+const time = (value?: string | null) => { const parsed = value ? new Date(value).getTime() : NaN; return Number.isNaN(parsed) ? 0 : parsed; };
+
+/** Groups rows by tender in first-seen order; rows inside a group are sorted oldest first so their position is the revision number. */
+function groupByTender<T extends { at: string }>(rows: T[], key: (row: T) => string | null) {
+  const groups = new Map<string, T[]>();
+  rows.forEach(row => { const id = key(row) || ''; groups.set(id, [...(groups.get(id) || []), row]); });
+  return [...groups.entries()].map(([tender, items]) => ({ tender, items: [...items].sort((a, b) => time(a.at) - time(b.at)) }))
+    .sort((a, b) => time(b.items[b.items.length - 1].at) - time(a.items[a.items.length - 1].at));
+}
+
+function Section({ title, description, actions, children }: { title: ReactNode; description?: ReactNode; actions?: ReactNode; children: ReactNode }) {
+  return (
+    <Card strong className="overflow-hidden">
+      <CardHeader title={title} description={description} actions={actions} className="p-5" />
+      {children}
+    </Card>
+  );
+}
 
 export default function VendorProfilePage() {
   const { vendorId } = useParams();
@@ -59,169 +84,252 @@ export default function VendorProfilePage() {
   }
 
   if (!profile) {
-    return <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      {error ? <div className="text-center"><p role="alert" className="text-red-700">{error}</p>
-        <button className="mt-3 text-[#06AEA9] underline" onClick={() => navigate('/vendors')}>Back to vendors</button></div>
-        : <p className="text-gray-600">Loading supplier profile…</p>}
-    </div>;
+    return (
+      <Page>
+        <Card strong>
+          {error
+            ? <ErrorState title="Supplier profile unavailable" message={error}
+              action={<Button onClick={() => navigate('/vendors')} icon={<ArrowLeft className="h-4 w-4" />}>Back to suppliers</Button>} />
+            : <LoadingState label="Loading supplier profile…" />}
+        </Card>
+      </Page>
+    );
   }
 
-  const statusColor = profile.status === 'Verified' ? 'bg-green-100 text-green-700 border-green-300'
-    : profile.status === 'Delivery risk' ? 'bg-orange-100 text-orange-700 border-orange-300' : 'bg-red-100 text-red-700 border-red-300';
+  const perf = profile.performance;
   const tabs: { id: Tab; label: string; count?: number }[] = [
     { id: 'overview', label: 'Overview' },
-    { id: 'quotations', label: 'Quotations', count: profile.quotes.length },
-    { id: 'negotiations', label: 'Negotiations', count: profile.negotiations.length },
+    { id: 'compliance', label: 'Compliance' },
+    { id: 'quotations', label: 'Quotation history', count: profile.quotes.length },
+    { id: 'negotiations', label: 'Negotiation history', count: profile.negotiations.length },
     { id: 'tenders', label: 'Tenders & awards', count: profile.participation.length + profile.awards.length },
     { id: 'history', label: 'Price history', count: profile.history.length },
+    { id: 'notes', label: 'Notes', count: profile.notes.length },
   ];
-  const card = 'bg-white rounded-lg border border-gray-200 p-6';
-  const empty = (text: string) => <p className="text-sm text-gray-500">{text}</p>;
+  const finalAwards = profile.awards.filter(row => row.final_tender_award);
+  const latestAward = finalAwards[0];
+  const quoteGroups = groupByTender(profile.quotes, row => row.tender_id);
+  const participationGroups = groupByTender(profile.participation, row => row.tender_id);
+  const empty = (title: string, description?: string) => <EmptyState title={title} description={description} className="border-t border-hairline" />;
+  const addNoteButton = <Button icon={<Edit className="h-4 w-4" />} onClick={() => setShowNotesModal(true)}>Add note</Button>;
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="bg-gradient-to-r from-[#06AEA9] to-[#028090] text-white px-8 py-6 shadow-sm">
-        <div className="max-w-7xl mx-auto">
-          <button onClick={() => navigate('/vendors')} className="flex items-center gap-2 text-white/90 hover:text-white mb-4 text-sm">
-            <ArrowLeft className="w-4 h-4" /> Back to Vendors
-          </button>
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-xl bg-white/20 flex items-center justify-center"><Building2 className="w-8 h-8" /></div>
-              <div>
-                <h1 className="text-2xl font-bold">{profile.name}</h1>
-                <p className="text-white/80 text-sm">{profile.id} · {languageNames[profile.language] || profile.language} · GST band {profile.gst_band} · synthetic record</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className={`px-3 py-1 rounded-full text-xs font-semibold border ${statusColor}`}>{profile.status}</span>
-              <button onClick={() => setShowNotesModal(true)} className="flex items-center gap-2 px-4 py-2 bg-white text-[#06AEA9] rounded-lg text-sm font-medium hover:bg-gray-50">
-                <Edit className="w-4 h-4" /> Add note
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+    <Page>
+      <PageHeader
+        eyebrow={<Link to="/vendors" className="inline-flex items-center gap-1 hover:text-ink"><ArrowLeft className="h-3.5 w-3.5" /> Suppliers</Link>}
+        title={profile.name}
+        meta={<>
+          <span>Supplier ID <span className="font-semibold text-ink">{profile.id}</span></span>
+          <Badge tone={supplierTone[profile.status] || 'neutral'}>{profile.status}</Badge>
+          <span>On-time delivery <span className="font-semibold text-ink bt-num">{perf.register_on_time_pct}%</span></span>
+          <span>Synthetic record</span>
+        </>}
+        actions={addNoteButton}
+      />
 
-      <div className="bg-white border-b border-gray-200 px-8">
-        <div className="max-w-7xl mx-auto flex gap-6">
-          {tabs.map(tab => <button key={tab.id} onClick={() => setActiveTab(tab.id)}
-            className={`py-4 text-sm font-medium border-b-2 ${activeTab === tab.id ? 'border-[#06AEA9] text-[#06AEA9]' : 'border-transparent text-gray-600 hover:text-gray-900'}`}>
-            {tab.label}{tab.count !== undefined && <span className="ml-1 text-xs text-gray-500">({tab.count})</span>}
-          </button>)}
-        </div>
-      </div>
+      <Tabs ariaLabel="Supplier profile sections" className="mb-6" value={activeTab} onChange={id => setActiveTab(id as Tab)}
+        items={tabs.map(tab => ({
+          id: tab.id, label: tab.label,
+          badge: tab.count !== undefined ? <span className="rounded-full bg-subtle px-1.5 text-xs font-semibold text-muted bt-num">{tab.count}</span> : undefined,
+        }))} />
 
-      <div className="max-w-7xl mx-auto px-8 py-6 space-y-6">
-        {error && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+      <div className="space-y-6">
+        {error && <Notice tone="error">{error}</Notice>}
+
         {activeTab === 'overview' && <>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            {[
-              { title: 'Register on-time delivery', value: `${profile.performance.register_on_time_pct}%`, icon: Clock },
-              { title: 'Quotes evaluated', value: profile.performance.quotes_evaluated, icon: FileText },
-              { title: 'Eligible / held quotes', value: `${profile.performance.eligible_quotes} / ${profile.performance.held_quotes}`, icon: Shield },
-              { title: 'Simulated awards', value: profile.performance.awards, icon: Award },
-            ].map(item => <div key={item.title} className="bg-white rounded-lg border border-gray-200 p-5">
-              <div className="flex items-center justify-between mb-2"><p className="text-sm text-gray-600">{item.title}</p><item.icon className="w-5 h-5 text-[#06AEA9]" /></div>
-              <p className="text-2xl font-bold text-gray-900">{item.value}</p>
-            </div>)}
+          <Card strong className="p-6">
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-4">
+              <KeyValue label="Registered supplier ID" value={profile.id} />
+              <KeyValue label="Compliance status" value={profile.status} />
+              <KeyValue label="Register on-time delivery" value={`${perf.register_on_time_pct}%`} />
+              {/* Synthetic demo history, not measured supplier performance; the sample size is shown with the rate. */}
+            <KeyValue label="On time in historical quotes" value={perf.history_on_time_pct != null
+              ? `${perf.history_on_time_pct}% of ${perf.history_sample_size ?? perf.historical_quotes} synthetic records` : DASH} />
+              <KeyValue label="Language" value={languageNames[profile.language] || profile.language || DASH} />
+              <KeyValue label="GST band" value={profile.gst_band || DASH} />
+              <KeyValue label="Quotations evaluated" value={`${perf.quotes_evaluated} (${perf.eligible_quotes} eligible, ${perf.held_quotes} held)`} />
+              <KeyValue label="Simulated awards" value={perf.awards} />
+            </dl>
+          </Card>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <Card className="p-5">
+              <CardHeader title="Compliance checks" description={`Policy ${profile.policy_id}`}
+                actions={<Button size="sm" variant="ghost" onClick={() => setActiveTab('compliance')}>View details</Button>} />
+              <ul className="mt-4 space-y-2.5">
+                {profile.compliance.map(item => <li key={item.check} className="flex items-center gap-2.5 text-sm">
+                  {item.passed ? <CheckCircle2 className="h-4 w-4 text-[#3E9B4B]" /> : <XCircle className="h-4 w-4 text-danger" />}
+                  <span className="text-ink">{item.check}</span>
+                </li>)}
+              </ul>
+            </Card>
+            <Card className="p-5">
+              <CardHeader title="Latest tender award"
+                actions={<Button size="sm" variant="ghost" onClick={() => setActiveTab('tenders')}>View all awards</Button>} />
+              {latestAward ? <dl className="mt-4 grid grid-cols-2 gap-4">
+                <KeyValue label="Tender" value={latestAward.tender_id || DASH} />
+                <KeyValue label="Award" value={latestAward.award_id || DASH} />
+                <KeyValue label="Purchase order" value={latestAward.receipt_id} />
+                <KeyValue label="Approved amount" value={formatPaise(latestAward.total_paise)} />
+              </dl> : <p className="mt-4 text-[13px] text-muted">No final tender award is recorded for this supplier.</p>}
+            </Card>
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <section className={card}>
-              <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2"><Shield className="w-5 h-5 text-[#06AEA9]" /> Compliance (policy {profile.policy_id})</h2>
-              <div className="space-y-3">{profile.compliance.map(item => <div key={item.check} className="flex items-center gap-3">
-                {item.passed ? <CheckCircle className="w-5 h-5 text-green-600" /> : <XCircle className="w-5 h-5 text-red-600" />}
-                <span className="text-sm text-gray-900">{item.check}</span>
-              </div>)}</div>
-              <p className="mt-4 text-xs text-gray-500">Checks come from the mock GST and company register that the quotation policy engine applies.</p>
-            </section>
-            <section className={card}>
-              <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2"><MessageSquare className="w-5 h-5 text-[#06AEA9]" /> Reviewer notes</h2>
-              {profile.notes.length ? <div className="space-y-3">{profile.notes.map((note, index) => <div key={index} className="border-l-2 border-[#06AEA9] pl-3">
-                <p className="text-sm text-gray-900">{note.note}</p>
-                <p className="text-xs text-gray-500">{note.reviewer} · {formatDate(note.at)}</p>
-              </div>)}</div> : empty('No notes recorded for this supplier.')}
-            </section>
-          </div>
-          <section className={card}>
-            <h2 className="text-lg font-bold text-gray-900 mb-2">Historical performance</h2>
-            <p className="text-sm text-gray-700">{profile.performance.historical_quotes} synthetic historical quotes
-              {profile.performance.history_on_time_pct != null && ` · ${profile.performance.history_on_time_pct}% delivered on time in that history`}.</p>
-          </section>
         </>}
 
-        {activeTab === 'quotations' && <section className={card}>
-          <h2 className="text-lg font-bold text-gray-900 mb-4">Evaluated quotations</h2>
-          {profile.quotes.length ? <table className="w-full text-sm"><thead className="bg-gray-50"><tr>
-            {['Quotation', 'Reference', 'Tender', 'Status', 'Total', 'Date', ''].map(title => <th key={title} className="p-2 text-left font-semibold text-gray-700">{title}</th>)}
-          </tr></thead><tbody className="divide-y divide-gray-100">{profile.quotes.map(quote => <tr key={quote.quotation_id}>
-            <td className="p-2 text-xs text-gray-600">{quote.quotation_id}<br />{label(quote.scenario)}</td>
-            <td className="p-2">{quote.reference || '—'}</td><td className="p-2">{quote.tender_id || '—'}</td>
-            <td className="p-2 capitalize">{label(quote.status)}</td><td className="p-2">{formatPaise(quote.gross_paise)}</td>
-            <td className="p-2 text-gray-500">{formatDate(quote.at)}</td>
-            <td className="p-2"><button className="text-[#06AEA9] underline" onClick={() => navigate(`/hackathon-demo?run=${quote.run_id}`)}>Open</button></td>
-          </tr>)}</tbody></table> : empty('No quotations from this supplier have been evaluated yet.')}
-        </section>}
+        {activeTab === 'compliance' && <Section title="Compliance" description={`Checks applied by quotation policy ${profile.policy_id}`}>
+          <ul className="border-t border-hairline">
+            {profile.compliance.map(item => <li key={item.check} className="flex items-center justify-between gap-4 border-b border-hairline px-5 py-3.5 last:border-b-0">
+              <span className="flex items-center gap-2.5 text-sm text-ink">
+                {item.passed ? <CheckCircle2 className="h-4 w-4 text-[#3E9B4B]" /> : <XCircle className="h-4 w-4 text-danger" />}
+                {item.check}
+              </span>
+              <Badge tone={item.passed ? 'green' : 'red'}>{item.passed ? 'Passed' : 'Failed'}</Badge>
+            </li>)}
+          </ul>
+          <p className="border-t border-hairline px-5 py-3 text-xs text-muted">Checks come from the mock GST and company register that the quotation policy engine applies.</p>
+        </Section>}
 
-        {activeTab === 'negotiations' && <section className={card}>
-          <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2"><PhoneCall className="w-5 h-5 text-[#06AEA9]" /> Voice negotiations</h2>
-          {profile.negotiations.length ? <table className="w-full text-sm"><thead className="bg-gray-50"><tr>
-            {['Negotiation', 'Mode', 'Tender', 'Opening', 'Final', 'Savings before GST', 'Outcome', 'Date'].map(title => <th key={title} className="p-2 text-left font-semibold text-gray-700">{title}</th>)}
-          </tr></thead><tbody className="divide-y divide-gray-100">{profile.negotiations.map(row => <tr key={row.negotiation_id}>
-            <td className="p-2 text-xs text-gray-600">{row.negotiation_id}</td><td className="p-2 capitalize">{label(row.mode)}</td>
-            <td className="p-2">{row.linked_tender || row.tender_id}</td>
-            <td className="p-2">{row.opening_inr == null ? '—' : formatPaise(row.opening_inr * 100)}</td>
-            <td className="p-2">{row.negotiated_inr == null ? '—' : formatPaise(row.negotiated_inr * 100)}</td>
-            <td className="p-2">{formatPaise(row.savings_paise)}</td>
-            <td className="p-2 capitalize">{label(row.decision || row.state)}</td><td className="p-2 text-gray-500">{formatDate(row.at)}</td>
-          </tr>)}</tbody></table> : empty('No voice notes or browser calls are recorded for this supplier.')}
-        </section>}
+        {activeTab === 'quotations' && <Section title="Quotation history"
+          description="Evaluated quotations grouped by tender. Revisions are numbered in the order they were evaluated.">
+          {quoteGroups.length ? <TableFrame className="border-t border-hairline">
+            <table className="bt-table min-w-[880px]">
+              <thead><tr><th>Tender</th><th>Revision</th><th>Quotation</th><th>Reference</th><th>Status</th><th className="text-right">Total</th><th>Evaluated</th><th /></tr></thead>
+              <tbody>{quoteGroups.map(group => [...group.items].reverse().map((quote, index) => {
+                const revision = group.items.length - index;
+                return <tr key={quote.quotation_id}>
+                  <td className="whitespace-nowrap font-semibold text-ink">{index === 0 ? (group.tender || DASH) : ''}</td>
+                  <td className="whitespace-nowrap text-[13px]">
+                    Revision {revision} of {group.items.length}
+                    {index === 0 && group.items.length > 1 && <Badge tone="outline" dot={false} className="ml-2">Latest</Badge>}
+                  </td>
+                  <td className="text-xs text-muted"><span className="break-all">{quote.quotation_id}</span><br />{label(quote.scenario)}</td>
+                  <td>{quote.reference || DASH}</td>
+                  <td><StatusBadge status={quoteStatus(quote.status)} /></td>
+                  <td className="bt-num text-right">{formatPaise(quote.gross_paise)}</td>
+                  <td className="whitespace-nowrap text-[13px] text-muted">{formatDate(quote.at)}</td>
+                  <td className="text-right"><Button size="sm" variant="ghost" onClick={() => navigate(`/hackathon-demo?run=${quote.run_id}`)}>Open</Button></td>
+                </tr>;
+              }))}</tbody>
+            </table>
+          </TableFrame> : empty('No quotations evaluated yet', 'No quotations from this supplier have been evaluated yet.')}
+        </Section>}
 
-        {activeTab === 'tenders' && <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <section className={card}>
-            <h2 className="text-lg font-bold text-gray-900 mb-4">Tender participation</h2>
-            {profile.participation.length ? <div className="space-y-3">{profile.participation.map(row => <div key={row.submission_id} className="rounded-lg border border-gray-200 p-3 text-sm">
-              <p className="font-medium text-gray-900">{row.tender_id} · {row.tender_title}</p>
-              <p className="text-gray-600">Submission {row.submission_id} · stage {row.stage} · evaluation {label(row.evaluation_state)}
-                {row.evaluation_score != null && ` · score ${row.evaluation_score}`}{row.status && ` · ${label(row.status)}`}
-                {row.pricing_finalized && ' · pricing finalized'}{row.won && ' · awarded'}</p>
-              <button className="mt-1 text-[#06AEA9] underline" onClick={() => navigate(`/tender-manager/${row.tender_id}`)}>Open tender</button>
-            </div>)}</div> : empty('This supplier has not submitted to a Tender Manager tender.')}
-          </section>
-          <section className={card}>
-            <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2"><Award className="w-5 h-5 text-[#06AEA9]" /> Simulated purchase orders and awards</h2>
-            {profile.awards.length ? <div className="space-y-3">{profile.awards.map(row => <div key={row.receipt_id} className="rounded-lg border border-gray-200 p-3 text-sm">
-              <p className="font-medium text-gray-900">{row.receipt_id} · {formatPaise(row.total_paise)}</p>
-              <p className="text-gray-600">{row.final_tender_award ? `Final award ${row.award_id} · tender ${row.tender_id}` : 'Quotation approval (no tender award)'} · {formatDate(row.at)}</p>
-            </div>)}</div> : empty('No simulated orders have been approved for this supplier.')}
-          </section>
-        </div>}
+        {activeTab === 'negotiations' && <Section title="Negotiation history" description="Voice notes and browser calls recorded for this supplier.">
+          {profile.negotiations.length ? <TableFrame className="border-t border-hairline">
+            <table className="bt-table min-w-[900px]">
+              <thead><tr><th>Negotiation</th><th>Mode</th><th>Tender</th><th className="text-right">Opening / unit excl. GST</th><th className="text-right">Final / unit excl. GST</th>
+                <th className="text-right">Savings before GST</th><th>Outcome</th><th>Date</th></tr></thead>
+              <tbody>{profile.negotiations.map(row => <tr key={row.negotiation_id}>
+                <td className="text-xs text-muted break-all">{row.negotiation_id}</td>
+                <td className="capitalize">{label(row.mode)}</td>
+                <td>{row.linked_tender || row.tender_id || DASH}</td>
+                <td className="bt-num text-right">{row.opening_inr == null ? DASH : formatPaise(row.opening_inr * 100)}</td>
+                <td className="bt-num text-right">{row.negotiated_inr == null ? DASH : formatPaise(row.negotiated_inr * 100)}</td>
+                <td className="bt-num text-right">{formatPaise(row.savings_paise)}
+                  {row.savings_paise != null && row.savings_paise < 0 && <span className="block text-xs text-danger">price increase</span>}</td>
+                <td className="capitalize">{label(row.decision || row.state)}</td>
+                <td className="whitespace-nowrap text-[13px] text-muted">{formatDate(row.at)}</td>
+              </tr>)}</tbody>
+            </table>
+          </TableFrame> : empty('No negotiations recorded', 'No voice notes or browser calls are recorded for this supplier.')}
+        </Section>}
 
-        {activeTab === 'history' && <section className={card}>
-          <h2 className="text-lg font-bold text-gray-900 mb-4">Synthetic historical quotes (price-review baseline)</h2>
-          {profile.history.length ? <table className="w-full text-sm"><thead className="bg-gray-50"><tr>
-            {['Record', 'Demo RFQ', 'Product', 'Quantity', 'Net / unit', 'Catalogue median', 'Quoted on', 'On time'].map(title => <th key={title} className="p-2 text-left font-semibold text-gray-700">{title}</th>)}
-          </tr></thead><tbody className="divide-y divide-gray-100">{profile.history.map(row => <tr key={row.id}>
-            <td className="p-2 text-xs text-gray-600">{row.id}</td><td className="p-2">{row.tender_id}</td><td className="p-2">{row.product} ({row.sku})</td>
-            <td className="p-2">{row.quantity}</td><td className="p-2">{formatPaise(row.net_unit_paise)}</td><td className="p-2">{formatPaise(row.median_net_unit_paise)}</td>
-            <td className="p-2">{row.quoted_on}</td><td className="p-2">{row.on_time ? 'Yes' : 'No'}</td>
-          </tr>)}</tbody></table> : empty('No historical quotes are recorded for this supplier.')}
-        </section>}
+        {activeTab === 'tenders' && <>
+          <Section title="Simulated purchase orders and awards" description="Orders approved for this supplier. Final tender awards carry an award ID.">
+            {profile.awards.length ? <TableFrame className="border-t border-hairline">
+              <table className="bt-table min-w-[820px]">
+                <thead><tr><th>Purchase order</th><th>Tender</th><th>Award</th><th>Type</th><th className="text-right">Approved amount</th><th>Approved</th></tr></thead>
+                <tbody>{profile.awards.map(row => <tr key={row.receipt_id}>
+                  <td className="whitespace-nowrap font-semibold text-ink">{row.receipt_id}</td>
+                  <td className="whitespace-nowrap">{row.tender_id || DASH}</td>
+                  <td className="whitespace-nowrap">{row.award_id || DASH}</td>
+                  <td>{row.final_tender_award ? <StatusBadge status="awarded" label="Final tender award" /> : <Badge tone="outline">Quotation approval</Badge>}</td>
+                  <td className="bt-num text-right">{formatPaise(row.total_paise)}</td>
+                  <td className="whitespace-nowrap text-[13px] text-muted">{formatDate(row.at)}</td>
+                </tr>)}</tbody>
+              </table>
+            </TableFrame> : empty('No simulated orders', 'No simulated orders have been approved for this supplier.')}
+          </Section>
+
+          <Section title="Tender participation" description="Submissions to Tender Manager tenders, grouped by tender.">
+            {participationGroups.length ? <div className="border-t border-hairline">
+              {participationGroups.map(group => {
+                const first = group.items[0];
+                const won = group.items.some(row => row.won);
+                return <div key={group.tender} className="border-b border-hairline px-5 py-4 last:border-b-0">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-ink">{group.tender || DASH} · {first.tender_title || DASH}</p>
+                      <p className="text-xs text-muted">{group.items.length} submission{group.items.length === 1 ? '' : 's'}</p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {won && <StatusBadge status="awarded" />}
+                      <Button size="sm" variant="ghost" onClick={() => navigate(`/tender-manager/${group.tender}`)}>Open tender</Button>
+                    </div>
+                  </div>
+                  <TableFrame className="mt-3 rounded-xl border border-hairline">
+                    <table className="bt-table min-w-[720px]">
+                      <thead><tr><th>Revision</th><th>Submission</th><th>Stage</th><th>Evaluation</th><th className="text-right">Score</th><th>Result</th><th>Submitted</th></tr></thead>
+                      <tbody>{[...group.items].reverse().map((row, index) => <tr key={row.submission_id}>
+                        <td className="whitespace-nowrap text-[13px]">Revision {group.items.length - index}</td>
+                        <td className="text-xs text-muted break-all">{row.submission_id}</td>
+                        <td className="bt-num">{row.stage}</td>
+                        <td className="capitalize">{label(row.evaluation_state)}</td>
+                        <td className="bt-num text-right">{row.evaluation_score ?? DASH}</td>
+                        <td><div className="flex flex-wrap gap-1.5">
+                          {row.status ? <StatusBadge status={row.status} /> : <span className="text-muted">{DASH}</span>}
+                          {row.pricing_finalized && <Badge tone="outline" dot={false}>Pricing finalized</Badge>}
+                          {row.won && <StatusBadge status="awarded" />}
+                        </div></td>
+                        <td className="whitespace-nowrap text-[13px] text-muted">{formatDate(row.at)}</td>
+                      </tr>)}</tbody>
+                    </table>
+                  </TableFrame>
+                </div>;
+              })}
+            </div> : empty('No tender submissions', 'This supplier has not submitted to a Tender Manager tender.')}
+          </Section>
+        </>}
+
+        {activeTab === 'history' && <Section title="Price history" description="Synthetic historical quotes used as the price-review baseline.">
+          {profile.history.length ? <TableFrame className="border-t border-hairline">
+            <table className="bt-table min-w-[900px]">
+              <thead><tr><th>Record</th><th>Demo RFQ</th><th>Product</th><th className="text-right">Quantity</th><th className="text-right">Net / unit</th>
+                <th className="text-right">Catalogue median</th><th>Quoted on</th><th>On time</th></tr></thead>
+              <tbody>{profile.history.map(row => <tr key={row.id}>
+                <td className="text-xs text-muted">{row.id}</td>
+                <td>{row.tender_id}</td>
+                <td>{row.product} <span className="text-xs text-muted">({row.sku})</span></td>
+                <td className="bt-num text-right">{row.quantity}</td>
+                <td className="bt-num text-right">{formatPaise(row.net_unit_paise)}</td>
+                <td className="bt-num text-right">{formatPaise(row.median_net_unit_paise)}</td>
+                <td className="whitespace-nowrap">{row.quoted_on}</td>
+                <td>{row.on_time ? 'Yes' : 'No'}</td>
+              </tr>)}</tbody>
+            </table>
+          </TableFrame> : empty('No historical quotes', 'No historical quotes are recorded for this supplier.')}
+        </Section>}
+
+        {activeTab === 'notes' && <Section title="Reviewer notes" description="Internal observations recorded by reviewers." actions={addNoteButton}>
+          {profile.notes.length ? <ul className="border-t border-hairline">
+            {profile.notes.map((note, index) => <li key={index} className="border-b border-hairline px-5 py-3.5 last:border-b-0">
+              <p className="whitespace-pre-wrap text-sm text-ink">{note.note}</p>
+              <p className="mt-1 text-xs text-muted">{note.reviewer} · {formatDate(note.at)}</p>
+            </li>)}
+          </ul> : empty('No notes yet', 'No notes recorded for this supplier.')}
+        </Section>}
       </div>
 
-      {showNotesModal && <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-        <div className="bg-white rounded-lg shadow-xl max-w-lg w-full p-6">
-          <h3 className="text-xl font-bold text-gray-900 mb-4">Add Internal Note</h3>
-          <textarea value={newNote} maxLength={1000} onChange={e => setNewNote(e.target.value)} rows={4}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#06AEA9]" placeholder="Observation about this supplier" />
-          <div className="mt-4 flex justify-end gap-3">
-            <button onClick={() => setShowNotesModal(false)} className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">Cancel</button>
-            <button onClick={() => void saveNote()} disabled={saving || !newNote.trim()} className="px-4 py-2 bg-[#06AEA9] text-white rounded-lg hover:bg-[#028090] disabled:opacity-50">
-              {saving ? 'Saving…' : 'Save note'}
-            </button>
-          </div>
-        </div>
-      </div>}
-    </div>
+      <Modal open={showNotesModal} onClose={() => setShowNotesModal(false)} title="Add internal note"
+        description={`Visible to reviewers on ${profile.name}'s profile.`}
+        footer={<>
+          <Button onClick={() => setShowNotesModal(false)}>Cancel</Button>
+          <Button variant="primary" onClick={() => void saveNote()} loading={saving} disabled={!newNote.trim()}>{saving ? 'Saving…' : 'Save note'}</Button>
+        </>}>
+        <Field label="Note" htmlFor="vendor-note" hint={`${newNote.length} / 1000 characters`}>
+          <Textarea id="vendor-note" value={newNote} maxLength={1000} onChange={e => setNewNote(e.target.value)} rows={4}
+            placeholder="Observation about this supplier" />
+        </Field>
+      </Modal>
+    </Page>
   );
 }

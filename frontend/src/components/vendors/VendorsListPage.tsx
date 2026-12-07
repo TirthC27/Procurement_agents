@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Users, Search, CheckCircle, AlertTriangle, XCircle, Eye, Download, Building2 } from 'lucide-react';
+import { Download, Search, Users } from 'lucide-react';
 import apiService from '../../services/api';
 import { formatDate } from '../../services/http';
+import { Badge, Button, Card, EmptyState, Input, LoadingState, Notice, Page, PageHeader, Select, TableFrame, Tone } from '../ui';
 
 type VendorStatus = 'Verified' | 'Delivery risk' | 'Compliance hold';
 interface VendorListItem {
@@ -22,6 +23,7 @@ interface VendorListItem {
 }
 
 const languageNames: Record<string, string> = { en: 'English', hi: 'Hindi', hinglish: 'Hinglish' };
+const statusTone: Record<VendorStatus, Tone> = { Verified: 'green', 'Delivery risk': 'yellow', 'Compliance hold': 'red' };
 
 export default function VendorsListPage() {
   const navigate = useNavigate();
@@ -38,18 +40,10 @@ export default function VendorsListPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  const getStatusIcon = (status: VendorStatus) => {
-    if (status === 'Verified') return <CheckCircle className="w-5 h-5 text-green-600" />;
-    if (status === 'Delivery risk') return <AlertTriangle className="w-5 h-5 text-orange-600" />;
-    return <XCircle className="w-5 h-5 text-red-600" />;
-  };
-  const getStatusColor = (status: VendorStatus) => status === 'Verified'
-    ? 'bg-green-100 text-green-700 border-green-300'
-    : status === 'Delivery risk' ? 'bg-orange-100 text-orange-700 border-orange-300' : 'bg-red-100 text-red-700 border-red-300';
-  const onTimeColor = (value: number) => value >= 90 ? 'text-green-600' : value >= 75 ? 'text-yellow-600' : 'text-red-600';
-
+  const query = searchQuery.trim().toLowerCase();
   const filteredVendors = vendors.filter(vendor =>
-    vendor.name.toLowerCase().includes(searchQuery.toLowerCase()) && (filterStatus === 'all' || vendor.status === filterStatus));
+    (vendor.name.toLowerCase().includes(query) || vendor.id.toLowerCase().includes(query))
+    && (filterStatus === 'all' || vendor.status === filterStatus));
 
   const exportCsv = () => {
     const header = ['supplier_id', 'name', 'status', 'gst_verified', 'company_registered', 'on_time_pct', 'quotes', 'negotiations', 'tenders', 'awards'];
@@ -63,102 +57,78 @@ export default function VendorsListPage() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
+  const countText = loading ? 'Loading the supplier register…'
+    : `${vendors.length} supplier${vendors.length === 1 ? '' : 's'} in the synthetic register`
+      + (filteredVendors.length !== vendors.length ? ` · ${filteredVendors.length} shown` : '');
+
   return (
-    <div className="min-h-screen bg-white">
-      <div className="bg-gradient-to-r from-[#06AEA9] to-[#028090] text-white px-8 py-6 shadow-sm">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold mb-1">Vendor Management</h1>
-              <p className="text-white/90 text-sm">Synthetic supplier register used by the procurement engine · mock GST and company checks</p>
-            </div>
-            <button onClick={exportCsv} disabled={!filteredVendors.length}
-              className="px-5 py-2.5 bg-white text-[#06AEA9] rounded-lg hover:bg-gray-50 transition-colors font-medium flex items-center gap-2 disabled:opacity-50">
-              <Download className="w-4 h-4" />
-              Export
-            </button>
-          </div>
-        </div>
-      </div>
+    <Page>
+      <PageHeader
+        title="Suppliers"
+        description="Synthetic supplier register used by the procurement engine. GST and company checks use mock registers."
+        meta={<span>{countText}</span>}
+        actions={<Button icon={<Download className="h-4 w-4" />} onClick={exportCsv} disabled={!filteredVendors.length}>Export CSV</Button>}
+      />
 
-      <div className="bg-white border-b border-gray-200 px-8 py-5">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center gap-4">
-            <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-              <input type="text" placeholder="Search vendors..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:border-[#06AEA9] focus:outline-none text-sm" />
-            </div>
-            <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}
-              className="px-4 py-2.5 border border-gray-300 rounded-lg focus:border-[#06AEA9] focus:outline-none text-sm bg-white min-w-[200px]">
-              <option value="all">All Status</option>
-              <option value="Verified">Verified</option>
-              <option value="Delivery risk">Delivery risk</option>
-              <option value="Compliance hold">Compliance hold</option>
-            </select>
-          </div>
-        </div>
-      </div>
+      {error && <Notice tone="error" className="mb-4">{error}</Notice>}
 
-      <div className="px-8 py-6">
-        <div className="max-w-7xl mx-auto">
-          {error && <p role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
-          <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
-            <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-200">
+      <Card strong className="overflow-hidden">
+        <div className="flex flex-col gap-3 border-b border-hairline p-4 sm:flex-row sm:items-center">
+          <div className="relative flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden />
+            <Input type="search" aria-label="Search suppliers" placeholder="Search by supplier name or ID" value={searchQuery}
+              onChange={e => setSearchQuery(e.target.value)} className="pl-9" />
+          </div>
+          <Select aria-label="Compliance status" value={filterStatus} onChange={e => setFilterStatus(e.target.value)} className="sm:w-56">
+            <option value="all">All compliance statuses</option>
+            <option value="Verified">Verified</option>
+            <option value="Delivery risk">Delivery risk</option>
+            <option value="Compliance hold">Compliance hold</option>
+          </Select>
+        </div>
+
+        {loading ? <LoadingState label="Loading the supplier register…" /> : filteredVendors.length === 0 ? (
+          <EmptyState icon={<Users className="h-5 w-5" />} title="No suppliers found"
+            description={vendors.length ? 'Try a different search or compliance status.' : 'The supplier register returned no records.'} />
+        ) : (
+          <TableFrame>
+            <table className="bt-table min-w-[960px]">
+              <thead>
                 <tr>
-                  {['Vendor', 'Language', 'Status', 'On-time', 'Quotes', 'Negotiations', 'Tenders', 'Won', 'Last Activity', 'Actions'].map(title =>
-                    <th key={title} className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">{title}</th>)}
+                  <th>Supplier</th>
+                  <th>Compliance</th>
+                  <th>On-time delivery</th>
+                  <th className="text-right">Quotations</th>
+                  <th className="text-right">Tenders</th>
+                  <th className="text-right">Awards</th>
+                  <th>Last activity</th>
+                  <th><span className="sr-only">Action</span></th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200">
-                {filteredVendors.map((vendor) => (
-                  <tr key={vendor.id} className="hover:bg-gray-50 transition-colors cursor-pointer" onClick={() => navigate(`/vendor/${vendor.id}`)}>
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-lg bg-gray-100 flex items-center justify-center"><Building2 className="w-5 h-5 text-gray-600" /></div>
-                        <div>
-                          <p className="text-sm font-medium text-gray-900">{vendor.name}</p>
-                          <p className="text-xs text-gray-500">{vendor.id}</p>
-                        </div>
-                      </div>
+              <tbody>
+                {filteredVendors.map(vendor => (
+                  <tr key={vendor.id} className="bt-row-link" onClick={() => navigate(`/vendor/${vendor.id}`)}>
+                    <td>
+                      <p className="font-semibold text-ink">{vendor.name}</p>
+                      <p className="text-xs text-muted">{vendor.id} · {languageNames[vendor.language] || vendor.language}</p>
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-600">{languageNames[vendor.language] || vendor.language}</td>
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-2">
-                        {getStatusIcon(vendor.status)}
-                        <span className={`px-3 py-1 rounded-full text-xs font-semibold border ${getStatusColor(vendor.status)}`}>{vendor.status}</span>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4"><span className={`text-sm font-semibold ${onTimeColor(vendor.on_time_pct)}`}>{vendor.on_time_pct}%</span></td>
-                    <td className="px-6 py-4 text-sm text-gray-900">{vendor.quotes}</td>
-                    <td className="px-6 py-4 text-sm text-gray-900">{vendor.negotiations}</td>
-                    <td className="px-6 py-4 text-sm text-gray-900">{vendor.tenders_participated}</td>
-                    <td className="px-6 py-4"><span className="text-sm font-semibold text-green-600">{vendor.awards}</span></td>
-                    <td className="px-6 py-4 text-sm text-gray-500">{formatDate(vendor.last_activity)}</td>
-                    <td className="px-6 py-4">
-                      <button onClick={(e) => { e.stopPropagation(); navigate(`/vendor/${vendor.id}`); }}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#06AEA9] text-white rounded-lg hover:bg-[#028090] transition-colors text-sm font-medium">
-                        <Eye className="w-4 h-4" />
-                        View
-                      </button>
+                    <td><Badge tone={statusTone[vendor.status] || 'neutral'}>{vendor.status}</Badge></td>
+                    <td className="bt-num">{vendor.on_time_pct}%</td>
+                    <td className="bt-num text-right">{vendor.quotes}</td>
+                    <td className="bt-num text-right">{vendor.tenders_participated}</td>
+                    <td className="bt-num text-right">{vendor.awards}</td>
+                    <td className="text-[13px] text-muted">{formatDate(vendor.last_activity)}</td>
+                    <td className="text-right">
+                      <Button size="sm" variant="ghost" onClick={e => { e.stopPropagation(); navigate(`/vendor/${vendor.id}`); }}>Open profile</Button>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            {loading && <p className="p-8 text-center text-sm text-gray-500">Loading the supplier register…</p>}
-            {!loading && filteredVendors.length === 0 && (
-              <div className="p-12 text-center">
-                <Users className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                <p className="text-lg font-semibold text-gray-600">No vendors found</p>
-                <p className="text-sm text-gray-500 mt-1">Try adjusting your search or filters</p>
-              </div>
-            )}
-          </div>
-          <p className="mt-3 text-xs text-gray-500">Counts come from evaluated quotations, voice negotiations, tender submissions and simulated awards stored in MongoDB.</p>
-        </div>
-      </div>
-    </div>
+          </TableFrame>
+        )}
+      </Card>
+      <p className="mt-3 text-xs text-muted">Counts come from evaluated quotations, tender submissions and simulated awards stored in MongoDB. On-time delivery is the register value.</p>
+    </Page>
   );
 }

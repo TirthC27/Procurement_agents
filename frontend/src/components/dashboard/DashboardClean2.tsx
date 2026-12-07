@@ -1,158 +1,187 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { 
-  Award,
-  ChevronRight,
-  Clock,
-  Building2
+import { useMemo } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import {
+  ArrowRight, Award, CalendarClock, ClipboardList, CloudOff, FilePlus2, FileSearch, FileText, HelpCircle,
+  MessagesSquare, PhoneCall, Plus, Scale,
 } from 'lucide-react';
-import apiService from '../../services/api';
+import { useAuth } from '../../contexts/AuthContext';
 import { formatPaise } from '../../services/http';
-import { Tender } from '../../types';
+import { activeSubmissions, PHASE_LABEL, TenderRow, tenderPhase, useTenderOverview } from '../../hooks/useTenderOverview';
+import {
+  Badge, ButtonLink, Card, cx, daysUntil, EmptyState, ErrorState, formatDay, LoadingState, Metric, Page, Spinner, TableFrame,
+} from '../ui';
 
-interface Submission {
-  id: string;
-  companyName: string;
-  submittedDate: string;
-  status: 'Under Review' | 'Approved' | 'Rejected';
-}
+const QUICK_ACTIONS = [
+  { title: 'Create Tender', text: 'Publish requirements and catalogue line items.', href: '/tender-manager/create', icon: FilePlus2 },
+  { title: 'Analyze Quotations', text: 'Review supplier evaluations by stage.', href: '/tender-manager?status=evaluation', icon: Scale },
+  { title: 'Negotiate with Supplier', text: 'Voice note or live call to revise a quote.', href: '/procure-os', icon: PhoneCall },
+  { title: 'Consult Tender Documents', text: 'Ask the tender PDF, with cited pages.', href: '/consult-os', icon: MessagesSquare },
+];
 
-interface ValidationStatus {
-  status: 'Pending' | 'Approved' | 'Rejected';
-  comments?: string;
-  validatedBy?: string;
-  validatedDate?: string;
-}
+const phaseTone = { draft: 'neutral', active: 'green', evaluation: 'yellow', awarded: 'accent' } as const;
+const DEADLINE_DAYS = 7;
 
-interface PublishedTender {
-  tender_number: string;
-  title: string;
-  organization_name?: string;
-  bidding_closing_date?: string;
-  current_stage: string;
-  submissionCount: number;
-  status: 'Active' | 'Closed' | 'Draft';
-  isPublic: boolean;
-  submissions?: Submission[];
-  companyValidation?: ValidationStatus;
-  financialValidation?: ValidationStatus;
-  technicalAssessment?: ValidationStatus;
-  legalCompliance?: ValidationStatus;
-  complianceMatrix?: { item: string; status: 'Pass' | 'Fail' }[];
-  allocatedTo?: string;
-  award?: { award_id: string; supplier_name: string; amount_paise: number; submission_id: string };
+type Attention = { key: string; icon: JSX.Element; title: string; detail: string; href: string; tone: 'yellow' | 'neutral' | 'lilac' | 'green' };
+
+function greeting() {
+  const hour = new Date().getHours();
+  return hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
 }
 
 export const DashboardClean = () => {
   const navigate = useNavigate();
-  const [publishedTenders, setPublishedTenders] = useState<PublishedTender[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const { user } = useAuth();
+  const { tenders, loading, detailsLoading, error } = useTenderOverview();
 
-  // Fetch tenders from API - only those with stage: 'live'
-  useEffect(() => {
-    const fetchPublicTenders = async () => {
-      setIsLoading(true);
-      try {
-        const data = await apiService.getAllTenders();
-        // Ensure data is an array
-        const tendersArray = Array.isArray(data) ? data : [];
-        // Filter for only live stage tenders and map to PublishedTender format
-        const publicTenders: PublishedTender[] = tendersArray
-          .filter((tender: Tender) => tender.stage === 'live' || tender.stage === 'awarded')
-          .map((tender: Tender & { award?: PublishedTender['award'] }) => ({
-            tender_number: tender.tender_id,
-            title: tender.title,
-            organization_name: tender.organization_name || 'N/A',
-            bidding_closing_date: tender.end_date 
-              ? new Date(tender.end_date).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) 
-              : 'N/A',
-            current_stage: tender.stage === 'awarded' ? 'Awarded' : 'Open',
-            submissionCount: 0,
-            status: tender.stage === 'awarded' ? 'Closed' as const : 'Active' as const,
-            award: tender.award,
-            isPublic: true,
-            submissions: [],
-            companyValidation: { status: 'Pending' as const },
-            financialValidation: { status: 'Pending' as const },
-            technicalAssessment: { status: 'Pending' as const },
-            legalCompliance: { status: 'Pending' as const },
-            complianceMatrix: [],
-            allocatedTo: ''
-          }));
-        setPublishedTenders(publicTenders);
-      } catch (error) {
-        console.error('Failed to fetch public tenders:', error);
-        setPublishedTenders([]);
-      } finally {
-        setIsLoading(false);
-      }
-    };
+  const metrics = useMemo(() => ({
+    active: tenders.filter(t => t.stage === 'live' && !t.award).length,
+    review: tenders.filter(t => tenderPhase(t) === 'evaluation').length,
+    awarded: tenders.filter(t => tenderPhase(t) === 'awarded').length,
+  }), [tenders]);
 
-    fetchPublicTenders();
-  }, []);
+  const recent = useMemo(() => [...tenders]
+    .sort((a, b) => b.tender_id.localeCompare(a.tender_id, undefined, { numeric: true }))
+    .slice(0, 8), [tenders]);
 
-  const handleTenderClick = (tender: PublishedTender) => {
-    navigate(`/dashboard/tender/${tender.tender_number}`);
+  // Only items that exist in the data are listed. Awarded tenders need no further attention.
+  const attention = useMemo(() => {
+    const items: Attention[] = [];
+    for (const tender of tenders) {
+      if (tenderPhase(tender) === 'awarded') continue;
+      const active = activeSubmissions(tender);
+      const href = `/tender-manager/${encodeURIComponent(tender.tender_id)}`;
+      const names = (rows: typeof active) => rows.map(row => row.vendor_name || row.submission_id).join(', ');
+      const clarification = active.filter(row => row.category === 'clarification');
+      const provider = active.filter(row => row.category === 'provider_pending');
+      const finalReview = active.filter(row => row.category === 'eligible' && row.current_stage === 5);
+      if (clarification.length) items.push({ key: `${tender.tender_id}-c`, tone: 'yellow', icon: <HelpCircle className="h-4 w-4" />, href,
+        title: `${clarification.length} supplier${clarification.length > 1 ? 's' : ''} need clarification`, detail: `${tender.tender_id} · ${names(clarification)}` });
+      if (provider.length) items.push({ key: `${tender.tender_id}-p`, tone: 'neutral', icon: <CloudOff className="h-4 w-4" />, href,
+        title: `${provider.length} evaluation${provider.length > 1 ? 's' : ''} awaiting a model provider`, detail: `${tender.tender_id} · ${names(provider)}` });
+      if (finalReview.length) items.push({ key: `${tender.tender_id}-f`, tone: 'green', icon: <ClipboardList className="h-4 w-4" />, href,
+        title: 'Pending final review', detail: `${tender.tender_id} · ${names(finalReview)}` });
+      const days = daysUntil(tender.end_date);
+      if (tender.stage === 'live' && days != null && days >= 0 && days <= DEADLINE_DAYS) items.push({ key: `${tender.tender_id}-d`, tone: 'yellow',
+        icon: <CalendarClock className="h-4 w-4" />, href, title: days === 0 ? 'Closes today' : `Closes in ${days} day${days > 1 ? 's' : ''}`,
+        detail: `${tender.tender_id} · ${tender.title}` });
+    }
+    return items;
+  }, [tenders]);
+
+  const submissionCell = (tender: TenderRow) => {
+    if (!tender.submissions) return detailsLoading ? <Spinner className="h-4 w-4" /> : '—';
+    const active = activeSubmissions(tender).length;
+    return <span className="bt-num">{active}</span>;
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Dashboard Header */}
-      <div className="bg-gradient-to-r from-[#06AEA9] to-[#028090] text-white px-8 py-4 shadow-lg">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold mb-2">Live and Awarded Tenders</h1>
-              <p className="text-white/90">Live tenders open for supplier submissions and tenders closed by a simulated award</p>
-            </div>
-          </div>
+    <Page>
+      <section className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="bt-h1">{greeting()}, {user?.fullName || 'there'}.</h1>
+          <p className="mt-1.5 text-[15px] text-muted">Manage procurement, evaluate suppliers and make informed decisions.</p>
         </div>
-      </div>
+        <ButtonLink to="/tender-manager/create" variant="primary" icon={<Plus className="h-4 w-4" />}>Create Tender</ButtonLink>
+      </section>
 
-      {/* Published Tenders List */}
-      <div className="px-8 py-6">
-        {isLoading ? (
-          <div className="flex items-center justify-center py-12">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#06AEA9]"></div>
+      <section aria-label="Quick actions" className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {QUICK_ACTIONS.map(({ title, text, href, icon: Icon }) => (
+          <Link key={title} to={href} className="group flex items-start gap-3.5 rounded-card border border-hairline bg-surface p-4 transition-colors hover:border-line">
+            <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border-[1.5px] border-line bg-canvas text-ink transition-colors group-hover:bg-accent">
+              <Icon className="h-[18px] w-[18px]" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="flex items-center justify-between gap-2 text-[15px] font-bold text-ink">
+                {title}<ArrowRight className="h-4 w-4 flex-shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-ink" />
+              </span>
+              <span className="mt-0.5 block text-[13px] text-muted">{text}</span>
+            </span>
+          </Link>
+        ))}
+      </section>
+
+      <section aria-label="Procurement overview" className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <Metric label="Active tenders" hint="Live and not yet awarded" value={loading ? '—' : metrics.active} icon={<FileText className="h-[18px] w-[18px]" />} tone="mint"
+          onClick={() => navigate('/tender-manager?status=active')} />
+        <Metric label="Awaiting review" hint={detailsLoading ? 'Counting submissions…' : 'Live tenders with supplier submissions'} value={loading || detailsLoading ? '—' : metrics.review}
+          icon={<FileSearch className="h-[18px] w-[18px]" />} tone="butter" onClick={() => navigate('/tender-manager?status=evaluation')} />
+        <Metric label="Awarded tenders" hint="Closed by a simulated award" value={loading ? '—' : metrics.awarded} icon={<Award className="h-[18px] w-[18px]" />}
+          onClick={() => navigate('/tender-manager?status=awarded')} />
+      </section>
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <Card strong as="section" className="min-w-0 overflow-hidden">
+          <div className="flex items-center justify-between gap-3 px-5 pb-3 pt-5">
+            <div>
+              <h2 className="bt-h2">Recent tenders</h2>
+              <p className="text-[13px] text-muted">Latest tenders by reference</p>
+            </div>
+            <Link to="/tender-manager" className="bt-link text-[13px]">View all</Link>
           </div>
-        ) : publishedTenders.length === 0 ? (
-          <div className="text-center py-12">
-            <Building2 className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-            <p className="text-gray-600">No live or awarded tenders. Publish a tender in Tender Manager.</p>
+          {loading ? <LoadingState label="Loading tenders…" /> : error ? <ErrorState title="Tenders could not be loaded" message={error} />
+            : recent.length === 0 ? <EmptyState icon={<FileText className="h-5 w-5" />} title="No tenders yet" description="Create a tender to start receiving supplier quotations."
+              action={<ButtonLink to="/tender-manager/create" variant="primary" size="sm">Create Tender</ButtonLink>} />
+            : (
+              <TableFrame>
+                <table className="bt-table">
+                  <thead>
+                    <tr><th>Tender</th><th>Stage</th><th className="!text-right">Submissions</th><th>Closing date</th><th><span className="sr-only">Action</span></th></tr>
+                  </thead>
+                  <tbody>
+                    {recent.map(tender => {
+                      const phase = tenderPhase(tender);
+                      const href = `/tender-manager/${encodeURIComponent(tender.tender_id)}`;
+                      return (
+                        <tr key={tender.tender_id} className="bt-row-link" onClick={() => navigate(href)}>
+                          <td className="max-w-[360px]">
+                            <p className="truncate font-semibold text-ink">{tender.title}</p>
+                            <p className="truncate text-xs text-muted">
+                              {tender.tender_id}
+                              {tender.award && <> · Awarded to {tender.award.supplier_name} · {formatPaise(tender.award.amount_paise)}</>}
+                            </p>
+                          </td>
+                          <td><Badge tone={phaseTone[phase]}>{PHASE_LABEL[phase]}</Badge></td>
+                          <td className="text-right">{submissionCell(tender)}</td>
+                          <td className="whitespace-nowrap bt-num">{formatDay(tender.end_date)}</td>
+                          <td className="text-right">
+                            <Link to={href} onClick={event => event.stopPropagation()} className="inline-flex items-center gap-1 text-[13px] font-semibold text-ink hover:underline">
+                              Open<ArrowRight className="h-3.5 w-3.5" />
+                            </Link>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </TableFrame>
+            )}
+        </Card>
+
+        <Card as="aside" className="h-fit p-5">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="bt-h2">Requires attention</h2>
+            {!detailsLoading && attention.length > 0 && <Badge tone="yellow" dot={false}>{attention.length}</Badge>}
           </div>
-        ) : (
-          <div className="space-y-4">
-            {publishedTenders.map((tender) => (
-              <div 
-                key={tender.tender_number}
-                className="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all bg-white cursor-pointer hover:border-[#06AEA9] hover:bg-gray-50"
-                onClick={() => handleTenderClick(tender)}
-              >
-                <div className="flex items-start justify-between gap-6">
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-gray-900 text-xl mb-4">{tender.title}</h3>
-                    <div className="flex items-center gap-8 text-sm text-gray-600">
-                      <div className="flex items-center gap-2">
-                        <Building2 className="w-4 h-4 text-[#06AEA9]" />
-                        <span className="font-medium">{tender.tender_number}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Clock className="w-4 h-4 text-[#06AEA9]" />
-                        <span>Closes: {tender.bidding_closing_date}</span>
-                      </div>
-                      {tender.award && <div className="flex items-center gap-2 text-teal-800 font-medium">
-                        <Award className="w-4 h-4" />
-                        <span>Awarded to {tender.award.supplier_name} · {formatPaise(tender.award.amount_paise)} · {tender.award.award_id}</span>
-                      </div>}
-                    </div>
-                  </div>
-                  <ChevronRight className="w-6 h-6 text-gray-400 mt-1" />
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+          {detailsLoading ? <LoadingState label="Checking evaluations…" className="py-8" />
+            : attention.length === 0 ? <EmptyState className="py-8" title="Nothing needs attention" description="No clarifications, provider waits, final reviews or deadlines in the next 7 days." />
+            : (
+              <ul className="-mx-2 space-y-1">
+                {attention.map(item => (
+                  <li key={item.key}>
+                    <Link to={item.href} className="flex items-start gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-canvas">
+                      <span className={cx('mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg',
+                        item.tone === 'yellow' ? 'bg-butter text-butter-ink' : item.tone === 'green' ? 'bg-mint text-[#245A2B]' : 'bg-subtle text-[#4A524B]')}>{item.icon}</span>
+                      <span className="min-w-0">
+                        <span className="block text-sm font-semibold text-ink">{item.title}</span>
+                        <span className="block truncate text-xs text-muted">{item.detail}</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+        </Card>
       </div>
-    </div>
+    </Page>
   );
 };

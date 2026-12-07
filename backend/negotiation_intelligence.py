@@ -153,7 +153,7 @@ DEFAULT_FALLBACK = "groq-compact:openai/gpt-oss-120b"
 
 def configured_models(task="interpretation"):
     """(primary, fallback) endpoints from the environment; defaults chosen by the benchmarks (see
-    FINAL_VOICE_INTELLIGENCE_REPORT.md). NEGOTIATION_PHRASING_MODEL may route phrasing to a different model."""
+    docs/ARCHITECTURE.md). NEGOTIATION_PHRASING_MODEL may route phrasing to a different model."""
     primary = os.getenv("NEGOTIATION_MODEL", DEFAULT_PRIMARY)
     fallback = os.getenv("NEGOTIATION_FALLBACK_MODEL", DEFAULT_FALLBACK)
     if task == "phrasing":
@@ -208,7 +208,7 @@ def _response_format(schema_cls, compact):
     return {"type": "json_schema", "json_schema": _schema(schema_cls)}
 
 
-def _groq_call(models, model, system, user, schema_cls, max_tokens, compact=False):
+def _groq_call(models, model, system, user, schema_cls, max_tokens, compact=False, timeout=None):
     if models.groq_client is None:
         raise ProviderFailure("Groq", "auth", "GROQ_API_KEY is missing.")
     extra = {}
@@ -222,7 +222,8 @@ def _groq_call(models, model, system, user, schema_cls, max_tokens, compact=Fals
             response = models.groq_client.chat.completions.create(
                 model=model, temperature=0, max_completion_tokens=max_tokens,
                 messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-                response_format=_response_format(schema_cls, compact), **extra)
+                response_format=_response_format(schema_cls, compact), **extra,
+                **({"timeout": timeout} if timeout else {}))
     except GroqError as error:
         raise classify_groq(error) from error
     content = completion_content(response.model_dump())
@@ -230,7 +231,7 @@ def _groq_call(models, model, system, user, schema_cls, max_tokens, compact=Fals
     return content, {"usage": usage, "request_id": response.id}
 
 
-def _sie_call(models, model, system, user, schema_cls, max_tokens, compact=False):
+def _sie_call(models, model, system, user, schema_cls, max_tokens, compact=False, timeout=None):
     body = {"model": model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "response_format": _response_format(schema_cls, compact),
             "temperature": 0, "max_completion_tokens": max_tokens}
@@ -246,7 +247,7 @@ def _strip(content):
     return match.group(0) if match else content
 
 
-def call_structured(models, spec, system, user, schema_cls, stage, max_tokens=700):
+def call_structured(models, spec, system, user, schema_cls, stage, max_tokens=700, timeout=None):
     """One structured call to `provider[-compact]:model` (e.g. "groq:openai/gpt-oss-20b", "sie-compact:Qwen/...").
     Returns (validated dict, metadata). Raises ProviderFailure. The output is always validated with the strict
     Pydantic schema; compact mode only changes how the schema is communicated to the model."""
@@ -260,7 +261,7 @@ def call_structured(models, spec, system, user, schema_cls, stage, max_tokens=70
     def operation():
         started = perf_counter()
         content, meta = (_groq_call if provider_key == "groq" else _sie_call)(models, model, system, user, schema_cls,
-                                                                              max_tokens, compact)
+                                                                              max_tokens, compact, timeout)
         try:
             value = schema_cls.model_validate_json(_strip(content)).model_dump(mode="json")
         except ValidationError as error:
@@ -368,11 +369,15 @@ def phrase(models, state, action, template_text, must_include, allowed_numbers, 
                        "must_include": must_include, "allowed_numbers": sorted(allowed_numbers),
                        "reference_wording": template_text, "supplier_short_name": state["aliases"]["supplier"],
                        "recent_dialogue": dialogue}, ensure_ascii=False)
+    # Phrasing is optional (the approved template is always a valid reply), so it gets a strict time budget and no
+    # fallback chain: browser runs measured phrasing at 884 ms median but 2,085 ms p95.
+    budget = float(os.getenv("NEGOTIATION_PHRASING_BUDGET_S", "1.3"))
+    spec = (specs or configured_models("phrasing"))[0]
     try:
-        value, meta = call_with_fallback(models, system, user, Phrasing, stage, max_tokens=300,
-                                         specs=specs or configured_models("phrasing"))
+        value, meta = call_structured(models, spec, system, user, Phrasing, stage, max_tokens=300,
+                                      timeout=budget if spec.startswith("groq") else None)
     except ModelFailure as error:
-        return None, {"error": str(error)[:240]}
+        return None, {"error": str(error)[:240], "model": spec}
     return value["text"].strip(), meta
 
 

@@ -1,22 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import {
-  ArrowLeft,
-  Users,
-  Building2,
-  DollarSign,
-  FileText,
-  Mail,
-  Phone,
-  Clock,
-  Calendar,
-  AlertCircle,
-  ArrowRight,
-  Package
-} from 'lucide-react';
+import { ArrowRight, Clock, FileText, Inbox, Mail, Phone, User } from 'lucide-react';
 import { DocumentViewerModal } from '../modals/DocumentViewerModal';
 import apiService from '../../services/api';
+import { formatPaise } from '../../services/http';
 import { useAuth } from '../../contexts/AuthContext';
+import { Badge, Button, Card, EmptyState, LoadingState, Notice, Page, PageHeader, StatusBadge } from '../ui';
 
 interface VendorSubmission {
   id: string;
@@ -31,6 +20,14 @@ interface VendorSubmission {
   cardStatusLabel: 'In Evaluation' | 'Pending' | 'Completed' | 'Under Review' | 'Rejected';
   evalScore?: number;
   stageNumber?: number;
+  /** Eligibility under the tender's current policy and budget (backend category). */
+  category?: string;
+  policyScore?: number | null;
+  policyRank?: number | null;
+  agentState?: string;
+  agentReasons?: string[];
+  pricingFinalized?: boolean;
+  revision?: boolean;
 }
 
 interface KanbanStage {
@@ -52,6 +49,12 @@ interface TenderDetail {
   stages: KanbanStage[];
   submissions: VendorSubmission[];
 }
+
+/** Card labels keep their original wording; the shared badge vocabulary only supplies the tone. */
+const cardStatus: Record<VendorSubmission['cardStatusLabel'], string> = {
+  Completed: 'awarded', 'In Evaluation': 'completed', 'Under Review': 'clarification', Pending: 'pending', Rejected: 'failed',
+};
+const tenderStatus: Record<TenderDetail['status'], string> = { Active: 'live', Draft: 'draft', Closed: 'superseded' };
 
 export const TenderDetailKanban = () => {
   const navigate = useNavigate();
@@ -75,7 +78,9 @@ export const TenderDetailKanban = () => {
       (Array.isArray(rows) ? rows : []).forEach((sub: any) => mapped.push({
         id: sub.bid_id,
         vendorName: sub.bidder_name || 'Unknown Vendor',
-        bidAmount: `₹${sub.bid_amount?.toLocaleString('en-IN') || '0'}`,
+        // The evaluated GST-inclusive quotation total. `bid_amount` is an intake placeholder (0), not a quotation amount;
+        // an unevaluated submission shows an em dash rather than an invented ₹0.
+        bidAmount: formatPaise(sub.quotation_total_paise ?? null),
         contactName: sub.bidder_contact || 'N/A',
         email: sub.bidder_email || 'N/A',
         phone: sub.bidder_phone || 'N/A',
@@ -86,16 +91,29 @@ export const TenderDetailKanban = () => {
           : sub.evaluation_state === 'failed' ? 'Rejected' : 'Pending',
         evalScore: sub.eval_score ?? undefined,
         stageNumber: sub.current_stage ?? stage,
+        category: sub.category,
+        policyScore: sub.policy_score ?? null,
+        policyRank: sub.policy_rank ?? null,
+        agentState: sub.agent?.state,
+        agentReasons: sub.agent?.reasons || [],
+        pricingFinalized: sub.pricing_finalized,
+        revision: !!sub.revision_of,
       }));
     });
     return mapped;
   };
 
+  const [mode, setMode] = useState<'agent' | 'manual'>('manual');
+  const [agentState, setAgentState] = useState<string | undefined>();
+  const agentMode = mode === 'agent';
+
   const load = async () => {
     if (!tenderId) return;
-    const [tender, kanbanData] = await Promise.all([
-      apiService.getTenderById(tenderId), apiService.getTenderSubmissionsKanban(tenderId)]);
-    const mappedSubmissions = mapKanban(kanbanData);
+    const [tender, board] = await Promise.all([
+      apiService.getTenderById(tenderId), apiService.getTenderStageBoard(tenderId)]);
+    setMode(board.procurement_mode === 'agent' ? 'agent' : 'manual');
+    setAgentState(tender.award ? 'awarded' : board.agent?.state);
+    const mappedSubmissions = mapKanban(board.columns);
     setSubmissions(mappedSubmissions);
     setTenderData({
       tender_number: tender.tender_id,
@@ -122,6 +140,14 @@ export const TenderDetailKanban = () => {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tenderId]);
 
+  // Agent Mode: cards follow the backend stages; re-read them periodically (read-only).
+  useEffect(() => {
+    if (!agentMode || agentState === 'awarded') return;
+    const timer = window.setInterval(() => { void load().catch(() => undefined); }, 5000);
+    return () => window.clearInterval(timer);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [agentMode, agentState, tenderId]);
+
   const advance = async (submissionId: string) => {
     setMoveError('');
     try {
@@ -133,47 +159,24 @@ export const TenderDetailKanban = () => {
   };
 
   if (isLoading) {
-    return <div className="flex items-center justify-center h-screen">Loading...</div>;
+    return <Page wide><LoadingState label="Loading…" /></Page>;
   }
 
   if (!tenderData) {
-    return <div className="flex items-center justify-center h-screen">Tender not found</div>;
+    return (
+      <Page wide>
+        {moveError && <Notice tone="error" className="mb-4">{moveError}</Notice>}
+        <Card strong><EmptyState icon={<Inbox className="h-5 w-5" />} title="Tender not found" /></Card>
+      </Page>
+    );
   }
-
-
-  const getStatusBadgeColor = (status: string) => {
-    switch (status) {
-      case 'Completed':
-        return 'bg-green-100 text-green-700 border-green-200';
-      case 'In Evaluation':
-        return 'bg-[#e0f7f5] text-[#028090] border-[#06AEA9]';
-      case 'Under Review':
-        return 'bg-blue-100 text-blue-700 border-blue-200';
-      case 'Pending':
-        return 'bg-yellow-100 text-yellow-700 border-yellow-200';
-      case 'Rejected':
-        return 'bg-red-100 text-red-700 border-red-200';
-      default:
-        return 'bg-gray-100 text-gray-700 border-gray-200';
-    }
-  };
-
-  const getStageStatusColor = (status: string) => {
-    switch (status) {
-      case 'Completed':
-        return 'text-green-600 bg-green-50';
-      case 'In Progress':
-        return 'text-[#028090] bg-[#e0f7f5]';
-      default:
-        return 'text-gray-500 bg-gray-50';
-    }
-  };
 
   const getSubmissionsForStage = (stageId: string) => {
     return submissions.filter(sub => sub.currentStage === stageId);
   };
 
   const handleDragStart = (e: React.DragEvent, submissionId: string) => {
+    if (agentMode) { e.preventDefault(); return; }
     e.dataTransfer.setData('submissionId', submissionId);
   };
 
@@ -183,6 +186,7 @@ export const TenderDetailKanban = () => {
 
   const handleDrop = (e: React.DragEvent, targetStageId: string) => {
     e.preventDefault();
+    if (agentMode) return;
     const submissionId = e.dataTransfer.getData('submissionId');
     const order = ['rfi', 'technical', 'financial', 'review'];
     const current = submissions.find(sub => sub.id === submissionId);
@@ -202,217 +206,127 @@ export const TenderDetailKanban = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header Section */}
-      {moveError && <p role="alert" className="mx-6 mt-3 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{moveError}</p>}
-      <div className="bg-gradient-to-r from-[#06AEA9] to-[#028090] text-white px-8 py-4 shadow-lg">
-        <div className="max-w-[1920px] mx-auto">
-          <div className="flex items-center gap-4 mb-4">
-            <button
-              onClick={() => navigate('/dashboard')}
-              className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+    <Page wide>
+      <PageHeader
+        eyebrow="Submission stage board"
+        title={tenderData.title}
+        meta={<>
+          <StatusBadge status={tenderStatus[tenderData.status]} label={tenderData.status} />
+          <span>ID <span className="font-semibold text-ink">{tenderData.tender_number}</span></span>
+          <span>{tenderData.organization_name}</span>
+          <span>Closes <span className="font-semibold text-ink">{tenderData.bidding_closing_date}</span></span>
+          <span><span className="font-semibold text-ink bt-num">{tenderData.submissionCount}</span> Submissions</span>
+        </>}
+        actions={<Button icon={<FileText className="h-4 w-4" />} onClick={openRFPDocument}>View RFP Document</Button>}
+      />
+
+      {moveError && <Notice tone="error" className="mb-4" onDismiss={() => setMoveError('')}>{moveError}</Notice>}
+      {agentMode ? (
+        <Notice tone="ai" className="mb-4" title={agentState === 'awaiting_final_approval' ? 'Agent Mode · Awaiting Final Human Approval' : 'Agent Mode'} data-testid="board-agent-mode">
+          Cards follow the stages the BidTrust agent has recorded in the backend. Dragging and stage buttons are disabled;
+          held quotations stay in place. The award needs a human reviewer in Tender Manager.
+        </Notice>
+      ) : (
+        <p className="mb-4 text-[13px] text-muted">Drag a card to the next column or use Move to Next Stage. Submissions move one stage at a time; open a card to review it in Tender Manager.</p>
+      )}
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {tenderData.stages.map((stage) => {
+          const stageSubmissions = getSubmissionsForStage(stage.id);
+          return (
+            <section
+              key={stage.id}
+              aria-label={`${stage.name} stage`}
+              className="bt-panel flex min-w-0 flex-col overflow-hidden"
+              onDragOver={handleDragOver}
+              onDrop={(e) => handleDrop(e, stage.id)}
             >
-              <ArrowLeft className="w-5 h-5" />
-            </button>
-            <div className="flex-1">
-              <div className="flex items-center gap-3 mb-2">
-                <h1 className="text-xl font-bold">{tenderData.title}</h1>
-                <span className={`px-2 py-0.5 text-xs font-semibold rounded-full border-2 ${
-                  tenderData.status === 'Active' 
-                    ? 'bg-green-500 text-white border-green-300' 
-                    : 'bg-red-500 text-white border-red-300'
-                }`}>
-                  {tenderData.status}
-                </span>
-              </div>
-              <div className="flex items-center gap-6 text-xs text-white/90">
-                <span className="flex items-center gap-1.5">
-                  <FileText className="w-3.5 h-3.5" />
-                  <span className="font-semibold">ID:</span> {tenderData.tender_number}
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Building2 className="w-3.5 h-3.5" />
-                  {tenderData.organization_name}
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5" />
-                  <span className="font-semibold">Closes:</span> {tenderData.bidding_closing_date}
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Users className="w-3.5 h-3.5" />
-                  <span className="font-semibold">{tenderData.submissionCount}</span> Submissions
-                </span>
-              </div>
-            </div>
-            <button
-              onClick={openRFPDocument}
-              className="px-6 py-3 bg-white text-[#06AEA9] rounded-lg hover:bg-gray-100 transition-colors font-semibold flex items-center gap-2 shadow-md"
-            >
-              <FileText className="w-5 h-5" />
-              View RFP Document
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Kanban Board */}
-      <div className="px-8 py-4">
-        <div className="max-w-[1920px] mx-auto">
-          {/* Kanban Columns Container */}
-          <div className="grid grid-cols-4 gap-5">
-            {tenderData.stages.map((stage) => {
-              const stageSubmissions = getSubmissionsForStage(stage.id);
-              
-              return (
-                <div
-                  key={stage.id}
-                  className="bg-white rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition-shadow duration-200"
-                  onDragOver={handleDragOver}
-                  onDrop={(e) => handleDrop(e, stage.id)}
-                >
-                  {/* Column Header */}
-                  <div className="bg-gradient-to-r from-[#06AEA9] to-[#028090] text-white px-4 py-3 rounded-t-xl">
-                    <div className="flex items-center justify-between mb-1.5">
-                      <h3 className="font-bold text-sm leading-tight">{stage.name}</h3>
-                      <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${getStageStatusColor(stage.status)}`}>
-                        {stage.status}
-                      </span>
-                    </div>
-                    <p className="text-xs text-white/80 mb-1.5 leading-snug">{stage.description}</p>
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="flex items-center gap-1">
-                        <Package className="w-3 h-3" />
-                        {stageSubmissions.length} submission{stageSubmissions.length !== 1 ? 's' : ''}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Cards Container */}
-                  <div className="p-3 space-y-2.5 h-[650px] overflow-y-auto bg-gray-50 rounded-b-xl"
-                    style={{
-                      scrollbarWidth: 'thin',
-                      scrollbarColor: '#06AEA9 #f3f4f6'
-                    }}
-                  >
-                    {stageSubmissions.length === 0 ? (
-                      <div className="flex flex-col items-center justify-center py-8 text-gray-400">
-                        <AlertCircle className="w-10 h-10 mb-2 opacity-50" />
-                        <p className="text-xs font-medium">No submissions</p>
-                      </div>
-                    ) : (
-                      stageSubmissions.map((submission) => (
-                        <div
-                          key={submission.id}
-                          draggable
-                          onDragStart={(e) => handleDragStart(e, submission.id)}
-                          onClick={handleCardClick}
-                          className="bg-white rounded-lg border border-gray-200 hover:border-[#06AEA9] hover:shadow-md transition-all duration-200 cursor-move group overflow-hidden"
-                        >
-                          {/* Card Header */}
-                          <div className="bg-gradient-to-br from-gray-50 to-white px-3 py-2.5 border-b border-gray-200">
-                            <div className="flex items-start justify-between gap-2 mb-1.5">
-                              <h4 className="font-bold text-gray-900 text-xs leading-tight group-hover:text-[#06AEA9] transition-colors line-clamp-2">
-                                {submission.vendorName}
-                              </h4>
-                              <span className={`px-1.5 py-0.5 rounded text-[10px] font-semibold border whitespace-nowrap ${getStatusBadgeColor(submission.cardStatusLabel)}`}>
-                                {submission.cardStatusLabel}
-                              </span>
-                            </div>
-                            <div className="flex items-center gap-1.5 text-[#028090]">
-                              <DollarSign className="w-3.5 h-3.5" />
-                              <span className="font-bold text-sm">{submission.bidAmount}</span>
-                            </div>
-                          </div>
-
-                          {/* Card Body */}
-                          <div className="px-3 py-2.5 space-y-1.5">
-                            <div className="flex items-center gap-2 text-sm">
-                              <div className="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
-                                <Users className="w-3 h-3 text-blue-600" />
-                              </div>
-                              <div className="flex-1 min-w-0">
-                                <p className="text-[10px] text-gray-500">Contact</p>
-                                <p className="text-xs font-semibold text-gray-900 truncate">{submission.contactName}</p>
-                              </div>
-                            </div>
-
-                            <div className="flex items-center gap-2 text-sm">
-                              <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
-                                <Mail className="w-3 h-3 text-green-600" />
-                              </div>
-                              <div className="flex-1 min-w-0">
-                                <p className="text-[10px] text-gray-500">Email</p>
-                                <p className="text-[10px] font-medium text-gray-700 truncate">{submission.email}</p>
-                              </div>
-                            </div>
-
-                            <div className="flex items-center gap-2 text-sm">
-                              <div className="w-6 h-6 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0">
-                                <Phone className="w-3 h-3 text-purple-600" />
-                              </div>
-                              <div className="flex-1 min-w-0">
-                                <p className="text-[10px] text-gray-500">Phone</p>
-                                <p className="text-[10px] font-medium text-gray-700">{submission.phone}</p>
-                              </div>
-                            </div>
-
-                            <div className="flex items-center justify-between gap-2 text-sm pt-1.5 border-t border-gray-100">
-                              <div className="flex items-center gap-1.5">
-                                <div className="w-6 h-6 rounded-full bg-orange-100 flex items-center justify-center flex-shrink-0">
-                                  <FileText className="w-3 h-3 text-orange-600" />
-                                </div>
-                                <p className="text-xs font-semibold text-gray-900">{submission.documentsCount} Files</p>
-                              </div>
-                            </div>
-
-                            <div className="flex items-center gap-1.5 text-sm pt-1">
-                              <Clock className="w-3 h-3 text-gray-400 flex-shrink-0" />
-                              <p className="text-[10px] text-gray-500">{submission.submissionDateTime}</p>
-                            </div>
-                          </div>
-
-                          {/* Card Footer */}
-                          <div className="px-3 py-2 bg-gradient-to-br from-[#e0f7f5] to-white border-t border-[#06AEA9]/20">
-                            {submission.evalScore !== undefined && (
-                              <div className="mb-2 flex items-center gap-1.5">
-                                <span className="text-[10px] text-gray-500">Eval Score:</span>
-                                <span className="text-xs font-bold text-[#06AEA9]">{submission.evalScore}</span>
-                              </div>
-                            )}
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                void advance(submission.id);
-                              }}
-                              disabled={(submission.stageNumber ?? 0) >= 5}
-                              className={`w-full py-1.5 ${
-                                (submission.stageNumber ?? 0) >= 5
-                                  ? 'bg-gray-300 cursor-not-allowed'
-                                  : 'bg-[#06AEA9] hover:bg-[#05928E]'
-                              } text-white rounded transition-colors font-medium text-xs flex items-center justify-center gap-1.5`}
-                            >
-                              {(submission.stageNumber ?? 0) >= 6 ? 'Awarded' : (submission.stageNumber ?? 0) === 5 ? 'Award via Award Decision' : 'Move to Next Stage'}
-                              {(submission.stageNumber ?? 0) < 5 && <ArrowRight className="w-3 h-3" />}
-                            </button>
-                          </div>
-                        </div>
-                      ))
-                    )}
-                  </div>
+              <header className="flex items-start justify-between gap-3 border-b border-hairline px-4 py-3">
+                <div className="min-w-0">
+                  <h2 className="bt-h3"><span className="mr-1.5 text-muted bt-num">{stage.order}.</span>{stage.name}</h2>
+                  <p className="text-xs text-muted">{stage.description}</p>
                 </div>
-              );
-            })}
-          </div>
-        </div>
+                <Badge tone="neutral" dot={false} className="bt-num" title={`${stageSubmissions.length} submission${stageSubmissions.length !== 1 ? 's' : ''}`}>
+                  {stageSubmissions.length}
+                </Badge>
+              </header>
+
+              <div className="max-h-[650px] min-h-[160px] flex-1 space-y-2.5 overflow-y-auto bg-subtle p-3">
+                {stageSubmissions.length === 0 ? (
+                  <p className="py-8 text-center text-xs font-medium text-muted">No submissions</p>
+                ) : (
+                  stageSubmissions.map((submission) => {
+                    const stageNumber = submission.stageNumber ?? 0;
+                    return (
+                      <article
+                        key={submission.id}
+                        draggable={!agentMode}
+                        onDragStart={(e) => handleDragStart(e, submission.id)}
+                        onClick={handleCardClick}
+                        data-category={submission.category}
+                        className={`${agentMode ? 'cursor-pointer' : 'cursor-move'} rounded-xl border border-hairline bg-surface p-3 transition-colors hover:border-line ${submission.category === 'superseded' ? 'opacity-70' : ''}`}
+                      >
+                        <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
+                          <h3 className="min-w-[8rem] flex-1 text-[13px] font-bold leading-snug text-ink">{submission.vendorName}</h3>
+                          <StatusBadge status={cardStatus[submission.cardStatusLabel]} label={submission.cardStatusLabel} />
+                        </div>
+                        <p className="mt-1 text-sm font-bold text-ink bt-num">{submission.bidAmount}</p>
+                        <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                          {submission.category && <StatusBadge status={submission.category} className="!px-2" />}
+                          {submission.revision && <Badge tone="lilac" dot={false}>Negotiated</Badge>}
+                          {submission.policyScore != null && <span className="text-xs text-muted">Policy <b className="text-ink bt-num">{submission.policyScore}</b> · rank {submission.policyRank}</span>}
+                        </div>
+                        {agentMode && submission.agentState === 'held' && submission.agentReasons?.length ? (
+                          <p className="mt-1 text-[11px] text-butter-ink">Held: {submission.agentReasons.slice(0, 2).join(' · ')}</p>) : null}
+
+                        <dl className="mt-2 space-y-1 text-xs text-muted">
+                          <div className="flex min-w-0 items-center gap-1.5"><User className="h-3.5 w-3.5 flex-shrink-0" aria-hidden /><dt className="sr-only">Contact</dt><dd className="truncate text-ink">{submission.contactName}</dd></div>
+                          <div className="flex min-w-0 items-center gap-1.5"><Mail className="h-3.5 w-3.5 flex-shrink-0" aria-hidden /><dt className="sr-only">Email</dt><dd className="truncate">{submission.email}</dd></div>
+                          <div className="flex min-w-0 items-center gap-1.5"><Phone className="h-3.5 w-3.5 flex-shrink-0" aria-hidden /><dt className="sr-only">Phone</dt><dd className="truncate">{submission.phone}</dd></div>
+                        </dl>
+
+                        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-hairline pt-2 text-xs text-muted">
+                          <span className="inline-flex items-center gap-1"><FileText className="h-3.5 w-3.5" aria-hidden />{submission.documentsCount} Files</span>
+                          {submission.evalScore !== undefined && <span>Eval Score <span className="font-bold text-ink bt-num">{submission.evalScore}</span></span>}
+                        </div>
+                        <p className="mt-1 flex items-center gap-1 text-[11px] text-muted"><Clock className="h-3 w-3" aria-hidden />{submission.submissionDateTime}</p>
+
+                        {agentMode ? (
+                          <p className="mt-2.5 rounded-lg bg-subtle px-2 py-1.5 text-center text-xs font-semibold text-muted" data-testid="agent-card-status">
+                            {stageNumber >= 6 ? 'Awarded by human approval' : stageNumber === 5 ? 'Awaiting final human approval'
+                              : submission.agentState === 'held' ? 'Held by agent' : submission.agentState === 'provider_pending' ? 'Waiting for provider'
+                              : submission.category === 'superseded' ? 'Superseded version' : 'Agent-controlled stage'}
+                          </p>
+                        ) : (
+                        <Button
+                          size="sm"
+                          variant={stageNumber >= 5 ? 'secondary' : 'primary'}
+                          className="mt-2.5 w-full justify-center"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            void advance(submission.id);
+                          }}
+                          disabled={stageNumber >= 5}
+                        >
+                          {stageNumber >= 6 ? 'Awarded' : stageNumber === 5 ? 'Award via Award Decision' : 'Move to Next Stage'}
+                          {stageNumber < 5 && <ArrowRight className="h-3.5 w-3.5" />}
+                        </Button>
+                        )}
+                      </article>
+                    );
+                  })
+                )}
+              </div>
+            </section>
+          );
+        })}
       </div>
 
-      {/* RFP Document Modal */}
       <DocumentViewerModal
         isOpen={showDocumentModal}
         tender={tenderData}
         onClose={() => setShowDocumentModal(false)}
       />
-    </div>
+    </Page>
   );
 };
-

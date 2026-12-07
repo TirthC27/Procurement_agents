@@ -37,10 +37,12 @@ def usage(db):
     }
 
 
-def check(kind):
-    """Return None when inference may start, otherwise a Flask error response."""
+def check(kind, supplied=None):
+    """Return None when inference may start, otherwise a Flask error response. `supplied` is the access token when the
+    caller cannot send headers (browser WebSockets pass it as a query parameter instead)."""
     token = os.getenv("INFERENCE_ACCESS_TOKEN", "").strip()
-    if token and not hmac.compare_digest(request.headers.get("X-BidTrust-Access", ""), token):
+    supplied = request.headers.get("X-BidTrust-Access", "") if supplied is None else supplied
+    if token and not hmac.compare_digest(supplied, token):
         return jsonify(error="This deployment requires an inference access token."), 403
     db = get_db()
     if settings(db).get("paused"):
@@ -54,6 +56,17 @@ def check(kind):
     if db.inference_usage.count_documents({"at": {"$gte": now - timedelta(days=1)}}) >= rules["daily_total"]:
         return jsonify(error="Daily inference budget for this deployment is exhausted."), 429
     db.inference_usage.insert_one({"client": client, "kind": kind, "at": now})
+    return None
+
+
+def access_check():
+    """Access token and administrator pause only (no usage count). For requests whose cost is already bounded by a
+    counted request, e.g. speech for a reply produced by a counted negotiation turn (at most two syntheses each)."""
+    token = os.getenv("INFERENCE_ACCESS_TOKEN", "").strip()
+    if token and not hmac.compare_digest(request.headers.get("X-BidTrust-Access", ""), token):
+        return jsonify(error="This deployment requires an inference access token."), 403
+    if settings(get_db()).get("paused"):
+        return jsonify(error="Hosted inference is paused by an administrator. Resume it in Admin › System."), 503
     return None
 
 

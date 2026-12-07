@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import apiService from '../../services/api';
+import { Badge, Card, CardHeader, ErrorState, LoadingState, SettingRow } from '../ui';
 
 type Policy = {
   id: string; currency: string; max_delivery_days: number; min_payment_days: number; min_on_time_pct: number;
@@ -15,8 +16,8 @@ export function AIRulesConfig() {
       .catch((failure: Error) => setError(failure.message));
   }, []);
 
-  if (error) return <p role="alert" className="text-sm text-red-700">{error}</p>;
-  if (!policy) return <p className="text-sm text-gray-500">Loading procurement policy…</p>;
+  if (error) return <Card className="p-6"><ErrorState title="Procurement policy unavailable" message={<span role="alert">{error}</span>} /></Card>;
+  if (!policy) return <Card className="p-6"><LoadingState label="Loading procurement policy…" /></Card>;
   const rules = [
     { name: 'Maximum delivery time', value: `${policy.max_delivery_days} days`, effect: 'Longer delivery is a hard hold.' },
     { name: 'Minimum payment terms', value: `${policy.min_payment_days} days`, effect: 'Shorter terms are a hard hold.' },
@@ -25,26 +26,28 @@ export function AIRulesConfig() {
     { name: 'Arithmetic tolerance', value: `${policy.arithmetic_tolerance_paise} paise`, effect: 'Printed totals must match normalized lines.' },
     { name: 'GST and company registration', value: 'Required', effect: 'Unverified suppliers are held (mock register).' },
   ];
+  const valueChip = (text: string) => <span className="inline-flex rounded-btn bg-subtle px-3 py-1.5 text-sm font-semibold text-ink bt-num">{text}</span>;
   return (
-    <div className="space-y-6">
-      <div>
-        <h3 className="text-lg font-semibold text-gray-900">Procurement policy {policy.id}</h3>
-        <p className="text-sm text-gray-600 mt-1">These deterministic rules run after SIE extraction and catalogue matching. AI never overrides them,
-          and approval remains a human step. The policy is fixed for this demo, so it is shown read-only.</p>
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {rules.map(rule => <div key={rule.name} className="bg-white border border-gray-200 rounded-lg p-4">
-          <div className="flex items-center justify-between"><h4 className="font-medium text-gray-900">{rule.name}</h4>
-            <span className="text-sm font-semibold text-blue-700">{rule.value}</span></div>
-          <p className="text-sm text-gray-600 mt-1">{rule.effect}</p>
-        </div>)}
-      </div>
-      <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
-        <h4 className="font-medium text-gray-900 mb-2">Ranking weights for eligible quotes</h4>
-        <div className="space-y-2">{Object.entries(policy.ranking).map(([name, weight]) => <div key={name} className="flex items-center justify-between text-sm">
-          <span className="capitalize text-gray-900">{name.replace(/_/g, ' ')}</span><span className="text-gray-600">{weight}%</span>
-        </div>)}</div>
-      </div>
+    <div className="space-y-4">
+      <Card strong as="section" className="p-6">
+        <CardHeader
+          title={`Procurement policy ${policy.id}`}
+          description="These deterministic rules run after SIE extraction and catalogue matching. AI never overrides them, and approval remains a human step. The policy is fixed for this demo, so it is shown read-only."
+          actions={<Badge tone="outline">Read-only</Badge>}
+        />
+        <div className="mt-2">
+          {rules.map(rule => <SettingRow key={rule.name} label={rule.name} description={rule.effect} control={valueChip(rule.value)} />)}
+        </div>
+      </Card>
+
+      <Card as="section" className="p-6">
+        <CardHeader title="Ranking weights for eligible quotes" description="How eligible quotations are ordered once every hard rule passes." />
+        <div className="mt-2">
+          {Object.entries(policy.ranking).map(([name, weight]) => (
+            <SettingRow key={name} label={<span className="capitalize">{name.replace(/_/g, ' ')}</span>} control={valueChip(`${weight}%`)} />
+          ))}
+        </div>
+      </Card>
     </div>
   );
 }
