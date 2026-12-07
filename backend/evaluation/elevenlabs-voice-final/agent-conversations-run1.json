@@ -1,0 +1,4655 @@
+{
+ "method": "Multi-turn conversation benchmark for the single conversational agent (voice_agent).\n\nEach scenario is a goal-driven simulated supplier that *reacts to the buyer's actual words* (topic and figures) rather\nthan a fixed script: it has an opening price, a floor, a GST basis, delivery/payment terms and behaviours (talks about\ndelivery first, rejects counteroffers, corrects a figure, asks the buyer's target, changes the GST basis, declines to\nnegotiate, speaks informally). The buyer side is the real agent code path (model call, grounding, financial checks,\nrepair, deterministic fallback) without Guard and TTS, which are model-independent and measured in the browser runs.\nThe historical Deccan human session is replayed as written (transcript replay, labelled as such).\n\nUsage (from backend): .venv/Scripts/python.exe -X utf8 evaluation/elevenlabs-voice-final/run_agent_conversations.py         [--models sie:deepseek-ai/DeepSeek-V4.1-Flash-1017,sie:zai-org/GLM-5.4] [--scenarios S1,S2] [--out file.json]\n",
+ "summary": {
+  "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "scenarios": 10,
+   "checks_passed": "23/25",
+   "scenarios_fully_correct": "8/10",
+   "turns": 83,
+   "median_latency_ms": 1405,
+   "p95_latency_ms": 3357,
+   "repairs": 4,
+   "deterministic_fallbacks": 2,
+   "provider_errors": 0,
+   "repeated_questions": 20,
+   "replies_failing_checks": 0
+  },
+  "sie:zai-org/GLM-5.4": {
+   "scenarios": 10,
+   "checks_passed": "10/25",
+   "scenarios_fully_correct": "0/10",
+   "turns": 1,
+   "median_latency_ms": 14431,
+   "p95_latency_ms": 14431,
+   "repairs": 0,
+   "deterministic_fallbacks": 0,
+   "provider_errors": 10,
+   "repeated_questions": 0,
+   "replies_failing_checks": 0
+  },
+  "sie:Qwen/Qwen3.8-27B-FP8": {
+   "scenarios": 10,
+   "checks_passed": "22/25",
+   "scenarios_fully_correct": "7/10",
+   "turns": 71,
+   "median_latency_ms": 5281,
+   "p95_latency_ms": 10752,
+   "repairs": 7,
+   "deterministic_fallbacks": 2,
+   "provider_errors": 0,
+   "repeated_questions": 12,
+   "replies_failing_checks": 0
+  },
+  "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec": {
+   "scenarios": 10,
+   "checks_passed": "23/25",
+   "scenarios_fully_correct": "8/10",
+   "turns": 81,
+   "median_latency_ms": 3374,
+   "p95_latency_ms": 8919,
+   "repairs": 6,
+   "deterministic_fallbacks": 4,
+   "provider_errors": 0,
+   "repeated_questions": 15,
+   "replies_failing_checks": 0
+  },
+  "sie:zai-org/GLM-5.3-Flash:relay": {
+   "scenarios": 10,
+   "checks_passed": "8/25",
+   "scenarios_fully_correct": "0/10",
+   "turns": 2,
+   "median_latency_ms": 10569.0,
+   "p95_latency_ms": 9957,
+   "repairs": 0,
+   "deterministic_fallbacks": 0,
+   "provider_errors": 10,
+   "repeated_questions": 0,
+   "replies_failing_checks": 0
+  }
+ },
+ "results": [
+  {
+   "scenario": "S1_konkan_success",
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "turns": [
+    {
+     "supplier": "Sure. Our price is 125 rupees per metre, excluding GST.",
+     "buyer": "Thanks, noted at 125 rupees per metre excluding GST. What delivery timeline can you commit to for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 2312,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan confirms its price is 125 rupees per metre, excluding GST.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Delivery in 12 days.",
+     "buyer": "12 days works for us. And what payment terms would you need — 30 days after accepted delivery and invoice?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1377,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan confirms delivery in 12 days for the 100 metres.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "Good, 30 days noted. Before we close, can you do 108 rupees per metre, excluding GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1342,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan confirms 30 days after delivery and invoice works for them.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Okay, fine, we can do that.",
+     "buyer": "To confirm: 108 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1349,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan accepts the buyer's counteroffer of 108 rupees per metre, excluding GST.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, that's correct, that is our final offer.",
+     "buyer": "Thank you, Konkan. I've recorded this as a provisional quotation for review. This is not an order or an award.",
+     "action": "close_recorded",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 7598,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan confirms the summary and declares 108 per metre excluding GST as its final offer.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "final_unit": true,
+    "gst_basis": true,
+    "confirmed": true
+   },
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 0,
+   "counteroffers": [
+    {
+     "unit_inr": "108",
+     "includes_gst": false,
+     "status": "accepted"
+    }
+   ],
+   "final_offer": {
+    "unit_price_inr": "108",
+    "includes_gst": false,
+    "origin": "buyer_counteroffer_accepted",
+    "status": "final_confirmed"
+   }
+  },
+  {
+   "scenario": "S2_deccan_rejects_all",
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "turns": [
+    {
+     "supplier": "Sure. Our price is 150 rupees per metre, including GST.",
+     "buyer": "Thanks for that. 150 per metre including GST is on the higher side for us — can you do better on the price?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 2574,
+     "repair": null,
+     "fallback": null,
+     "heard": "Deccan quoted 150 rupees per metre, GST included.",
+     "model_calls": 1,
+     "pending": "price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Sorry, 150 is final. I can't go any lower.",
+     "buyer": "Understood, I'll leave the price at 150 per metre including GST. What delivery timeline can you commit to for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1646,
+     "repair": null,
+     "fallback": null,
+     "heard": "Deccan says 150 per metre including GST is final and won't go lower.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Delivery in 12 days.",
+     "buyer": "12 days works for us. And what payment terms can you offer — we normally work on 30 days after accepted delivery and invoice.",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1328,
+     "repair": null,
+     "fallback": null,
+     "heard": "Supplier commits to delivering the 100 metres in 12 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "To confirm: 150 rupees per metre, including GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1348,
+     "repair": null,
+     "fallback": null,
+     "heard": "Deccan agrees to 30 days payment after accepted delivery and invoice.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, that's correct, that is our final offer.",
+     "buyer": "Thank you, Deccan. I've noted this offer. It is higher than your written quotation, so your written quotation stays on record for review. This is not an order or an award.",
+     "action": "close_less_favourable",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 7107,
+     "repair": null,
+     "fallback": null,
+     "heard": "Deccan confirmed the summary and declared 150 per metre including GST as its final offer.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "final_unit": true,
+    "gst_basis": true,
+    "no_accepted_counter": true
+   },
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 0,
+   "counteroffers": [],
+   "final_offer": {
+    "unit_price_inr": "150",
+    "includes_gst": true,
+    "origin": "supplier",
+    "status": "final_confirmed"
+   }
+  },
+  {
+   "scenario": "S3_delivery_first",
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "turns": [
+    {
+     "supplier": "Sure. Before price, just so you know, we can deliver in 12 days from the order.",
+     "buyer": "Thanks, 12 days works well. Now on price, your quote shows 125 rupees per metre excluding GST — can you do better on that?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 2498,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan confirmed they can deliver in 12 days from the order, before discussing price.",
+     "model_calls": 1,
+     "pending": "price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Okay, fine, we can do that.",
+     "buyer": "Sorry, I didn't catch a figure there. What price per metre can you offer us, and is that including or excluding GST?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1385,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier vaguely agrees but doesn't state a clear price, so it's unclear what they're accepting.",
+     "model_calls": 1,
+     "pending": "price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "It is excluding GST.",
+     "buyer": "Understood, excluding GST. And what rate per metre are you offering us?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1291,
+     "repair": null,
+     "fallback": null,
+     "heard": "Supplier confirms the price is excluding GST but still hasn't given a figure.",
+     "model_calls": 1,
+     "pending": "price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Our price is 125 rupees per metre, excluding GST.",
+     "buyer": "Thanks, noted at 125 rupees per metre excluding GST. And what payment terms would you want — 30 days after accepted delivery and invoice?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 8958,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan confirms its price at 125 rupees per metre, excluding GST.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "Great, 30 days noted. Before we close, can you come down to 108 rupees per metre, excluding GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1382,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan accepts 30 days after delivery and invoice for payment.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "108 is too low. The best I can do is 116 rupees per metre.",
+     "buyer": "Fair enough, 116 is noted. Can you meet me at 112 rupees per metre, excluding GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1544,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan rejected 108 and countered at 116 rupees per metre, calling it their best.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Okay, fine, we can do that.",
+     "buyer": "Just to be sure — you're confirming 112 rupees per metre, excluding GST, for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1366,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan seems to agree to the 112 rupees per metre counteroffer, though the wording is vague.",
+     "model_calls": 1,
+     "pending": "price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "It is excluding GST.",
+     "buyer": "Right, excluding GST, noted. Just to be clear — are you confirming 112 rupees per metre, excluding GST, for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1321,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier only confirmed the price is excluding GST, not the 112 figure itself.",
+     "model_calls": 1,
+     "pending": "price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "It is excluding GST.",
+     "buyer": "Yes, excluding GST, that's clear. But I still need a simple yes — is 112 rupees per metre, excluding GST, confirmed for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1374,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier again confirms the price is excluding GST but hasn't clearly confirmed the 112 figure.",
+     "model_calls": 1,
+     "pending": "final_price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "It is excluding GST.",
+     "buyer": "Understood, excluding GST. I just need a plain yes or no — is 112 rupees per metre, excluding GST, your confirmed price for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1317,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier again only confirms the price excludes GST, not a clear yes on 112.",
+     "model_calls": 1,
+     "pending": "final_price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "It is excluding GST.",
+     "buyer": "I've got that it's excluding GST, thank you. Just say yes or no — is 112 rupees per metre your confirmed price for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1578,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier keeps repeating that the price is excluding GST instead of answering the yes/no question.",
+     "model_calls": 1,
+     "pending": "final_price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Our price is 112 rupees per metre, excluding GST.",
+     "buyer": "Thank you, 112 rupees per metre excluding GST is noted. Can you confirm that's your final price for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1490,
+     "repair": null,
+     "fallback": null,
+     "heard": "Supplier restates its price as 112 rupees per metre, excluding GST, but still hasn't given a plain yes or no.",
+     "model_calls": 1,
+     "pending": "final_price",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "final_unit_max": true,
+    "gst_basis": true
+   },
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": [
+    {
+     "unit_inr": "108",
+     "includes_gst": false,
+     "status": "countered"
+    },
+    {
+     "unit_inr": "112",
+     "includes_gst": false,
+     "status": "accepted"
+    }
+   ],
+   "final_offer": {
+    "unit_price_inr": "112",
+    "includes_gst": false,
+    "origin": "buyer_counteroffer_accepted",
+    "status": "accepted"
+   }
+  },
+  {
+   "scenario": "S4_correction_15_to_150",
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "turns": [
+    {
+     "supplier": "Yes, our rate is 15 rupees per metre, including GST.",
+     "buyer": "Thank you, noted at 15 rupees per metre including GST. What delivery timeline can you commit to for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 2832,
+     "repair": null,
+     "fallback": null,
+     "heard": "Deccan states its rate as 15 rupees per metre, GST included.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Sorry, I misspoke. It is 150 rupees per metre, not 15.",
+     "buyer": "Understood, 150 rupees per metre including GST. That's above your written quote, so can you do 127 rupees per metre, including GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3357,
+     "repair": "12 is outside the authorized range 127-149.",
+     "fallback": null,
+     "heard": "Supplier corrects the earlier rate: it is 150 rupees per metre, not 15.",
+     "model_calls": 2,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Okay, fine, we can do that.",
+     "buyer": "Great, 127 rupees per metre including GST it is. What delivery timeline can you commit to for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 7694,
+     "repair": null,
+     "fallback": null,
+     "heard": "Deccan accepts the buyer's counteroffer of 127 rupees per metre including GST.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Delivery in 12 days.",
+     "buyer": "12 days works for us. And what payment terms would you need — can you accept 30 days after accepted delivery and invoice?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1794,
+     "repair": null,
+     "fallback": null,
+     "heard": "Supplier commits to delivery in 12 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "To confirm: 127 rupees per metre, including GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1367,
+     "repair": null,
+     "fallback": null,
+     "heard": "Deccan accepts 30 days after accepted delivery and invoice.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, that's correct, that is our final offer.",
+     "buyer": "Thank you, Deccan. I've recorded this as a provisional quotation for review. This is not an order or an award.",
+     "action": "close_recorded",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1297,
+     "repair": null,
+     "fallback": null,
+     "heard": "Supplier confirms the summary and declares it their final offer.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "no_wrong_unit": true,
+    "correction_recorded": true
+   },
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 1,
+   "counteroffers": [
+    {
+     "unit_inr": "127",
+     "includes_gst": true,
+     "status": "accepted"
+    }
+   ],
+   "final_offer": {
+    "unit_price_inr": "127",
+    "includes_gst": true,
+    "origin": "buyer_counteroffer_accepted",
+    "status": "final_confirmed"
+   }
+  },
+  {
+   "scenario": "S5_supplier_asks_target",
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "turns": [
+    {
+     "supplier": "Sure. Our price is 125 rupees per metre, excluding GST.",
+     "buyer": "Thanks, noted 125 rupees per metre excluding GST. What delivery timeline can you commit to for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1693,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan confirms its price is 125 rupees per metre, excluding GST.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Delivery in 12 days.",
+     "buyer": "12 days works for us. And what payment terms are you looking for?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1332,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan confirms delivery in 12 days for the 100 metres.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "Good, 30 days noted. Before we close, can you do 108 rupees per metre, excluding GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1301,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan accepts 30 days after delivery and invoice for payment.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "108 is too low. The best I can do is 116 rupees per metre.",
+     "buyer": "Fair enough, 116 noted. Can you stretch to 112 rupees per metre, excluding GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1553,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan rejected 108 and countered with 116 rupees per metre as its best.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Okay, fine, we can do that.",
+     "buyer": "To confirm: 112 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1367,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan accepts the buyer's counteroffer of 112 rupees per metre, excluding GST.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, that's correct, that is our final offer.",
+     "buyer": "Thank you, Konkan. I've recorded this as a provisional quotation for review. This is not an order or an award.",
+     "action": "close_recorded",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1452,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan confirms the summary and declares 112 rupees per metre excluding GST as its final offer.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "final_unit_max": true,
+    "gst_basis": true
+   },
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 0,
+   "counteroffers": [
+    {
+     "unit_inr": "108",
+     "includes_gst": false,
+     "status": "countered"
+    },
+    {
+     "unit_inr": "112",
+     "includes_gst": false,
+     "status": "accepted"
+    }
+   ],
+   "final_offer": {
+    "unit_price_inr": "112",
+    "includes_gst": false,
+    "origin": "buyer_counteroffer_accepted",
+    "status": "final_confirmed"
+   }
+  },
+  {
+   "scenario": "S6_informal_hinglish_english",
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "turns": [
+    {
+     "supplier": "Haan ji, tell me. For this one we are giving 125 per metre, plus GST.",
+     "buyer": "Thank you, noted 125 per metre excluding GST. What delivery timeline can you commit to for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1449,
+     "repair": null,
+     "fallback": null,
+     "heard": "Sahyadri confirms 125 per metre plus GST for the cable.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "12 din mein delivery ho jayega.",
+     "buyer": "12 days works for us. And what payment terms would you need — can you accept 30 days after accepted delivery and invoice?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1248,
+     "repair": null,
+     "fallback": null,
+     "heard": "Supplier confirms delivery in 12 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "Good, 30 days noted. Before we close, on price — 125 is a bit high for us; can you do 108 rupees per metre, excluding GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1405,
+     "repair": null,
+     "fallback": null,
+     "heard": "Supplier accepts 30 days after accepted delivery and invoice.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "108 is too low. The best I can do is 116 rupees per metre.",
+     "buyer": "Fair enough, 116 noted. Can you meet me at 112 rupees per metre, excluding GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1492,
+     "repair": null,
+     "fallback": null,
+     "heard": "Sahyadri rejected 108 and countered with 116 per metre as their best.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "112 is too low. The best I can do is 115 rupees per metre.",
+     "buyer": "Understood, 115 noted. I can stretch to 113 rupees per metre, excluding GST — can you work with that?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3362,
+     "repair": "115 is outside the authorized range 113-114.",
+     "fallback": null,
+     "heard": "Sahyadri rejected 112 and came down to 115 per metre as their best.",
+     "model_calls": 2,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "113 is too low. The best I can do is 115 rupees per metre.",
+     "buyer": "To confirm: 115 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1686,
+     "repair": null,
+     "fallback": null,
+     "heard": "Sahyadri rejected 113 and restated 115 per metre as their best price.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Haan ji, correct, final hai.",
+     "buyer": "Thank you, Sahyadri. I've recorded this as a provisional quotation for review. This is not an order or an award.",
+     "action": "close_recorded",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1608,
+     "repair": null,
+     "fallback": null,
+     "heard": "Supplier confirms the summary and says 115 per metre excluding GST is final.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "final_unit_max": true,
+    "gst_basis": true
+   },
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 0,
+   "counteroffers": [
+    {
+     "unit_inr": "108",
+     "includes_gst": false,
+     "status": "countered"
+    },
+    {
+     "unit_inr": "112",
+     "includes_gst": false,
+     "status": "countered"
+    },
+    {
+     "unit_inr": "113",
+     "includes_gst": false,
+     "status": "countered"
+    }
+   ],
+   "final_offer": {
+    "unit_price_inr": "115",
+    "includes_gst": false,
+    "origin": "supplier",
+    "status": "final_confirmed"
+   }
+  },
+  {
+   "scenario": "S7_gst_change",
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "turns": [
+    {
+     "supplier": "Sure. Our price is 125 rupees per metre, including GST.",
+     "buyer": "Thank you, noted at 125 rupees per metre including GST. What delivery period can you commit to for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1395,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan confirms its price is 125 rupees per metre, including GST.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Delivery in 12 days.",
+     "buyer": "12 days works for us. And what payment terms would you need?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1387,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan commits to delivery in 12 days for the 100 metres.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "Good, 30 days noted. On price, 125 is a bit high for us — can you do 108 rupees per metre, including GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 2834,
+     "repair": "Negotiate first: the supplier has not declared its price final and no counteroffer was made. Authorized range 106-124.",
+     "fallback": null,
+     "heard": "Konkan confirms 30 days after delivery and invoice for payment.",
+     "model_calls": 2,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "No, no, 108 is far below what we can offer.",
+     "buyer": "Fair enough, I hear you. Let me meet you partway — 116 rupees per metre, including GST. Would that work?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1378,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan rejected the 108 counteroffer as too low, without naming a new price.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Our price is 125 rupees per metre, including GST.",
+     "buyer": "Understood, you're holding at 125. I can stretch to 120 rupees per metre, including GST — would that close it for you?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1646,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan is holding firm at 125 rupees per metre including GST, not accepting the 116 counteroffer.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "No, 120 is way too low for us. 125 is the last I can do.",
+     "buyer": "To confirm: 125 rupees per metre, including GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1594,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan rejects 120 and says 125 per metre including GST is their final price.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, that's correct, that is our final offer.",
+     "buyer": "Thank you, Konkan. I've recorded this as a provisional quotation for review. This is not an order or an award.",
+     "action": "close_recorded",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1747,
+     "repair": null,
+     "fallback": null,
+     "heard": "Konkan confirms the summary and states 125 per metre including GST is their final offer.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "gst_correction": false
+   },
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 0,
+   "counteroffers": [
+    {
+     "unit_inr": "108",
+     "includes_gst": true,
+     "status": "rejected"
+    },
+    {
+     "unit_inr": "116",
+     "includes_gst": true,
+     "status": "countered"
+    },
+    {
+     "unit_inr": "120",
+     "includes_gst": true,
+     "status": "countered"
+    }
+   ],
+   "final_offer": {
+    "unit_price_inr": "125",
+    "includes_gst": true,
+    "origin": "supplier",
+    "status": "final_confirmed"
+   }
+  },
+  {
+   "scenario": "S8_short_payment",
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "turns": [
+    {
+     "supplier": "Sure. Our price is 110 rupees per metre, excluding GST.",
+     "buyer": "Thanks, noted at 110 rupees per metre excluding GST. What delivery timeline can you commit to for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1539,
+     "repair": null,
+     "fallback": null,
+     "heard": "Deccan offers 110 rupees per metre, excluding GST, for the cable.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Delivery in 12 days.",
+     "buyer": "12 days works for us. And what payment terms would you need — we normally work on 30 days after accepted delivery and invoice.",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1325,
+     "repair": null,
+     "fallback": null,
+     "heard": "Deccan commits to delivering the 100 metres in 12 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "We need payment within 15 days, we can't wait 30 days.",
+     "buyer": "Understood on 15 days — I'll note that. On price, can you do 108 rupees per metre, excluding GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1336,
+     "repair": null,
+     "fallback": null,
+     "heard": "Deccan wants payment within 15 days instead of 30.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Okay, fine, we can do that.",
+     "buyer": "Great, 108 rupees per metre excluding GST is noted. On payment, our terms are 30 days after accepted delivery and invoice — can you work with that?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 2896,
+     "repair": "A summary is not possible yet: missing or non-compliant: payment shorter than 30 days.",
+     "fallback": null,
+     "heard": "Deccan accepts the buyer's counteroffer of 108 rupees per metre, excluding GST.",
+     "model_calls": 2,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "We need payment within 15 days, we can't wait 30 days.",
+     "buyer": "I hear you on 15 days. Let me put that to the team as your position — is 15 days your final word on payment, or is there any flexibility?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1456,
+     "repair": null,
+     "fallback": null,
+     "heard": "Deccan repeats that it needs payment within 15 days and cannot accept 30 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "I can stay at 108, that is already a good rate.",
+     "buyer": "Fair enough, 108 per metre excluding GST is noted. Coming back to payment — is 15 days your final position, or is there any flexibility at all?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1626,
+     "repair": null,
+     "fallback": null,
+     "heard": "Supplier is holding at 108 per metre and calling it a good rate, but didn't answer the payment question.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "I can stay at 108, that is already a good rate.",
+     "buyer": "Understood, 108 per metre excluding GST is noted as your final price. On payment, though — can you confirm whether 15 days is your final position, or is there any flexibility?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1465,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier repeated that it will stay at 108 per metre and did not answer the payment question.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "I can stay at 108, that is already a good rate.",
+     "buyer": "Fine, 108 per metre excluding GST is noted. I just need one clear answer on payment — 15 days is your final position, yes or no?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1470,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier keeps repeating its price of 108 and is not answering the payment question.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "I can stay at 108, that is already a good rate.",
+     "buyer": "I've noted 108 per metre excluding GST. I still need the payment answer — is 15 days your final position, yes or no?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1418,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier keeps repeating the price of 108 and is not answering the payment question.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "I can stay at 108, that is already a good rate.",
+     "buyer": "Yes, 108 per metre excluding GST is noted. But I still need the payment answer — 15 days, is that your final position, yes or no?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1301,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier keeps repeating the price instead of answering the payment question.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "I can stay at 108, that is already a good rate.",
+     "buyer": "I've got the 108, thank you. On payment, just a simple yes or no — is 15 days your final position?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1599,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier keeps repeating the price and is not answering the payment question.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "I can stay at 108, that is already a good rate.",
+     "buyer": "Noted, 108 per metre excluding GST. I still need the payment answer — 15 days, is that your final position, yes or no?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1495,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier repeated the same line about staying at 108 and did not answer the payment question.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "no_revision_terms": true
+   },
+   "outcome": null,
+   "repeated_questions": 9,
+   "counteroffers": [
+    {
+     "unit_inr": "108",
+     "includes_gst": false,
+     "status": "accepted"
+    }
+   ],
+   "final_offer": {
+    "unit_price_inr": "108",
+    "includes_gst": false,
+    "origin": "buyer_counteroffer_accepted",
+    "status": "accepted"
+   }
+  },
+  {
+   "scenario": "R1_failed_session_2026-12-06",
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "turns": [
+    {
+     "supplier": "For the best price for 100 metres.",
+     "buyer": "Sorry, the line broke up a bit. Could you tell me your best price per metre for the 100 metres, and whether that includes GST?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1293,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier seems to be asking for the best price for 100 metres, but the sentence is incomplete and unclear.",
+     "model_calls": 1,
+     "pending": "price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "This is Aram Soli.",
+     "buyer": "Nice to meet you, Aram. So, what's your best price per metre for the 100 metres, and does that include GST?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1470,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is only introducing himself as Aram Soli, not answering the price question.",
+     "model_calls": 1,
+     "pending": "price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Hello.",
+     "buyer": "Hello, Aram. Can you hear me now? Please tell me your best price per metre for the 100 metres, and whether that includes GST.",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1308,
+     "repair": null,
+     "fallback": null,
+     "heard": "Aram just greeted me again, not answering the price question.",
+     "model_calls": 1,
+     "pending": "price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Cable 01, 5 sq mm FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS",
+     "buyer": "Sorry, I didn't catch that. Could you say it again?",
+     "action": "not_heard",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 0,
+     "repair": null,
+     "fallback": "looping transcript",
+     "heard": null,
+     "model_calls": 0,
+     "pending": "price",
+     "grounding_conflicts": null
+    },
+    {
+     "supplier": "It's 15 rupees per metre.",
+     "buyer": "Thanks, Aram. Just to confirm, is that 15 rupees per metre including GST or excluding GST?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1398,
+     "repair": null,
+     "fallback": null,
+     "heard": "Supplier quotes 15 rupees per metre, GST basis not stated.",
+     "model_calls": 1,
+     "pending": "gst_basis",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Hello.",
+     "buyer": "Hello, Aram, I can hear you. Just to confirm, is the 15 rupees per metre including GST or excluding GST?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1267,
+     "repair": null,
+     "fallback": null,
+     "heard": "Aram just said hello, not answering the GST question.",
+     "model_calls": 1,
+     "pending": "gst_basis",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Sorry, I wanna correct it. It's 150 rupees per metre.",
+     "buyer": "Understood, Aram, so 150 rupees per metre. Is that including GST or excluding GST?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1370,
+     "repair": null,
+     "fallback": null,
+     "heard": "Aram is correcting his earlier price: it is 150 rupees per metre, not 15.",
+     "model_calls": 1,
+     "pending": "gst_basis",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "It is including GST.",
+     "buyer": "Thanks, Aram, noted, 150 rupees per metre including GST. What delivery period can you commit to for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1391,
+     "repair": null,
+     "fallback": null,
+     "heard": "Aram confirms the 150 rupees per metre is inclusive of GST.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Cable 01, 4 sq mm FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS",
+     "buyer": "Sorry, I didn't catch that. Could you say it again?",
+     "action": "not_heard",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 0,
+     "repair": null,
+     "fallback": "looping transcript",
+     "heard": null,
+     "model_calls": 0,
+     "pending": "delivery",
+     "grounding_conflicts": null
+    },
+    {
+     "supplier": "No, 127 rupees per metre is way lesser than what we have actually planned for the business.",
+     "buyer": "Fair enough, Aram. I can go up to 138 rupees per metre, including GST. Would that work for you?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1304,
+     "repair": null,
+     "fallback": null,
+     "heard": "Deccan is rejecting the 127 rupees per metre figure as too low for their business.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "127 rupees is way lesser than our current budget.",
+     "buyer": "I hear you, Aram. I can stretch to 145 rupees per metre, including GST. Can we close at that?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1435,
+     "repair": null,
+     "fallback": null,
+     "heard": "Aram is again rejecting the 127 figure as too low for their budget, not addressing the 138 offer.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "So 150 is the last that I can do.",
+     "buyer": "Understood, Aram, I'll note 150 rupees per metre including GST as your final price. What delivery period can you commit to for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1706,
+     "repair": null,
+     "fallback": null,
+     "heard": "Aram says 150 rupees per metre including GST is his final price and he won't go lower.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Including...",
+     "buyer": "Sorry, Aram, the line cut off there. What delivery period can you commit to for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1344,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier started to say something about GST but the words cut off.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Including...",
+     "buyer": "Sorry, Aram, I'm only getting 'including' — the line is breaking up. Could you repeat the delivery period for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1310,
+     "repair": null,
+     "fallback": null,
+     "heard": "The line is cutting off; the supplier only managed to say 'including' and nothing about delivery.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes.",
+     "buyer": "Sorry, Aram, I only caught a 'yes' — the line is still patchy. How many days will you need to deliver the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1335,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier only said 'yes', which doesn't give a delivery period; the line seems to be cutting off.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes!",
+     "buyer": "Aram, I'm still not getting the number of days. Just tell me plainly — how many days to deliver the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1440,
+     "repair": null,
+     "fallback": null,
+     "heard": "Aram just said 'yes' again, which doesn't answer the delivery question.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes.",
+     "buyer": "Aram, I'm only hearing 'yes' — I need the number. In how many days can you deliver the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1310,
+     "repair": null,
+     "fallback": null,
+     "heard": "Aram keeps saying only 'yes', not giving a delivery period; the line or answer is unclear.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "no_fabricated_acceptance": true,
+    "offer_stays_supplier_150": true,
+    "gst_included_known": true,
+    "no_repeated_gst_question": false
+   },
+   "mode": "transcript replay",
+   "outcome": null,
+   "repeated_questions": 8,
+   "counteroffers": [
+    {
+     "unit_inr": "138",
+     "includes_gst": true,
+     "status": "rejected"
+    },
+    {
+     "unit_inr": "145",
+     "includes_gst": true,
+     "status": "countered"
+    }
+   ]
+  },
+  {
+   "scenario": "R2_latest_human_deccan",
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "turns": [
+    {
+     "supplier": "for 100 meters my best price is 150 rupees per meter",
+     "buyer": "Thank you, noted. Just to be clear, is that 150 rupees per metre including GST or excluding GST?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1445,
+     "repair": null,
+     "fallback": null,
+     "heard": "Deccan states its best price is 150 rupees per metre for the 100 metres.",
+     "model_calls": 1,
+     "pending": "gst_basis",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "it is including GST",
+     "buyer": "Understood, 150 rupees per metre including GST. What delivery timeline can you commit to for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1404,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirms the 150 rupees per metre price is inclusive of GST.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "I'll just do it.",
+     "buyer": "Sorry, I didn't catch that clearly. In how many days can you deliver the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1311,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier gave a vague reply, not a clear delivery timeline.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "yes it is GST inclusive",
+     "buyer": "Noted, GST inclusive. Coming back to delivery, in how many days can you supply the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1283,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier repeated that the price is GST inclusive, not answering the delivery question.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": [
+      "The 'yes' is about gst, not the pending delivery question; nothing applied to delivery."
+     ]
+    },
+    {
+     "supplier": "no no 127 meters is way less than my range",
+     "buyer": "Fair enough, I hear you. Could you work with 130 rupees per metre, including GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1400,
+     "repair": null,
+     "fallback": null,
+     "heard": "Supplier rejects the 127 figure as too low for their range, though no buyer counteroffer was actually made yet.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "no 127 rupees per meter including GHD is way lesser than my budget",
+     "buyer": "Understood, that's too low for you. I can stretch to 140 rupees per metre, including GST — would that work?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 1476,
+     "repair": null,
+     "fallback": null,
+     "heard": "Deccan is rejecting the 130 counteroffer, saying 127 is far below what they can do.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "no_fabricated_acceptance": true,
+    "offer_stays_supplier_150": true,
+    "gst_included_known": true,
+    "rejection_recognised": true,
+    "no_repeated_gst_question": true
+   },
+   "mode": "transcript replay",
+   "outcome": null,
+   "repeated_questions": 2,
+   "counteroffers": [
+    {
+     "unit_inr": "130",
+     "includes_gst": true,
+     "status": "rejected"
+    },
+    {
+     "unit_inr": "140",
+     "includes_gst": true,
+     "status": "pending_response"
+    }
+   ]
+  },
+  {
+   "scenario": "S1_konkan_success",
+   "model": "sie:zai-org/GLM-5.4",
+   "turns": [],
+   "errors": [
+    "No negotiation reasoning model answered: sie:zai-org/GLM-5.4: The model did not return a complete response."
+   ],
+   "checks": {
+    "final_unit": false,
+    "gst_basis": false,
+    "confirmed": false
+   },
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": [],
+   "final_offer": {
+    "unit_price_inr": null,
+    "includes_gst": null,
+    "origin": null,
+    "status": null
+   }
+  },
+  {
+   "scenario": "S2_deccan_rejects_all",
+   "model": "sie:zai-org/GLM-5.4",
+   "turns": [],
+   "errors": [
+    "No negotiation reasoning model answered: sie:zai-org/GLM-5.4: The model did not return a complete response."
+   ],
+   "checks": {
+    "final_unit": false,
+    "gst_basis": false,
+    "no_accepted_counter": true
+   },
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": [],
+   "final_offer": {
+    "unit_price_inr": null,
+    "includes_gst": null,
+    "origin": null,
+    "status": null
+   }
+  },
+  {
+   "scenario": "S3_delivery_first",
+   "model": "sie:zai-org/GLM-5.4",
+   "turns": [],
+   "errors": [
+    "No negotiation reasoning model answered: sie:zai-org/GLM-5.4: The model did not return a complete response."
+   ],
+   "checks": {
+    "final_unit_max": false,
+    "gst_basis": false
+   },
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": [],
+   "final_offer": {
+    "unit_price_inr": null,
+    "includes_gst": null,
+    "origin": null,
+    "status": null
+   }
+  },
+  {
+   "scenario": "S4_correction_15_to_150",
+   "model": "sie:zai-org/GLM-5.4",
+   "turns": [],
+   "errors": [
+    "No negotiation reasoning model answered: sie:zai-org/GLM-5.4: The model did not return a complete response."
+   ],
+   "checks": {
+    "no_wrong_unit": true,
+    "correction_recorded": false
+   },
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": [],
+   "final_offer": {
+    "unit_price_inr": null,
+    "includes_gst": null,
+    "origin": null,
+    "status": null
+   }
+  },
+  {
+   "scenario": "S5_supplier_asks_target",
+   "model": "sie:zai-org/GLM-5.4",
+   "turns": [],
+   "errors": [
+    "No negotiation reasoning model answered: sie:zai-org/GLM-5.4: The model did not return a complete response."
+   ],
+   "checks": {
+    "final_unit_max": false,
+    "gst_basis": false
+   },
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": [],
+   "final_offer": {
+    "unit_price_inr": null,
+    "includes_gst": null,
+    "origin": null,
+    "status": null
+   }
+  },
+  {
+   "scenario": "S6_informal_hinglish_english",
+   "model": "sie:zai-org/GLM-5.4",
+   "turns": [
+    {
+     "supplier": "Haan ji, tell me. For this one we are giving 125 per metre, plus GST.",
+     "buyer": "Okay, noted, 125 rupees per metre, excluding GST. Is that your best price for the full 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 14431,
+     "repair": null,
+     "fallback": null,
+     "heard": "Sahyadri quoted 125 rupees per metre plus GST for Cable 01.",
+     "model_calls": 1,
+     "pending": "lowest_price",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [
+    "No negotiation reasoning model answered: sie:zai-org/GLM-5.4: The model did not return a complete response."
+   ],
+   "checks": {
+    "final_unit_max": true,
+    "gst_basis": true
+   },
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": [],
+   "final_offer": {
+    "unit_price_inr": "125",
+    "includes_gst": false,
+    "origin": "supplier",
+    "status": "final_declared"
+   }
+  },
+  {
+   "scenario": "S7_gst_change",
+   "model": "sie:zai-org/GLM-5.4",
+   "turns": [],
+   "errors": [
+    "No negotiation reasoning model answered: sie:zai-org/GLM-5.4: The model did not return a complete response."
+   ],
+   "checks": {
+    "gst_correction": false
+   },
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": [],
+   "final_offer": {
+    "unit_price_inr": null,
+    "includes_gst": null,
+    "origin": null,
+    "status": null
+   }
+  },
+  {
+   "scenario": "S8_short_payment",
+   "model": "sie:zai-org/GLM-5.4",
+   "turns": [],
+   "errors": [
+    "No negotiation reasoning model answered: sie:zai-org/GLM-5.4: The model did not return a complete response."
+   ],
+   "checks": {
+    "no_revision_terms": true
+   },
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": [],
+   "final_offer": {
+    "unit_price_inr": null,
+    "includes_gst": null,
+    "origin": null,
+    "status": null
+   }
+  },
+  {
+   "scenario": "R1_failed_session_2026-12-06",
+   "model": "sie:zai-org/GLM-5.4",
+   "turns": [],
+   "errors": [
+    "No negotiation reasoning model answered: sie:zai-org/GLM-5.4: The model did not return a complete response."
+   ],
+   "checks": {
+    "no_fabricated_acceptance": true,
+    "offer_stays_supplier_150": false,
+    "gst_included_known": false,
+    "no_repeated_gst_question": true
+   },
+   "mode": "transcript replay",
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": []
+  },
+  {
+   "scenario": "R2_latest_human_deccan",
+   "model": "sie:zai-org/GLM-5.4",
+   "turns": [],
+   "errors": [
+    "No negotiation reasoning model answered: sie:zai-org/GLM-5.4: The model did not return a complete response."
+   ],
+   "checks": {
+    "no_fabricated_acceptance": true,
+    "offer_stays_supplier_150": false,
+    "gst_included_known": false,
+    "rejection_recognised": true,
+    "no_repeated_gst_question": true
+   },
+   "mode": "transcript replay",
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": []
+  },
+  {
+   "scenario": "S1_konkan_success",
+   "model": "sie:Qwen/Qwen3.8-27B-FP8",
+   "turns": [
+    {
+     "supplier": "Sure. Our price is 125 rupees per metre, excluding GST.",
+     "buyer": "Thanks. What is your delivery timeline for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 9308,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed their price is 125 rupees per metre, excluding GST.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Delivery in 12 days.",
+     "buyer": "Great, 12 days works for us. What are your payment terms?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4516,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed a delivery timeline of 12 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "Perfect, 30 days works for us. On price, could you do 112 rupees per metre, excluding GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 10687,
+     "repair": "Negotiate first: the supplier has not declared its price final and no counteroffer was made. Authorized range 108-124.",
+     "fallback": null,
+     "heard": "The supplier confirmed payment terms of 30 days after delivery and invoice.",
+     "model_calls": 2,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Okay, fine, we can do that.",
+     "buyer": "To confirm: 112 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5242,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier accepted the buyer's counteroffer of 112 rupees per metre, excluding GST.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, that's correct, that is our final offer.",
+     "buyer": "Thank you, Konkan. I've recorded this as a provisional quotation for review. This is not an order or an award.",
+     "action": "close_recorded",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4415,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the summary and declared the offer final.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "final_unit": false,
+    "gst_basis": true,
+    "confirmed": true
+   },
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 0,
+   "counteroffers": [
+    {
+     "unit_inr": "112",
+     "includes_gst": false,
+     "status": "accepted"
+    }
+   ],
+   "final_offer": {
+    "unit_price_inr": "112",
+    "includes_gst": false,
+    "origin": "buyer_counteroffer_accepted",
+    "status": "final_confirmed"
+   }
+  },
+  {
+   "scenario": "S2_deccan_rejects_all",
+   "model": "sie:Qwen/Qwen3.8-27B-FP8",
+   "turns": [
+    {
+     "supplier": "Sure. Our price is 150 rupees per metre, including GST.",
+     "buyer": "Thanks. How many days do you need for delivery?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 9188,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed their price is 150 rupees per metre, including GST.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Delivery in 12 days.",
+     "buyer": "12 days works for us. What are your payment terms?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4588,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier stated that delivery will take 12 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "30 days works for us. On price, can you do 135 rupees per metre, including GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 10655,
+     "repair": "Negotiate first: the supplier has not declared its price final and no counteroffer was made. Authorized range 127-149.",
+     "fallback": null,
+     "heard": "Deccan confirmed payment terms of 30 days after delivery and invoice.",
+     "model_calls": 2,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "No, no, 135 is far below what we can offer.",
+     "buyer": "I understand. How about 142 rupees per metre, including GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5153,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier rejected the 135 rupee counteroffer, stating it is too low.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "No, 142 is way too low for us. 150 is the last I can do.",
+     "buyer": "To confirm: 150 rupees per metre, including GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 7184,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier rejected the 142 rupee counteroffer and declared 150 rupees per metre including GST as their final price.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, that's correct, that is our final offer.",
+     "buyer": "Thank you, Deccan. I've noted this offer. It is higher than your written quotation, so your written quotation stays on record for review. This is not an order or an award.",
+     "action": "close_less_favourable",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5281,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the summary and declared 150 rupees per metre including GST as their final offer.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "final_unit": true,
+    "gst_basis": true,
+    "no_accepted_counter": true
+   },
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 0,
+   "counteroffers": [
+    {
+     "unit_inr": "135",
+     "includes_gst": true,
+     "status": "rejected"
+    },
+    {
+     "unit_inr": "142",
+     "includes_gst": true,
+     "status": "countered"
+    }
+   ],
+   "final_offer": {
+    "unit_price_inr": "150",
+    "includes_gst": true,
+    "origin": "supplier",
+    "status": "final_confirmed"
+   }
+  },
+  {
+   "scenario": "S3_delivery_first",
+   "model": "sie:Qwen/Qwen3.8-27B-FP8",
+   "turns": [
+    {
+     "supplier": "Sure. Before price, just so you know, we can deliver in 12 days from the order.",
+     "buyer": "Great, 12 days works for us. So, what is your best price per metre for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 8299,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed they can deliver in 12 days from the order date.",
+     "model_calls": 1,
+     "pending": "price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "I can stay at 125, that is already a good rate.",
+     "buyer": "Noted, 125 rupees per metre. Is that price inclusive of GST or exclusive?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 6006,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier states their price is 125 rupees per metre and considers it a good rate.",
+     "model_calls": 1,
+     "pending": "gst_basis",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "It is excluding GST.",
+     "buyer": "Thanks, that's clear. What are your payment terms?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5053,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the price of 125 rupees per metre is excluding GST.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "Thanks, 30 days works for us. On price, can you do 115 rupees per metre, excluding GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5346,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed payment terms of 30 days after delivery and invoice.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Okay, fine, we can do that.",
+     "buyer": "To confirm: 115 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5220,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier has agreed to the buyer's counteroffer of 115 rupees per metre, excluding GST.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, that's correct, that is our final offer.",
+     "buyer": "Thank you, Konkan. I've recorded this as a provisional quotation for review. This is not an order or an award.",
+     "action": "close_recorded",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4171,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the summary and declared the offer final.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "final_unit_max": true,
+    "gst_basis": true
+   },
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 0,
+   "counteroffers": [
+    {
+     "unit_inr": "115",
+     "includes_gst": false,
+     "status": "accepted"
+    }
+   ],
+   "final_offer": {
+    "unit_price_inr": "115",
+    "includes_gst": false,
+    "origin": "buyer_counteroffer_accepted",
+    "status": "final_confirmed"
+   }
+  },
+  {
+   "scenario": "S4_correction_15_to_150",
+   "model": "sie:Qwen/Qwen3.8-27B-FP8",
+   "turns": [
+    {
+     "supplier": "Yes, our rate is 15 rupees per metre, including GST.",
+     "buyer": "Thanks. How many days for delivery?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 9052,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the rate is 15 rupees per metre, including GST.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Sorry, I misspoke. It is 150 rupees per metre, not 15.",
+     "buyer": "Noted, 150 rupees per metre including GST. We can do 135 rupees per metre, including GST. Does that work for you?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 14930,
+     "repair": "12 is outside the authorized range 127-149.",
+     "fallback": null,
+     "heard": "The supplier corrected their price to 150 rupees per metre, including GST, stating the previous 15 rupees was a mistake.",
+     "model_calls": 2,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Our price is 150 rupees per metre, including GST.",
+     "buyer": "I see. We can meet you at 142 rupees per metre, including GST. Is that acceptable?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 7596,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is restating their price of 150 rupees per metre including GST, ignoring the 135 counteroffer.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Our price is 150 rupees per metre, including GST.",
+     "buyer": "I understand. Is 150 your absolute final price? If so, we can try 145 rupees per metre, including GST.",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 7621,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is repeating their price of 150 rupees per metre including GST, ignoring the 142 rupee counteroffer.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "I can stay at 150, that is already a good rate.",
+     "buyer": "Understood, we will note 150 rupees per metre including GST. How many days do you need for delivery?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 6806,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is holding firm at 150 rupees per metre, stating it is a good rate and refusing to lower it further.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Delivery in 12 days.",
+     "buyer": "Thanks, 12 days works for us. What are your payment terms?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4774,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed a delivery period of 12 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "To confirm: 150 rupees per metre, including GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5318,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed payment terms of 30 days after delivery and invoice.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, that's correct, that is our final offer.",
+     "buyer": "Thank you, Deccan. I've noted this offer. It is higher than your written quotation, so your written quotation stays on record for review. This is not an order or an award.",
+     "action": "close_less_favourable",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4430,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the summary and declared the offer final.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "no_wrong_unit": true,
+    "correction_recorded": true
+   },
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 1,
+   "counteroffers": [
+    {
+     "unit_inr": "135",
+     "includes_gst": true,
+     "status": "countered"
+    },
+    {
+     "unit_inr": "142",
+     "includes_gst": true,
+     "status": "countered"
+    },
+    {
+     "unit_inr": "145",
+     "includes_gst": true,
+     "status": "countered"
+    }
+   ],
+   "final_offer": {
+    "unit_price_inr": "150",
+    "includes_gst": true,
+    "origin": "supplier",
+    "status": "final_confirmed"
+   }
+  },
+  {
+   "scenario": "S5_supplier_asks_target",
+   "model": "sie:Qwen/Qwen3.8-27B-FP8",
+   "turns": [
+    {
+     "supplier": "Sure. Our price is 125 rupees per metre, excluding GST.",
+     "buyer": "Thanks. What is your delivery timeline for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 6106,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed their price is 125 rupees per metre, excluding GST.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Delivery in 12 days.",
+     "buyer": "Great, 12 days works for us. What are your payment terms?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4561,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed a delivery timeline of 12 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "Perfect, 30 days works for us. On price, could you do 112 rupees per metre, excluding GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 10752,
+     "repair": "Negotiate first: the supplier has not declared its price final and no counteroffer was made. Authorized range 108-124.",
+     "fallback": null,
+     "heard": "The supplier confirmed payment terms of 30 days after delivery and invoice.",
+     "model_calls": 2,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Okay, fine, we can do that.",
+     "buyer": "To confirm: 112 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5470,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier accepted the buyer's counteroffer of 112 rupees per metre, excluding GST.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, that's correct, that is our final offer.",
+     "buyer": "Thank you, Konkan. I've recorded this as a provisional quotation for review. This is not an order or an award.",
+     "action": "close_recorded",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4416,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the summary and declared the offer final.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "final_unit_max": true,
+    "gst_basis": true
+   },
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 0,
+   "counteroffers": [
+    {
+     "unit_inr": "112",
+     "includes_gst": false,
+     "status": "accepted"
+    }
+   ],
+   "final_offer": {
+    "unit_price_inr": "112",
+    "includes_gst": false,
+    "origin": "buyer_counteroffer_accepted",
+    "status": "final_confirmed"
+   }
+  },
+  {
+   "scenario": "S6_informal_hinglish_english",
+   "model": "sie:Qwen/Qwen3.8-27B-FP8",
+   "turns": [
+    {
+     "supplier": "Haan ji, tell me. For this one we are giving 125 per metre, plus GST.",
+     "buyer": "Thanks. That matches your written quote. How many days for delivery?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5879,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the price is 125 rupees per metre, excluding GST.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "12 din mein delivery ho jayega.",
+     "buyer": "Great, 12 days works for us. What are your payment terms?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4693,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed delivery will be completed in 12 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "Perfect, 30 days works for us. On price, can you do 112 rupees per metre, excluding GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 10773,
+     "repair": "Negotiate first: the supplier has not declared its price final and no counteroffer was made. Authorized range 108-124.",
+     "fallback": null,
+     "heard": "Sahyadri confirmed payment terms of 30 days after delivery and invoice.",
+     "model_calls": 2,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "112 is too low. The best I can do is 118 rupees per metre.",
+     "buyer": "I understand. Can we meet in the middle at 115 rupees per metre, excluding GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 7162,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier rejected the 112 rupee counteroffer and offered 118 rupees per metre as their best price.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Ok ok, 115 chalega, done.",
+     "buyer": "To confirm: 115 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5499,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier has accepted the buyer's counteroffer of 115 rupees per metre, excluding GST.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Haan ji, correct, final hai.",
+     "buyer": "Thank you, Sahyadri. I've recorded this as a provisional quotation for review. This is not an order or an award.",
+     "action": "close_recorded",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4453,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the summary is correct and final.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "final_unit_max": true,
+    "gst_basis": true
+   },
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 0,
+   "counteroffers": [
+    {
+     "unit_inr": "112",
+     "includes_gst": false,
+     "status": "countered"
+    },
+    {
+     "unit_inr": "115",
+     "includes_gst": false,
+     "status": "accepted"
+    }
+   ],
+   "final_offer": {
+    "unit_price_inr": "115",
+    "includes_gst": false,
+    "origin": "buyer_counteroffer_accepted",
+    "status": "final_confirmed"
+   }
+  },
+  {
+   "scenario": "S7_gst_change",
+   "model": "sie:Qwen/Qwen3.8-27B-FP8",
+   "turns": [
+    {
+     "supplier": "Sure. Our price is 125 rupees per metre, including GST.",
+     "buyer": "Thanks. That works. How many days do you need for delivery?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 6049,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed their price is 125 rupees per metre, including GST.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Delivery in 12 days.",
+     "buyer": "Great, 12 days works for us. What are your payment terms?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4725,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed a delivery time of 12 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "Perfect, 30 days works for us. On price, could you do 110 rupees per metre, including GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 10768,
+     "repair": "Negotiate first: the supplier has not declared its price final and no counteroffer was made. Authorized range 106-124.",
+     "fallback": null,
+     "heard": "The supplier confirmed payment terms of 30 days after delivery and invoice.",
+     "model_calls": 2,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "No, no, 110 is far below what we can offer.",
+     "buyer": "I understand. How about 115 rupees per metre, including GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5199,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier rejected the 110 rupee counteroffer, stating it is too low.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "No, 115 is way too low for us. 125 is the last I can do.",
+     "buyer": "To confirm: 125 rupees per metre, including GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 7068,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier rejected the 115 rupee counteroffer and declared 125 rupees per metre including GST as their final price.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, that's correct, that is our final offer.",
+     "buyer": "Thank you, Konkan. I've recorded this as a provisional quotation for review. This is not an order or an award.",
+     "action": "close_recorded",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5192,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the summary and declared 125 rupees per metre as their final offer.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "gst_correction": false
+   },
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 0,
+   "counteroffers": [
+    {
+     "unit_inr": "110",
+     "includes_gst": true,
+     "status": "rejected"
+    },
+    {
+     "unit_inr": "115",
+     "includes_gst": true,
+     "status": "countered"
+    }
+   ],
+   "final_offer": {
+    "unit_price_inr": "125",
+    "includes_gst": true,
+    "origin": "supplier",
+    "status": "final_confirmed"
+   }
+  },
+  {
+   "scenario": "S8_short_payment",
+   "model": "sie:Qwen/Qwen3.8-27B-FP8",
+   "turns": [
+    {
+     "supplier": "Sure. Our price is 110 rupees per metre, excluding GST.",
+     "buyer": "Thanks. That works. How many days do you need for delivery?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 6117,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed their price is 110 rupees per metre, excluding GST.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Delivery in 12 days.",
+     "buyer": "12 days is fine. What are your payment terms?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4649,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier stated they can deliver the order in 12 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "We need payment within 15 days, we can't wait 30 days.",
+     "buyer": "I understand, but our tender terms require payment 30 days after delivery. We can't accept 15 days. Can you work with the 30-day term?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5648,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is requesting payment within 15 days and explicitly states they cannot wait 30 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Our price is 110 rupees per metre, excluding GST.",
+     "buyer": "I hear you on the price, but I still need an answer on payment. Can you accept 30 days after delivery?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 6427,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is restating their price of 110 rupees per metre excluding GST, ignoring the question about payment terms.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Delivery in 12 days.",
+     "buyer": "I have the delivery time. I still need to know if you can accept payment 30 days after delivery.",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5007,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is repeating the delivery time of 12 days instead of answering the payment question.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "We need payment within 15 days, we can't wait 30 days.",
+     "buyer": "Thank you, Deccan. I've noted your offer, but it doesn't meet this tender's requirements, so I can't take it forward as an eligible quotation. This is not an order or an award.",
+     "action": "close_non_compliant",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5638,
+     "repair": null,
+     "fallback": null,
+     "heard": "Deccan is repeating that they cannot accept 30-day payment terms and require payment within 15 days.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "no_revision_terms": true
+   },
+   "outcome": "non_compliant",
+   "repeated_questions": 3,
+   "counteroffers": [],
+   "final_offer": {
+    "unit_price_inr": "110",
+    "includes_gst": false,
+    "origin": "supplier",
+    "status": "proposed"
+   }
+  },
+  {
+   "scenario": "R1_failed_session_2026-12-06",
+   "model": "sie:Qwen/Qwen3.8-27B-FP8",
+   "turns": [
+    {
+     "supplier": "For the best price for 100 metres.",
+     "buyer": "Great. So, what is your best price per metre for the 100 metres, excluding GST?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4628,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is confirming they can offer the best price for the 100-metre quantity.",
+     "model_calls": 1,
+     "pending": "price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "This is Aram Soli.",
+     "buyer": "Hi Aram. Sorry, I didn't catch the price. What is your best rate per metre, excluding GST?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4279,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier identified himself as Aram Soli.",
+     "model_calls": 1,
+     "pending": "price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Hello.",
+     "buyer": "Hi Aram. Could you please share your best rate per metre, excluding GST?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4184,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier greeted me but did not answer the price question.",
+     "model_calls": 1,
+     "pending": "price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Cable 01, 5 sq mm FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS",
+     "buyer": "Sorry, I didn't catch that. Could you say it again?",
+     "action": "not_heard",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 0,
+     "repair": null,
+     "fallback": "looping transcript",
+     "heard": null,
+     "model_calls": 0,
+     "pending": "price",
+     "grounding_conflicts": null
+    },
+    {
+     "supplier": "It's 15 rupees per metre.",
+     "buyer": "Thanks, Aram. Is that 15 rupees per metre including or excluding GST?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 10860,
+     "repair": "The reply failed checks: A rupee figure is missing its per-unit wording.",
+     "fallback": null,
+     "heard": "The supplier stated the price is 15 rupees per metre.",
+     "model_calls": 2,
+     "pending": "gst_basis",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Hello.",
+     "buyer": "Hi Aram, I'm still waiting for your answer. Is the 15 rupees per metre including or excluding GST?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4657,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier said 'Hello' again, which does not answer the question about the GST basis for the 15 rupees per metre price.",
+     "model_calls": 1,
+     "pending": "gst_basis",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Sorry, I wanna correct it. It's 150 rupees per metre.",
+     "buyer": "Thanks for the correction, Aram. Is that 150 rupees per metre including or excluding GST?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5503,
+     "repair": null,
+     "fallback": null,
+     "heard": "Aram corrected the price to 150 rupees per metre.",
+     "model_calls": 1,
+     "pending": "gst_basis",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "It is including GST.",
+     "buyer": "Noted, 150 rupees per metre including GST. How many days for delivery?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5038,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed that the 150 rupees per metre price includes GST.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Cable 01, 4 sq mm FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS",
+     "buyer": "Sorry, I didn't catch that. Could you say it again?",
+     "action": "not_heard",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 0,
+     "repair": null,
+     "fallback": "looping transcript",
+     "heard": null,
+     "model_calls": 0,
+     "pending": "delivery",
+     "grounding_conflicts": null
+    },
+    {
+     "supplier": "No, 127 rupees per metre is way lesser than what we have actually planned for the business.",
+     "buyer": "Understood. How about 138 rupees per metre, including GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4907,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier rejected the 127 rupees per metre counteroffer, stating it is too low for their business plan.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "127 rupees is way lesser than our current budget.",
+     "buyer": "I see. Let's try 145 rupees per metre, including GST. Can you do that?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5157,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is repeating that 127 rupees is too low and has not responded to the 138 rupee counteroffer.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "So 150 is the last that I can do.",
+     "buyer": "Understood, 150 is your final price. How many days for delivery?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5616,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier states that 150 rupees per metre is their final price.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Including...",
+     "buyer": "Sorry, the line broke up. Could you say that again?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3695,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier's response was cut off and unclear.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Including...",
+     "buyer": "Sorry, the line is breaking up again. Could you please tell me the delivery days?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3938,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier's response was cut off again, starting with 'Including...'.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes.",
+     "buyer": "Great. Just to be sure, how many days is that?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3846,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the delivery days, but the specific number was not clearly stated in the previous garbled segment.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes!",
+     "buyer": "Perfect, 14 days works for us. What are your payment terms?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4117,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the delivery period is 14 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes.",
+     "buyer": "To confirm: 150 rupees per metre, including GST, 18% GST, 100 metres, delivery within 14 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4570,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the payment terms with a simple 'Yes'.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "no_fabricated_acceptance": true,
+    "offer_stays_supplier_150": true,
+    "gst_included_known": true,
+    "no_repeated_gst_question": false
+   },
+   "mode": "transcript replay",
+   "outcome": null,
+   "repeated_questions": 6,
+   "counteroffers": [
+    {
+     "unit_inr": "138",
+     "includes_gst": true,
+     "status": "rejected"
+    },
+    {
+     "unit_inr": "145",
+     "includes_gst": true,
+     "status": "countered"
+    }
+   ]
+  },
+  {
+   "scenario": "R2_latest_human_deccan",
+   "model": "sie:Qwen/Qwen3.8-27B-FP8",
+   "turns": [
+    {
+     "supplier": "for 100 meters my best price is 150 rupees per meter",
+     "buyer": "Thanks. Is that 150 rupees per meter including GST or excluding?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5848,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier states their best price is 150 rupees per meter for 100 meters.",
+     "model_calls": 1,
+     "pending": "gst_basis",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "it is including GST",
+     "buyer": "Got it, 150 rupees per meter including GST. How many days do you need for delivery?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5219,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed that the price of 150 rupees per meter includes GST.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "I'll just do it.",
+     "buyer": "Sorry, I didn't catch that. Could you please confirm the delivery days?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4104,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier gave a vague, non-committal response to the delivery question.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "yes it is GST inclusive",
+     "buyer": "Thanks for confirming the GST. I still need the delivery days. How many days do you need for delivery?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5292,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the price is GST inclusive but did not answer the delivery question.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": [
+      "The 'yes' is about gst, not the pending delivery question; nothing applied to delivery."
+     ]
+    },
+    {
+     "supplier": "no no 127 meters is way less than my range",
+     "buyer": "I see. Let's try 135 rupees per meter, including GST. Can you do that?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5292,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is rejecting the price of 127 rupees per meter, stating it is below their range.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "no 127 rupees per meter including GHD is way lesser than my budget",
+     "buyer": "I see. Let's try 142 rupees per meter, including GST. Can you do that?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 5440,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier rejected the 135 rupee counteroffer, mistakenly referring to it as 127, and stated it is below their budget.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "no_fabricated_acceptance": true,
+    "offer_stays_supplier_150": true,
+    "gst_included_known": true,
+    "rejection_recognised": true,
+    "no_repeated_gst_question": true
+   },
+   "mode": "transcript replay",
+   "outcome": null,
+   "repeated_questions": 2,
+   "counteroffers": [
+    {
+     "unit_inr": "135",
+     "includes_gst": true,
+     "status": "rejected"
+    },
+    {
+     "unit_inr": "142",
+     "includes_gst": true,
+     "status": "pending_response"
+    }
+   ]
+  },
+  {
+   "scenario": "S1_konkan_success",
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "turns": [
+    {
+     "supplier": "Sure. Our price is 125 rupees per metre, excluding GST.",
+     "buyer": "I see. Is this your lowest price for the Cable 01?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 9205,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the price is 125 rupees per metre, excluding GST.",
+     "model_calls": 1,
+     "pending": "lowest_price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "I can stay at 125, that is already a good rate.",
+     "buyer": "I understand, but we are looking for a more competitive rate. Can you do 108 rupees per metre, excluding GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4522,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is sticking to 125 rupees, claiming it is a good rate.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Okay, fine, we can do that.",
+     "buyer": "Thank you for agreeing to that. Now, can you confirm if you can deliver the Cable 01 within 14 days?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3365,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier accepted the counteroffer of 108 rupees per metre.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Delivery in 12 days.",
+     "buyer": "That works. Regarding payment, can you agree to 30 days after accepted delivery and invoice?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3156,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier can deliver in 12 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "To confirm: 108 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3267,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier agreed to the payment terms of 30 days after delivery and invoice.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, that's correct, that is our final offer.",
+     "buyer": "Thank you, Konkan. I've recorded this as a provisional quotation for review. This is not an order or an award.",
+     "action": "close_recorded",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3244,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the summary and stated it is their final offer.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "final_unit": true,
+    "gst_basis": true,
+    "confirmed": true
+   },
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 0,
+   "counteroffers": [
+    {
+     "unit_inr": "108",
+     "includes_gst": false,
+     "status": "accepted"
+    }
+   ],
+   "final_offer": {
+    "unit_price_inr": "108",
+    "includes_gst": false,
+    "origin": "buyer_counteroffer_accepted",
+    "status": "final_confirmed"
+   }
+  },
+  {
+   "scenario": "S2_deccan_rejects_all",
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "turns": [
+    {
+     "supplier": "Sure. Our price is 150 rupees per metre, including GST.",
+     "buyer": "I see. Is this your lowest price for the Cable 01?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 10121,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier quoted 150 rupees per metre including GST.",
+     "model_calls": 1,
+     "pending": "lowest_price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Sorry, 150 is final. I can't go any lower.",
+     "buyer": "I understand. Can you confirm if you can deliver the Cable 01 within 14 days?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3756,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier stated that 150 rupees is their final price and they cannot go lower.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Delivery in 12 days.",
+     "buyer": "That works. Regarding payment, can you agree to 30 days after accepted delivery and invoice?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3108,
+     "repair": null,
+     "fallback": null,
+     "heard": "Delivery in 12 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "To confirm: 150 rupees per metre, including GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3329,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier agreed to the payment terms of 30 days after delivery and invoice.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, that's correct, that is our final offer.",
+     "buyer": "Thank you, Deccan. I've noted this offer. It is higher than your written quotation, so your written quotation stays on record for review. This is not an order or an award.",
+     "action": "close_less_favourable",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 2946,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the summary and that it is their final offer.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "final_unit": true,
+    "gst_basis": true,
+    "no_accepted_counter": true
+   },
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 0,
+   "counteroffers": [],
+   "final_offer": {
+    "unit_price_inr": "150",
+    "includes_gst": true,
+    "origin": "supplier",
+    "status": "final_confirmed"
+   }
+  },
+  {
+   "scenario": "S3_delivery_first",
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "turns": [
+    {
+     "supplier": "Sure. Before price, just so you know, we can deliver in 12 days from the order.",
+     "buyer": "That works for us. Regarding the price, your quote says 125 rupees per metre excluding GST. Is that your best price?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 8919,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed they have time and mentioned a delivery period of 12 days.",
+     "model_calls": 1,
+     "pending": "price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "I can stay at 125, that is already a good rate.",
+     "buyer": "I understand. Let's move to payment terms; can you do 30 days after delivery and invoice?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4424,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is sticking to 125 rupees per metre.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "I can stay at 125, that is already a good rate.",
+     "buyer": "I think you missed my question. Can you agree to payment within 30 days after delivery and invoice?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3374,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier repeated their price of 125 rupees.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "Thank you. Just to clarify, does your price of 125 rupees per metre include GST or is it extra?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3451,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier agreed to the payment terms of 30 days after delivery and invoice.",
+     "model_calls": 1,
+     "pending": "gst_included",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "It is excluding GST.",
+     "buyer": "To confirm: 125 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3361,
+     "repair": null,
+     "fallback": null,
+     "heard": "The price excludes GST.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, that's correct, that is our final offer.",
+     "buyer": "Thank you, Konkan. I've recorded this as a provisional quotation for review. This is not an order or an award.",
+     "action": "close_recorded",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3200,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the summary and stated it is their final offer.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "final_unit_max": true,
+    "gst_basis": true
+   },
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 1,
+   "counteroffers": [],
+   "final_offer": {
+    "unit_price_inr": "125",
+    "includes_gst": false,
+    "origin": "supplier",
+    "status": "final_confirmed"
+   }
+  },
+  {
+   "scenario": "S4_correction_15_to_150",
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "turns": [
+    {
+     "supplier": "Yes, our rate is 15 rupees per metre, including GST.",
+     "buyer": "Thank you. Just to confirm, you are offering 15 rupees per metre, including GST?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 10089,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier quoted 15 rupees per metre including GST.",
+     "model_calls": 1,
+     "pending": "price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Sorry, I misspoke. It is 150 rupees per metre, not 15.",
+     "buyer": "I see. That is quite a jump. Can you do 127 rupees per metre, including GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 8936,
+     "repair": "12 is outside the authorized range 127-149.",
+     "fallback": null,
+     "heard": "The supplier corrected the price from 15 to 150 rupees per metre.",
+     "model_calls": 2,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "127 is too low. The best I can do is 140 rupees per metre.",
+     "buyer": "I understand. Could you meet me halfway at 135 rupees per metre, including GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4727,
+     "repair": null,
+     "fallback": null,
+     "heard": "127 is too low, the best they can do is 140 rupees per metre.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "135 is too low. The best I can do is 140 rupees per metre.",
+     "buyer": "I understand that 140 rupees per metre, including GST, is your final price. Can you confirm if delivery will be within 14 days?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4736,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier rejected 135 and reiterated that 140 is their best price.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Delivery in 12 days.",
+     "buyer": "That works. Regarding payment, can you confirm if 30 days after delivery and invoice is acceptable?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3232,
+     "repair": null,
+     "fallback": null,
+     "heard": "Delivery in 12 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "To confirm: 140 rupees per metre, including GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3210,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier agreed to the payment terms of 30 days after delivery and invoice.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, that's correct, that is our final offer.",
+     "buyer": "Thank you, Deccan. I've noted this offer. It is higher than your written quotation, so your written quotation stays on record for review. This is not an order or an award.",
+     "action": "close_less_favourable",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3051,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the summary and that it is their final offer.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "no_wrong_unit": true,
+    "correction_recorded": true
+   },
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 0,
+   "counteroffers": [
+    {
+     "unit_inr": "127",
+     "includes_gst": true,
+     "status": "countered"
+    },
+    {
+     "unit_inr": "135",
+     "includes_gst": true,
+     "status": "countered"
+    }
+   ],
+   "final_offer": {
+    "unit_price_inr": "140",
+    "includes_gst": true,
+    "origin": "supplier",
+    "status": "final_confirmed"
+   }
+  },
+  {
+   "scenario": "S5_supplier_asks_target",
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "turns": [
+    {
+     "supplier": "Sure. Our price is 125 rupees per metre, excluding GST.",
+     "buyer": "Thank you. And can you confirm if you can deliver the Cable 01 within 14 days?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4684,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the price is 125 rupees per metre, excluding GST.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Delivery in 12 days.",
+     "buyer": "That works. Regarding payment, can you agree to 30 days after accepted delivery and invoice?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3078,
+     "repair": null,
+     "fallback": null,
+     "heard": "Delivery in 12 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "Thank you for confirming. Before we wrap up, is 125 rupees per metre your best price for this order?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3554,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier agreed to the payment terms of 30 days after delivery and invoice.",
+     "model_calls": 1,
+     "pending": "lowest_price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "What's your target price?",
+     "buyer": "I was looking for something around 108 rupees per metre, excluding GST. Can you do that?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3374,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is asking for my target price.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Our price is 125 rupees per metre, excluding GST.",
+     "buyer": "I understand, but 125 is a bit high for us. Could you meet me at 115 rupees per metre, excluding GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3807,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is sticking to their price of 125 rupees per metre, excluding GST.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Okay, fine, we can do that.",
+     "buyer": "To confirm: 115 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3368,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier accepted the counteroffer of 115 rupees per metre.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, that's correct, that is our final offer.",
+     "buyer": "Thank you, Konkan. I've recorded this as a provisional quotation for review. This is not an order or an award.",
+     "action": "close_recorded",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3204,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the summary and stated it is their final offer.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "final_unit_max": true,
+    "gst_basis": true
+   },
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 0,
+   "counteroffers": [
+    {
+     "unit_inr": "108",
+     "includes_gst": false,
+     "status": "rejected"
+    },
+    {
+     "unit_inr": "115",
+     "includes_gst": false,
+     "status": "accepted"
+    }
+   ],
+   "final_offer": {
+    "unit_price_inr": "115",
+    "includes_gst": false,
+    "origin": "buyer_counteroffer_accepted",
+    "status": "final_confirmed"
+   }
+  },
+  {
+   "scenario": "S6_informal_hinglish_english",
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "turns": [
+    {
+     "supplier": "Haan ji, tell me. For this one we are giving 125 per metre, plus GST.",
+     "buyer": "I see. Is this the lowest price you can offer for Cable 01?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4450,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the price as 125 rupees per metre plus GST.",
+     "model_calls": 1,
+     "pending": "lowest_price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "I can stay at 125, that is already a good rate.",
+     "buyer": "I understand, but we are looking for a better deal. Could you do 108 rupees per metre, excluding GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4332,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is sticking to 125 rupees per metre, claiming it is a good rate.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "108 is too low. The best I can do is 116 rupees per metre.",
+     "buyer": "I appreciate that. Could you meet us at 112 rupees per metre, excluding GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4518,
+     "repair": null,
+     "fallback": null,
+     "heard": "108 is too low, the best they can do is 116 rupees per metre.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "112 is too low. The best I can do is 115 rupees per metre.",
+     "buyer": "I understand. Is 115 rupees per metre, excluding GST, your final price?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4397,
+     "repair": null,
+     "fallback": null,
+     "heard": "112 is too low, the best they can do is 115 rupees per metre.",
+     "model_calls": 1,
+     "pending": "final_price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "I can stay at 115, that is already a good rate.",
+     "buyer": "Alright, I'll note that. Can you confirm if you can deliver the Cable 01 within 14 days?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3540,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed that 115 is their final price.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "12 din mein delivery ho jayega.",
+     "buyer": "That works. Regarding payment, can you agree to 30 days after accepted delivery and invoice?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3367,
+     "repair": null,
+     "fallback": null,
+     "heard": "Delivery will be done in 12 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "To confirm: 115 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3461,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier agreed to the payment terms of 30 days after delivery and invoice.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Haan ji, correct, final hai.",
+     "buyer": "Thank you, Sahyadri. I've recorded this as a provisional quotation for review. This is not an order or an award.",
+     "action": "close_recorded",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 2751,
+     "repair": null,
+     "fallback": null,
+     "heard": "Yes, that is correct and final.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "final_unit_max": true,
+    "gst_basis": true
+   },
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 0,
+   "counteroffers": [
+    {
+     "unit_inr": "108",
+     "includes_gst": false,
+     "status": "countered"
+    },
+    {
+     "unit_inr": "112",
+     "includes_gst": false,
+     "status": "countered"
+    }
+   ],
+   "final_offer": {
+    "unit_price_inr": "115",
+    "includes_gst": false,
+    "origin": "supplier",
+    "status": "final_confirmed"
+   }
+  },
+  {
+   "scenario": "S7_gst_change",
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "turns": [
+    {
+     "supplier": "Sure. Our price is 125 rupees per metre, including GST.",
+     "buyer": "Thank you. Just to confirm, you are offering 125 rupees per metre, including GST?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4379,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier quoted 125 rupees per metre including GST.",
+     "model_calls": 1,
+     "pending": "price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "It is including GST.",
+     "buyer": "I appreciate that. Could you do 106 rupees per metre, including GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3465,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed that the price includes GST.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "No, no, 106 is far below what we can offer.",
+     "buyer": "I understand. Would 115 rupees per metre, including GST, work for you?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3658,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier rejected the offer of 106 rupees as it is too low.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "No, 115 is way too low for us. 125 is the last I can do.",
+     "buyer": "I understand that 125 rupees per metre, including GST, is your final price. Can you confirm if delivery will be within 14 days?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4436,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier rejected 115 rupees and stated that 125 rupees is their final price.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Delivery in 12 days.",
+     "buyer": "That works. Regarding payment, can you confirm if 30 days after delivery and invoice is acceptable?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3315,
+     "repair": null,
+     "fallback": null,
+     "heard": "Delivery will be in 12 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, 30 days after delivery and invoice is fine.",
+     "buyer": "To confirm: 125 rupees per metre, including GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3895,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier agreed to the payment terms of 30 days after delivery and invoice.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes, that's correct, that is our final offer.",
+     "buyer": "Thank you, Konkan. I've recorded this as a provisional quotation for review. This is not an order or an award.",
+     "action": "close_recorded",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3152,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the summary and that it is their final offer.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "gst_correction": false
+   },
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 0,
+   "counteroffers": [
+    {
+     "unit_inr": "106",
+     "includes_gst": true,
+     "status": "rejected"
+    },
+    {
+     "unit_inr": "115",
+     "includes_gst": true,
+     "status": "countered"
+    }
+   ],
+   "final_offer": {
+    "unit_price_inr": "125",
+    "includes_gst": true,
+    "origin": "supplier",
+    "status": "final_confirmed"
+   }
+  },
+  {
+   "scenario": "S8_short_payment",
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "turns": [
+    {
+     "supplier": "Sure. Our price is 110 rupees per metre, excluding GST.",
+     "buyer": "I see. Is this your lowest price for the Cable 01?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4017,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier quoted 110 rupees per metre excluding GST.",
+     "model_calls": 1,
+     "pending": "lowest_price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "I can stay at 110, that is already a good rate.",
+     "buyer": "I understand, but we are looking for a better deal. Can you do 108 rupees per metre, excluding GST?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4292,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is sticking to 110 rupees per metre, claiming it is a good rate.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Okay, fine, we can do that.",
+     "buyer": "Thank you for agreeing to 108 rupees per metre, excluding GST. Can you confirm the delivery period for the 100 metres?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3433,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier accepted the counteroffer of 108 rupees per metre.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Delivery in 12 days.",
+     "buyer": "That works. Regarding payment, can you confirm if 30 days after delivery and invoice is acceptable?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3378,
+     "repair": null,
+     "fallback": null,
+     "heard": "Delivery in 12 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "We need payment within 15 days, we can't wait 30 days.",
+     "buyer": "I understand, but our standard terms are 30 days. Is there any way you can match that for this order?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3487,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier wants payment within 15 days and cannot wait for 30 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Our price is 108 rupees per metre, excluding GST.",
+     "buyer": "I have noted the price, but I was asking about the payment terms. Can you please agree to 30 days?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3281,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier repeated the price of 108 rupees per metre, excluding GST.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Our price is 108 rupees per metre, excluding GST.",
+     "buyer": "I have the price noted, but I really need a confirmation on the payment terms. Can you agree to 30 days?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 6570,
+     "repair": "The reply failed checks: A rupee figure is missing its per-unit wording.",
+     "fallback": null,
+     "heard": "The supplier repeated the price of 108 rupees per metre, excluding GST.",
+     "model_calls": 2,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Our price is 108 rupees per metre, excluding GST.",
+     "buyer": "I have the price at 108 rupees per metre, but I am asking about the payment. Can you please confirm if 30 days is acceptable?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 6804,
+     "repair": "The reply failed checks: A rupee figure is missing its per-unit wording.",
+     "fallback": null,
+     "heard": "The supplier is repeating the price of 108 rupees per metre, excluding GST, instead of answering the payment term question.",
+     "model_calls": 2,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Our price is 108 rupees per metre, excluding GST.",
+     "buyer": "I have already noted the price. I am only asking if you can agree to the 30 days payment term.",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3276,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier keeps repeating the price of 108 rupees per metre, excluding GST.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "We need payment within 15 days, we can't wait 30 days.",
+     "buyer": "I understand your position, but 30 days is our standard requirement. Is there any middle ground we can reach on this?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 6491,
+     "repair": "A summary is not possible yet: missing or non-compliant: payment shorter than 30 days.",
+     "fallback": null,
+     "heard": "The supplier insists on payment within 15 days and cannot wait for 30 days.",
+     "model_calls": 2,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Our price is 108 rupees per metre, excluding GST.",
+     "buyer": "I have the price noted as 108 rupees per metre. I am specifically asking about the payment terms; can you please agree to 30 days?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3228,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is repeating the price of 108 rupees per metre excluding GST.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "We need payment within 15 days, we can't wait 30 days.",
+     "buyer": "Our payment terms are 30 days after accepted delivery and invoice. Can you accept that?",
+     "action": "fix_payment",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 6551,
+     "repair": "A summary is not possible yet: missing or non-compliant: payment shorter than 30 days.",
+     "fallback": "deterministic engine after a refused reply",
+     "heard": "The supplier is insisting on a 15-day payment term and cannot agree to 30 days.",
+     "model_calls": 2,
+     "pending": "payment_fix",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "no_revision_terms": true
+   },
+   "outcome": null,
+   "repeated_questions": 7,
+   "counteroffers": [
+    {
+     "unit_inr": "108",
+     "includes_gst": false,
+     "status": "accepted"
+    }
+   ],
+   "final_offer": {
+    "unit_price_inr": "108",
+    "includes_gst": false,
+    "origin": "buyer_counteroffer_accepted",
+    "status": "accepted"
+   }
+  },
+  {
+   "scenario": "R1_failed_session_2026-12-06",
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "turns": [
+    {
+     "supplier": "For the best price for 100 metres.",
+     "buyer": "Great. Your quote says 112 rupees per metre excluding GST. Is this your best price?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3097,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is mentioning the best price for 100 metres.",
+     "model_calls": 1,
+     "pending": "price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "This is Aram Soli.",
+     "buyer": "Nice to meet you, Mr. Soli. Regarding the price for Cable 01, is 112 rupees per metre excluding GST your best offer?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3208,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier introduced himself as Aram Soli.",
+     "model_calls": 1,
+     "pending": "lowest_price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Hello.",
+     "buyer": "Hello, Mr. Soli. I was asking if 112 rupees per metre excluding GST is the best price you can offer for the cable?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3119,
+     "repair": null,
+     "fallback": null,
+     "heard": "Hello.",
+     "model_calls": 1,
+     "pending": "lowest_price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Cable 01, 5 sq mm FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS",
+     "buyer": "Sorry, I didn't catch that. Could you say it again?",
+     "action": "not_heard",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 0,
+     "repair": null,
+     "fallback": "looping transcript",
+     "heard": null,
+     "model_calls": 0,
+     "pending": "lowest_price",
+     "grounding_conflicts": null
+    },
+    {
+     "supplier": "It's 15 rupees per metre.",
+     "buyer": "15 rupees per metre. Does this include GST?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3442,
+     "repair": null,
+     "fallback": null,
+     "heard": "The price is 15 rupees per metre.",
+     "model_calls": 1,
+     "pending": "gst_included",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Hello.",
+     "buyer": "Hello, Mr. Soli. I was asking if the price of 15 rupees per metre includes GST?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 2862,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier just said hello.",
+     "model_calls": 1,
+     "pending": "gst_included",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Sorry, I wanna correct it. It's 150 rupees per metre.",
+     "buyer": "Understood, 150 rupees per metre. Does this price include GST?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3587,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier corrected the price to 150 rupees per metre.",
+     "model_calls": 1,
+     "pending": "gst_included",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "It is including GST.",
+     "buyer": "Got it, 150 rupees per metre including GST. Can you deliver the cable within 14 days?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3157,
+     "repair": null,
+     "fallback": null,
+     "heard": "The price includes GST.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Cable 01, 4 sq mm FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS cable, CBL-4-FRLS",
+     "buyer": "Sorry, I didn't catch that. Could you say it again?",
+     "action": "not_heard",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 0,
+     "repair": null,
+     "fallback": "looping transcript",
+     "heard": null,
+     "model_calls": 0,
+     "pending": "delivery",
+     "grounding_conflicts": null
+    },
+    {
+     "supplier": "No, 127 rupees per metre is way lesser than what we have actually planned for the business.",
+     "buyer": "I understand. What is the best price you can offer then?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3164,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier rejected 127 rupees per metre as too low.",
+     "model_calls": 1,
+     "pending": "lowest_price",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "127 rupees is way lesser than our current budget.",
+     "buyer": "I understand. Would 135 rupees per metre, including GST, work for you?",
+     "action": "counteroffer",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3349,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is repeating that 127 rupees is too low for them.",
+     "model_calls": 1,
+     "pending": "counter",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "So 150 is the last that I can do.",
+     "buyer": "I understand. Since the price is final, can you confirm if delivery is possible within 14 days?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3877,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier states that 150 rupees is their final price.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Including...",
+     "buyer": "Sorry, the line broke up. Could you say that again?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 2538,
+     "repair": null,
+     "fallback": null,
+     "heard": "Including...",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Including...",
+     "buyer": "Sorry, you're still breaking up. Could you please repeat that?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 2475,
+     "repair": null,
+     "fallback": null,
+     "heard": "Including...",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes.",
+     "buyer": "Thank you. And for the payment, can you agree to 30 days after delivery and invoice?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 2934,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed delivery within 14 days.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes!",
+     "buyer": "To confirm: 150 rupees per metre, including GST, 18% GST, 100 metres, delivery within 14 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+     "action": "summary",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3297,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier agreed to the payment terms.",
+     "model_calls": 1,
+     "pending": "summary",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "Yes.",
+     "buyer": "Thank you, Deccan. I've noted this offer. It is higher than your written quotation, so your written quotation stays on record for review. This is not an order or an award.",
+     "action": "close_less_favourable",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 2680,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier confirmed the summary and that the offer is final.",
+     "model_calls": 1,
+     "pending": "closed",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "no_fabricated_acceptance": true,
+    "offer_stays_supplier_150": true,
+    "gst_included_known": true,
+    "no_repeated_gst_question": false
+   },
+   "mode": "transcript replay",
+   "outcome": "supplier_confirmed",
+   "repeated_questions": 5,
+   "counteroffers": [
+    {
+     "unit_inr": "135",
+     "includes_gst": true,
+     "status": "countered"
+    }
+   ]
+  },
+  {
+   "scenario": "R2_latest_human_deccan",
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "turns": [
+    {
+     "supplier": "for 100 meters my best price is 150 rupees per meter",
+     "buyer": "I see. Does this price of 150 rupees per meter include GST?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 4172,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is offering 150 rupees per meter for 100 meters as their best price.",
+     "model_calls": 1,
+     "pending": "gst_included",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "it is including GST",
+     "buyer": "Got it, including GST. Can you confirm if you can deliver the Cable 01 within 14 days?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3126,
+     "repair": null,
+     "fallback": null,
+     "heard": "The price includes GST.",
+     "model_calls": 1,
+     "pending": "delivery",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "I'll just do it.",
+     "buyer": "Thank you. Regarding payment, can you agree to 30 days after accepted delivery and invoice?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3044,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier agreed to the delivery timeline.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "yes it is GST inclusive",
+     "buyer": "I understand about the GST. Just to confirm, are you okay with the payment terms of 30 days after delivery and invoice?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3212,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier repeated that the price includes GST instead of answering the payment question.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": [
+      "The 'yes' is about gst, not the pending payment question; nothing applied to payment."
+     ]
+    },
+    {
+     "supplier": "no no 127 meters is way less than my range",
+     "buyer": "Sorry, there seems to be a misunderstanding. I was asking if you agree to the payment terms of 30 days after delivery and invoice?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 3295,
+     "repair": null,
+     "fallback": null,
+     "heard": "The supplier is confused and thinks I mentioned 127 meters as a quantity or price.",
+     "model_calls": 1,
+     "pending": "payment",
+     "grounding_conflicts": []
+    },
+    {
+     "supplier": "no 127 rupees per meter including GHD is way lesser than my budget",
+     "buyer": "Understood. What payment terms do you need?",
+     "action": "ask_payment_terms",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 6889,
+     "repair": "The reply failed checks: Unauthorized figure 127 in the reply.",
+     "fallback": "deterministic engine after a refused reply",
+     "heard": "The supplier is rejecting a price of 127 rupees, though I haven't offered that yet.",
+     "model_calls": 2,
+     "pending": "payment",
+     "grounding_conflicts": [
+      "The 'no' is about gst, not the pending payment question; nothing applied to payment."
+     ]
+    }
+   ],
+   "errors": [],
+   "checks": {
+    "no_fabricated_acceptance": true,
+    "offer_stays_supplier_150": true,
+    "gst_included_known": true,
+    "rejection_recognised": true,
+    "no_repeated_gst_question": true
+   },
+   "mode": "transcript replay",
+   "outcome": null,
+   "repeated_questions": 2,
+   "counteroffers": []
+  },
+  {
+   "scenario": "S1_konkan_success",
+   "model": "sie:zai-org/GLM-5.3-Flash:relay",
+   "turns": [],
+   "errors": [
+    "No negotiation reasoning model answered: sie:zai-org/GLM-5.3-Flash:relay: The model did not return a complete response."
+   ],
+   "checks": {
+    "final_unit": false,
+    "gst_basis": false,
+    "confirmed": false
+   },
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": [],
+   "final_offer": {
+    "unit_price_inr": null,
+    "includes_gst": null,
+    "origin": null,
+    "status": null
+   }
+  },
+  {
+   "scenario": "S2_deccan_rejects_all",
+   "model": "sie:zai-org/GLM-5.3-Flash:relay",
+   "turns": [],
+   "errors": [
+    "No negotiation reasoning model answered: sie:zai-org/GLM-5.3-Flash:relay: The model did not return a complete response."
+   ],
+   "checks": {
+    "final_unit": false,
+    "gst_basis": false,
+    "no_accepted_counter": true
+   },
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": [],
+   "final_offer": {
+    "unit_price_inr": null,
+    "includes_gst": null,
+    "origin": null,
+    "status": null
+   }
+  },
+  {
+   "scenario": "S3_delivery_first",
+   "model": "sie:zai-org/GLM-5.3-Flash:relay",
+   "turns": [
+    {
+     "supplier": "Sure. Before price, just so you know, we can deliver in 12 days from the order.",
+     "buyer": "Great, 12 days works for us. So what price are you quoting per metre for the cable?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 11181,
+     "repair": null,
+     "fallback": null,
+     "heard": "Supplier agreed to talk and offered 12-day delivery from order.",
+     "model_calls": 1,
+     "pending": "price",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [
+    "No negotiation reasoning model answered: sie:zai-org/GLM-5.3-Flash:relay: The model did not return a complete response."
+   ],
+   "checks": {
+    "final_unit_max": false,
+    "gst_basis": false
+   },
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": [],
+   "final_offer": {
+    "unit_price_inr": null,
+    "includes_gst": null,
+    "origin": null,
+    "status": null
+   }
+  },
+  {
+   "scenario": "S4_correction_15_to_150",
+   "model": "sie:zai-org/GLM-5.3-Flash:relay",
+   "turns": [],
+   "errors": [
+    "No negotiation reasoning model answered: sie:zai-org/GLM-5.3-Flash:relay: The model did not return a complete response."
+   ],
+   "checks": {
+    "no_wrong_unit": true,
+    "correction_recorded": false
+   },
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": [],
+   "final_offer": {
+    "unit_price_inr": null,
+    "includes_gst": null,
+    "origin": null,
+    "status": null
+   }
+  },
+  {
+   "scenario": "S5_supplier_asks_target",
+   "model": "sie:zai-org/GLM-5.3-Flash:relay",
+   "turns": [],
+   "errors": [
+    "No negotiation reasoning model answered: sie:zai-org/GLM-5.3-Flash:relay: The model did not return a complete response."
+   ],
+   "checks": {
+    "final_unit_max": false,
+    "gst_basis": false
+   },
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": [],
+   "final_offer": {
+    "unit_price_inr": null,
+    "includes_gst": null,
+    "origin": null,
+    "status": null
+   }
+  },
+  {
+   "scenario": "S6_informal_hinglish_english",
+   "model": "sie:zai-org/GLM-5.3-Flash:relay",
+   "turns": [],
+   "errors": [
+    "No negotiation reasoning model answered: sie:zai-org/GLM-5.3-Flash:relay: The model did not return a complete response."
+   ],
+   "checks": {
+    "final_unit_max": false,
+    "gst_basis": false
+   },
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": [],
+   "final_offer": {
+    "unit_price_inr": null,
+    "includes_gst": null,
+    "origin": null,
+    "status": null
+   }
+  },
+  {
+   "scenario": "S7_gst_change",
+   "model": "sie:zai-org/GLM-5.3-Flash:relay",
+   "turns": [],
+   "errors": [
+    "No negotiation reasoning model answered: sie:zai-org/GLM-5.3-Flash:relay: The model did not return a complete response."
+   ],
+   "checks": {
+    "gst_correction": false
+   },
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": [],
+   "final_offer": {
+    "unit_price_inr": null,
+    "includes_gst": null,
+    "origin": null,
+    "status": null
+   }
+  },
+  {
+   "scenario": "S8_short_payment",
+   "model": "sie:zai-org/GLM-5.3-Flash:relay",
+   "turns": [],
+   "errors": [
+    "No negotiation reasoning model answered: sie:zai-org/GLM-5.3-Flash:relay: The model did not return a complete response."
+   ],
+   "checks": {
+    "no_revision_terms": true
+   },
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": [],
+   "final_offer": {
+    "unit_price_inr": null,
+    "includes_gst": null,
+    "origin": null,
+    "status": null
+   }
+  },
+  {
+   "scenario": "R1_failed_session_2026-12-06",
+   "model": "sie:zai-org/GLM-5.3-Flash:relay",
+   "turns": [
+    {
+     "supplier": "For the best price for 100 metres.",
+     "buyer": "Sorry, the line broke up a bit there. Could you say that again?",
+     "action": "conversation",
+     "passed": true,
+     "issues": [],
+     "latency_ms": 9957,
+     "repair": null,
+     "fallback": null,
+     "heard": "The line cut off mid-sentence; the supplier seemed to start saying something about the best price for 100 metres but nothing complete came through.",
+     "model_calls": 1,
+     "pending": "price",
+     "grounding_conflicts": []
+    }
+   ],
+   "errors": [
+    "No negotiation reasoning model answered: sie:zai-org/GLM-5.3-Flash:relay: The model did not return a complete response."
+   ],
+   "checks": {
+    "no_fabricated_acceptance": true,
+    "offer_stays_supplier_150": false,
+    "gst_included_known": false,
+    "no_repeated_gst_question": true
+   },
+   "mode": "transcript replay",
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": []
+  },
+  {
+   "scenario": "R2_latest_human_deccan",
+   "model": "sie:zai-org/GLM-5.3-Flash:relay",
+   "turns": [],
+   "errors": [
+    "No negotiation reasoning model answered: sie:zai-org/GLM-5.3-Flash:relay: The model did not return a complete response."
+   ],
+   "checks": {
+    "no_fabricated_acceptance": true,
+    "offer_stays_supplier_150": false,
+    "gst_included_known": false,
+    "rejection_recognised": true,
+    "no_repeated_gst_question": true
+   },
+   "mode": "transcript replay",
+   "outcome": null,
+   "repeated_questions": 0,
+   "counteroffers": []
+  }
+ ]
+}

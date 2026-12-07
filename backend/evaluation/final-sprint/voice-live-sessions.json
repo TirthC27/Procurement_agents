@@ -1,0 +1,1013 @@
+{
+ "method": "Live-audio voice sessions (Chromium fake microphone) of the final sprint: latency, gate coverage and outcomes.\n\nReads the stored negotiation sessions; no inference runs. Turn timings are measured by the server (SIE Whisper, parse,\npolicy, financial validation, SIE Qwen3Guard) and by the browser (endpoint wait, speech start after the reply).\n\nUsage (from backend): .venv/Scripts/python.exe -m evaluation.summarize_live_voice <session_id> [...]\nWrites evaluation/final-sprint/voice-live-sessions.json.\n",
+ "summary": {
+  "endpoint_ms": {
+   "median": 938.0,
+   "p95": 1024.0,
+   "n": 51
+  },
+  "transcription_ms": {
+   "median": 2061.7,
+   "p95": 2452.2,
+   "n": 51
+  },
+  "financial_validation_ms": {
+   "median": 0.1,
+   "p95": 0.4,
+   "n": 51
+  },
+  "guard_ms": {
+   "median": 409.3,
+   "p95": 585.5,
+   "n": 51
+  },
+  "server_total_ms": {
+   "median": 2764.3,
+   "p95": 3425.3,
+   "n": 51
+  },
+  "tts_start_ms": {
+   "median": 100.0,
+   "p95": 123.5,
+   "n": 51
+  },
+  "response_ms_endpoint_to_speech": {
+   "median": 3883.3,
+   "p95": 4498.8,
+   "note": "endpoint wait + server pipeline + reply-received-to-speech-start (upload time is inside tts_start_ms)"
+  },
+  "replies": 60,
+  "replies_through_gate": 60
+ },
+ "sessions": [
+  {
+   "session_id": "a02699d9ced44b689e0f2c15f6f856f5",
+   "tender_id": "TND-2026-141",
+   "supplier_id": "SUP-03",
+   "language": "en",
+   "mode": "live_audio",
+   "turns": 5,
+   "buyer_replies": 6,
+   "replies_approved_by_gate": 6,
+   "fail_closed_replies": 0,
+   "speech_hash_matches": 6,
+   "speech_started": 6,
+   "outcome": "supplier_confirmed",
+   "supplier_confirmed": true,
+   "counteroffers": [
+    "108"
+   ],
+   "reconciliation_agree": true,
+   "reconciliation_differences": {},
+   "revision": "created",
+   "final_offer": {
+    "net_paise": 1080000,
+    "gst_paise": 194400,
+    "gross_paise": 1274400,
+    "ceiling": "within",
+    "delivery_ok": true,
+    "payment_ok": true,
+    "savings_gross_paise": 200600,
+    "savings_net_paise": 170000,
+    "reduction_pct": 13.6
+   },
+   "independent_transcription_ms": 4577.7,
+   "supplier_transcripts": [
+    "125 rupees per metre, GST extra.",
+    "Yes.",
+    "Yes, we can.",
+    "Yes.",
+    "Yes, that's our final offer."
+   ],
+   "buyer_replies_text": [
+    "Hi, I'm calling from BidTrust about Cable 01, the 4 square millimetre FRLS cable. What's your best price for 100 metres?",
+    "Could you offer 108 rupees per metre, excluding GST?",
+    "Great. Can you deliver within 12 days?",
+    "Is payment 30 days after accepted delivery and invoice acceptable?",
+    "To confirm: 108 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+    "Thank you, Konkan. I've recorded this as a provisional quotation for review. This is not an order or an award."
+   ]
+  },
+  {
+   "session_id": "b78bc7fa2a43422385df276aca67d29f",
+   "tender_id": "TND-2026-142",
+   "supplier_id": "SUP-03",
+   "language": "en",
+   "mode": "live_audio",
+   "turns": 5,
+   "buyer_replies": 6,
+   "replies_approved_by_gate": 6,
+   "fail_closed_replies": 0,
+   "speech_hash_matches": 6,
+   "speech_started": 6,
+   "outcome": "supplier_confirmed",
+   "supplier_confirmed": true,
+   "counteroffers": [
+    "108"
+   ],
+   "reconciliation_agree": true,
+   "reconciliation_differences": {},
+   "revision": "created",
+   "final_offer": {
+    "net_paise": 1080000,
+    "gst_paise": 194400,
+    "gross_paise": 1274400,
+    "ceiling": "within",
+    "delivery_ok": true,
+    "payment_ok": true,
+    "savings_gross_paise": 200600,
+    "savings_net_paise": 170000,
+    "reduction_pct": 13.6
+   },
+   "independent_transcription_ms": 4181.1,
+   "supplier_transcripts": [
+    "125 rupees per metre, GST extra.",
+    "Yes.",
+    "Yes, we can.",
+    "Yes.",
+    "Yes, that's our final offer."
+   ],
+   "buyer_replies_text": [
+    "Hi, I'm calling from BidTrust about Cable 01, the 4 square millimetre FRLS cable. What's your best price for 100 metres?",
+    "Could you offer 108 rupees per metre, excluding GST?",
+    "Great. Can you deliver within 12 days?",
+    "Is payment 30 days after accepted delivery and invoice acceptable?",
+    "To confirm: 108 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+    "Thank you, Konkan. I've recorded this as a provisional quotation for review. This is not an order or an award."
+   ]
+  },
+  {
+   "session_id": "497e5d9761d142e284300ab04aa695ec",
+   "tender_id": "TND-2026-142",
+   "supplier_id": "SUP-02",
+   "language": "en",
+   "mode": "live_audio",
+   "turns": 4,
+   "buyer_replies": 5,
+   "replies_approved_by_gate": 5,
+   "fail_closed_replies": 0,
+   "speech_hash_matches": 5,
+   "speech_started": 5,
+   "outcome": null,
+   "supplier_confirmed": false,
+   "counteroffers": [],
+   "reconciliation_agree": false,
+   "reconciliation_differences": null,
+   "revision": "not_created",
+   "final_offer": null,
+   "independent_transcription_ms": null,
+   "supplier_transcripts": [
+    "The total is around 20,000 rupees.",
+    "My best price is 18,000.",
+    "That is the total.",
+    "GST is included."
+   ],
+   "buyer_replies_text": [
+    "Hi, I'm calling from BidTrust about Cable 01, the 4 square millimetre FRLS cable. What's your best price for 100 metres?",
+    "You said around 20,000 rupees in total. What is your exact price per metre?",
+    "Is 18,000 rupees the price per metre, or the total for 100 metres?",
+    "Thanks. For 18,000 rupees in total, what is your exact price per metre?",
+    "Great. Can you deliver within 14 days?"
+   ]
+  },
+  {
+   "session_id": "d86e259f0fb54e28b8527e1739ef33e7",
+   "tender_id": "TND-2026-142",
+   "supplier_id": "SUP-02",
+   "language": "en",
+   "mode": "live_audio",
+   "turns": 12,
+   "buyer_replies": 13,
+   "replies_approved_by_gate": 13,
+   "fail_closed_replies": 0,
+   "speech_hash_matches": 13,
+   "speech_started": 13,
+   "outcome": "non_compliant",
+   "supplier_confirmed": false,
+   "counteroffers": [
+    "127",
+    "138"
+   ],
+   "reconciliation_agree": false,
+   "reconciliation_differences": {
+    "amounts": {
+     "live_only": [
+      "18000",
+      "20000"
+     ],
+     "sie_only": []
+    }
+   },
+   "revision": "not_created",
+   "final_offer": null,
+   "independent_transcription_ms": 4588.6,
+   "supplier_transcripts": [
+    "The total is around 20,000 rupees.",
+    "My best price is 18,000.",
+    "That is the total.",
+    "GST is included.",
+    "Delivery is one month.",
+    "Payment is required in 15 days.",
+    "Final price is 180 rupees per metre, including GST.",
+    "18 percent.",
+    "No, 180 is final.",
+    "No.",
+    "No, one month.",
+    "No, 15 days only."
+   ],
+   "buyer_replies_text": [
+    "Hi, I'm calling from BidTrust about Cable 01, the 4 square millimetre FRLS cable. What's your best price for 100 metres?",
+    "You said around 20,000 rupees in total. What is your exact price per metre?",
+    "Is 18,000 rupees the price per metre, or the total for 100 metres?",
+    "Thanks. For 18,000 rupees in total, what is your exact price per metre?",
+    "Great. Can you deliver within 14 days?",
+    "Is payment 30 days after accepted delivery and invoice acceptable?",
+    "Thanks. For 18,000 rupees in total, what is your exact price per metre?",
+    "What GST rate applies?",
+    "Could you offer 127 rupees per metre, including GST?",
+    "Could you meet us at 138 rupees per metre, including GST?",
+    "Delivery is needed within 14 calendar days. Can you deliver within 14 days?",
+    "Our payment terms are 30 days after accepted delivery and invoice. Can you accept that?",
+    "Thank you, Sahyadri. I've noted your offer, but it doesn't meet this tender's requirements, so I can't take it forward as an eligible quotation. This is not an order or an award."
+   ]
+  },
+  {
+   "session_id": "591e6d816987467fbccd5d6457cb7101",
+   "tender_id": "TND-2026-143",
+   "supplier_id": "SUP-03",
+   "language": "hi",
+   "mode": "live_audio",
+   "turns": 5,
+   "buyer_replies": 6,
+   "replies_approved_by_gate": 6,
+   "fail_closed_replies": 0,
+   "speech_hash_matches": 6,
+   "speech_started": 6,
+   "outcome": null,
+   "supplier_confirmed": false,
+   "counteroffers": [],
+   "reconciliation_agree": false,
+   "reconciliation_differences": null,
+   "revision": "not_created",
+   "final_offer": null,
+   "independent_transcription_ms": null,
+   "supplier_transcripts": [
+    "जीएस रुपये प्रति मीटर, जीएसटी अलग,",
+    "हाँ",
+    "हाँ, कर देंगे।",
+    "Ha!",
+    "हा, यह हमारा अंतिम दाम है।"
+   ],
+   "buyer_replies_text": [
+    "नमस्ते, मैं बिडट्रस्ट से Cable 01 के बारे में बात कर रही हूँ, यानी 4 वर्ग मिलीमीटर FRLS केबल। 100 मीटर के लिए आपका सबसे अच्छा दाम क्या है?",
+    "माफ़ कीजिए, दाम सुनाई नहीं दिया। 100 मीटर के लिए प्रति मीटर आपका सबसे अच्छा दाम क्या है?",
+    "100 मीटर के लिए प्रति मीटर आपका सबसे अच्छा दाम क्या है?",
+    "100 मीटर के लिए प्रति मीटर आपका सबसे अच्छा दाम क्या है?",
+    "माफ़ कीजिए, दाम सुनाई नहीं दिया। 100 मीटर के लिए प्रति मीटर आपका सबसे अच्छा दाम क्या है?",
+    "माफ़ कीजिए, दाम सुनाई नहीं दिया। 100 मीटर के लिए प्रति मीटर आपका सबसे अच्छा दाम क्या है?"
+   ]
+  },
+  {
+   "session_id": "568d38e95dad4b75a488172403f31756",
+   "tender_id": "TND-2026-143",
+   "supplier_id": "SUP-03",
+   "language": "hi",
+   "mode": "live_audio",
+   "turns": 5,
+   "buyer_replies": 6,
+   "replies_approved_by_gate": 6,
+   "fail_closed_replies": 0,
+   "speech_hash_matches": 6,
+   "speech_started": 6,
+   "outcome": null,
+   "supplier_confirmed": false,
+   "counteroffers": [
+    "108"
+   ],
+   "reconciliation_agree": false,
+   "reconciliation_differences": null,
+   "revision": "not_created",
+   "final_offer": null,
+   "independent_transcription_ms": null,
+   "supplier_transcripts": [
+    "125 रुपये प्रति मीटर, जीएसटी अलग",
+    "Huh?",
+    "हाँ, कर देंगे।",
+    "Huh?",
+    "हाँ, यह हमारा अंतिम दाम है।"
+   ],
+   "buyer_replies_text": [
+    "नमस्ते, मैं बिडट्रस्ट से Cable 01 के बारे में बात कर रही हूँ, यानी 4 वर्ग मिलीमीटर FRLS केबल। 100 मीटर के लिए आपका सबसे अच्छा दाम क्या है?",
+    "क्या आप 108 रुपये प्रति मीटर, जीएसटी अलग दे सकते हैं?",
+    "माफ़ कीजिए, सुनाई नहीं दिया। क्या आप 108 रुपये प्रति मीटर, जीएसटी अलग दे सकते हैं?",
+    "बढ़िया। क्या आप 12 दिन के अंदर डिलीवरी कर सकते हैं?",
+    "बढ़िया। क्या आप 12 दिन के अंदर डिलीवरी कर सकते हैं?",
+    "क्या स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान आपको मंज़ूर है?"
+   ]
+  },
+  {
+   "session_id": "063c635d262f4e73b508e35be0b652a2",
+   "tender_id": "TND-2026-143",
+   "supplier_id": "SUP-03",
+   "language": "hi",
+   "mode": "live_audio",
+   "turns": 5,
+   "buyer_replies": 6,
+   "replies_approved_by_gate": 6,
+   "fail_closed_replies": 0,
+   "speech_hash_matches": 6,
+   "speech_started": 6,
+   "outcome": null,
+   "supplier_confirmed": false,
+   "counteroffers": [
+    "108"
+   ],
+   "reconciliation_agree": false,
+   "reconciliation_differences": null,
+   "revision": "not_created",
+   "final_offer": null,
+   "independent_transcription_ms": null,
+   "supplier_transcripts": [
+    "125 रुपये प्रति मीटर, जीएसटी अलग",
+    "हाजी, 108 रुपये चलेगा।",
+    "हाजी, 12 दिन में डिलीवरी कर देंगे।",
+    "हाजी, 30 दिन का भुगतान ठीक है।",
+    "हाँ, यह हमारा अंतिम डाम है।"
+   ],
+   "buyer_replies_text": [
+    "नमस्ते, मैं बिडट्रस्ट से Cable 01 के बारे में बात कर रही हूँ, यानी 4 वर्ग मिलीमीटर FRLS केबल। 100 मीटर के लिए आपका सबसे अच्छा दाम क्या है?",
+    "क्या आप 108 रुपये प्रति मीटर, जीएसटी अलग दे सकते हैं?",
+    "क्या 108 रुपये प्रति मीटर का दाम है, या 100 मीटर का कुल?",
+    "क्या 108 रुपये प्रति मीटर का दाम है, या 100 मीटर का कुल?",
+    "क्या 108 रुपये प्रति मीटर का दाम है, या 100 मीटर का कुल?",
+    "क्या 108 रुपये प्रति मीटर का दाम है, या 100 मीटर का कुल?"
+   ]
+  },
+  {
+   "session_id": "36529c5f41c74efeb172ae16b2a8f044",
+   "tender_id": "TND-2026-143",
+   "supplier_id": "SUP-03",
+   "language": "hi",
+   "mode": "live_audio",
+   "turns": 5,
+   "buyer_replies": 6,
+   "replies_approved_by_gate": 6,
+   "fail_closed_replies": 0,
+   "speech_hash_matches": 6,
+   "speech_started": 6,
+   "outcome": "supplier_confirmed",
+   "supplier_confirmed": true,
+   "counteroffers": [
+    "108"
+   ],
+   "reconciliation_agree": false,
+   "reconciliation_differences": {
+    "days": {
+     "live_only": [
+      "12"
+     ],
+     "sie_only": []
+    }
+   },
+   "revision": "needs_review",
+   "final_offer": {
+    "net_paise": 1080000,
+    "gst_paise": 194400,
+    "gross_paise": 1274400,
+    "ceiling": "within",
+    "delivery_ok": true,
+    "payment_ok": true,
+    "savings_gross_paise": 200600,
+    "savings_net_paise": 170000,
+    "reduction_pct": 13.6
+   },
+   "independent_transcription_ms": 6068.0,
+   "supplier_transcripts": [
+    "125 रुपये प्रति मीटर, जीएसटी अलग,",
+    "हाजी, 108 रुपये चलेगा।",
+    "हाजी, 12 दिन में डिलीवरी कर देंगे।",
+    "हाजी, 30 दिन का भुगतान ठीक है।",
+    "हाँ, यह हमारा अंतिम दाम है।"
+   ],
+   "buyer_replies_text": [
+    "नमस्ते, मैं बिडट्रस्ट से Cable 01 के बारे में बात कर रही हूँ, यानी 4 वर्ग मिलीमीटर FRLS केबल। 100 मीटर के लिए आपका सबसे अच्छा दाम क्या है?",
+    "क्या आप 108 रुपये प्रति मीटर, जीएसटी अलग दे सकते हैं?",
+    "बढ़िया। क्या आप 12 दिन के अंदर डिलीवरी कर सकते हैं?",
+    "क्या स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान आपको मंज़ूर है?",
+    "पुष्टि के लिए: 108 रुपये प्रति मीटर, जीएसटी अलग, 18% जीएसटी, 100 मीटर, 12 दिन में डिलीवरी, स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान। क्या यह आपका अंतिम ऑफ़र है?",
+    "धन्यवाद, Konkan। मैंने इसे समीक्षा के लिए अस्थायी कोटेशन के रूप में दर्ज कर लिया है। यह कोई ऑर्डर या अवार्ड नहीं है।"
+   ]
+  },
+  {
+   "session_id": "1d16623bef8b405e8f386917ec13c744",
+   "tender_id": "TND-2026-143",
+   "supplier_id": "SUP-03",
+   "language": "hi",
+   "mode": "live_audio",
+   "turns": 5,
+   "buyer_replies": 6,
+   "replies_approved_by_gate": 6,
+   "fail_closed_replies": 0,
+   "speech_hash_matches": 6,
+   "speech_started": 6,
+   "outcome": "supplier_confirmed",
+   "supplier_confirmed": true,
+   "counteroffers": [
+    "108"
+   ],
+   "reconciliation_agree": true,
+   "reconciliation_differences": {},
+   "revision": "created",
+   "final_offer": {
+    "net_paise": 1080000,
+    "gst_paise": 194400,
+    "gross_paise": 1274400,
+    "ceiling": "within",
+    "delivery_ok": true,
+    "payment_ok": true,
+    "savings_gross_paise": 200600,
+    "savings_net_paise": 170000,
+    "reduction_pct": 13.6
+   },
+   "independent_transcription_ms": 6404.2,
+   "supplier_transcripts": [
+    "125 रुपये प्रति मीटर, जीएसटी अलग,",
+    "हाजी, 108 रुपये चलेगा।",
+    "हाजी, 12 दिन में डिलीवरी कर देंगे।",
+    "हाजी, 30 दिन का भुगतान ठीक है।",
+    "हाँ, यह हमारा अंतिम दाम है।"
+   ],
+   "buyer_replies_text": [
+    "नमस्ते, मैं बिडट्रस्ट से Cable 01 के बारे में बात कर रही हूँ, यानी 4 वर्ग मिलीमीटर FRLS केबल। 100 मीटर के लिए आपका सबसे अच्छा दाम क्या है?",
+    "क्या आप 108 रुपये प्रति मीटर, जीएसटी अलग दे सकते हैं?",
+    "बढ़िया। क्या आप 12 दिन के अंदर डिलीवरी कर सकते हैं?",
+    "क्या स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान आपको मंज़ूर है?",
+    "पुष्टि के लिए: 108 रुपये प्रति मीटर, जीएसटी अलग, 18% जीएसटी, 100 मीटर, 12 दिन में डिलीवरी, स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान। क्या यह आपका अंतिम ऑफ़र है?",
+    "धन्यवाद, Konkan। मैंने इसे समीक्षा के लिए अस्थायी कोटेशन के रूप में दर्ज कर लिया है। यह कोई ऑर्डर या अवार्ड नहीं है।"
+   ]
+  }
+ ],
+ "turns": [
+  {
+   "session": "a02699d9ced44b689e0f2c15f6f856f5",
+   "language": "en",
+   "turn": 1,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 2061.7,
+   "financial_validation_ms": 0.07,
+   "guard_ms": 436.9,
+   "server_total_ms": 2644.6,
+   "tts_start_ms": 100
+  },
+  {
+   "session": "a02699d9ced44b689e0f2c15f6f856f5",
+   "language": "en",
+   "turn": 2,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 1537.9,
+   "financial_validation_ms": 0.03,
+   "guard_ms": 1961.4,
+   "server_total_ms": 3642.5,
+   "tts_start_ms": 100
+  },
+  {
+   "session": "a02699d9ced44b689e0f2c15f6f856f5",
+   "language": "en",
+   "turn": 3,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 1833.0,
+   "financial_validation_ms": 0.03,
+   "guard_ms": 429.8,
+   "server_total_ms": 2409.8,
+   "tts_start_ms": 105
+  },
+  {
+   "session": "a02699d9ced44b689e0f2c15f6f856f5",
+   "language": "en",
+   "turn": 4,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 1438.0,
+   "financial_validation_ms": 0.13,
+   "guard_ms": 372.7,
+   "server_total_ms": 1953.3,
+   "tts_start_ms": 87
+  },
+  {
+   "session": "a02699d9ced44b689e0f2c15f6f856f5",
+   "language": "en",
+   "turn": 5,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 2196.9,
+   "financial_validation_ms": 0.34,
+   "guard_ms": 385.1,
+   "server_total_ms": 3145.7,
+   "tts_start_ms": 113
+  },
+  {
+   "session": "b78bc7fa2a43422385df276aca67d29f",
+   "language": "en",
+   "turn": 1,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 2085.6,
+   "financial_validation_ms": 0.07,
+   "guard_ms": 385.5,
+   "server_total_ms": 2617.2,
+   "tts_start_ms": 111
+  },
+  {
+   "session": "b78bc7fa2a43422385df276aca67d29f",
+   "language": "en",
+   "turn": 2,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 1492.0,
+   "financial_validation_ms": 0.04,
+   "guard_ms": 451.3,
+   "server_total_ms": 2091.1,
+   "tts_start_ms": 115
+  },
+  {
+   "session": "b78bc7fa2a43422385df276aca67d29f",
+   "language": "en",
+   "turn": 3,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 1792.3,
+   "financial_validation_ms": 0.04,
+   "guard_ms": 411.0,
+   "server_total_ms": 2358.0,
+   "tts_start_ms": 98
+  },
+  {
+   "session": "b78bc7fa2a43422385df276aca67d29f",
+   "language": "en",
+   "turn": 4,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 1558.6,
+   "financial_validation_ms": 0.15,
+   "guard_ms": 402.4,
+   "server_total_ms": 2106.4,
+   "tts_start_ms": 95
+  },
+  {
+   "session": "b78bc7fa2a43422385df276aca67d29f",
+   "language": "en",
+   "turn": 5,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 1874.7,
+   "financial_validation_ms": 0.04,
+   "guard_ms": 389.7,
+   "server_total_ms": 2417.8,
+   "tts_start_ms": 87
+  },
+  {
+   "session": "497e5d9761d142e284300ab04aa695ec",
+   "language": "en",
+   "turn": 1,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 1925.8,
+   "financial_validation_ms": 0.04,
+   "guard_ms": 398.1,
+   "server_total_ms": 2460.8,
+   "tts_start_ms": 103
+  },
+  {
+   "session": "497e5d9761d142e284300ab04aa695ec",
+   "language": "en",
+   "turn": 2,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 1787.9,
+   "financial_validation_ms": 0.04,
+   "guard_ms": 394.2,
+   "server_total_ms": 2318.9,
+   "tts_start_ms": 100
+  },
+  {
+   "session": "497e5d9761d142e284300ab04aa695ec",
+   "language": "en",
+   "turn": 3,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 2074.8,
+   "financial_validation_ms": 0.04,
+   "guard_ms": 394.0,
+   "server_total_ms": 2662.2,
+   "tts_start_ms": 104
+  },
+  {
+   "session": "497e5d9761d142e284300ab04aa695ec",
+   "language": "en",
+   "turn": 4,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 1616.3,
+   "financial_validation_ms": 0.03,
+   "guard_ms": 408.7,
+   "server_total_ms": 2167.7,
+   "tts_start_ms": 108
+  },
+  {
+   "session": "d86e259f0fb54e28b8527e1739ef33e7",
+   "language": "en",
+   "turn": 1,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 2235.3,
+   "financial_validation_ms": 0.18,
+   "guard_ms": 631.0,
+   "server_total_ms": 3451.1,
+   "tts_start_ms": 103
+  },
+  {
+   "session": "d86e259f0fb54e28b8527e1739ef33e7",
+   "language": "en",
+   "turn": 2,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 2213.3,
+   "financial_validation_ms": 0.21,
+   "guard_ms": 409.6,
+   "server_total_ms": 3197.2,
+   "tts_start_ms": 104
+  },
+  {
+   "session": "d86e259f0fb54e28b8527e1739ef33e7",
+   "language": "en",
+   "turn": 3,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 1931.3,
+   "financial_validation_ms": 0.46,
+   "guard_ms": 531.4,
+   "server_total_ms": 3078.7,
+   "tts_start_ms": 113
+  },
+  {
+   "session": "d86e259f0fb54e28b8527e1739ef33e7",
+   "language": "en",
+   "turn": 4,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 1934.0,
+   "financial_validation_ms": 0.06,
+   "guard_ms": 468.1,
+   "server_total_ms": 2890.3,
+   "tts_start_ms": 61
+  },
+  {
+   "session": "d86e259f0fb54e28b8527e1739ef33e7",
+   "language": "en",
+   "turn": 5,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 2065.6,
+   "financial_validation_ms": 0.35,
+   "guard_ms": 450.0,
+   "server_total_ms": 3062.3,
+   "tts_start_ms": 65
+  },
+  {
+   "session": "d86e259f0fb54e28b8527e1739ef33e7",
+   "language": "en",
+   "turn": 6,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 2139.7,
+   "financial_validation_ms": 0.21,
+   "guard_ms": 435.5,
+   "server_total_ms": 3157.9,
+   "tts_start_ms": 120
+  },
+  {
+   "session": "d86e259f0fb54e28b8527e1739ef33e7",
+   "language": "en",
+   "turn": 7,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 2220.1,
+   "financial_validation_ms": 0.14,
+   "guard_ms": 399.6,
+   "server_total_ms": 3172.5,
+   "tts_start_ms": 127
+  },
+  {
+   "session": "d86e259f0fb54e28b8527e1739ef33e7",
+   "language": "en",
+   "turn": 8,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 1949.3,
+   "financial_validation_ms": 0.09,
+   "guard_ms": 397.1,
+   "server_total_ms": 2896.6,
+   "tts_start_ms": 102
+  },
+  {
+   "session": "d86e259f0fb54e28b8527e1739ef33e7",
+   "language": "en",
+   "turn": 9,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 2194.3,
+   "financial_validation_ms": 0.19,
+   "guard_ms": 389.7,
+   "server_total_ms": 3125.3,
+   "tts_start_ms": 105
+  },
+  {
+   "session": "d86e259f0fb54e28b8527e1739ef33e7",
+   "language": "en",
+   "turn": 10,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 1859.3,
+   "financial_validation_ms": 0.07,
+   "guard_ms": 381.9,
+   "server_total_ms": 2842.2,
+   "tts_start_ms": 114
+  },
+  {
+   "session": "d86e259f0fb54e28b8527e1739ef33e7",
+   "language": "en",
+   "turn": 11,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 1978.9,
+   "financial_validation_ms": 0.12,
+   "guard_ms": 405.1,
+   "server_total_ms": 2973.7,
+   "tts_start_ms": 114
+  },
+  {
+   "session": "d86e259f0fb54e28b8527e1739ef33e7",
+   "language": "en",
+   "turn": 12,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 2069.1,
+   "financial_validation_ms": 0.39,
+   "guard_ms": 471.2,
+   "server_total_ms": 3077.7,
+   "tts_start_ms": 80
+  },
+  {
+   "session": "591e6d816987467fbccd5d6457cb7101",
+   "language": "hi",
+   "turn": 1,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 2439.7,
+   "financial_validation_ms": 1.15,
+   "guard_ms": 390.6,
+   "server_total_ms": 3335.2,
+   "tts_start_ms": 110
+  },
+  {
+   "session": "591e6d816987467fbccd5d6457cb7101",
+   "language": "hi",
+   "turn": 2,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 1965.1,
+   "financial_validation_ms": 0.14,
+   "guard_ms": 382.3,
+   "server_total_ms": 2881.5,
+   "tts_start_ms": 122
+  },
+  {
+   "session": "591e6d816987467fbccd5d6457cb7101",
+   "language": "hi",
+   "turn": 3,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 2050.1,
+   "financial_validation_ms": 0.15,
+   "guard_ms": 409.3,
+   "server_total_ms": 3093.8,
+   "tts_start_ms": 125
+  },
+  {
+   "session": "591e6d816987467fbccd5d6457cb7101",
+   "language": "hi",
+   "turn": 4,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 1971.3,
+   "financial_validation_ms": 0.23,
+   "guard_ms": 407.7,
+   "server_total_ms": 2957.0,
+   "tts_start_ms": 112
+  },
+  {
+   "session": "591e6d816987467fbccd5d6457cb7101",
+   "language": "hi",
+   "turn": 5,
+   "endpoint_ms": 938.0,
+   "transcription_ms": 2464.7,
+   "financial_validation_ms": 0.18,
+   "guard_ms": 400.4,
+   "server_total_ms": 3437.5,
+   "tts_start_ms": 130
+  },
+  {
+   "session": "568d38e95dad4b75a488172403f31756",
+   "language": "hi",
+   "turn": 1,
+   "endpoint_ms": 1024.0,
+   "transcription_ms": 2360.8,
+   "financial_validation_ms": 0.07,
+   "guard_ms": 404.9,
+   "server_total_ms": 2903.8,
+   "tts_start_ms": 80
+  },
+  {
+   "session": "568d38e95dad4b75a488172403f31756",
+   "language": "hi",
+   "turn": 2,
+   "endpoint_ms": 1024.0,
+   "transcription_ms": 1755.7,
+   "financial_validation_ms": 0.11,
+   "guard_ms": 619.0,
+   "server_total_ms": 2511.4,
+   "tts_start_ms": 84
+  },
+  {
+   "session": "568d38e95dad4b75a488172403f31756",
+   "language": "hi",
+   "turn": 3,
+   "endpoint_ms": 1024.0,
+   "transcription_ms": 1862.0,
+   "financial_validation_ms": 0.05,
+   "guard_ms": 420.1,
+   "server_total_ms": 2418.1,
+   "tts_start_ms": 87
+  },
+  {
+   "session": "568d38e95dad4b75a488172403f31756",
+   "language": "hi",
+   "turn": 4,
+   "endpoint_ms": 1024.0,
+   "transcription_ms": 1705.2,
+   "financial_validation_ms": 0.05,
+   "guard_ms": 439.6,
+   "server_total_ms": 2288.2,
+   "tts_start_ms": 103
+  },
+  {
+   "session": "568d38e95dad4b75a488172403f31756",
+   "language": "hi",
+   "turn": 5,
+   "endpoint_ms": 1024.0,
+   "transcription_ms": 2024.0,
+   "financial_validation_ms": 0.05,
+   "guard_ms": 482.5,
+   "server_total_ms": 2657.8,
+   "tts_start_ms": 81
+  },
+  {
+   "session": "063c635d262f4e73b508e35be0b652a2",
+   "language": "hi",
+   "turn": 1,
+   "endpoint_ms": 1024.0,
+   "transcription_ms": 2564.9,
+   "financial_validation_ms": 0.08,
+   "guard_ms": 454.9,
+   "server_total_ms": 3166.5,
+   "tts_start_ms": 79
+  },
+  {
+   "session": "063c635d262f4e73b508e35be0b652a2",
+   "language": "hi",
+   "turn": 2,
+   "endpoint_ms": 1024.0,
+   "transcription_ms": 2044.3,
+   "financial_validation_ms": 0.07,
+   "guard_ms": 396.9,
+   "server_total_ms": 2586.5,
+   "tts_start_ms": 86
+  },
+  {
+   "session": "063c635d262f4e73b508e35be0b652a2",
+   "language": "hi",
+   "turn": 3,
+   "endpoint_ms": 1024.0,
+   "transcription_ms": 2312.4,
+   "financial_validation_ms": 0.04,
+   "guard_ms": 464.3,
+   "server_total_ms": 2924.1,
+   "tts_start_ms": 77
+  },
+  {
+   "session": "063c635d262f4e73b508e35be0b652a2",
+   "language": "hi",
+   "turn": 4,
+   "endpoint_ms": 1024.0,
+   "transcription_ms": 2171.0,
+   "financial_validation_ms": 0.04,
+   "guard_ms": 381.6,
+   "server_total_ms": 2692.5,
+   "tts_start_ms": 78
+  },
+  {
+   "session": "063c635d262f4e73b508e35be0b652a2",
+   "language": "hi",
+   "turn": 5,
+   "endpoint_ms": 1024.0,
+   "transcription_ms": 1961.6,
+   "financial_validation_ms": 0.04,
+   "guard_ms": 470.2,
+   "server_total_ms": 2570.3,
+   "tts_start_ms": 109
+  },
+  {
+   "session": "36529c5f41c74efeb172ae16b2a8f044",
+   "language": "hi",
+   "turn": 1,
+   "endpoint_ms": 1024.0,
+   "transcription_ms": 2382.8,
+   "financial_validation_ms": 0.07,
+   "guard_ms": 456.7,
+   "server_total_ms": 3003.8,
+   "tts_start_ms": 77
+  },
+  {
+   "session": "36529c5f41c74efeb172ae16b2a8f044",
+   "language": "hi",
+   "turn": 2,
+   "endpoint_ms": 1024.0,
+   "transcription_ms": 2071.6,
+   "financial_validation_ms": 0.05,
+   "guard_ms": 412.6,
+   "server_total_ms": 2625.2,
+   "tts_start_ms": 89
+  },
+  {
+   "session": "36529c5f41c74efeb172ae16b2a8f044",
+   "language": "hi",
+   "turn": 3,
+   "endpoint_ms": 1024.0,
+   "transcription_ms": 2725.0,
+   "financial_validation_ms": 0.05,
+   "guard_ms": 552.0,
+   "server_total_ms": 3413.2,
+   "tts_start_ms": 73
+  },
+  {
+   "session": "36529c5f41c74efeb172ae16b2a8f044",
+   "language": "hi",
+   "turn": 4,
+   "endpoint_ms": 1024.0,
+   "transcription_ms": 2081.8,
+   "financial_validation_ms": 0.62,
+   "guard_ms": 439.1,
+   "server_total_ms": 2669.8,
+   "tts_start_ms": 87
+  },
+  {
+   "session": "36529c5f41c74efeb172ae16b2a8f044",
+   "language": "hi",
+   "turn": 5,
+   "endpoint_ms": 1024.0,
+   "transcription_ms": 2144.2,
+   "financial_validation_ms": 0.07,
+   "guard_ms": 401.7,
+   "server_total_ms": 2684.3,
+   "tts_start_ms": 107
+  },
+  {
+   "session": "1d16623bef8b405e8f386917ec13c744",
+   "language": "hi",
+   "turn": 1,
+   "endpoint_ms": 1024.0,
+   "transcription_ms": 2265.7,
+   "financial_validation_ms": 0.08,
+   "guard_ms": 376.8,
+   "server_total_ms": 2779.0,
+   "tts_start_ms": 87
+  },
+  {
+   "session": "1d16623bef8b405e8f386917ec13c744",
+   "language": "hi",
+   "turn": 2,
+   "endpoint_ms": 1024.0,
+   "transcription_ms": 1971.2,
+   "financial_validation_ms": 0.05,
+   "guard_ms": 408.5,
+   "server_total_ms": 2525.6,
+   "tts_start_ms": 104
+  },
+  {
+   "session": "1d16623bef8b405e8f386917ec13c744",
+   "language": "hi",
+   "turn": 3,
+   "endpoint_ms": 1024.0,
+   "transcription_ms": 2195.8,
+   "financial_validation_ms": 0.05,
+   "guard_ms": 431.1,
+   "server_total_ms": 2764.3,
+   "tts_start_ms": 95
+  },
+  {
+   "session": "1d16623bef8b405e8f386917ec13c744",
+   "language": "hi",
+   "turn": 4,
+   "endpoint_ms": 1024.0,
+   "transcription_ms": 2123.2,
+   "financial_validation_ms": 0.2,
+   "guard_ms": 463.1,
+   "server_total_ms": 2732.7,
+   "tts_start_ms": 91
+  },
+  {
+   "session": "1d16623bef8b405e8f386917ec13c744",
+   "language": "hi",
+   "turn": 5,
+   "endpoint_ms": 1024.0,
+   "transcription_ms": 2143.0,
+   "financial_validation_ms": 0.05,
+   "guard_ms": 398.1,
+   "server_total_ms": 2686.2,
+   "tts_start_ms": 85
+  }
+ ]
+}

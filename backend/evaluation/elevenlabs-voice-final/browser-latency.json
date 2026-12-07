@@ -1,0 +1,603 @@
+{
+ "definition": "End-to-end latency and provider usage of the browser negotiation runs (test_data/results/logs/elevenlabs_voice_final).\n\nPer supplier turn: supplier stops speaking (capture end minus the endpoint silence) -> endpoint -> upload + server\n(transcription, agent reasoning, checks, Guard) -> ElevenLabs first audio -> browser playback start. The definition matches\nthe earlier baselines (endpoint wait + server pipeline + reply-to-speech start).\n\nUsage (from backend): .venv/Scripts/python.exe -X utf8 evaluation/elevenlabs-voice-final/summarize_browser_sessions.py\n",
+ "metrics": {
+  "supplier_stop_to_buyer_audio_ms": {
+   "n": 34,
+   "median": 6468,
+   "p95": 8979
+  },
+  "endpoint_ms": {
+   "n": 35,
+   "median": 1300,
+   "p95": 1300
+  },
+  "transcription_ms": {
+   "n": 35,
+   "median": 1206,
+   "p95": 1501
+  },
+  "reasoning_ms": {
+   "n": 33,
+   "median": 2267,
+   "p95": 4097
+  },
+  "guard_ms": {
+   "n": 35,
+   "median": 1112,
+   "p95": 1672
+  },
+  "server_ms": {
+   "n": 35,
+   "median": 4677,
+   "p95": 6928
+  },
+  "tts_first_byte_ms": {
+   "n": 34,
+   "median": 407,
+   "p95": 842
+  }
+ },
+ "sessions": {
+  "10_konkan_successful": {
+   "turns": 5,
+   "replies": 6,
+   "tts_requests": 6,
+   "tts_characters": 818,
+   "tts_models": [
+    "eleven_flash_v2_5"
+   ],
+   "tts_voices": [
+    "Xb7hH8MSUJpSbSDYk0k2"
+   ],
+   "stt": [
+    "scribe_v3"
+   ],
+   "agent_models": [
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+   ],
+   "outcome": "supplier_confirmed",
+   "revision": "created"
+  },
+  "20_deccan_rejected": {
+   "turns": 6,
+   "replies": 7,
+   "tts_requests": 7,
+   "tts_characters": 1047,
+   "tts_models": [
+    "eleven_flash_v2_5"
+   ],
+   "tts_voices": [
+    "Xb7hH8MSUJpSbSDYk0k2"
+   ],
+   "stt": [
+    "scribe_v3"
+   ],
+   "agent_models": [
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+   ],
+   "outcome": "supplier_confirmed",
+   "revision": "not_created"
+  },
+  "30_deccan_interrupt": {
+   "turns": 7,
+   "replies": 8,
+   "tts_requests": 8,
+   "tts_characters": 1235,
+   "tts_models": [
+    "eleven_flash_v2_5"
+   ],
+   "tts_voices": [
+    "Xb7hH8MSUJpSbSDYk0k2"
+   ],
+   "stt": [
+    "scribe_v3"
+   ],
+   "agent_models": [
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+   ],
+   "outcome": "supplier_confirmed",
+   "revision": "not_created"
+  },
+  "40_deccan_echo": {
+   "turns": 10,
+   "replies": 11,
+   "tts_requests": 11,
+   "tts_characters": 1599,
+   "tts_models": [
+    "eleven_flash_v2_5"
+   ],
+   "tts_voices": [
+    "Xb7hH8MSUJpSbSDYk0k2"
+   ],
+   "stt": [
+    "scribe_v3"
+   ],
+   "agent_models": [
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "transcript_rejected"
+   ],
+   "outcome": "supplier_confirmed",
+   "revision": "not_created"
+  },
+  "50_human_deccan_replay": {
+   "turns": 7,
+   "replies": 8,
+   "tts_requests": 8,
+   "tts_characters": 1120,
+   "tts_models": [
+    "eleven_flash_v2_5"
+   ],
+   "tts_voices": [
+    "Xb7hH8MSUJpSbSDYk0k2"
+   ],
+   "stt": [
+    "scribe_v3"
+   ],
+   "agent_models": [
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+   ],
+   "outcome": null,
+   "revision": "not_created"
+  }
+ },
+ "turns": [
+  {
+   "run": "10_konkan_successful",
+   "turn": 1,
+   "endpoint_ms": 1300.0,
+   "transcription_ms": 1386.1,
+   "reasoning_ms": 2534.5,
+   "guard_ms": 1598.4,
+   "server_ms": 6063.1,
+   "tts_first_byte_ms": 710.4,
+   "agent_calls": 1,
+   "action": "conversation",
+   "supplier_stop_to_buyer_audio_ms": 8121
+  },
+  {
+   "run": "10_konkan_successful",
+   "turn": 2,
+   "endpoint_ms": 1043.0,
+   "transcription_ms": 1278.1,
+   "reasoning_ms": 1973.8,
+   "guard_ms": 389,
+   "server_ms": 3800.2,
+   "tts_first_byte_ms": 369.2,
+   "agent_calls": 1,
+   "action": "counteroffer",
+   "supplier_stop_to_buyer_audio_ms": 5224
+  },
+  {
+   "run": "10_konkan_successful",
+   "turn": 3,
+   "endpoint_ms": 1168.0,
+   "transcription_ms": 1403.6,
+   "reasoning_ms": 2028.2,
+   "guard_ms": 1046.8,
+   "server_ms": 4634.7,
+   "tts_first_byte_ms": 350.4,
+   "agent_calls": 1,
+   "action": "conversation",
+   "supplier_stop_to_buyer_audio_ms": 6169
+  },
+  {
+   "run": "10_konkan_successful",
+   "turn": 4,
+   "endpoint_ms": 1164.0,
+   "transcription_ms": 834.4,
+   "reasoning_ms": 1930.9,
+   "guard_ms": 1088.8,
+   "server_ms": 4003.9,
+   "tts_first_byte_ms": 373.2,
+   "agent_calls": 1,
+   "action": "summary",
+   "supplier_stop_to_buyer_audio_ms": 5553
+  },
+  {
+   "run": "10_konkan_successful",
+   "turn": 5,
+   "endpoint_ms": 1012.0,
+   "transcription_ms": 787.8,
+   "reasoning_ms": 2127.5,
+   "guard_ms": 392.2,
+   "server_ms": 3456.4,
+   "tts_first_byte_ms": 381.8,
+   "agent_calls": 1,
+   "action": "close_recorded",
+   "supplier_stop_to_buyer_audio_ms": 4865
+  },
+  {
+   "run": "20_deccan_rejected",
+   "turn": 1,
+   "endpoint_ms": 1300.0,
+   "transcription_ms": 1132.3,
+   "reasoning_ms": 2101.4,
+   "guard_ms": 1091.3,
+   "server_ms": 4498.9,
+   "tts_first_byte_ms": 389.4,
+   "agent_calls": 1,
+   "action": "conversation",
+   "supplier_stop_to_buyer_audio_ms": 6222
+  },
+  {
+   "run": "20_deccan_rejected",
+   "turn": 2,
+   "endpoint_ms": 1043.0,
+   "transcription_ms": 1010.4,
+   "reasoning_ms": 1941.8,
+   "guard_ms": 380.7,
+   "server_ms": 3485.3,
+   "tts_first_byte_ms": 370.7,
+   "agent_calls": 1,
+   "action": "counteroffer",
+   "supplier_stop_to_buyer_audio_ms": 4914
+  },
+  {
+   "run": "20_deccan_rejected",
+   "turn": 3,
+   "endpoint_ms": 1286.0,
+   "transcription_ms": 1261.6,
+   "reasoning_ms": 2064.9,
+   "guard_ms": 1038.7,
+   "server_ms": 4517.5,
+   "tts_first_byte_ms": 386.9,
+   "agent_calls": 1,
+   "action": "counteroffer",
+   "supplier_stop_to_buyer_audio_ms": 6206
+  },
+  {
+   "run": "20_deccan_rejected",
+   "turn": 4,
+   "endpoint_ms": 1300.0,
+   "transcription_ms": 1443.8,
+   "reasoning_ms": 2188.9,
+   "guard_ms": 1053.8,
+   "server_ms": 4845.6,
+   "tts_first_byte_ms": 377.8,
+   "agent_calls": 1,
+   "action": "conversation",
+   "supplier_stop_to_buyer_audio_ms": 6536
+  },
+  {
+   "run": "20_deccan_rejected",
+   "turn": 5,
+   "endpoint_ms": 1161.0,
+   "transcription_ms": 1319.1,
+   "reasoning_ms": 2016.3,
+   "guard_ms": 1063.2,
+   "server_ms": 4580.4,
+   "tts_first_byte_ms": 387.5,
+   "agent_calls": 1,
+   "action": "summary",
+   "supplier_stop_to_buyer_audio_ms": 6145
+  },
+  {
+   "run": "20_deccan_rejected",
+   "turn": 6,
+   "endpoint_ms": 1191.0,
+   "transcription_ms": 1053.9,
+   "reasoning_ms": 2118.1,
+   "guard_ms": 376,
+   "server_ms": 3705.2,
+   "tts_first_byte_ms": 361.5,
+   "agent_calls": 1,
+   "action": "close_less_favourable",
+   "supplier_stop_to_buyer_audio_ms": 5270
+  },
+  {
+   "run": "30_deccan_interrupt",
+   "turn": 1,
+   "endpoint_ms": 1261.0,
+   "transcription_ms": 782,
+   "reasoning_ms": 1980,
+   "guard_ms": 1047,
+   "server_ms": 3991.7,
+   "tts_first_byte_ms": 381.4,
+   "agent_calls": 1,
+   "action": "conversation",
+   "supplier_stop_to_buyer_audio_ms": 5652
+  },
+  {
+   "run": "30_deccan_interrupt",
+   "turn": 2,
+   "endpoint_ms": 1236.0,
+   "transcription_ms": 1416,
+   "reasoning_ms": 1995.3,
+   "guard_ms": 1043,
+   "server_ms": 4615.6,
+   "tts_first_byte_ms": 418.7,
+   "agent_calls": 1,
+   "action": "conversation",
+   "supplier_stop_to_buyer_audio_ms": 6284
+  },
+  {
+   "run": "30_deccan_interrupt",
+   "turn": 3,
+   "endpoint_ms": 1164.0,
+   "transcription_ms": 1068.4,
+   "reasoning_ms": 2266.7,
+   "guard_ms": 1611.9,
+   "server_ms": 5572,
+   "tts_first_byte_ms": 812.6,
+   "agent_calls": 1,
+   "action": "conversation",
+   "supplier_stop_to_buyer_audio_ms": 7584
+  },
+  {
+   "run": "30_deccan_interrupt",
+   "turn": 4,
+   "endpoint_ms": 1300.0,
+   "transcription_ms": 1260.1,
+   "reasoning_ms": 2984.3,
+   "guard_ms": 1566.4,
+   "server_ms": 6424.6,
+   "tts_first_byte_ms": 757.9,
+   "agent_calls": 1,
+   "action": "conversation",
+   "supplier_stop_to_buyer_audio_ms": 8525
+  },
+  {
+   "run": "30_deccan_interrupt",
+   "turn": 5,
+   "endpoint_ms": 1050.0,
+   "transcription_ms": 1068.7,
+   "reasoning_ms": 2548.8,
+   "guard_ms": 1571.8,
+   "server_ms": 5787.6,
+   "tts_first_byte_ms": 848.1,
+   "agent_calls": 1,
+   "action": "conversation",
+   "supplier_stop_to_buyer_audio_ms": 7754
+  },
+  {
+   "run": "30_deccan_interrupt",
+   "turn": 6,
+   "endpoint_ms": 1300.0,
+   "transcription_ms": 1220.4,
+   "reasoning_ms": 2436.8,
+   "guard_ms": 1697.6,
+   "server_ms": 5957.7,
+   "tts_first_byte_ms": 698.9,
+   "agent_calls": 1,
+   "action": "summary",
+   "supplier_stop_to_buyer_audio_ms": 7987
+  },
+  {
+   "run": "30_deccan_interrupt",
+   "turn": 7,
+   "endpoint_ms": 1300.0,
+   "transcription_ms": 1185.4,
+   "reasoning_ms": 2516.2,
+   "guard_ms": 395.9,
+   "server_ms": 4676.7,
+   "tts_first_byte_ms": 818.1,
+   "agent_calls": 1,
+   "action": "close_less_favourable",
+   "supplier_stop_to_buyer_audio_ms": 6827
+  },
+  {
+   "run": "40_deccan_echo",
+   "turn": 1,
+   "endpoint_ms": 1300.0,
+   "transcription_ms": 1206.2,
+   "reasoning_ms": 2414.6,
+   "guard_ms": 1603.8,
+   "server_ms": 5829.3,
+   "tts_first_byte_ms": 765.9,
+   "agent_calls": 1,
+   "action": "conversation",
+   "supplier_stop_to_buyer_audio_ms": 7980
+  },
+  {
+   "run": "40_deccan_echo",
+   "turn": 2,
+   "endpoint_ms": 1075.0,
+   "transcription_ms": 1273.3,
+   "reasoning_ms": 3982.6,
+   "guard_ms": 1528.9,
+   "server_ms": 7334.9,
+   "tts_first_byte_ms": 798.1,
+   "agent_calls": 1,
+   "action": "conversation",
+   "supplier_stop_to_buyer_audio_ms": 9240
+  },
+  {
+   "run": "40_deccan_echo",
+   "turn": 3,
+   "endpoint_ms": 1300.0,
+   "transcription_ms": 1446.2,
+   "reasoning_ms": 4267.9,
+   "guard_ms": 447.6,
+   "server_ms": 6753,
+   "tts_first_byte_ms": 729,
+   "agent_calls": 2,
+   "action": "counteroffer",
+   "supplier_stop_to_buyer_audio_ms": 8838
+  },
+  {
+   "run": "40_deccan_echo",
+   "turn": 4,
+   "endpoint_ms": 1300.0,
+   "transcription_ms": 1148.5,
+   "reasoning_ms": 2437.8,
+   "guard_ms": 1522.5,
+   "server_ms": 5622.5,
+   "tts_first_byte_ms": 377.6,
+   "agent_calls": 1,
+   "action": "counteroffer",
+   "supplier_stop_to_buyer_audio_ms": 7326
+  },
+  {
+   "run": "40_deccan_echo",
+   "turn": 5,
+   "endpoint_ms": 1300.0,
+   "transcription_ms": 1490.8,
+   "reasoning_ms": 2695.9,
+   "guard_ms": 1552.4,
+   "server_ms": 6379.4,
+   "tts_first_byte_ms": 771.8,
+   "agent_calls": 1,
+   "action": "summary",
+   "supplier_stop_to_buyer_audio_ms": 8509
+  },
+  {
+   "run": "40_deccan_echo",
+   "turn": 6,
+   "endpoint_ms": 1300.0,
+   "transcription_ms": 1168.6,
+   "reasoning_ms": null,
+   "guard_ms": 1385.5,
+   "server_ms": 3138.7,
+   "tts_first_byte_ms": 816.5,
+   "agent_calls": 0,
+   "action": "not_heard",
+   "supplier_stop_to_buyer_audio_ms": 5303
+  },
+  {
+   "run": "40_deccan_echo",
+   "turn": 7,
+   "endpoint_ms": 1300.0,
+   "transcription_ms": 1525.1,
+   "reasoning_ms": 2793.4,
+   "guard_ms": 1591.2,
+   "server_ms": 6418.4,
+   "tts_first_byte_ms": 838.3,
+   "agent_calls": 1,
+   "action": "summary",
+   "supplier_stop_to_buyer_audio_ms": 8603
+  },
+  {
+   "run": "40_deccan_echo",
+   "turn": 8,
+   "endpoint_ms": 1300.0,
+   "transcription_ms": 1186.8,
+   "reasoning_ms": null,
+   "guard_ms": 1381.3,
+   "server_ms": 3177.6,
+   "tts_first_byte_ms": 759.8,
+   "agent_calls": 0,
+   "action": "not_heard",
+   "supplier_stop_to_buyer_audio_ms": 5272
+  },
+  {
+   "run": "40_deccan_echo",
+   "turn": 9,
+   "endpoint_ms": 1300.0,
+   "transcription_ms": 1384.6,
+   "reasoning_ms": 2696.6,
+   "guard_ms": 1661.1,
+   "server_ms": 6266,
+   "tts_first_byte_ms": 899.4,
+   "agent_calls": 1,
+   "action": "summary",
+   "supplier_stop_to_buyer_audio_ms": 8512
+  },
+  {
+   "run": "40_deccan_echo",
+   "turn": 10,
+   "endpoint_ms": 1248.0,
+   "transcription_ms": 1048.8,
+   "reasoning_ms": 7772.3,
+   "guard_ms": 405.1,
+   "server_ms": 9786.8,
+   "tts_first_byte_ms": 754.7,
+   "agent_calls": 1,
+   "action": "close_less_favourable",
+   "supplier_stop_to_buyer_audio_ms": 11832
+  },
+  {
+   "run": "50_human_deccan_replay",
+   "turn": 1,
+   "endpoint_ms": 1300.0,
+   "transcription_ms": 1648,
+   "reasoning_ms": 2449,
+   "guard_ms": 1981.3,
+   "server_ms": 6255,
+   "tts_first_byte_ms": 404.8,
+   "agent_calls": 1,
+   "action": "conversation",
+   "supplier_stop_to_buyer_audio_ms": 7974
+  },
+  {
+   "run": "50_human_deccan_replay",
+   "turn": 2,
+   "endpoint_ms": 1210.0,
+   "transcription_ms": 1388,
+   "reasoning_ms": 3471.6,
+   "guard_ms": 396.9,
+   "server_ms": 5414,
+   "tts_first_byte_ms": 375.3,
+   "agent_calls": 2,
+   "action": "counteroffer",
+   "supplier_stop_to_buyer_audio_ms": 7013
+  },
+  {
+   "run": "50_human_deccan_replay",
+   "turn": 3,
+   "endpoint_ms": 973.0,
+   "transcription_ms": 1140.5,
+   "reasoning_ms": 2031.3,
+   "guard_ms": 1111.6,
+   "server_ms": 4447.1,
+   "tts_first_byte_ms": 361.7,
+   "agent_calls": 1,
+   "action": "conversation",
+   "supplier_stop_to_buyer_audio_ms": 5797
+  },
+  {
+   "run": "50_human_deccan_replay",
+   "turn": 4,
+   "endpoint_ms": 1300.0,
+   "transcription_ms": 845.8,
+   "reasoning_ms": 2269.7,
+   "guard_ms": 1140.3,
+   "server_ms": 4430.3,
+   "tts_first_byte_ms": 409.6,
+   "agent_calls": 1,
+   "action": "conversation",
+   "supplier_stop_to_buyer_audio_ms": 6155
+  },
+  {
+   "run": "50_human_deccan_replay",
+   "turn": 5,
+   "endpoint_ms": 1300.0,
+   "transcription_ms": 1289.6,
+   "reasoning_ms": 2124,
+   "guard_ms": 1063.9,
+   "server_ms": 4689.2,
+   "tts_first_byte_ms": 389.7,
+   "agent_calls": 1,
+   "action": "counteroffer",
+   "supplier_stop_to_buyer_audio_ms": 6401
+  },
+  {
+   "run": "50_human_deccan_replay",
+   "turn": 6,
+   "endpoint_ms": 1168.0,
+   "transcription_ms": 1089.3,
+   "reasoning_ms": 1998.2,
+   "guard_ms": 1115.2,
+   "server_ms": 4355.3,
+   "tts_first_byte_ms": 370.5,
+   "agent_calls": 1,
+   "action": "conversation",
+   "supplier_stop_to_buyer_audio_ms": 5908
+  },
+  {
+   "run": "50_human_deccan_replay",
+   "turn": 7,
+   "endpoint_ms": 1300.0,
+   "transcription_ms": 902.1,
+   "reasoning_ms": 2138.9,
+   "guard_ms": 1189.1,
+   "server_ms": 4397.4,
+   "tts_first_byte_ms": null,
+   "agent_calls": 1,
+   "action": "counteroffer"
+  }
+ ],
+ "baselines": {
+  "fixed_template_median_ms": 3900,
+  "deepseek_plus_gpt_oss_wording_median_ms": 6700
+ }
+}

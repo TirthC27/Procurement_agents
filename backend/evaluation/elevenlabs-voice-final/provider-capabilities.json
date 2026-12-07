@@ -1,0 +1,2657 @@
+{
+  "elevenlabs": {
+    "account": {
+      "error": {
+        "provider": "ElevenLabs",
+        "kind": "auth",
+        "status_code": 401,
+        "message": "ElevenLabs returned HTTP 401 (missing_permissions): The API key you used is missing the permission user_read to execute this operation."
+      }
+    },
+    "models": {
+      "error": {
+        "provider": "ElevenLabs",
+        "kind": "auth",
+        "status_code": 401,
+        "message": "ElevenLabs returned HTTP 401 (missing_permissions): The API key you used is missing the permission models_read to execute this operation."
+      }
+    },
+    "voices": [
+      {
+        "voice_id": "DODLEQrClDo8wCz460ld",
+        "name": "Lauren - Friendly, Comforting and Soft",
+        "category": "professional",
+        "labels": {
+          "age": "middle_aged",
+          "language": "en",
+          "accent": "american",
+          "use_case": "conversational",
+          "gender": "female",
+          "descriptive": "pleasant",
+          "locale": "en-US"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_5_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_multilingual_sts_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v4"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v4_exp"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v4_hq"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v4_post_trained"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v4_turbo"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v4_turbo_exp"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v4_eval"
+          },
+          {
+            "language": "nl",
+            "accent": "nl-standard",
+            "locale": "nl-NL",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "es",
+            "accent": "es-latin-american",
+            "locale": "es-ES",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ro",
+            "accent": "other",
+            "locale": "ro-RO",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ro",
+            "accent": "ro-standard",
+            "locale": "ro-RO",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "pt",
+            "accent": "pt-brazilian",
+            "locale": "pt-BR",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "el",
+            "accent": "el-cypriot",
+            "locale": null,
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "el",
+            "accent": "el-cypriot",
+            "locale": null,
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "el",
+            "accent": "el-cypriot",
+            "locale": null,
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "hr",
+            "accent": "hr-zagreb",
+            "locale": "hr-HR",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "de",
+            "accent": "de-standard",
+            "locale": "de-DE",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "de",
+            "accent": "other",
+            "locale": "de-DE",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "de",
+            "accent": "other",
+            "locale": "de-DE",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "ar",
+            "accent": "ar-modern-standard",
+            "locale": null,
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ko",
+            "accent": "ko-standard",
+            "locale": "ko-KR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ko",
+            "accent": "ko-standard",
+            "locale": "ko-KR",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "ko",
+            "accent": "ko-standard",
+            "locale": "ko-KR",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "no",
+            "accent": "no-sørlandsk",
+            "locale": null,
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "no",
+            "accent": "no-northern",
+            "locale": null,
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "no",
+            "accent": "no-standard",
+            "locale": null,
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "ru",
+            "accent": "ru-standard",
+            "locale": "ru-RU",
+            "model_id": "eleven_flash_v2_5"
+          }
+        ]
+      },
+      {
+        "voice_id": "7p1Ofvcwsv7UBPoFNcpI",
+        "name": "Julian - Deep, Rich and Mature",
+        "category": "professional",
+        "labels": {
+          "language": "en",
+          "descriptive": "mature",
+          "use_case": "narrative_story",
+          "gender": "male",
+          "accent": "british",
+          "age": "old"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_v4"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_v4_exp"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_v4_hq"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_v4_post_trained"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_v4_turbo"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_v4_turbo_exp"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_v4_eval"
+          },
+          {
+            "language": "pt",
+            "accent": "brazilian",
+            "locale": "pt-BR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "es",
+            "accent": "peninsular",
+            "locale": "es-ES",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "it",
+            "accent": "standard",
+            "locale": "it-IT",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ro",
+            "accent": "standard",
+            "locale": "ro-RO",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "ms",
+            "accent": "standard",
+            "locale": null,
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "fi",
+            "accent": "standard",
+            "locale": "fi-FI",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "el",
+            "accent": "standard",
+            "locale": "el-GR",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "sk",
+            "accent": "standard",
+            "locale": "sk-SK",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "ta",
+            "accent": "standard",
+            "locale": "ta-IN",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "sv",
+            "accent": "central",
+            "locale": "sv-SE",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "it",
+            "accent": "standard",
+            "locale": "it-IT",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "es",
+            "accent": "standard",
+            "locale": "es-ES",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "hu",
+            "accent": "hu-standard",
+            "locale": null,
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "hu",
+            "accent": "hu-standard",
+            "locale": null,
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "fr",
+            "accent": "fr-standard",
+            "locale": "fr-FR",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "hr",
+            "accent": "hr-standard",
+            "locale": "hr-HR",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "hi",
+            "accent": "hi-standard",
+            "locale": null,
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "hi",
+            "accent": "hi-standard",
+            "locale": null,
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "hi",
+            "accent": "hi-standard",
+            "locale": null,
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "no",
+            "accent": "no-sørlandsk",
+            "locale": null,
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "no",
+            "accent": "no-standard",
+            "locale": null,
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "no",
+            "accent": "no-standard",
+            "locale": null,
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "cs",
+            "accent": "cs-standard",
+            "locale": null,
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "cs",
+            "accent": "cs-standard",
+            "locale": null,
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "sv",
+            "accent": "sv-stockholm",
+            "locale": "sv-SE",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "da",
+            "accent": "da-jutlandic",
+            "locale": null,
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "da",
+            "accent": "da-jutlandic",
+            "locale": null,
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "vi",
+            "accent": "vi-southern",
+            "locale": null,
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "vi",
+            "accent": "vi-standard",
+            "locale": null,
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "ru",
+            "accent": "ru-standard",
+            "locale": "ru-RU",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "id",
+            "accent": "id-standard",
+            "locale": "id-ID",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ro",
+            "accent": "ro-standard",
+            "locale": "ro-RO",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ms",
+            "accent": "ms-standard",
+            "locale": null,
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "uk",
+            "accent": "other",
+            "locale": null,
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "uk",
+            "accent": "other",
+            "locale": null,
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "tr",
+            "accent": "tr-standard",
+            "locale": "tr-TR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "tr",
+            "accent": "tr-standard",
+            "locale": "tr-TR",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "tr",
+            "accent": "tr-standard",
+            "locale": "tr-TR",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "ko",
+            "accent": "ko-standard",
+            "locale": "ko-KR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ar",
+            "accent": "ar-modern-standard",
+            "locale": null,
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ar",
+            "accent": "ar-modern-standard",
+            "locale": null,
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "ar",
+            "accent": "ar-modern-standard",
+            "locale": null,
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "zh",
+            "accent": "zh-standard",
+            "locale": null,
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "zh",
+            "accent": "zh-standard",
+            "locale": null,
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "nl",
+            "accent": "nl-standard",
+            "locale": "nl-NL",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "nl",
+            "accent": "nl-standard",
+            "locale": "nl-NL",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "nl",
+            "accent": "nl-standard",
+            "locale": "nl-NL",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "en-british",
+            "locale": "en-US",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "en-british",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "en-british",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "de",
+            "accent": "de-standard",
+            "locale": "de-DE",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "de",
+            "accent": "other",
+            "locale": "de-DE",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "pt",
+            "accent": "pt-european",
+            "locale": "pt-BR",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "pt",
+            "accent": "pt-brazilian",
+            "locale": "pt-BR",
+            "model_id": "eleven_turbo_v2_5"
+          }
+        ]
+      },
+      {
+        "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+        "name": "Bella - Professional, Bright, Warm",
+        "category": "premade",
+        "labels": {
+          "age": "middle_aged",
+          "use_case": "informative_educational",
+          "descriptive": "professional",
+          "accent": "american",
+          "language": "en",
+          "gender": "female"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_5_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_multilingual_v2"
+          }
+        ]
+      },
+      {
+        "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+        "name": "Roger - Laid-Back, Casual, Resonant",
+        "category": "premade",
+        "labels": {
+          "age": "middle_aged",
+          "use_case": "conversational",
+          "descriptive": "classy",
+          "accent": "american",
+          "language": "en",
+          "gender": "male"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_5_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "fr",
+            "accent": "standard",
+            "locale": "fr-FR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "de",
+            "accent": "standard",
+            "locale": "de-DE",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "nl",
+            "accent": "standard",
+            "locale": "nl-NL",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "es",
+            "accent": "standard",
+            "locale": "es-ES",
+            "model_id": "eleven_multilingual_v2"
+          }
+        ]
+      },
+      {
+        "voice_id": "EXAVITQu4vr4xnSDxMaL",
+        "name": "Sarah - Mature, Reassuring, Confident",
+        "category": "premade",
+        "labels": {
+          "age": "young",
+          "use_case": "entertainment_tv",
+          "descriptive": "professional",
+          "accent": "american",
+          "language": "en",
+          "gender": "female"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "fr",
+            "accent": "standard",
+            "locale": "fr-FR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ar",
+            "accent": "standard",
+            "locale": null,
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "zh",
+            "accent": "standard",
+            "locale": "cmn-CN",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "es",
+            "accent": "standard",
+            "locale": "es-ES",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "hi",
+            "accent": "standard",
+            "locale": "hi-IN",
+            "model_id": "eleven_multilingual_v2"
+          }
+        ]
+      },
+      {
+        "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+        "name": "Laura - Enthusiast, Quirky Attitude",
+        "category": "premade",
+        "labels": {
+          "age": "young",
+          "use_case": "social_media",
+          "descriptive": "sassy",
+          "accent": "american",
+          "language": "en",
+          "gender": "female"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_5_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "fr",
+            "accent": "standard",
+            "locale": "fr-FR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ar",
+            "accent": "standard",
+            "locale": null,
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "zh",
+            "accent": "standard",
+            "locale": "cmn-CN",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "de",
+            "accent": "standard",
+            "locale": "de-DE",
+            "model_id": "eleven_multilingual_v2"
+          }
+        ]
+      },
+      {
+        "voice_id": "IKne3meq5aSn9XLyUdCD",
+        "name": "Charlie - Deep, Confident, Energetic",
+        "category": "premade",
+        "labels": {
+          "age": "young",
+          "use_case": "conversational",
+          "descriptive": "hyped",
+          "accent": "australian",
+          "language": "en",
+          "gender": "male"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "australian",
+            "locale": "en-AU",
+            "model_id": "eleven_v2_flash"
+          },
+          {
+            "language": "en",
+            "accent": "australian",
+            "locale": "en-AU",
+            "model_id": "eleven_flash_v2"
+          },
+          {
+            "language": "en",
+            "accent": "australian",
+            "locale": "en-AU",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "australian",
+            "locale": "en-AU",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "australian",
+            "locale": "en-AU",
+            "model_id": "promade_v1"
+          },
+          {
+            "language": "en",
+            "accent": "australian",
+            "locale": "en-AU",
+            "model_id": "eleven_v2_5_flash"
+          },
+          {
+            "language": "en",
+            "accent": "australian",
+            "locale": "en-AU",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "australian",
+            "locale": "en-AU",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "zh",
+            "accent": "standard",
+            "locale": "cmn-CN",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "pt",
+            "accent": "standard",
+            "locale": "pt-BR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "fil",
+            "accent": "standard",
+            "locale": "fil-PH",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "es",
+            "accent": "standard",
+            "locale": "es-ES",
+            "model_id": "eleven_multilingual_v2"
+          }
+        ]
+      },
+      {
+        "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+        "name": "George - Warm, Captivating Storyteller",
+        "category": "premade",
+        "labels": {
+          "age": "middle_aged",
+          "use_case": "narrative_story",
+          "descriptive": "mature",
+          "accent": "british",
+          "language": "en",
+          "gender": "male"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_v2_flash"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_flash_v2"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_v2_5_flash"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "fr",
+            "accent": "standard",
+            "locale": "fr-FR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ar",
+            "accent": "standard",
+            "locale": null,
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ja",
+            "accent": "standard",
+            "locale": "ja-JP",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "cs",
+            "accent": "standard",
+            "locale": "cs-CZ",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "fil",
+            "accent": "standard",
+            "locale": "fil-PH",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "es",
+            "accent": "standard",
+            "locale": "es-ES",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "hi",
+            "accent": "standard",
+            "locale": "hi-IN",
+            "model_id": "eleven_multilingual_v2"
+          }
+        ]
+      },
+      {
+        "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+        "name": "Callum - Husky Trickster",
+        "category": "premade",
+        "labels": {
+          "age": "middle_aged",
+          "use_case": "characters_animation",
+          "accent": "american",
+          "language": "en",
+          "gender": "male"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "promade_v1"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_5_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "fr",
+            "accent": "standard",
+            "locale": "fr-FR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "hi",
+            "accent": "standard",
+            "locale": "hi-IN",
+            "model_id": "eleven_multilingual_v2"
+          }
+        ]
+      },
+      {
+        "voice_id": "SAz9YHcvj6GT2YYXdXww",
+        "name": "River - Relaxed, Neutral, Informative",
+        "category": "premade",
+        "labels": {
+          "age": "middle_aged",
+          "use_case": "conversational",
+          "descriptive": "calm",
+          "accent": "american",
+          "language": "en",
+          "gender": "neutral"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_multilingual_sts_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_5_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "it",
+            "accent": "standard",
+            "locale": "it-IT",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "fr",
+            "accent": "standard",
+            "locale": "fr-FR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "pt",
+            "accent": "standard",
+            "locale": "pt-BR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "zh",
+            "accent": "standard",
+            "locale": "cmn-CN",
+            "model_id": "eleven_multilingual_v2"
+          }
+        ]
+      },
+      {
+        "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+        "name": "Harry - Fierce Warrior",
+        "category": "premade",
+        "labels": {
+          "age": "young",
+          "use_case": "characters_animation",
+          "descriptive": "rough",
+          "accent": "american",
+          "language": "en",
+          "gender": "male"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "promade_v1"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_5_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2"
+          }
+        ]
+      },
+      {
+        "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+        "name": "Liam - Energetic, Social Media Creator",
+        "category": "premade",
+        "labels": {
+          "age": "young",
+          "use_case": "social_media",
+          "descriptive": "confident",
+          "accent": "american",
+          "language": "en",
+          "gender": "male"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "promade_v1"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_5_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "de",
+            "accent": "standard",
+            "locale": "de-DE",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "pt",
+            "accent": "standard",
+            "locale": "pt-BR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "cs",
+            "accent": "standard",
+            "locale": "cs-CZ",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "pl",
+            "accent": "standard",
+            "locale": "pl-PL",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "tr",
+            "accent": "standard",
+            "locale": "tr-TR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "hi",
+            "accent": "standard",
+            "locale": "hi-IN",
+            "model_id": "eleven_multilingual_v2"
+          }
+        ]
+      },
+      {
+        "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+        "name": "Alice - Clear, Engaging Educator",
+        "category": "premade",
+        "labels": {
+          "age": "middle_aged",
+          "use_case": "informative_educational",
+          "descriptive": "professional",
+          "accent": "british",
+          "language": "en",
+          "gender": "female"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_v2_flash"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_flash_v2"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_v2_5_flash"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "it",
+            "accent": "standard",
+            "locale": "it-IT",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "fr",
+            "accent": "standard",
+            "locale": "fr-FR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ar",
+            "accent": "standard",
+            "locale": null,
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ja",
+            "accent": "standard",
+            "locale": "ja-JP",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "pl",
+            "accent": "standard",
+            "locale": "pl-PL",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "hi",
+            "accent": "standard",
+            "locale": "hi-IN",
+            "model_id": "eleven_multilingual_v2"
+          }
+        ]
+      },
+      {
+        "voice_id": "XrExE9yKIg1WjnnlVkGX",
+        "name": "Matilda - Knowledgable, Professional",
+        "category": "premade",
+        "labels": {
+          "age": "middle_aged",
+          "use_case": "informative_educational",
+          "descriptive": "upbeat",
+          "accent": "american",
+          "language": "en",
+          "gender": "female"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "promade_v1"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_5_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "it",
+            "accent": "standard",
+            "locale": "it-IT",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "fr",
+            "accent": "standard",
+            "locale": "fr-FR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "de",
+            "accent": "standard",
+            "locale": "de-DE",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ar",
+            "accent": "standard",
+            "locale": null,
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "es",
+            "accent": "standard",
+            "locale": "es-ES",
+            "model_id": "eleven_multilingual_v2"
+          }
+        ]
+      },
+      {
+        "voice_id": "bIHbv24MWmeRgasZH58o",
+        "name": "Will - Relaxed Optimist",
+        "category": "premade",
+        "labels": {
+          "age": "young",
+          "use_case": "conversational",
+          "descriptive": "chill",
+          "accent": "american",
+          "language": "en",
+          "gender": "male"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_5_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "fr",
+            "accent": "standard",
+            "locale": "fr-FR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "de",
+            "accent": "standard",
+            "locale": "de-DE",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "pt",
+            "accent": "standard",
+            "locale": "pt-BR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "zh",
+            "accent": "standard",
+            "locale": "cmn-CN",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "cs",
+            "accent": "standard",
+            "locale": "cs-CZ",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "fil",
+            "accent": "standard",
+            "locale": "fil-PH",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "sk",
+            "accent": "standard",
+            "locale": "sk-SK",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "es",
+            "accent": "standard",
+            "locale": "es-ES",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "sv",
+            "accent": "standard",
+            "locale": "sv-SE",
+            "model_id": "eleven_multilingual_v2"
+          }
+        ]
+      },
+      {
+        "voice_id": "cgSgspJ2msm6clMCkdW9",
+        "name": "Jessica - Playful, Bright, Warm",
+        "category": "premade",
+        "labels": {
+          "age": "young",
+          "use_case": "conversational",
+          "descriptive": "cute",
+          "accent": "american",
+          "language": "en",
+          "gender": "female"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_5_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "fr",
+            "accent": "standard",
+            "locale": "fr-FR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ar",
+            "accent": "standard",
+            "locale": null,
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ja",
+            "accent": "standard",
+            "locale": "ja-JP",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "zh",
+            "accent": "standard",
+            "locale": "cmn-CN",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "de",
+            "accent": "standard",
+            "locale": "de-DE",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "cs",
+            "accent": "standard",
+            "locale": "cs-CZ",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "hi",
+            "accent": "standard",
+            "locale": "hi-IN",
+            "model_id": "eleven_multilingual_v2"
+          }
+        ]
+      },
+      {
+        "voice_id": "cjVigY5qzO86Huf0OWal",
+        "name": "Eric - Smooth, Trustworthy",
+        "category": "premade",
+        "labels": {
+          "age": "middle_aged",
+          "use_case": "conversational",
+          "descriptive": "classy",
+          "accent": "american",
+          "language": "en",
+          "gender": "male"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_5_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "fr",
+            "accent": "standard",
+            "locale": "fr-FR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "pt",
+            "accent": "standard",
+            "locale": "pt-BR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "de",
+            "accent": "standard",
+            "locale": "de-DE",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "sk",
+            "accent": "standard",
+            "locale": "sk-SK",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "es",
+            "accent": "standard",
+            "locale": "es-ES",
+            "model_id": "eleven_multilingual_v2"
+          }
+        ]
+      },
+      {
+        "voice_id": "iP95p4xoKVk53GoZ742B",
+        "name": "Chris - Charming, Down-to-Earth",
+        "category": "premade",
+        "labels": {
+          "age": "middle_aged",
+          "use_case": "conversational",
+          "descriptive": "casual",
+          "accent": "american",
+          "language": "en",
+          "gender": "male"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_5_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "fr",
+            "accent": "standard",
+            "locale": "fr-FR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ar",
+            "accent": "standard",
+            "locale": null,
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "pt",
+            "accent": "standard",
+            "locale": "pt-BR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "sv",
+            "accent": "standard",
+            "locale": "sv-SE",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "hi",
+            "accent": "standard",
+            "locale": "hi-IN",
+            "model_id": "eleven_multilingual_v2"
+          }
+        ]
+      },
+      {
+        "voice_id": "nPczCjzI2devNBz1zQrb",
+        "name": "Brian - Deep, Resonant and Comforting",
+        "category": "premade",
+        "labels": {
+          "age": "middle_aged",
+          "use_case": "social_media",
+          "descriptive": "classy",
+          "accent": "american",
+          "language": "en",
+          "gender": "male"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_5_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "ar",
+            "accent": "standard",
+            "locale": null,
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "zh",
+            "accent": "standard",
+            "locale": "cmn-CN",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "pt",
+            "accent": "standard",
+            "locale": "pt-BR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "de",
+            "accent": "standard",
+            "locale": "de-DE",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "nl",
+            "accent": "standard",
+            "locale": "nl-NL",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "sk",
+            "accent": "standard",
+            "locale": "sk-SK",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ro",
+            "accent": "standard",
+            "locale": "ro-RO",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "hi",
+            "accent": "standard",
+            "locale": "hi-IN",
+            "model_id": "eleven_multilingual_v2"
+          }
+        ]
+      },
+      {
+        "voice_id": "onwK4e9ZLuTAKqWW03F9",
+        "name": "Daniel - Steady Broadcaster",
+        "category": "premade",
+        "labels": {
+          "age": "middle_aged",
+          "use_case": "informative_educational",
+          "descriptive": "formal",
+          "accent": "british",
+          "language": "en",
+          "gender": "male"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_v2_flash"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_flash_v2"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "promade_v1"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_v2_5_flash"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "de",
+            "accent": "standard",
+            "locale": "de-DE",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "tr",
+            "accent": "standard",
+            "locale": "tr-TR",
+            "model_id": "eleven_multilingual_v2"
+          }
+        ]
+      },
+      {
+        "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+        "name": "Lily - Velvety Actress",
+        "category": "premade",
+        "labels": {
+          "age": "middle_aged",
+          "use_case": "informative_educational",
+          "descriptive": "confident",
+          "accent": "british",
+          "language": "en",
+          "gender": "female"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_v2_flash"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_flash_v2"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_v2_5_flash"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "british",
+            "locale": "en-GB",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "it",
+            "accent": "standard",
+            "locale": "it-IT",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "de",
+            "accent": "standard",
+            "locale": "de-DE",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "zh",
+            "accent": "standard",
+            "locale": "cmn-CN",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "cs",
+            "accent": "standard",
+            "locale": "cs-CZ",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "nl",
+            "accent": "standard",
+            "locale": "nl-NL",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "pl",
+            "accent": "standard",
+            "locale": "pl-PL",
+            "model_id": "eleven_multilingual_v2"
+          }
+        ]
+      },
+      {
+        "voice_id": "pNInz6obpgDQGcFmaJgB",
+        "name": "Adam - Dominant, Firm",
+        "category": "premade",
+        "labels": {
+          "age": "middle_aged",
+          "use_case": "social_media",
+          "accent": "american",
+          "language": "en",
+          "gender": "male"
+        },
+        "verified_languages": []
+      },
+      {
+        "voice_id": "pqHfZKP75CvOlQylNhV4",
+        "name": "Bill - Wise, Mature, Balanced",
+        "category": "premade",
+        "labels": {
+          "age": "old",
+          "use_case": "advertisement",
+          "descriptive": "crisp",
+          "accent": "american",
+          "language": "en",
+          "gender": "male"
+        },
+        "verified_languages": [
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_v2_5_flash"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_flash_v2_5"
+          },
+          {
+            "language": "en",
+            "accent": "american",
+            "locale": "en-US",
+            "model_id": "eleven_turbo_v2"
+          },
+          {
+            "language": "fr",
+            "accent": "standard",
+            "locale": "fr-FR",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "ar",
+            "accent": "standard",
+            "locale": null,
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "zh",
+            "accent": "standard",
+            "locale": "cmn-CN",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "de",
+            "accent": "standard",
+            "locale": "de-DE",
+            "model_id": "eleven_multilingual_v2"
+          },
+          {
+            "language": "cs",
+            "accent": "standard",
+            "locale": "cs-CZ",
+            "model_id": "eleven_multilingual_v2"
+          }
+        ]
+      }
+    ],
+    "configured_model": "eleven_flash_v2_5",
+    "configured_voice_id": "4Ihiyat2AFvCRGQ2Hycm"
+  },
+  "sie": {
+    "status": 200,
+    "models": [
+      {
+        "id": "BAAI/bge-m3",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "BAAI/bge-m3:multivector",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "BAAI/bge-m3:sparse",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "IDEA-Research/grounding-dino-base",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "Ihor/gliner-biomed-large-v1.0",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "MoritzLaurer/deberta-v3-large-zeroshot-v2.0",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "Qwen/Qwen3-Embedding-4B",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "Qwen/Qwen3-Reranker-0.6B",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "Qwen/Qwen3-Reranker-4B",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "Qwen/Qwen3-VL-Reranker-2B",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "Qwen/Qwen3.5-4B",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "Qwen/Qwen3.8-27B-FP8",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "Qwen/Qwen3.8-27B-FP8:h100-256k-batch-no-spec",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "Qwen/Qwen3Guard-Gen-4B",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "Snowflake/snowflake-arctic-embed-l-v2.0",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "TomoroAI/tomoro-colqwen3-embed-4b:compact",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "docling",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "docling:ocr",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "facebook/sam3",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "fastino/GLiNER2.5-Decide",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "fastino/gliguard-LLMGuardrails-300M",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "fastino/gliner2-base-v1",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "fastino/gliner2-large-v1",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "google/gemma-4-31B-it:h100-96k-hires-thinking-budget512-no-spec",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "google/gemma-4-31B-it:h100-96k-hires-thinking-no-spec",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "google/madlad400-3b-mt",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "google/owlv2-base-patch16-ensemble",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "google/siglip-so400m-patch14-384",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "google/siglip2-base-patch16-224",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "ibm-granite/granite-guardian-3.0-2b",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "knowledgator/gliclass-instruct-large-v1.0",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "knowledgator/gliner-relex-large-v1.0",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "lightonai/GTE-ModernColBERT-v1",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "lightonai/GTE-ModernColBERT-v1:long_context",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "lightonai/LightOnOCR-2-1B",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "lightonai/LightOnOCR-3-4B",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "lightonai/LightOnOCR-3-4B:markdown",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "numind/NuNER_Zero",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "numind/NuNER_Zero-span",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "nvidia/parakeet-tdt-0.6b-v3",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "openai/whisper-large-v3-turbo",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "opensearch-project/opensearch-neural-sparse-encoding-doc-v3-gte",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "prithivida/Splade_PP_en_v2",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "superlinked/pii-redact",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "tencent/Hy-MT2-1.8B",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "tencent/R3-embedding-0.6b",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "tencent/R3-rerank-0.6b",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "urchade/gliner_multi-v2.1",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "urchade/gliner_multi_pii-v1",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "vllm-sr/d3-ultra",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "zai-org/GLM-5.3-Flash:relay",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "zai-org/GLM-5.4",
+        "object": "model",
+        "owned_by": "sie"
+      },
+      {
+        "id": "zai-org/GLM-OCR",
+        "object": "model",
+        "owned_by": "sie"
+      }
+    ]
+  }
+}

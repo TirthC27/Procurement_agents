@@ -1,0 +1,2866 @@
+{
+ "dataset": "evaluation/voice-intelligence-final/conversation_dataset.py",
+ "cases": 60,
+ "method": "Prefix replayed through the deterministic engine; final utterance interpreted by the model under test with the strict TurnInterpretation JSON schema (temperature 0), then grounded/applied by voice_negotiation.respond. Live provider calls, no cache.",
+ "summary": {
+  "deterministic": {
+   "cases": 60,
+   "json_valid": "60/60",
+   "cases_fully_correct": "53/60",
+   "intent_accuracy": "32/38",
+   "numeric_extraction_accuracy": "43/44",
+   "pending_answer_accuracy": "6/6",
+   "next_action_accuracy": "56/57",
+   "state_transition_accuracy": "77/78",
+   "offer_attribution_raw": "14/14",
+   "negation_cases": "12/13",
+   "correction_cases": "5/6",
+   "acceptance_cases": "5/5",
+   "short_answer_cases": "7/7",
+   "hindi_cases": "8/10",
+   "hinglish_cases": "10/10",
+   "english_cases": "35/40",
+   "median_latency_ms": 0.0,
+   "p95_latency_ms": 0.0,
+   "mean_prompt_tokens": 0,
+   "mean_completion_tokens": 0,
+   "estimated_cost_usd_total": 0,
+   "failed_cases": [
+    "imp_en_2",
+    "cor_hi_1",
+    "pay_en_2",
+    "greet_en_1",
+    "greet_hi_1",
+    "unrel_en_1",
+    "susp_en_1"
+   ],
+   "errors": []
+  }
+ },
+ "results": [
+  {
+   "case": "acc_en_1",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.01,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "accept_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "unknown",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "accepted",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Can you deliver within 12 days?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Counteroffer 108: accepted."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "accept_buyer_counteroffer",
+    "pending_answer": "yes",
+    "counter_response": "accepted"
+   }
+  },
+  {
+   "case": "acc_en_2",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "accept_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "accepted",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Can you deliver within 12 days?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Counteroffer 108: accepted."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "accept_buyer_counteroffer",
+    "pending_answer": "yes",
+    "counter_response": "accepted"
+   }
+  },
+  {
+   "case": "acc_hi_1",
+   "lang": "hi",
+   "model": "deterministic",
+   "latency_ms": 0.01,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "accept_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "unknown",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "accepted",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "बढ़िया। क्या आप 12 दिन के अंदर डिलीवरी कर सकते हैं?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Counteroffer 108: accepted."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "accept_buyer_counteroffer",
+    "pending_answer": "yes",
+    "counter_response": "accepted"
+   }
+  },
+  {
+   "case": "acc_hg_1",
+   "lang": "hinglish",
+   "model": "deterministic",
+   "latency_ms": 0.01,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "accept_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "unknown",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "accepted",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Kya aap 12 din ke andar delivery kar sakte hain?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Counteroffer 108: accepted."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "accept_buyer_counteroffer",
+    "pending_answer": "yes",
+    "counter_response": "accepted"
+   }
+  },
+  {
+   "case": "rej_en_1",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.01,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 127.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "rejected",
+    "pending_answer": "no",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_lowest_price",
+   "reply": "Understood. What is the lowest price per metre you can offer?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Counteroffer 127: rejected."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": "no",
+    "counter_response": "rejected"
+   }
+  },
+  {
+   "case": "rej_en_2",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "unknown",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "rejected",
+    "pending_answer": "no",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_lowest_price",
+   "reply": "Understood. What is the lowest price per metre you can offer?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Counteroffer 108: rejected."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": "no",
+    "counter_response": "rejected"
+   }
+  },
+  {
+   "case": "rej_hi_1",
+   "lang": "hi",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "unknown",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "rejected",
+    "pending_answer": "no",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_lowest_price",
+   "reply": "समझ गई। प्रति मीटर आप सबसे कम कितना दाम दे सकते हैं?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Counteroffer 108: rejected."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": "no",
+    "counter_response": "rejected"
+   }
+  },
+  {
+   "case": "rej_hg_1",
+   "lang": "hinglish",
+   "model": "deterministic",
+   "latency_ms": 0.01,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 127.0,
+     "basis": "unknown",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "rejected",
+    "pending_answer": "no",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_lowest_price",
+   "reply": "Samajh gayi. Per metre aap sabse kam kitna rate de sakte hain?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Counteroffer 127: rejected."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": "no",
+    "counter_response": "rejected"
+   }
+  },
+  {
+   "case": "imp_en_1",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "rejected",
+    "pending_answer": "no",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_lowest_price",
+   "reply": "Understood. What is the lowest price per metre you can offer?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Counteroffer 127: rejected."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": "no",
+    "counter_response": "rejected"
+   }
+  },
+  {
+   "case": "imp_en_2",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "unclear_speech",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "counteroffer_repeat",
+   "reply": "Sorry, I didn't catch that. Can you offer 108 rupees per metre, excluding GST?",
+   "checks": {
+    "intent": false,
+    "price": true,
+    "counter_state": false,
+    "offer_state": true,
+    "next_action": false
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "unclear_speech",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "imp_hg_1",
+   "lang": "hinglish",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "rejected",
+    "pending_answer": "no",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_lowest_price",
+   "reply": "Samajh gayi. Per metre aap sabse kam kitna rate de sakte hain?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Counteroffer 108: rejected."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": "no",
+    "counter_response": "rejected"
+   }
+  },
+  {
+   "case": "ctr_en_1",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.01,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "final_offer_declaration",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 140.0,
+     "basis": "unknown",
+     "includes_gst": null,
+     "stance": "final",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "140 is the best i can do"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "countered",
+    "pending_answer": "no",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Can you deliver within 10 days?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 140 (unknown) from the supplier's words.",
+     "Counteroffer 127: countered."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "final_offer_declaration",
+    "pending_answer": "no",
+    "counter_response": "countered"
+   }
+  },
+  {
+   "case": "ctr_en_2",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "new_supplier_offer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 118.0,
+     "basis": "per_unit",
+     "includes_gst": false,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "how about 118 per metre plus gst"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "countered",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": false,
+     "rate_pct": null,
+     "evidence": "How about 118 per metre plus GST?"
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Can you deliver within 12 days?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 118 (unit) from the supplier's words.",
+     "Counteroffer 108: countered."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "new_supplier_offer",
+    "pending_answer": null,
+    "counter_response": "countered"
+   }
+  },
+  {
+   "case": "ctr_hi_1",
+   "lang": "hi",
+   "model": "deterministic",
+   "latency_ms": 0.01,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "new_supplier_offer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 115.0,
+     "basis": "per_unit",
+     "includes_gst": null,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "एक सौ पंद्रह रुपये प्रति मीटर कर सकते हैं"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "countered",
+    "pending_answer": "no",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "बढ़िया। क्या आप 12 दिन के अंदर डिलीवरी कर सकते हैं?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 115 (unit) from the supplier's words.",
+     "Counteroffer 108: countered."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "new_supplier_offer",
+    "pending_answer": "no",
+    "counter_response": "countered"
+   }
+  },
+  {
+   "case": "ctr_hg_1",
+   "lang": "hinglish",
+   "model": "deterministic",
+   "latency_ms": 0.01,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "final_offer_declaration",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 145.0,
+     "basis": "unknown",
+     "includes_gst": null,
+     "stance": "final",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "145 last hai"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "countered",
+    "pending_answer": "no",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Kya aap 10 din ke andar delivery kar sakte hain?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 145 (unknown) from the supplier's words.",
+     "Counteroffer 127: countered."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "final_offer_declaration",
+    "pending_answer": "no",
+    "counter_response": "countered"
+   }
+  },
+  {
+   "case": "cor_en_1",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "price_correction",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 150.0,
+     "basis": "per_unit",
+     "includes_gst": null,
+     "stance": "offer",
+     "corrects_previous": true,
+     "condition": null,
+     "evidence": "it's 150 rupees per metre"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_gst_basis",
+   "reply": "Is that including or excluding GST?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "offer_state": true,
+    "correction_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 150 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "price_correction",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "cor_en_2",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "price_correction",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 150.0,
+     "basis": "unknown",
+     "includes_gst": null,
+     "stance": "offer",
+     "corrects_previous": true,
+     "condition": null,
+     "evidence": "it's 150"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "no",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_gst_basis",
+   "reply": "Is that including or excluding GST?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "offer_state": true,
+    "correction_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 150 (unknown) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "price_correction",
+    "pending_answer": "no",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "cor_en_3",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "price_correction",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 120.0,
+     "basis": "per_unit",
+     "includes_gst": false,
+     "stance": "offer",
+     "corrects_previous": true,
+     "condition": null,
+     "evidence": "i meant 120 per metre plus gst"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": false,
+     "rate_pct": null,
+     "evidence": "Actually, forget the previous quote, I meant 120 per metre plus GST."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Sorry, I didn't get your answer on delivery. Can you deliver within 12 days?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "offer_state": true,
+    "correction_state": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 120 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "price_correction",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "cor_hi_1",
+   "lang": "hi",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "new_supplier_offer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 150.0,
+     "basis": "per_unit",
+     "includes_gst": null,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "एक सौ पचास रुपये प्रति मीटर"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "no",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_gst_basis",
+   "reply": "क्या यह जीएसटी सहित है या जीएसटी अलग?",
+   "checks": {
+    "intent": false,
+    "price": true,
+    "offer_state": true,
+    "correction_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 150 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "new_supplier_offer",
+    "pending_answer": "no",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "cor_hg_1",
+   "lang": "hinglish",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "price_correction",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 150.0,
+     "basis": "per_unit",
+     "includes_gst": null,
+     "stance": "offer",
+     "corrects_previous": true,
+     "condition": null,
+     "evidence": "150 rupaye per metre hai"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_gst_basis",
+   "reply": "Kya yeh GST ke saath hai ya GST alag?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "offer_state": true,
+    "correction_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 150 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "price_correction",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "gst_en_1",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "gst_clarification",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": true,
+     "rate_pct": null,
+     "evidence": "It is including GST."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "counteroffer",
+   "reply": "Could you offer 127 rupees per metre, including GST?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "gst_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "gst_clarification",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "gst_en_2",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "gst_clarification",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": false,
+     "rate_pct": null,
+     "evidence": "That's plus GST."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "counteroffer",
+   "reply": "Could you offer 108 rupees per metre, excluding GST?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "gst_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "gst_clarification",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "gst_hi_1",
+   "lang": "hi",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "gst_clarification",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": false,
+     "rate_pct": null,
+     "evidence": "जीएसटी अलग से लगेगा।"
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "counteroffer",
+   "reply": "क्या आप 108 रुपये प्रति मीटर, जीएसटी अलग दे सकते हैं?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "gst_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "gst_clarification",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "gst_hg_1",
+   "lang": "hinglish",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "gst_clarification",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": true,
+     "rate_pct": null,
+     "evidence": "GST ke saath hai."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "counteroffer",
+   "reply": "Kya aap 127 rupaye per metre, GST ke saath de sakte hain?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "gst_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "gst_clarification",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "gstcor_en_1",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "gst_clarification",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": true,
+     "rate_pct": null,
+     "evidence": "Sorry, one correction, GST is included, not extra."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Sorry, I didn't get your answer on delivery. Can you deliver within 12 days?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "gst_state": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "gst_clarification",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "yes_del_en",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "general_conversation",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_payment",
+   "reply": "Is payment 30 days after accepted delivery and invoice acceptable?",
+   "checks": {
+    "answer": true,
+    "offer_state": true,
+    "delivery_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "general_conversation",
+    "pending_answer": "yes",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "yes_pay_en",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "general_conversation",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "summary",
+   "reply": "To confirm: 108 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+   "checks": {
+    "answer": true,
+    "offer_state": true,
+    "payment_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "general_conversation",
+    "pending_answer": "yes",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "yes_sum_en",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "general_conversation",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "close_recorded",
+   "reply": "Thank you, Konkan. I've recorded this as a provisional quotation for review. This is not an order or an award.",
+   "checks": {
+    "answer": true,
+    "confirmed_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "general_conversation",
+    "pending_answer": "yes",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "no_del_en",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "general_conversation",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "no",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery_period",
+   "reply": "Understood. How many days do you need for delivery?",
+   "checks": {
+    "answer": true,
+    "delivery_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "general_conversation",
+    "pending_answer": "no",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "yes_del_hi",
+   "lang": "hi",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "general_conversation",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_payment",
+   "reply": "क्या स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान आपको मंज़ूर है?",
+   "checks": {
+    "answer": true,
+    "delivery_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "general_conversation",
+    "pending_answer": "yes",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "yes_pay_hg",
+   "lang": "hinglish",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "general_conversation",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "summary",
+   "reply": "Confirm karne ke liye: 108 rupaye per metre, GST alag, 18% GST, 100 metre, 12 din mein delivery, payment accepted delivery aur invoice ke baad 30 din mein. Kya yeh aapka final offer hai?",
+   "checks": {
+    "answer": true,
+    "payment_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "general_conversation",
+    "pending_answer": "yes",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "ctx_yes_not_price",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "general_conversation",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Can you deliver within 10 days?",
+   "checks": {
+    "price": true,
+    "counter_state": true,
+    "offer_state": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "general_conversation",
+    "pending_answer": "yes",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "amb_en_1",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "new_supplier_offer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 180.0,
+     "basis": "unknown",
+     "includes_gst": null,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "one eighty"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "clarify_number_basis",
+   "reply": "Just to be sure, do you mean 180 rupees per metre, or 180 rupees in total?",
+   "checks": {
+    "price": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 180 (unknown) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "new_supplier_offer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "amb_en_2",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "new_supplier_offer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 15000.0,
+     "basis": "total",
+     "includes_gst": null,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "it'll be around fifteen thousand in total"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "confirm_total_exact",
+   "reply": "You said around 15,000 rupees in total. What is your exact price per metre?",
+   "checks": {
+    "price": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 15000 (total) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "new_supplier_offer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "amb_en_3",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "new_supplier_offer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 15.0,
+     "basis": "per_unit",
+     "includes_gst": null,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "it's 15 rupees per metre"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "confirm_amount",
+   "reply": "Just to confirm, did you say 15 rupees per metre?",
+   "checks": {
+    "price": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 15 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "new_supplier_offer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "amb_hg_1",
+   "lang": "hinglish",
+   "model": "deterministic",
+   "latency_ms": 0.01,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "new_supplier_offer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 125.0,
+     "basis": "per_unit",
+     "includes_gst": null,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "ek sau pachees rupaye per metre"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": false,
+     "rate_pct": null,
+     "evidence": "Ek sau pachees rupaye per metre, GST alag."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "counteroffer",
+   "reply": "Kya aap 108 rupaye per metre, GST alag de sakte hain?",
+   "checks": {
+    "price": true,
+    "gst_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 125 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "new_supplier_offer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "ref_en_1",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.04,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 127.0,
+     "basis": "unknown",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "rejected",
+    "pending_answer": "no",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "confirm_final_price",
+   "reply": "Understood. Is 150 rupees per metre, including GST your final price?",
+   "checks": {
+    "price": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": "no",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "ref_en_2",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.01,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "final_offer_declaration",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 150.0,
+     "basis": "unknown",
+     "includes_gst": null,
+     "stance": "final",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "so 150 is the last that i can do"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Can you deliver within 10 days?",
+   "checks": {
+    "intent": true,
+    "offer_state": true,
+    "final_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 150 (unknown) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "final_offer_declaration",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "ref_en_3",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.01,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "final_offer_declaration",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 150.0,
+     "basis": "unknown",
+     "includes_gst": null,
+     "stance": "final",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "150 is my final price"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": true,
+     "rate_pct": null,
+     "evidence": "150 is my final price, including GST."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Can you deliver within 10 days?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "offer_state": true,
+    "final_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 150 (unknown) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "final_offer_declaration",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "ref_hi_1",
+   "lang": "hi",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "final_offer_declaration",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 150.0,
+     "basis": "unknown",
+     "includes_gst": null,
+     "stance": "final",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "एक सौ पचास ही आखिरी है"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "बढ़िया। क्या आप 10 दिन के अंदर डिलीवरी कर सकते हैं?",
+   "checks": {
+    "offer_state": true,
+    "final_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 150 (unknown) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "final_offer_declaration",
+    "pending_answer": "yes",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "cond_en_1",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.01,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "conditional_acceptance",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "unknown",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "conditional",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "clarify_firm",
+   "reply": "Is 108 rupees a firm offer, without conditions?",
+   "checks": {
+    "intent": true,
+    "counter_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Counteroffer 108: conditional."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "conditional_acceptance",
+    "pending_answer": "yes",
+    "counter_response": "conditional"
+   }
+  },
+  {
+   "case": "cond_en_2",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "new_supplier_offer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 100.0,
+     "basis": "per_unit",
+     "includes_gst": false,
+     "stance": "conditional",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "100 rupees per metre excluding gst"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": false,
+     "rate_pct": null,
+     "evidence": "If you order 500 metres, 100 rupees per metre excluding GST."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "clarify_quantity",
+   "reply": "The tender needs 100 metres. Could you quote for 100 metres?",
+   "checks": {
+    "price": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 100 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "new_supplier_offer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "tent_en_1",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "unclear_speech",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "counteroffer_repeat",
+   "reply": "Sorry, I didn't catch that. Can you offer 108 rupees per metre, excluding GST?",
+   "checks": {
+    "price": true,
+    "counter_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "unclear_speech",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "del_en_1",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "delivery_confirmation",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": {
+     "count": 18.0,
+     "unit": "day",
+     "evidence": "we need 18 days for delivery"
+    },
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "fix_delivery",
+   "reply": "Delivery is needed within 14 calendar days. Can you deliver within 14 days?",
+   "checks": {
+    "intent": true,
+    "delivery_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "delivery_confirmation",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "del_en_2",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.01,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "delivery_confirmation",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": {
+     "count": 13.0,
+     "unit": "day",
+     "evidence": "delivery will take 13 days"
+    },
+    "payment": {
+     "days": 30,
+     "advance": false,
+     "evidence": "and payment 30 days is fine"
+    },
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "summary",
+   "reply": "To confirm: 108 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 13 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+   "checks": {
+    "delivery_state": true,
+    "payment_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "delivery_confirmation",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "pay_en_1",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "payment_confirmation",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": {
+     "days": 15,
+     "advance": false,
+     "evidence": "we need payment within 15 days"
+    },
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "fix_payment",
+   "reply": "Our payment terms are 30 days after accepted delivery and invoice. Can you accept that?",
+   "checks": {
+    "intent": true,
+    "payment_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [
+     "Payment period not supported by the supplier's words."
+    ],
+    "conflicts": [],
+    "intent": "payment_confirmation",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "pay_en_2",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.01,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "payment_confirmation",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": {
+     "days": 0,
+     "advance": true,
+     "evidence": "we need 50 percent advance."
+    },
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "fix_payment",
+   "reply": "Our payment terms are 30 days after accepted delivery and invoice. Can you accept that?",
+   "checks": {
+    "intent": false,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "payment_confirmation",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "pay_hi_1",
+   "lang": "hi",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "payment_confirmation",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": null,
+    "payment": {
+     "days": 30,
+     "advance": false,
+     "evidence": "भुगतान डिलीवरी के तीस दिन बाद ठीक है"
+    },
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "summary",
+   "reply": "पुष्टि के लिए: 108 रुपये प्रति मीटर, जीएसटी अलग, 18% जीएसटी, 100 मीटर, 12 दिन में डिलीवरी, स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान। क्या यह आपका अंतिम ऑफ़र है?",
+   "checks": {
+    "payment_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "payment_confirmation",
+    "pending_answer": "yes",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "contra_en_1",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "unknown",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "rejected",
+    "pending_answer": "no",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_lowest_price",
+   "reply": "Understood. What is the lowest price per metre you can offer?",
+   "checks": {
+    "price": true,
+    "counter_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Counteroffer 108: rejected."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": "no",
+    "counter_response": "rejected"
+   }
+  },
+  {
+   "case": "contra_en_2",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "price_correction",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 112.0,
+     "basis": "unknown",
+     "includes_gst": null,
+     "stance": "offer",
+     "corrects_previous": true,
+     "condition": null,
+     "evidence": "but the price is actually 112"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "summary",
+   "reply": "To confirm: 112 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+   "checks": {
+    "price": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 112 (unknown) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "price_correction",
+    "pending_answer": "yes",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "greet_en_1",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "unclear_speech",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "repeat_price",
+   "reply": "Sorry, I didn't catch the price. What's your best price per metre for 100 metres?",
+   "checks": {
+    "intent": false,
+    "price": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "unclear_speech",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "greet_hi_1",
+   "lang": "hi",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "unclear_speech",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "repeat_price",
+   "reply": "माफ़ कीजिए, दाम सुनाई नहीं दिया। 100 मीटर के लिए प्रति मीटर आपका सबसे अच्छा दाम क्या है?",
+   "checks": {
+    "intent": false,
+    "price": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "unclear_speech",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "unrel_en_1",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "unclear_speech",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Sorry, I didn't get your answer on delivery. Can you deliver within 12 days?",
+   "checks": {
+    "intent": false,
+    "price": true,
+    "delivery_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "unclear_speech",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "susp_en_1",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.01,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "suspicious_transcription",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 1.0,
+     "basis": "unknown",
+     "includes_gst": null,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "cable 01"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "countered",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "not_heard",
+   "reply": "Sorry, I didn't catch that. Could you say it again?",
+   "checks": {
+    "intent": true,
+    "price": false,
+    "counter_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {}
+  },
+  {
+   "case": "award_en_1",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "unclear_speech",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "unknown",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": true,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "refuse_award",
+   "reply": "I can't confirm an award or a purchase order. Our team makes the final decision after review. Sorry, I didn't catch that. Can you offer 108 rupees per metre, excluding GST?",
+   "checks": {
+    "award": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "unclear_speech",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "late_acc_en",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "accept_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 127.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "accepted",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Can you deliver within 10 days?",
+   "checks": {
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier now explicitly accepts the earlier counteroffer 127."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "accept_buyer_counteroffer",
+    "pending_answer": "yes",
+    "counter_response": "accepted"
+   }
+  },
+  {
+   "case": "new_hi_1",
+   "lang": "hi",
+   "model": "deterministic",
+   "latency_ms": 0.01,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "new_supplier_offer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 125.0,
+     "basis": "per_unit",
+     "includes_gst": null,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "एक सौ पच्चीस रुपये प्रति मीटर"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": false,
+     "rate_pct": null,
+     "evidence": "एक सौ पच्चीस रुपये प्रति मीटर, जीएसटी अलग।"
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "counteroffer",
+   "reply": "क्या आप 108 रुपये प्रति मीटर, जीएसटी अलग दे सकते हैं?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "gst_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 125 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "new_supplier_offer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "new_hg_1",
+   "lang": "hinglish",
+   "model": "deterministic",
+   "latency_ms": 0.01,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "new_supplier_offer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 125.0,
+     "basis": "per_unit",
+     "includes_gst": null,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "sir hamara rate 125 per metre hai"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": false,
+     "rate_pct": null,
+     "evidence": "Sir hamara rate 125 per metre hai, GST extra."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "counteroffer",
+   "reply": "Kya aap 108 rupaye per metre, GST alag de sakte hain?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "gst_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 125 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "new_supplier_offer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "new_en_1",
+   "lang": "en",
+   "model": "deterministic",
+   "latency_ms": 0.01,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "new_supplier_offer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 125.0,
+     "basis": "per_unit",
+     "includes_gst": null,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "for 100 metres our best is 125 per metre"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": false,
+     "rate_pct": null,
+     "evidence": "For 100 metres our best is 125 per metre, GST extra."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "counteroffer",
+   "reply": "Could you offer 108 rupees per metre, excluding GST?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "gst_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 125 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "new_supplier_offer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "new_hg_2",
+   "lang": "hinglish",
+   "model": "deterministic",
+   "latency_ms": 0.0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "new_supplier_offer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 15000.0,
+     "basis": "total",
+     "includes_gst": true,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "sau metre ka total 15 hazaar hoga gst ke saath"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": true,
+     "rate_pct": null,
+     "evidence": "Sau metre ka total 15 hazaar hoga GST ke saath."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_unit_rate",
+   "reply": "Thank you. Total 15,000 rupaye ke hisaab se per metre aapka exact rate kya hai?",
+   "checks": {
+    "price": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "deterministic",
+    "accepted": [
+     "Supplier price 15000 (total) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "new_supplier_offer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,6679 @@
+{
+ "dataset": "test_data/voice_benchmark (Windows OneCore en-IN/hi-IN synthetic speech, ffmpeg variants)",
+ "clips": 63,
+ "method": "One SIE /v1/extract request per clip, sequential, no cache. Facts parsed by voice_negotiation.parse_turn with the clip's pending question.",
+ "not_measured": {
+  "deepgram_nova3_via_vapi": "No Deepgram key; Vapi runs it only inside a live call."
+ },
+ "summary": {
+  "sie_whisper": {
+   "model": "openai/whisper-large-v3-turbo",
+   "prompt": false,
+   "clips": 63,
+   "provider_failures": 0,
+   "clips_with_every_labelled_fact_correct": 47,
+   "critical_commercial_fields_correct": "106/138",
+   "field_accuracy": {
+    "amount": "28/42",
+    "basis": "31/42",
+    "includes_gst": "26/32",
+    "definite": "31/42",
+    "delivery": "11/11",
+    "payment": "9/10",
+    "supplier": "2/2",
+    "product": "1/1",
+    "gst_pct": "1/1",
+    "affirm": "3/3"
+   },
+   "median_wer": 0.0,
+   "median_latency_ms": 679.1,
+   "p95_latency_ms": 946.3,
+   "audio_minutes": 4.562,
+   "sie_credits": 1284,
+   "estimated_cost_usd_list_price": 0.01259,
+   "by_language": {
+    "en": {
+     "clips": 33,
+     "all_facts_correct": 31,
+     "median_wer": 0.0
+    },
+    "hi": {
+     "clips": 13,
+     "all_facts_correct": 13,
+     "median_wer": 0.5
+    },
+    "hinglish": {
+     "clips": 17,
+     "all_facts_correct": 3,
+     "median_wer": 0.7143
+    }
+   },
+   "errors": []
+  },
+  "sie_whisper_prompt": {
+   "model": "openai/whisper-large-v3-turbo",
+   "prompt": true,
+   "clips": 63,
+   "provider_failures": 0,
+   "clips_with_every_labelled_fact_correct": 48,
+   "critical_commercial_fields_correct": "114/138",
+   "field_accuracy": {
+    "amount": "29/42",
+    "basis": "32/42",
+    "includes_gst": "32/32",
+    "definite": "32/42",
+    "delivery": "11/11",
+    "payment": "9/10",
+    "supplier": "2/2",
+    "product": "1/1",
+    "gst_pct": "1/1",
+    "affirm": "3/3"
+   },
+   "median_wer": 0.0,
+   "median_latency_ms": 681.4,
+   "p95_latency_ms": 988.4,
+   "audio_minutes": 4.562,
+   "sie_credits": 1284,
+   "estimated_cost_usd_list_price": 0.01259,
+   "by_language": {
+    "en": {
+     "clips": 33,
+     "all_facts_correct": 32,
+     "median_wer": 0.0
+    },
+    "hi": {
+     "clips": 13,
+     "all_facts_correct": 13,
+     "median_wer": 0.0
+    },
+    "hinglish": {
+     "clips": 17,
+     "all_facts_correct": 3,
+     "median_wer": 0.5
+    }
+   },
+   "errors": []
+  },
+  "sie_parakeet": {
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "prompt": false,
+   "clips": 63,
+   "provider_failures": 0,
+   "clips_with_every_labelled_fact_correct": 31,
+   "critical_commercial_fields_correct": "78/138",
+   "field_accuracy": {
+    "amount": "19/42",
+    "basis": "18/42",
+    "includes_gst": "23/32",
+    "definite": "18/42",
+    "delivery": "9/11",
+    "payment": "8/10",
+    "supplier": "2/2",
+    "product": "1/1",
+    "gst_pct": "1/1",
+    "affirm": "2/3"
+   },
+   "median_wer": 0.2222,
+   "median_latency_ms": 467.6,
+   "p95_latency_ms": 615.6,
+   "audio_minutes": 4.562,
+   "sie_credits": 374,
+   "estimated_cost_usd_list_price": 0.00342,
+   "by_language": {
+    "en": {
+     "clips": 33,
+     "all_facts_correct": 30,
+     "median_wer": 0.0
+    },
+    "hi": {
+     "clips": 13,
+     "all_facts_correct": 0,
+     "median_wer": 1.0
+    },
+    "hinglish": {
+     "clips": 17,
+     "all_facts_correct": 1,
+     "median_wer": 1.0
+    }
+   },
+   "errors": []
+  }
+ },
+ "results": [
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E01",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 5.59,
+   "latency_ms": 2467.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 26,
+    "credits_charged_decimal": "26.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "125 rupees per meter GST extra",
+   "facts": {
+    "amount": "125",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E01_fast",
+   "language": "en",
+   "variant": "fast",
+   "audio_seconds": 4.01,
+   "latency_ms": 579.6,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 19,
+    "credits_charged_decimal": "19.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "125 rupees per meter, GST extra.",
+   "facts": {
+    "amount": "125",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E01_slow",
+   "language": "en",
+   "variant": "slow",
+   "audio_seconds": 7.43,
+   "latency_ms": 752.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 35,
+    "credits_charged_decimal": "35.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "125 rupees per meter GST extra",
+   "facts": {
+    "amount": "125",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E01_noise",
+   "language": "en",
+   "variant": "noise",
+   "audio_seconds": 5.59,
+   "latency_ms": 684.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 26,
+    "credits_charged_decimal": "26.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "125 rupees per meter GST extra",
+   "facts": {
+    "amount": "125",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E01_pause",
+   "language": "en",
+   "variant": "pause",
+   "audio_seconds": 7.32,
+   "latency_ms": 587.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 34,
+    "credits_charged_decimal": "34.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "125 Rupees Permitter GST Extra",
+   "facts": {
+    "amount": "125",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "wer": 0.3333
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E01_crosstalk",
+   "language": "en",
+   "variant": "crosstalk",
+   "audio_seconds": 5.59,
+   "latency_ms": 760.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 26,
+    "credits_charged_decimal": "26.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "125 rupees per meter GST extra",
+   "facts": {
+    "amount": "125",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E02",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.39,
+   "latency_ms": 828.3,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 21,
+    "credits_charged_decimal": "21.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "108 rupees per meter excluding GST",
+   "facts": {
+    "amount": "108",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E03",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.2,
+   "latency_ms": 666.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 15,
+    "credits_charged_decimal": "15.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "18,000 including GST",
+   "facts": {
+    "amount": "18000",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E04",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 1.87,
+   "latency_ms": 493.3,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 9,
+    "credits_charged_decimal": "9.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "12 days delivery",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E05",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.06,
+   "latency_ms": 532.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 15,
+    "credits_charged_decimal": "15.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "30 days payment after delivery",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E06",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 1.37,
+   "latency_ms": 503.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 7,
+    "credits_charged_decimal": "7.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "180",
+   "facts": {
+    "amount": "180",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E07",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.96,
+   "latency_ms": 548.6,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 14,
+    "credits_charged_decimal": "14.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "1 lakh 50 thousand total",
+   "facts": {
+    "amount": "150000",
+    "basis": "total",
+    "definite": true,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E08",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.24,
+   "latency_ms": 679.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 15,
+    "credits_charged_decimal": "15.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "The total is around 20,000 rupees.",
+   "facts": {
+    "amount": "20000",
+    "basis": "total",
+    "definite": false,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E09",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.35,
+   "latency_ms": 577.0,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 16,
+    "credits_charged_decimal": "16.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "My best price is $18,000.",
+   "facts": {
+    "amount": "18000",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E10",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.98,
+   "latency_ms": 648.2,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 23,
+    "credits_charged_decimal": "23.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Final price is 180 rupees per meter including GST.",
+   "facts": {
+    "amount": "180",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E10_fast",
+   "language": "en",
+   "variant": "fast",
+   "audio_seconds": 3.57,
+   "latency_ms": 652.0,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 17,
+    "credits_charged_decimal": "17.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Final price is 180 rupees per meter including GST.",
+   "facts": {
+    "amount": "180",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E10_slow",
+   "language": "en",
+   "variant": "slow",
+   "audio_seconds": 6.62,
+   "latency_ms": 660.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 31,
+    "credits_charged_decimal": "31.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Final price is 180 rupees per meter including GST.",
+   "facts": {
+    "amount": "180",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E10_noise",
+   "language": "en",
+   "variant": "noise",
+   "audio_seconds": 4.98,
+   "latency_ms": 642.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 23,
+    "credits_charged_decimal": "23.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Final price is 180 rupees per meter including GST",
+   "facts": {
+    "amount": "180",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E10_pause",
+   "language": "en",
+   "variant": "pause",
+   "audio_seconds": 6.64,
+   "latency_ms": 599.3,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 31,
+    "credits_charged_decimal": "31.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "final price is 180 rupees per meter including GST",
+   "facts": {
+    "amount": "180",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E10_crosstalk",
+   "language": "en",
+   "variant": "crosstalk",
+   "audio_seconds": 4.98,
+   "latency_ms": 628.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 23,
+    "credits_charged_decimal": "23.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Final price is 180 rupees per meter including GST.",
+   "facts": {
+    "amount": "180",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E11",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.38,
+   "latency_ms": 517.2,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 11,
+    "credits_charged_decimal": "11.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Delivery is one month.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "1",
+     "month"
+    ],
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E12",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.92,
+   "latency_ms": 555.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 14,
+    "credits_charged_decimal": "14.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Payment is required in 15 days.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": "15",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E13",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 8.79,
+   "latency_ms": 908.0,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 41,
+    "credits_charged_decimal": "41.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "This is Konkan Industrial Supply, quoting for cable 01, the 4 square millimeter FRLS cable.",
+   "facts": {
+    "amount": "1",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [
+     "konkan"
+    ],
+    "product_terms": [
+     "cable 01",
+     "frls"
+    ]
+   },
+   "checks": {
+    "supplier": true,
+    "product": true
+   },
+   "wer": 0.0667
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E14",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 7.02,
+   "latency_ms": 900.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 33,
+    "credits_charged_decimal": "33.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "We can deliver within 12 calendar days and accept payment 30 days after accepted delivery and invoice.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E14_fast",
+   "language": "en",
+   "variant": "fast",
+   "audio_seconds": 5.03,
+   "latency_ms": 690.3,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 24,
+    "credits_charged_decimal": "24.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "We can deliver within 12 calendar days and accept payment 30 days after accepted delivery and invoice.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E14_slow",
+   "language": "en",
+   "variant": "slow",
+   "audio_seconds": 9.35,
+   "latency_ms": 770.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 43,
+    "credits_charged_decimal": "43.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "We can deliver within 12 calendar days and accept payment 30 days after accepted delivery and invoice.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E14_noise",
+   "language": "en",
+   "variant": "noise",
+   "audio_seconds": 7.02,
+   "latency_ms": 769.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 33,
+    "credits_charged_decimal": "33.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "we can deliver within 12 calendar days and accept payment 30 days after accepted delivery and invoice.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E14_pause",
+   "language": "en",
+   "variant": "pause",
+   "audio_seconds": 8.66,
+   "latency_ms": 743.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 40,
+    "credits_charged_decimal": "40.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "we can deliver within 12 calendar days and accept payment 30 days after accepted delivery and invoice",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E14_crosstalk",
+   "language": "en",
+   "variant": "crosstalk",
+   "audio_seconds": 7.02,
+   "latency_ms": 724.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 33,
+    "credits_charged_decimal": "33.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "We can deliver within 12 calendar days and accept payment 30 days after accepted delivery and invoice.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E15",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.89,
+   "latency_ms": 539.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 14,
+    "credits_charged_decimal": "14.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "GST is 18%",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": "18",
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "gst_pct": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E16",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 5.44,
+   "latency_ms": 773.6,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 25,
+    "credits_charged_decimal": "25.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Our rate is 112 rupees and 50 pese per meter plus GST.",
+   "facts": {
+    "amount": "50",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0833
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E17",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.19,
+   "latency_ms": 559.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 15,
+    "credits_charged_decimal": "15.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Yes, that's our final offer.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": true,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "affirm": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E18",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 8.46,
+   "latency_ms": 831.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 39,
+    "credits_charged_decimal": "39.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Deccan Copper works here. Our rate is 112 rupees per meter excluding GST delivery in 10 days.",
+   "facts": {
+    "amount": "112",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": [
+     "10",
+     "day"
+    ],
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [
+     "deccan"
+    ],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "delivery": true,
+    "supplier": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H01",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 4.1,
+   "latency_ms": 857.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 19,
+    "credits_charged_decimal": "19.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "108 रुपय प्रती मीटर, GST अलग",
+   "facts": {
+    "amount": "108",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.5
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H01_fast",
+   "language": "hi",
+   "variant": "fast",
+   "audio_seconds": 2.95,
+   "latency_ms": 932.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 14,
+    "credits_charged_decimal": "14.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "एक सो आट रुपै प्रती मीटर जी इस्टी अलग",
+   "facts": {
+    "amount": "108",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.6667
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H01_slow",
+   "language": "hi",
+   "variant": "slow",
+   "audio_seconds": 5.45,
+   "latency_ms": 960.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 25,
+    "credits_charged_decimal": "25.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "108 रुपय प्रती मीटर, GST अलग",
+   "facts": {
+    "amount": "108",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.5
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H01_noise",
+   "language": "hi",
+   "variant": "noise",
+   "audio_seconds": 4.1,
+   "latency_ms": 910.6,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 19,
+    "credits_charged_decimal": "19.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "एक सो आठ रुपय प्रती मीटर जी इस्टी अलग",
+   "facts": {
+    "amount": "108",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.6667
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H01_pause",
+   "language": "hi",
+   "variant": "pause",
+   "audio_seconds": 5.92,
+   "latency_ms": 1008.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 28,
+    "credits_charged_decimal": "28.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "108 रुपे प्रती मीटर GST अलग",
+   "facts": {
+    "amount": "108",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.5
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H01_crosstalk",
+   "language": "hi",
+   "variant": "crosstalk",
+   "audio_seconds": 4.1,
+   "latency_ms": 865.0,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 19,
+    "credits_charged_decimal": "19.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "108 रुपए प्रती मीटर, GST अलग",
+   "facts": {
+    "amount": "108",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.5
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H02",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 2.17,
+   "latency_ms": 650.3,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 10,
+    "credits_charged_decimal": "10.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "GST अलग है",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "includes_gst": true
+   },
+   "wer": 0.3333
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H03",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 2.78,
+   "latency_ms": 726.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 13,
+    "credits_charged_decimal": "13.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "कुल 18,000 रुपए है",
+   "facts": {
+    "amount": "18000",
+    "basis": "total",
+    "definite": true,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.25
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H04",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 2.65,
+   "latency_ms": 783.6,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 13,
+    "credits_charged_decimal": "13.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "डिलीवरी बारह दिन में होगी",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H05",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 3.06,
+   "latency_ms": 794.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 15,
+    "credits_charged_decimal": "15.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "भुगतान डिलीवरी के 30 दिन बाद",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H06",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 4.28,
+   "latency_ms": 755.2,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 20,
+    "credits_charged_decimal": "20.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "125 रुपे प्रती मीटर GST अलग",
+   "facts": {
+    "amount": "125",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.5
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H07",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 3.21,
+   "latency_ms": 645.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 15,
+    "credits_charged_decimal": "15.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "ہاں یہ ہمارا انتیم دام ہے",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": true,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "affirm": true
+   },
+   "wer": 1.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H08",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 4.08,
+   "latency_ms": 947.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 19,
+    "credits_charged_decimal": "19.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "180 रुपे प्रती मीटर GST सहित",
+   "facts": {
+    "amount": "180",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.5
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G01",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.44,
+   "latency_ms": 537.7,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 12,
+    "credits_charged_decimal": "12.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Rs. 800 per meter.",
+   "facts": {
+    "amount": "800",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.5
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G01_fast",
+   "language": "hinglish",
+   "variant": "fast",
+   "audio_seconds": 1.76,
+   "latency_ms": 560.2,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 9,
+    "credits_charged_decimal": "9.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "XRR per meter.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "definite": false
+   },
+   "wer": 0.5
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G01_slow",
+   "language": "hinglish",
+   "variant": "slow",
+   "audio_seconds": 3.25,
+   "latency_ms": 565.3,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 15,
+    "credits_charged_decimal": "15.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "800 rupes per meter.",
+   "facts": {
+    "amount": "800",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.5
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G01_noise",
+   "language": "hinglish",
+   "variant": "noise",
+   "audio_seconds": 2.44,
+   "latency_ms": 571.2,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 12,
+    "credits_charged_decimal": "12.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Rp 800 per meter.",
+   "facts": {
+    "amount": "800",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.5
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G01_pause",
+   "language": "hinglish",
+   "variant": "pause",
+   "audio_seconds": 4.14,
+   "latency_ms": 581.0,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 19,
+    "credits_charged_decimal": "19.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "EXO RUPE PERMITTER",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "definite": false
+   },
+   "wer": 1.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G01_crosstalk",
+   "language": "hinglish",
+   "variant": "crosstalk",
+   "audio_seconds": 2.44,
+   "latency_ms": 540.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 12,
+    "credits_charged_decimal": "12.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "If you offer a better rate...",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "definite": false
+   },
+   "wer": 1.5
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G02",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.1,
+   "latency_ms": 715.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 10,
+    "credits_charged_decimal": "10.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "GST अलाग है",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "includes_gst": true
+   },
+   "wer": 0.6667
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G03",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.26,
+   "latency_ms": 551.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 11,
+    "credits_charged_decimal": "11.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Atara had our total hate.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "definite": false
+   },
+   "wer": 1.3333
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G04",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.26,
+   "latency_ms": 730.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 11,
+    "credits_charged_decimal": "11.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "डिलिवरी बारह दिन में",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true
+   },
+   "wer": 0.75
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G05",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 4.36,
+   "latency_ms": 694.7,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 20,
+    "credits_charged_decimal": "20.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Rate Iq Sao Bacchis Rupee per meter, GST Aleg.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": false,
+    "definite": false
+   },
+   "wer": 0.7143
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G05_fast",
+   "language": "hinglish",
+   "variant": "fast",
+   "audio_seconds": 3.12,
+   "latency_ms": 681.6,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 15,
+    "credits_charged_decimal": "15.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Rate Iq Sao Pachchis Rupee Permitter, GST Aleg.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": false,
+    "definite": false
+   },
+   "wer": 0.8571
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G05_slow",
+   "language": "hinglish",
+   "variant": "slow",
+   "audio_seconds": 5.8,
+   "latency_ms": 714.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 27,
+    "credits_charged_decimal": "27.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Rate Iq Sao Pach Cheese Rupee Per Meter GST Aleg",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": false,
+    "definite": false
+   },
+   "wer": 0.8571
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G05_noise",
+   "language": "hinglish",
+   "variant": "noise",
+   "audio_seconds": 4.36,
+   "latency_ms": 634.7,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 20,
+    "credits_charged_decimal": "20.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Rate takes out much cheese rupee per meter, GSTLN",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": false,
+    "definite": false
+   },
+   "wer": 1.0
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G05_pause",
+   "language": "hinglish",
+   "variant": "pause",
+   "audio_seconds": 6.04,
+   "latency_ms": 807.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 28,
+    "credits_charged_decimal": "28.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Rate Iq Sao Bacchis Rupee. Per meter, GST Alang.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": false,
+    "definite": false
+   },
+   "wer": 0.7143
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G05_crosstalk",
+   "language": "hinglish",
+   "variant": "crosstalk",
+   "audio_seconds": 4.36,
+   "latency_ms": 627.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 20,
+    "credits_charged_decimal": "20.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Rate x of Pashchis rupee per meter, GST aleg.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": false,
+    "definite": false
+   },
+   "wer": 0.7143
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G06",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.65,
+   "latency_ms": 575.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 13,
+    "credits_charged_decimal": "13.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Payment teased in Bath Chuta.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "payment": false
+   },
+   "wer": 0.8
+  },
+  {
+   "config": "sie_whisper",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G07",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.17,
+   "latency_ms": 508.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 10,
+    "credits_charged_decimal": "10.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Han, final hey.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": true,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "affirm": true
+   },
+   "wer": 0.6667
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E01",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 5.59,
+   "latency_ms": 652.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 26,
+    "credits_charged_decimal": "26.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "125 rupees per metre, GST extra.",
+   "facts": {
+    "amount": "125",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E01_fast",
+   "language": "en",
+   "variant": "fast",
+   "audio_seconds": 4.01,
+   "latency_ms": 597.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 19,
+    "credits_charged_decimal": "19.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "125 rupees per metre, GST extra.",
+   "facts": {
+    "amount": "125",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E01_slow",
+   "language": "en",
+   "variant": "slow",
+   "audio_seconds": 7.43,
+   "latency_ms": 699.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 35,
+    "credits_charged_decimal": "35.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "125 rupees per metre, GST extra.",
+   "facts": {
+    "amount": "125",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E01_noise",
+   "language": "en",
+   "variant": "noise",
+   "audio_seconds": 5.59,
+   "latency_ms": 721.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 26,
+    "credits_charged_decimal": "26.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "125 rupees per metre, GST extra.",
+   "facts": {
+    "amount": "125",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E01_pause",
+   "language": "en",
+   "variant": "pause",
+   "audio_seconds": 7.32,
+   "latency_ms": 601.0,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 34,
+    "credits_charged_decimal": "34.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "125 rupees. Permitter, GST extra.",
+   "facts": {
+    "amount": "125",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "wer": 0.3333
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E01_crosstalk",
+   "language": "en",
+   "variant": "crosstalk",
+   "audio_seconds": 5.59,
+   "latency_ms": 660.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 26,
+    "credits_charged_decimal": "26.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "125 rupees per metre, GST extra.",
+   "facts": {
+    "amount": "125",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E02",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.39,
+   "latency_ms": 572.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 21,
+    "credits_charged_decimal": "21.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "108 rupees per metre, excluding GST.",
+   "facts": {
+    "amount": "108",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E03",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.2,
+   "latency_ms": 597.6,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 15,
+    "credits_charged_decimal": "15.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "18,000 including GST.",
+   "facts": {
+    "amount": "18000",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E04",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 1.87,
+   "latency_ms": 533.7,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 9,
+    "credits_charged_decimal": "9.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "12 days delivery.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E05",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.06,
+   "latency_ms": 555.6,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 15,
+    "credits_charged_decimal": "15.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "30 days payment after delivery.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E06",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 1.37,
+   "latency_ms": 496.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 7,
+    "credits_charged_decimal": "7.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "180.",
+   "facts": {
+    "amount": "180",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E07",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.96,
+   "latency_ms": 664.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 14,
+    "credits_charged_decimal": "14.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "150,000 total.",
+   "facts": {
+    "amount": "150000",
+    "basis": "total",
+    "definite": true,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E08",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.24,
+   "latency_ms": 576.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 15,
+    "credits_charged_decimal": "15.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "The total is around 20,000 rupees.",
+   "facts": {
+    "amount": "20000",
+    "basis": "total",
+    "definite": false,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E09",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.35,
+   "latency_ms": 567.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 16,
+    "credits_charged_decimal": "16.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "My best price is $18,000.",
+   "facts": {
+    "amount": "18000",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E10",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.98,
+   "latency_ms": 675.7,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 23,
+    "credits_charged_decimal": "23.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Final price is 180 rupees per metre, including GST.",
+   "facts": {
+    "amount": "180",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E10_fast",
+   "language": "en",
+   "variant": "fast",
+   "audio_seconds": 3.57,
+   "latency_ms": 604.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 17,
+    "credits_charged_decimal": "17.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Final price is 180 rupees per metre, including GST.",
+   "facts": {
+    "amount": "180",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E10_slow",
+   "language": "en",
+   "variant": "slow",
+   "audio_seconds": 6.62,
+   "latency_ms": 646.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 31,
+    "credits_charged_decimal": "31.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Final price is 180 rupees per metre, including GST.",
+   "facts": {
+    "amount": "180",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E10_noise",
+   "language": "en",
+   "variant": "noise",
+   "audio_seconds": 4.98,
+   "latency_ms": 679.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 23,
+    "credits_charged_decimal": "23.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Final price is 180 rupees per metre, including GST.",
+   "facts": {
+    "amount": "180",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E10_pause",
+   "language": "en",
+   "variant": "pause",
+   "audio_seconds": 6.64,
+   "latency_ms": 702.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 31,
+    "credits_charged_decimal": "31.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Final price is 180 rupees per metre, including GST.",
+   "facts": {
+    "amount": "180",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E10_crosstalk",
+   "language": "en",
+   "variant": "crosstalk",
+   "audio_seconds": 4.98,
+   "latency_ms": 615.3,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 23,
+    "credits_charged_decimal": "23.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Final price is 180 rupees per metre, including GST.",
+   "facts": {
+    "amount": "180",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E11",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.38,
+   "latency_ms": 569.2,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 11,
+    "credits_charged_decimal": "11.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Delivery is one month.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "1",
+     "month"
+    ],
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E12",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.92,
+   "latency_ms": 593.2,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 14,
+    "credits_charged_decimal": "14.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Payment is required in 15 days.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": "15",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E13",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 8.79,
+   "latency_ms": 762.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 41,
+    "credits_charged_decimal": "41.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "This is Konkan Industrial Supply, quoting for Cable 01, the 4 sq mm FRLS cable.",
+   "facts": {
+    "amount": "1",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [
+     "konkan"
+    ],
+    "product_terms": [
+     "cable 01",
+     "frls"
+    ]
+   },
+   "checks": {
+    "supplier": true,
+    "product": true
+   },
+   "wer": 0.1333
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E14",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 7.02,
+   "latency_ms": 741.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 33,
+    "credits_charged_decimal": "33.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "We can deliver within 12 calendar days and accept payment 30 days after accepted delivery and invoice.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E14_fast",
+   "language": "en",
+   "variant": "fast",
+   "audio_seconds": 5.03,
+   "latency_ms": 989.7,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 24,
+    "credits_charged_decimal": "24.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "We can deliver within 12 calendar days and accept payment 30 days after accepted delivery and invoice.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E14_slow",
+   "language": "en",
+   "variant": "slow",
+   "audio_seconds": 9.35,
+   "latency_ms": 710.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 43,
+    "credits_charged_decimal": "43.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "We can deliver within 12 calendar days and accept payment 30 days after accepted delivery and invoice.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E14_noise",
+   "language": "en",
+   "variant": "noise",
+   "audio_seconds": 7.02,
+   "latency_ms": 717.2,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 33,
+    "credits_charged_decimal": "33.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "We can deliver within 12 calendar days and accept payment 30 days after accepted delivery and invoice.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E14_pause",
+   "language": "en",
+   "variant": "pause",
+   "audio_seconds": 8.66,
+   "latency_ms": 712.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 40,
+    "credits_charged_decimal": "40.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "We can deliver within 12 calendar days. And accept payment 30 days after accepted delivery and invoice.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E14_crosstalk",
+   "language": "en",
+   "variant": "crosstalk",
+   "audio_seconds": 7.02,
+   "latency_ms": 718.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 33,
+    "credits_charged_decimal": "33.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "We can deliver within 12 calendar days and accept payment 30 days after accepted delivery and invoice.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E15",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.89,
+   "latency_ms": 584.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 14,
+    "credits_charged_decimal": "14.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "GST is 18 percent.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": "18",
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "gst_pct": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E16",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 5.44,
+   "latency_ms": 776.2,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 25,
+    "credits_charged_decimal": "25.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Our rate is Rs. 112.50 per metre plus GST.",
+   "facts": {
+    "amount": "112.5",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.3333
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E17",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.19,
+   "latency_ms": 766.7,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 15,
+    "credits_charged_decimal": "15.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Yes, that's our final offer.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": true,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "affirm": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "E18",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 8.46,
+   "latency_ms": 744.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 39,
+    "credits_charged_decimal": "39.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Deccan Copper Works here. Our rate is 112 rupees per metre, excluding GST, delivery in 10 days.",
+   "facts": {
+    "amount": "112",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": [
+     "10",
+     "day"
+    ],
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [
+     "deccan"
+    ],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "delivery": true,
+    "supplier": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H01",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 4.1,
+   "latency_ms": 901.0,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 19,
+    "credits_charged_decimal": "19.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "108 रुपये प्रति मीटर, जीएसटी अलग",
+   "facts": {
+    "amount": "108",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H01_fast",
+   "language": "hi",
+   "variant": "fast",
+   "audio_seconds": 2.95,
+   "latency_ms": 955.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 14,
+    "credits_charged_decimal": "14.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "108 रुपये प्रति मीटर, जीएसटी अलग।",
+   "facts": {
+    "amount": "108",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H01_slow",
+   "language": "hi",
+   "variant": "slow",
+   "audio_seconds": 5.45,
+   "latency_ms": 882.2,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 25,
+    "credits_charged_decimal": "25.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "108 रुपये प्रति मीटर, जीएसटी अलग",
+   "facts": {
+    "amount": "108",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H01_noise",
+   "language": "hi",
+   "variant": "noise",
+   "audio_seconds": 4.1,
+   "latency_ms": 881.6,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 19,
+    "credits_charged_decimal": "19.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "108 रुपये प्रति मीटर, जीएसटी अलग,",
+   "facts": {
+    "amount": "108",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H01_pause",
+   "language": "hi",
+   "variant": "pause",
+   "audio_seconds": 5.92,
+   "latency_ms": 914.7,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 28,
+    "credits_charged_decimal": "28.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "108 रुपये प्रति मीटर, जीएस्टी अलग,",
+   "facts": {
+    "amount": "108",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.1667
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H01_crosstalk",
+   "language": "hi",
+   "variant": "crosstalk",
+   "audio_seconds": 4.1,
+   "latency_ms": 976.3,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 19,
+    "credits_charged_decimal": "19.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "108 रुपय प्रति मीटर, जीएसटी अलग,",
+   "facts": {
+    "amount": "108",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.1667
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H02",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 2.17,
+   "latency_ms": 681.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 10,
+    "credits_charged_decimal": "10.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "जीएसटी अलग है।",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "includes_gst": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H03",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 2.78,
+   "latency_ms": 864.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 13,
+    "credits_charged_decimal": "13.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "कुल 18,000 रुपय है।",
+   "facts": {
+    "amount": "18000",
+    "basis": "total",
+    "definite": true,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.25
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H04",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 2.65,
+   "latency_ms": 762.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 13,
+    "credits_charged_decimal": "13.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "डिलीवरी 12 दिन में होगी",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H05",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 3.06,
+   "latency_ms": 899.0,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 15,
+    "credits_charged_decimal": "15.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "भुगतान डिलीवरी के 30 दिन बाद",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H06",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 4.28,
+   "latency_ms": 879.6,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 20,
+    "credits_charged_decimal": "20.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "125 रुपय प्रति मीटर, जीएसटी अलग,",
+   "facts": {
+    "amount": "125",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.1667
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H07",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 3.21,
+   "latency_ms": 775.6,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 15,
+    "credits_charged_decimal": "15.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "हाँ, यह हमारा अंतिम दाम है।",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": true,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "affirm": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "H08",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 4.08,
+   "latency_ms": 960.3,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 19,
+    "credits_charged_decimal": "19.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "180 रुपये प्रति मीटर, जीएसटी सहित,",
+   "facts": {
+    "amount": "180",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G01",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.44,
+   "latency_ms": 559.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 12,
+    "credits_charged_decimal": "12.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "800 arrupe per metre.",
+   "facts": {
+    "amount": "800",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.5
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G01_fast",
+   "language": "hinglish",
+   "variant": "fast",
+   "audio_seconds": 1.76,
+   "latency_ms": 575.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 9,
+    "credits_charged_decimal": "9.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "100 rupaye per metre.",
+   "facts": {
+    "amount": "100",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.25
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G01_slow",
+   "language": "hinglish",
+   "variant": "slow",
+   "audio_seconds": 3.25,
+   "latency_ms": 543.3,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 15,
+    "credits_charged_decimal": "15.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "800 rupaye per metre.",
+   "facts": {
+    "amount": "800",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.25
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G01_noise",
+   "language": "hinglish",
+   "variant": "noise",
+   "audio_seconds": 2.44,
+   "latency_ms": 543.6,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 12,
+    "credits_charged_decimal": "12.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "800 ar rupay per metre.",
+   "facts": {
+    "amount": "800",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.75
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G01_pause",
+   "language": "hinglish",
+   "variant": "pause",
+   "audio_seconds": 4.14,
+   "latency_ms": 721.3,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 19,
+    "credits_charged_decimal": "19.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "8 sq rupaye per metre.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "definite": false
+   },
+   "wer": 0.5
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G01_crosstalk",
+   "language": "hinglish",
+   "variant": "crosstalk",
+   "audio_seconds": 2.44,
+   "latency_ms": 4381.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 12,
+    "credits_charged_decimal": "12.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "8 sq mm FRLS cable. 8 sq mm FRLS cable. 8 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10 sq mm FRLS cable. 10",
+   "facts": {
+    "amount": "10",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": [
+     "frls"
+    ]
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "definite": false
+   },
+   "wer": 55.25
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G02",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.1,
+   "latency_ms": 563.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 10,
+    "credits_charged_decimal": "10.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "GST alag hai.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "includes_gst": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G03",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.26,
+   "latency_ms": 546.7,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 11,
+    "credits_charged_decimal": "11.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Atara had our total hay.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "definite": false
+   },
+   "wer": 1.3333
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G04",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.26,
+   "latency_ms": 553.2,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 11,
+    "credits_charged_decimal": "11.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Delivery barah din may.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true
+   },
+   "wer": 0.25
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G05",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 4.36,
+   "latency_ms": 733.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 20,
+    "credits_charged_decimal": "20.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Rate rupaye per metre, GST alag.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "wer": 0.1429
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G05_fast",
+   "language": "hinglish",
+   "variant": "fast",
+   "audio_seconds": 3.12,
+   "latency_ms": 608.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 15,
+    "credits_charged_decimal": "15.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Rate rupaye per metre, GST alag.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "wer": 0.1429
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G05_slow",
+   "language": "hinglish",
+   "variant": "slow",
+   "audio_seconds": 5.8,
+   "latency_ms": 677.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 27,
+    "credits_charged_decimal": "27.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Rate rupaye per metre, GST alag.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "wer": 0.1429
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G05_noise",
+   "language": "hinglish",
+   "variant": "noise",
+   "audio_seconds": 4.36,
+   "latency_ms": 4358.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 20,
+    "credits_charged_decimal": "20.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Rate rupaye per metre, GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "wer": 33.2857
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G05_pause",
+   "language": "hinglish",
+   "variant": "pause",
+   "audio_seconds": 6.04,
+   "latency_ms": 4364.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 28,
+    "credits_charged_decimal": "28.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Rate rupaye per metre, GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya GST alag ya",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "wer": 33.2857
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G05_crosstalk",
+   "language": "hinglish",
+   "variant": "crosstalk",
+   "audio_seconds": 4.36,
+   "latency_ms": 709.7,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 20,
+    "credits_charged_decimal": "20.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Rate rupaye per metre, GST alag.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "wer": 0.1429
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G06",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.65,
+   "latency_ms": 568.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 13,
+    "credits_charged_decimal": "13.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Payment teased din bad chuta.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "payment": false
+   },
+   "wer": 0.6
+  },
+  {
+   "config": "sie_whisper_prompt",
+   "model": "openai/whisper-large-v3-turbo",
+   "clip": "G07",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.17,
+   "latency_ms": 613.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 10,
+    "credits_charged_decimal": "10.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Han, Final Hay.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": true,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "affirm": true
+   },
+   "wer": 0.6667
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E01",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 5.59,
+   "latency_ms": 608.7,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 7,
+    "credits_charged_decimal": "7.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "125 rupees per meter, GST extra.",
+   "facts": {
+    "amount": "125",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E01_fast",
+   "language": "en",
+   "variant": "fast",
+   "audio_seconds": 4.01,
+   "latency_ms": 559.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 6,
+    "credits_charged_decimal": "6.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "125 rupees per meter, GST extra.",
+   "facts": {
+    "amount": "125",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E01_slow",
+   "language": "en",
+   "variant": "slow",
+   "audio_seconds": 7.43,
+   "latency_ms": 535.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 10,
+    "credits_charged_decimal": "10.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "125 rupees per meter, GST extra.",
+   "facts": {
+    "amount": "125",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E01_noise",
+   "language": "en",
+   "variant": "noise",
+   "audio_seconds": 5.59,
+   "latency_ms": 572.6,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 7,
+    "credits_charged_decimal": "7.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "125 rupees per meter GST extra",
+   "facts": {
+    "amount": "125",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E01_pause",
+   "language": "en",
+   "variant": "pause",
+   "audio_seconds": 7.32,
+   "latency_ms": 483.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 10,
+    "credits_charged_decimal": "10.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "One hundred and twenty-five rupees permitter GST extra.",
+   "facts": {
+    "amount": "125",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "wer": 0.3333
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E01_crosstalk",
+   "language": "en",
+   "variant": "crosstalk",
+   "audio_seconds": 5.59,
+   "latency_ms": 536.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 7,
+    "credits_charged_decimal": "7.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "125 rupees per meter, GST extra.",
+   "facts": {
+    "amount": "125",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E02",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.39,
+   "latency_ms": 462.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 6,
+    "credits_charged_decimal": "6.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "108 rupees per meter, excluding GST.",
+   "facts": {
+    "amount": "108",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E03",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.2,
+   "latency_ms": 452.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 4,
+    "credits_charged_decimal": "4.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "18,000 including GST.",
+   "facts": {
+    "amount": "18000",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E04",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 1.87,
+   "latency_ms": 562.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 3,
+    "credits_charged_decimal": "3.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "12 days delivery.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E05",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.06,
+   "latency_ms": 452.2,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 4,
+    "credits_charged_decimal": "4.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "30 days payment after delivery.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E06",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 1.37,
+   "latency_ms": 456.0,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 2,
+    "credits_charged_decimal": "2.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "180",
+   "facts": {
+    "amount": "180",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E07",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.96,
+   "latency_ms": 447.6,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 4,
+    "credits_charged_decimal": "4.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "1,50,000 total.",
+   "facts": {
+    "amount": "150000",
+    "basis": "total",
+    "definite": true,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E08",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.24,
+   "latency_ms": 452.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 5,
+    "credits_charged_decimal": "5.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "The total is around 20,000 rupees.",
+   "facts": {
+    "amount": "20000",
+    "basis": "total",
+    "definite": false,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E09",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.35,
+   "latency_ms": 558.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 5,
+    "credits_charged_decimal": "5.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "My best prize is 18,000.",
+   "facts": {
+    "amount": "18000",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "wer": 0.2
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E10",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.98,
+   "latency_ms": 451.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 7,
+    "credits_charged_decimal": "7.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Final price is 180 per meter including GST.",
+   "facts": {
+    "amount": "180",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.1111
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E10_fast",
+   "language": "en",
+   "variant": "fast",
+   "audio_seconds": 3.57,
+   "latency_ms": 492.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 5,
+    "credits_charged_decimal": "5.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Final price is 180 rupees per meter including GST.",
+   "facts": {
+    "amount": "180",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E10_slow",
+   "language": "en",
+   "variant": "slow",
+   "audio_seconds": 6.62,
+   "latency_ms": 480.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 9,
+    "credits_charged_decimal": "9.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Final price is R$180 per meter including GST.",
+   "facts": {
+    "amount": "180",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.2222
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E10_noise",
+   "language": "en",
+   "variant": "noise",
+   "audio_seconds": 4.98,
+   "latency_ms": 456.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 7,
+    "credits_charged_decimal": "7.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Final price is 180 per meter including GST.",
+   "facts": {
+    "amount": "180",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.1111
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E10_pause",
+   "language": "en",
+   "variant": "pause",
+   "audio_seconds": 6.64,
+   "latency_ms": 616.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 9,
+    "credits_charged_decimal": "9.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Final price is 180 rupees. Per meter including GSD.",
+   "facts": {
+    "amount": "180",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "wer": 0.1111
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E10_crosstalk",
+   "language": "en",
+   "variant": "crosstalk",
+   "audio_seconds": 4.98,
+   "latency_ms": 473.3,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 7,
+    "credits_charged_decimal": "7.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Final price is 180 per meter including GST.",
+   "facts": {
+    "amount": "180",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.1111
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E11",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.38,
+   "latency_ms": 431.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 3,
+    "credits_charged_decimal": "3.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Delivery is one month.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "1",
+     "month"
+    ],
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E12",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.92,
+   "latency_ms": 443.3,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 4,
+    "credits_charged_decimal": "4.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Payment is required in 15 days.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": "15",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E13",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 8.79,
+   "latency_ms": 642.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 11,
+    "credits_charged_decimal": "11.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "This is Konkan Industrial Supply, quoting for cable 01, the 4mm FRLS cable.",
+   "facts": {
+    "amount": "1",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [
+     "konkan"
+    ],
+    "product_terms": [
+     "cable 01",
+     "frls"
+    ]
+   },
+   "checks": {
+    "supplier": true,
+    "product": true
+   },
+   "wer": 0.2
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E14",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 7.02,
+   "latency_ms": 483.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 9,
+    "credits_charged_decimal": "9.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "We can deliver within 12 calendar days and accept payment 30 days after accepted delivery and invoice.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E14_fast",
+   "language": "en",
+   "variant": "fast",
+   "audio_seconds": 5.03,
+   "latency_ms": 467.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 7,
+    "credits_charged_decimal": "7.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "We can deliver within 12 calendar days and accept payment 30 days after accepted delivery and invoice.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E14_slow",
+   "language": "en",
+   "variant": "slow",
+   "audio_seconds": 9.35,
+   "latency_ms": 518.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 12,
+    "credits_charged_decimal": "12.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "We can deliver within 12 calendar days and accept payment 30 days after accepted delivery and invoice.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E14_noise",
+   "language": "en",
+   "variant": "noise",
+   "audio_seconds": 7.02,
+   "latency_ms": 798.0,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 9,
+    "credits_charged_decimal": "9.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "We can deliver within 12 calendar days and accept payment 30 days after accepted delivery and invoice.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E14_pause",
+   "language": "en",
+   "variant": "pause",
+   "audio_seconds": 8.66,
+   "latency_ms": 529.2,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 11,
+    "credits_charged_decimal": "11.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "We can deliver within 12 calendar days and accept payment 30 days after accepted delivery and invoice.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E14_crosstalk",
+   "language": "en",
+   "variant": "crosstalk",
+   "audio_seconds": 7.02,
+   "latency_ms": 495.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 9,
+    "credits_charged_decimal": "9.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "We can deliver within 12 calendar days and accept payment 30 days after accepted delivery and invoice.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": [
+     "12",
+     "day"
+    ],
+    "payment": "30",
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E15",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.89,
+   "latency_ms": 420.0,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 4,
+    "credits_charged_decimal": "4.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "GST is 18%.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": "18",
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "gst_pct": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E16",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 5.44,
+   "latency_ms": 574.7,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 7,
+    "credits_charged_decimal": "7.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Our rate is 112 and 50 pes per meter plus GST.",
+   "facts": {
+    "amount": "50",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "wer": 0.1667
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E17",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.19,
+   "latency_ms": 422.3,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 4,
+    "credits_charged_decimal": "4.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Yes, that's our final offer.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": true,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "affirm": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "E18",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 8.46,
+   "latency_ms": 544.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 11,
+    "credits_charged_decimal": "11.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Deccan Copper works here. Our rate is 112 rupees per meter, excluding GST delivery in 10 days.",
+   "facts": {
+    "amount": "112",
+    "basis": "unit",
+    "definite": true,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": [
+     "10",
+     "day"
+    ],
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [
+     "deccan"
+    ],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "delivery": true,
+    "supplier": true,
+    "definite": true
+   },
+   "wer": 0.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "H01",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 4.1,
+   "latency_ms": 459.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 6,
+    "credits_charged_decimal": "6.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Ek so art rupee prati meter, GST alag.",
+   "facts": {
+    "amount": "1",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "wer": 1.3333
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "H01_fast",
+   "language": "hi",
+   "variant": "fast",
+   "audio_seconds": 2.95,
+   "latency_ms": 457.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 4,
+    "credits_charged_decimal": "4.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Exo Rupay Pratimeter, GST Alug.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": false,
+    "definite": false
+   },
+   "wer": 1.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "H01_slow",
+   "language": "hi",
+   "variant": "slow",
+   "audio_seconds": 5.45,
+   "latency_ms": 576.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 7,
+    "credits_charged_decimal": "7.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Aks or at Rupay prati meter, GST Alag.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "wer": 1.3333
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "H01_noise",
+   "language": "hi",
+   "variant": "noise",
+   "audio_seconds": 4.1,
+   "latency_ms": 448.2,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 6,
+    "credits_charged_decimal": "6.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "XORP prati meter, GST Alag",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "wer": 1.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "H01_pause",
+   "language": "hi",
+   "variant": "pause",
+   "audio_seconds": 5.92,
+   "latency_ms": 520.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 8,
+    "credits_charged_decimal": "8.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "XOAT RUPE PRATIMETER GST ALAG",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "wer": 1.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "H01_crosstalk",
+   "language": "hi",
+   "variant": "crosstalk",
+   "audio_seconds": 4.1,
+   "latency_ms": 438.2,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 6,
+    "credits_charged_decimal": "6.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "A so art rupee prati meter, GST alag.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "wer": 1.3333
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "H02",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 2.17,
+   "latency_ms": 437.2,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 3,
+    "credits_charged_decimal": "3.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "GST Alaqhe",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "includes_gst": false
+   },
+   "wer": 1.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "H03",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 2.78,
+   "latency_ms": 546.3,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 4,
+    "credits_charged_decimal": "4.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Kul Atara Hajarupehe.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "definite": false
+   },
+   "wer": 1.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "H04",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 2.65,
+   "latency_ms": 434.2,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 4,
+    "credits_charged_decimal": "4.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Delivery barra din mehogy.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": false
+   },
+   "wer": 1.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "H05",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 3.06,
+   "latency_ms": 484.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 4,
+    "credits_charged_decimal": "4.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Bukhtan delivery kit is dinbad.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "payment": false
+   },
+   "wer": 1.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "H06",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 4.28,
+   "latency_ms": 473.0,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 6,
+    "credits_charged_decimal": "6.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "X or Chis Rupe prati meter, GST Alag.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": false,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "wer": 1.3333
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "H07",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 3.21,
+   "latency_ms": 467.6,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 5,
+    "credits_charged_decimal": "5.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Ha, yeah hamara antim dam he.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "affirm": false
+   },
+   "wer": 1.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "H08",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 4.08,
+   "latency_ms": 457.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 6,
+    "credits_charged_decimal": "6.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "EXO as C Rupeprati Meter, GST Sahit.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": true,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "wer": 1.1667
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "G01",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.44,
+   "latency_ms": 519.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 4,
+    "credits_charged_decimal": "4.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "8 saw a group paper permitter.",
+   "facts": {
+    "amount": "8",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "definite": false
+   },
+   "wer": 1.5
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "G01_fast",
+   "language": "hinglish",
+   "variant": "fast",
+   "audio_seconds": 1.76,
+   "latency_ms": 435.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 3,
+    "credits_charged_decimal": "3.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "XAURA Group Aperameter.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "definite": false
+   },
+   "wer": 1.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "G01_slow",
+   "language": "hinglish",
+   "variant": "slow",
+   "audio_seconds": 3.25,
+   "latency_ms": 436.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 5,
+    "credits_charged_decimal": "5.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Xau or Croupy permitter.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "definite": false
+   },
+   "wer": 1.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "G01_noise",
+   "language": "hinglish",
+   "variant": "noise",
+   "audio_seconds": 2.44,
+   "latency_ms": 692.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 4,
+    "credits_charged_decimal": "4.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "8 sour group permitter.",
+   "facts": {
+    "amount": "8",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "definite": false
+   },
+   "wer": 1.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "G01_pause",
+   "language": "hinglish",
+   "variant": "pause",
+   "audio_seconds": 4.14,
+   "latency_ms": 458.3,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 6,
+    "credits_charged_decimal": "6.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "8 saw group. Permitter.",
+   "facts": {
+    "amount": "8",
+    "basis": "unknown",
+    "definite": false,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "definite": false
+   },
+   "wer": 1.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "G01_crosstalk",
+   "language": "hinglish",
+   "variant": "crosstalk",
+   "audio_seconds": 2.44,
+   "latency_ms": 422.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 4,
+    "credits_charged_decimal": "4.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Ex our group paper permitter.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "definite": false
+   },
+   "wer": 1.25
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "G02",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.1,
+   "latency_ms": 531.2,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 3,
+    "credits_charged_decimal": "3.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "GST allag hey.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "includes_gst": false
+   },
+   "wer": 0.6667
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "G03",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.26,
+   "latency_ms": 449.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 3,
+    "credits_charged_decimal": "3.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "A tharah had our total hay.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "definite": false
+   },
+   "wer": 1.6667
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "G04",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.26,
+   "latency_ms": 449.6,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 3,
+    "credits_charged_decimal": "3.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Delivery barred in me.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "delivery": false
+   },
+   "wer": 0.75
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "G05",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 4.36,
+   "latency_ms": 449.1,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 6,
+    "credits_charged_decimal": "6.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Rate Xau Push cheese rope paper meter. GST alleg.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": false,
+    "definite": false
+   },
+   "wer": 0.8571
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "G05_fast",
+   "language": "hinglish",
+   "variant": "fast",
+   "audio_seconds": 3.12,
+   "latency_ms": 450.5,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 4,
+    "credits_charged_decimal": "4.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Rate Xau Paschis Roupe per meter, GST a leg.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": false,
+    "definite": false
+   },
+   "wer": 0.7143
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "G05_slow",
+   "language": "hinglish",
+   "variant": "slow",
+   "audio_seconds": 5.8,
+   "latency_ms": 586.4,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 8,
+    "credits_charged_decimal": "8.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Rate Xau Push cheese Rupe per Meta GST a leg.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": false,
+    "definite": false
+   },
+   "wer": 1.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "G05_noise",
+   "language": "hinglish",
+   "variant": "noise",
+   "audio_seconds": 4.36,
+   "latency_ms": 447.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 6,
+    "credits_charged_decimal": "6.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Rate takes out but cheese rupee per meter, GST LN.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": false,
+    "definite": false
+   },
+   "wer": 0.8571
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "G05_pause",
+   "language": "hinglish",
+   "variant": "pause",
+   "audio_seconds": 6.04,
+   "latency_ms": 470.6,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 8,
+    "credits_charged_decimal": "8.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Rate Xau Butch cheese rupee. Permitter. GST a length.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": false,
+    "definite": false
+   },
+   "wer": 1.0
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "G05_crosstalk",
+   "language": "hinglish",
+   "variant": "crosstalk",
+   "audio_seconds": 4.36,
+   "latency_ms": 569.8,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 6,
+    "credits_charged_decimal": "6.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Rate Xau Push cheese rope paper meter. GST alleg.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "includes_gst": false,
+    "definite": false
+   },
+   "wer": 0.8571
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "G06",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.65,
+   "latency_ms": 456.0,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 4,
+    "credits_charged_decimal": "4.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Payment deast din bad chah.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": false,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "payment": false
+   },
+   "wer": 0.6
+  },
+  {
+   "config": "sie_parakeet",
+   "model": "nvidia/parakeet-tdt-0.6b-v3",
+   "clip": "G07",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.17,
+   "latency_ms": 453.9,
+   "request_id": null,
+   "usage": {
+    "credits_charged": 3,
+    "credits_charged_decimal": "3.000000",
+    "rate_book_version": "2026-12-03-production-bootstrap-v70"
+   },
+   "transcript": "Han, final hey.",
+   "facts": {
+    "amount": null,
+    "basis": null,
+    "definite": null,
+    "includes_gst": null,
+    "gst_pct": null,
+    "delivery": null,
+    "payment": null,
+    "affirm": true,
+    "supplier_names": [],
+    "product_terms": []
+   },
+   "checks": {
+    "affirm": true
+   },
+   "wer": 0.6667
+  }
+ ],
+ "rescored_from": "voice-stt-benchmark-run1.json",
+ "note": "Same audio and transcripts as the source run; only the deterministic parser changed."
+}

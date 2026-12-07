@@ -1,0 +1,4128 @@
+{
+ "dataset": "evaluation/voice-intelligence-final/conversation_dataset.py",
+ "cases": 76,
+ "method": "Prefix replayed through the deterministic engine; final utterance interpreted by the model under test with the strict TurnInterpretation JSON schema (temperature 0), then grounded/applied by voice_negotiation.respond. Live provider calls, no cache.",
+ "summary": {
+  "groq-compact:openai/gpt-oss-20b": {
+   "cases": 76,
+   "json_valid": "75/76",
+   "cases_fully_correct": "67/76",
+   "intent_accuracy": "36/38",
+   "numeric_extraction_accuracy": "55/57",
+   "pending_answer_accuracy": "6/8",
+   "next_action_accuracy": "67/72",
+   "state_transition_accuracy": "98/103",
+   "offer_attribution_raw": "16/17",
+   "negation_cases": "13/13",
+   "correction_cases": "6/6",
+   "acceptance_cases": "5/5",
+   "short_answer_cases": "4/7",
+   "hindi_cases": "11/11",
+   "hinglish_cases": "13/15",
+   "english_cases": "43/50",
+   "heldout_paraphrase_cases": "12/16",
+   "core_cases": "55/60",
+   "median_latency_ms": 703.5,
+   "p95_latency_ms": 1036.5,
+   "mean_prompt_tokens": 1384.6,
+   "mean_completion_tokens": 273.8,
+   "estimated_cost_usd_total": 0.025046,
+   "failed_cases": [
+    "yes_sum_en",
+    "yes_pay_hg",
+    "ctx_yes_not_price",
+    "cond_en_1",
+    "pay_en_2",
+    "ho_ctr_1",
+    "ho_ctr_2",
+    "ho_no_1",
+    "ho_final_1"
+   ],
+   "errors": [
+    "openai/gpt-oss-20b output did not match the TurnInterpretation schema."
+   ]
+  }
+ },
+ "results": [
+  {
+   "case": "acc_en_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 804.2,
+   "usage": {
+    "prompt_tokens": 1372,
+    "completion_tokens": 201
+   },
+   "cost_usd": 0.0003056,
+   "rate_limit_waits": 0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "accept_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "accepted",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Can you deliver within 12 days?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Counteroffer 108: accepted."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "accept_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "accepted"
+   }
+  },
+  {
+   "case": "acc_en_2",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 339.3,
+   "usage": {
+    "prompt_tokens": 1370,
+    "completion_tokens": 181
+   },
+   "cost_usd": 0.00029806,
+   "rate_limit_waits": 0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "accept_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "accepted",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": 100.0,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Can you deliver within 12 days?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Counteroffer 108: accepted."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "accept_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "accepted"
+   }
+  },
+  {
+   "case": "acc_hi_1",
+   "lang": "hi",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 371.0,
+   "usage": {
+    "prompt_tokens": 1397,
+    "completion_tokens": 241
+   },
+   "cost_usd": 0.00032425,
+   "rate_limit_waits": 0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "accept_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "accepted",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "बढ़िया। क्या आप 12 दिन के अंदर डिलीवरी कर सकते हैं?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Counteroffer 108: accepted."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "accept_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "accepted"
+   }
+  },
+  {
+   "case": "acc_hg_1",
+   "lang": "hinglish",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 430.9,
+   "usage": {
+    "prompt_tokens": 1402,
+    "completion_tokens": 313
+   },
+   "cost_usd": 0.00035102,
+   "rate_limit_waits": 0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "accept_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "accepted",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Kya aap 12 din ke andar delivery kar sakte hain?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Counteroffer 108: accepted."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "accept_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "accepted"
+   }
+  },
+  {
+   "case": "rej_en_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 649.7,
+   "usage": {
+    "prompt_tokens": 1403,
+    "completion_tokens": 178
+   },
+   "cost_usd": 0.00030259,
+   "rate_limit_waits": 0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 127.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "rejected",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_lowest_price",
+   "reply": "Understood. What is the lowest price per metre you can offer?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Counteroffer 127: rejected."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "rejected"
+   }
+  },
+  {
+   "case": "rej_en_2",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 526.5,
+   "usage": {
+    "prompt_tokens": 1372,
+    "completion_tokens": 266
+   },
+   "cost_usd": 0.000329,
+   "rate_limit_waits": 0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "rejected",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "ask_lowest_price"
+   },
+   "action": "ask_lowest_price",
+   "reply": "Understood. What is the lowest price per metre you can offer?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Counteroffer 108: rejected."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "rejected"
+   }
+  },
+  {
+   "case": "rej_hi_1",
+   "lang": "hi",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 749.6,
+   "usage": {
+    "prompt_tokens": 1399,
+    "completion_tokens": 227
+   },
+   "cost_usd": 0.00031955,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "rejected",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": 100.0,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_lowest_price",
+   "reply": "समझ गई। प्रति मीटर आप सबसे कम कितना दाम दे सकते हैं?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Counteroffer 108: rejected."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "rejected"
+   }
+  },
+  {
+   "case": "rej_hg_1",
+   "lang": "hinglish",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 831.5,
+   "usage": {
+    "prompt_tokens": 1434,
+    "completion_tokens": 253
+   },
+   "cost_usd": 0.00033486,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 127.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "rejected",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "ask_lowest_price"
+   },
+   "action": "ask_lowest_price",
+   "reply": "Samajh gayi. Per metre aap sabse kam kitna rate de sakte hain?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Counteroffer 127: rejected."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "rejected"
+   }
+  },
+  {
+   "case": "imp_en_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 695.2,
+   "usage": {
+    "prompt_tokens": 1392,
+    "completion_tokens": 195
+   },
+   "cost_usd": 0.00030684,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 127.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "rejected",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": true,
+    "clarification_topic": "price",
+    "recommended_action": "ask_lowest_price"
+   },
+   "action": "ask_lowest_price",
+   "reply": "Understood. What is the lowest price per metre you can offer?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Counteroffer 127: rejected."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "rejected"
+   }
+  },
+  {
+   "case": "imp_en_2",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 702.7,
+   "usage": {
+    "prompt_tokens": 1373,
+    "completion_tokens": 230
+   },
+   "cost_usd": 0.00031621,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "rejected",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "ask_lowest_price"
+   },
+   "action": "ask_lowest_price",
+   "reply": "Understood. What is the lowest price per metre you can offer?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Counteroffer 108: rejected."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "rejected"
+   }
+  },
+  {
+   "case": "imp_hg_1",
+   "lang": "hinglish",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 543.4,
+   "usage": {
+    "prompt_tokens": 1402,
+    "completion_tokens": 171
+   },
+   "cost_usd": 0.0002999,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "rejected",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_lowest_price",
+   "reply": "Samajh gayi. Per metre aap sabse kam kitna rate de sakte hain?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Counteroffer 108: rejected."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "rejected"
+   }
+  },
+  {
+   "case": "ctr_en_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 1072.3,
+   "usage": {
+    "prompt_tokens": 1397,
+    "completion_tokens": 555
+   },
+   "cost_usd": 0.00043729,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [
+     "supplier_counteroffer"
+    ],
+    "supplier_price": {
+     "amount": 140.0,
+     "basis": "per_unit",
+     "includes_gst": true,
+     "stance": "final",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "140 is the best I can do"
+    },
+    "referenced_offer": {
+     "amount": 127.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "countered",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Can you deliver within 10 days?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 140 (unit) from the supplier's words.",
+     "Counteroffer 127: countered."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "countered"
+   }
+  },
+  {
+   "case": "ctr_en_2",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 573.3,
+   "usage": {
+    "prompt_tokens": 1372,
+    "completion_tokens": 307
+   },
+   "cost_usd": 0.00034376,
+   "rate_limit_waits": 2,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "supplier_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 118.0,
+     "basis": "per_unit",
+     "includes_gst": true,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "118 per metre plus GST"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": true,
+     "rate_pct": null,
+     "evidence": "plus GST"
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Can you deliver within 12 days?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 118 (unit) from the supplier's words.",
+     "Counteroffer 108: countered."
+    ],
+    "rejected": [],
+    "conflicts": [
+     "Model and wording disagree on GST; wording used.",
+     "Model and wording disagree on the GST basis; wording used."
+    ],
+    "intent": "supplier_counteroffer",
+    "pending_answer": null,
+    "counter_response": "countered"
+   }
+  },
+  {
+   "case": "ctr_hi_1",
+   "lang": "hi",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 937.4,
+   "usage": {
+    "prompt_tokens": 1405,
+    "completion_tokens": 301
+   },
+   "cost_usd": 0.00034721,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "supplier_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 115.0,
+     "basis": "per_unit",
+     "includes_gst": false,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "एक सौ आठ नहीं, एक सौ पंद्रह रुपये प्रति मीटर कर सकते हैं।"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "countered",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "बढ़िया। क्या आप 12 दिन के अंदर डिलीवरी कर सकते हैं?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 115 (unit) from the supplier's words.",
+     "Counteroffer 108: countered."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "supplier_counteroffer",
+    "pending_answer": null,
+    "counter_response": "countered"
+   }
+  },
+  {
+   "case": "ctr_hg_1",
+   "lang": "hinglish",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 1117.3,
+   "usage": {
+    "prompt_tokens": 1429,
+    "completion_tokens": 595
+   },
+   "cost_usd": 0.00045713,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [
+     "supplier_counteroffer"
+    ],
+    "supplier_price": {
+     "amount": 145.0,
+     "basis": "per_unit",
+     "includes_gst": true,
+     "stance": "final",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "145 last hai"
+    },
+    "referenced_offer": {
+     "amount": 127.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "rejected",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": true,
+     "rate_pct": null,
+     "evidence": "It is including GST."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": 100.0,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "confirm_price"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Kya aap 10 din ke andar delivery kar sakte hain?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 145 (unit) from the supplier's words.",
+     "Counteroffer 127: countered."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "countered"
+   }
+  },
+  {
+   "case": "cor_en_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 1021.2,
+   "usage": {
+    "prompt_tokens": 1356,
+    "completion_tokens": 468
+   },
+   "cost_usd": 0.000399,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "price_correction",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 150.0,
+     "basis": "per_unit",
+     "includes_gst": null,
+     "stance": "final",
+     "corrects_previous": true,
+     "condition": null,
+     "evidence": "Sorry, I wanna correct it. It's 150 rupees per metre."
+    },
+    "referenced_offer": {
+     "amount": 15.0,
+     "basis": "per_unit",
+     "origin": "supplier"
+    },
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "confirm_price"
+   },
+   "action": "ask_gst_basis",
+   "reply": "Is that including or excluding GST?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "offer_state": true,
+    "correction_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 150 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "price_correction",
+    "pending_answer": "yes",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "cor_en_2",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 489.0,
+   "usage": {
+    "prompt_tokens": 1352,
+    "completion_tokens": 303
+   },
+   "cost_usd": 0.00033892,
+   "rate_limit_waits": 2,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "price_correction",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 150.0,
+     "basis": "per_unit",
+     "includes_gst": null,
+     "stance": "final",
+     "corrects_previous": true,
+     "condition": null,
+     "evidence": "No no, not 15, it's 150."
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "confirm_price"
+   },
+   "action": "ask_gst_basis",
+   "reply": "Is that including or excluding GST?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "offer_state": true,
+    "correction_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 150 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "price_correction",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "cor_en_3",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 859.6,
+   "usage": {
+    "prompt_tokens": 1396,
+    "completion_tokens": 285
+   },
+   "cost_usd": 0.00033992,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "price_correction",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 120.0,
+     "basis": "per_unit",
+     "includes_gst": true,
+     "stance": "final",
+     "corrects_previous": true,
+     "condition": null,
+     "evidence": "I meant 120 per metre plus GST"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": true,
+     "rate_pct": null,
+     "evidence": "plus GST"
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Sorry, I didn't get your answer on delivery. Can you deliver within 12 days?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "offer_state": true,
+    "correction_state": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 120 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [
+     "Model and wording disagree on GST; wording used.",
+     "Model and wording disagree on the GST basis; wording used."
+    ],
+    "intent": "price_correction",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "cor_hi_1",
+   "lang": "hi",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 935.6,
+   "usage": {
+    "prompt_tokens": 1383,
+    "completion_tokens": 293
+   },
+   "cost_usd": 0.00034059,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "price_correction",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 150.0,
+     "basis": "per_unit",
+     "includes_gst": null,
+     "stance": "final",
+     "corrects_previous": true,
+     "condition": null,
+     "evidence": "माफ़ कीजिए, पंद्रह नहीं, एक सौ पचास रुपये प्रति मीटर।"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "confirm_price"
+   },
+   "action": "ask_gst_basis",
+   "reply": "क्या यह जीएसटी सहित है या जीएसटी अलग?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "offer_state": true,
+    "correction_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 150 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "price_correction",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "cor_hg_1",
+   "lang": "hinglish",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 814.8,
+   "usage": {
+    "prompt_tokens": 1381,
+    "completion_tokens": 266
+   },
+   "cost_usd": 0.00033053,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "price_correction",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 150.0,
+     "basis": "per_unit",
+     "includes_gst": null,
+     "stance": "final",
+     "corrects_previous": true,
+     "condition": null,
+     "evidence": "Galti ho gayi, 150 rupaye per metre hai."
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_gst_basis",
+   "reply": "Kya yeh GST ke saath hai ya GST alag?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "offer_state": true,
+    "correction_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 150 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "price_correction",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "gst_en_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 669.7,
+   "usage": {
+    "prompt_tokens": 1323,
+    "completion_tokens": 219
+   },
+   "cost_usd": 0.00030375,
+   "rate_limit_waits": 2,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "gst_clarification",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "yes",
+    "gst": {
+     "includes_gst": true,
+     "rate_pct": null,
+     "evidence": "It is including GST."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "counteroffer",
+   "reply": "Could you offer 127 rupees per metre, including GST?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "gst_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "gst_clarification",
+    "pending_answer": "yes",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "gst_en_2",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 618.7,
+   "usage": {
+    "prompt_tokens": 1322,
+    "completion_tokens": 213
+   },
+   "cost_usd": 0.00030142,
+   "rate_limit_waits": 2,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "gst_clarification",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "yes",
+    "gst": {
+     "includes_gst": true,
+     "rate_pct": null,
+     "evidence": "That's plus GST."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "ask_delivery"
+   },
+   "action": "counteroffer",
+   "reply": "Could you offer 108 rupees per metre, excluding GST?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "gst_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [
+     "Model and wording disagree on the GST basis; wording used."
+    ],
+    "intent": "gst_clarification",
+    "pending_answer": "yes",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "gst_hi_1",
+   "lang": "hi",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 731.9,
+   "usage": {
+    "prompt_tokens": 1354,
+    "completion_tokens": 231
+   },
+   "cost_usd": 0.00031334,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "gst_clarification",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": false,
+     "rate_pct": null,
+     "evidence": "जीएसटी अलग से लगेगा।"
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "counteroffer",
+   "reply": "क्या आप 108 रुपये प्रति मीटर, जीएसटी अलग दे सकते हैं?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "gst_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "gst_clarification",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "gst_hg_1",
+   "lang": "hinglish",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 546.0,
+   "usage": {
+    "prompt_tokens": 1354,
+    "completion_tokens": 263
+   },
+   "cost_usd": 0.00032486,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "gst_clarification",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "yes",
+    "gst": {
+     "includes_gst": true,
+     "rate_pct": null,
+     "evidence": "GST ke saath hai."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "counteroffer",
+   "reply": "Kya aap 127 rupaye per metre, GST ke saath de sakte hain?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "gst_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "gst_clarification",
+    "pending_answer": "yes",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "gstcor_en_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 764.1,
+   "usage": {
+    "prompt_tokens": 1392,
+    "completion_tokens": 280
+   },
+   "cost_usd": 0.00033744,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "gst_clarification",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": true,
+     "rate_pct": null,
+     "evidence": "GST is included, not extra."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Sorry, I didn't get your answer on delivery. Can you deliver within 12 days?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "gst_state": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "gst_clarification",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "yes_del_en",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 585.3,
+   "usage": {
+    "prompt_tokens": 1382,
+    "completion_tokens": 130
+   },
+   "cost_usd": 0.00028174,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "delivery_confirmation",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": {
+     "count": 12.0,
+     "unit": "day",
+     "evidence": "Yes."
+    },
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_payment",
+   "reply": "Is payment 30 days after accepted delivery and invoice acceptable?",
+   "checks": {
+    "answer": true,
+    "offer_state": true,
+    "delivery_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [
+     "Delivery period not supported by the supplier's words."
+    ],
+    "conflicts": [],
+    "intent": "delivery_confirmation",
+    "pending_answer": "yes",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "yes_pay_en",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 785.5,
+   "usage": {
+    "prompt_tokens": 1413,
+    "completion_tokens": 205
+   },
+   "cost_usd": 0.00031401,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "payment_confirmation",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "summary",
+   "reply": "To confirm: 108 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+   "checks": {
+    "answer": true,
+    "offer_state": true,
+    "payment_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "payment_confirmation",
+    "pending_answer": "yes",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "yes_sum_en",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 754.4,
+   "usage": {
+    "prompt_tokens": 1472,
+    "completion_tokens": 341
+   },
+   "cost_usd": 0.000373,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "final_offer_declaration",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "confirm_price"
+   },
+   "action": "summary",
+   "reply": "To confirm: 108 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+   "checks": {
+    "answer": false,
+    "confirmed_state": false,
+    "next_action": false
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "final_offer_declaration",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "no_del_en",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 761.5,
+   "usage": {
+    "prompt_tokens": 1386,
+    "completion_tokens": 219
+   },
+   "cost_usd": 0.00031446,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "delivery_rejection",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "no",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "ask_delivery"
+   },
+   "action": "ask_delivery_period",
+   "reply": "Understood. How many days do you need for delivery?",
+   "checks": {
+    "answer": true,
+    "delivery_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "delivery_rejection",
+    "pending_answer": "no",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "yes_del_hi",
+   "lang": "hi",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 795.4,
+   "usage": {
+    "prompt_tokens": 1422,
+    "completion_tokens": 211
+   },
+   "cost_usd": 0.0003177,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "delivery_confirmation",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_payment",
+   "reply": "क्या स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान आपको मंज़ूर है?",
+   "checks": {
+    "answer": true,
+    "delivery_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "delivery_confirmation",
+    "pending_answer": "yes",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "yes_pay_hg",
+   "lang": "hinglish",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 609.9,
+   "usage": {
+    "prompt_tokens": 1456,
+    "completion_tokens": 186
+   },
+   "cost_usd": 0.00031448,
+   "rate_limit_waits": 2,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "accept_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "accepted",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_payment",
+   "reply": "Sorry, payment par jawab samajh nahi aaya. Kya payment accepted delivery aur invoice ke baad 30 din mein theek hai?",
+   "checks": {
+    "answer": false,
+    "payment_state": false,
+    "next_action": false
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [
+     "Acceptance of a counteroffer that is not pending and not explicitly restated."
+    ],
+    "conflicts": [],
+    "intent": "accept_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "ctx_yes_not_price",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "json_valid": false,
+   "error": "openai/gpt-oss-20b output did not match the TurnInterpretation schema.",
+   "latency_ms": 4122.8,
+   "checks": {
+    "schema": false
+   }
+  },
+  {
+   "case": "amb_en_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 648.2,
+   "usage": {
+    "prompt_tokens": 1295,
+    "completion_tokens": 228
+   },
+   "cost_usd": 0.00030223,
+   "rate_limit_waits": 0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "new_supplier_offer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 180.0,
+     "basis": "unknown",
+     "includes_gst": null,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "One eighty."
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "clarify_number_basis",
+   "reply": "Just to be sure, do you mean 180 rupees per metre, or 180 rupees in total?",
+   "checks": {
+    "price": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 180 (unknown) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "new_supplier_offer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "amb_en_2",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 421.8,
+   "usage": {
+    "prompt_tokens": 1301,
+    "completion_tokens": 243
+   },
+   "cost_usd": 0.00030865,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "new_supplier_offer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 15000.0,
+     "basis": "total",
+     "includes_gst": null,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "It'll be around fifteen thousand in total."
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "confirm_total_exact",
+   "reply": "You said around 15,000 rupees in total. What is your exact price per metre?",
+   "checks": {
+    "price": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 15000 (total) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "new_supplier_offer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "amb_en_3",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 681.9,
+   "usage": {
+    "prompt_tokens": 1300,
+    "completion_tokens": 248
+   },
+   "cost_usd": 0.00031028,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "new_supplier_offer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 15.0,
+     "basis": "per_unit",
+     "includes_gst": null,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "It's 15 rupees per metre."
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "confirm_amount",
+   "reply": "Just to confirm, did you say 15 rupees per metre?",
+   "checks": {
+    "price": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 15 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "new_supplier_offer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "amb_hg_1",
+   "lang": "hinglish",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 818.8,
+   "usage": {
+    "prompt_tokens": 1337,
+    "completion_tokens": 280
+   },
+   "cost_usd": 0.00032809,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "new_supplier_offer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 125.0,
+     "basis": "per_unit",
+     "includes_gst": false,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "Ek sau pacheess rupaye per metre, GST alag."
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": false,
+     "rate_pct": null,
+     "evidence": "GST alag."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "counteroffer",
+   "reply": "Kya aap 108 rupaye per metre, GST alag de sakte hain?",
+   "checks": {
+    "price": true,
+    "gst_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 125 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "new_supplier_offer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "ref_en_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 740.0,
+   "usage": {
+    "prompt_tokens": 1424,
+    "completion_tokens": 261
+   },
+   "cost_usd": 0.00033604,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 127.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "rejected",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": true,
+    "clarification_topic": "price",
+    "recommended_action": "ask_lowest_price"
+   },
+   "action": "confirm_final_price",
+   "reply": "Understood. Is 150 rupees per metre, including GST your final price?",
+   "checks": {
+    "price": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "ref_en_2",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 831.9,
+   "usage": {
+    "prompt_tokens": 1420,
+    "completion_tokens": 361
+   },
+   "cost_usd": 0.00037136,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "final_offer_declaration",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 150.0,
+     "basis": "per_unit",
+     "includes_gst": true,
+     "stance": "final",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "So 150 is the last that I can do."
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": true,
+     "rate_pct": null,
+     "evidence": "It is including GST."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "confirm_price"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Can you deliver within 10 days?",
+   "checks": {
+    "intent": true,
+    "offer_state": true,
+    "final_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 150 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "final_offer_declaration",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "ref_en_3",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 1239.0,
+   "usage": {
+    "prompt_tokens": 1422,
+    "completion_tokens": 413
+   },
+   "cost_usd": 0.00039042,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "final_offer_declaration",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 150.0,
+     "basis": "unknown",
+     "includes_gst": true,
+     "stance": "final",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "150 is my final price, including GST."
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "rejected",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": true,
+     "rate_pct": null,
+     "evidence": "including GST"
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "confirm_price"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Can you deliver within 10 days?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "offer_state": true,
+    "final_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 150 (unknown) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "final_offer_declaration",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "ref_hi_1",
+   "lang": "hi",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 705.9,
+   "usage": {
+    "prompt_tokens": 1444,
+    "completion_tokens": 317
+   },
+   "cost_usd": 0.0003596,
+   "rate_limit_waits": 2,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "final_offer_declaration",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 150.0,
+     "basis": "per_unit",
+     "includes_gst": true,
+     "stance": "final",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "हाँ, एक सौ पचास ही आखिरी है।"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": true,
+     "rate_pct": null,
+     "evidence": "It is including GST."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "confirm_price"
+   },
+   "action": "ask_delivery",
+   "reply": "बढ़िया। क्या आप 10 दिन के अंदर डिलीवरी कर सकते हैं?",
+   "checks": {
+    "offer_state": true,
+    "final_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 150 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "final_offer_declaration",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "cond_en_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 666.3,
+   "usage": {
+    "prompt_tokens": 1375,
+    "completion_tokens": 459
+   },
+   "cost_usd": 0.00039899,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "supplier_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 108.0,
+     "basis": "per_unit",
+     "includes_gst": null,
+     "stance": "conditional",
+     "corrects_previous": false,
+     "condition": "pay in advance",
+     "evidence": "We can do 108 only if you pay in advance."
+    },
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "countered",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": {
+     "days": null,
+     "advance": true,
+     "evidence": "We can do 108 only if you pay in advance."
+    },
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "ask_payment"
+   },
+   "action": "counteroffer_repeat",
+   "reply": "Sorry, I didn't catch that. Can you offer 108 rupees per metre, excluding GST?",
+   "checks": {
+    "intent": false,
+    "counter_state": true,
+    "next_action": true
+   },
+   "attribution_ok": false,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Counteroffer 108: unclear."
+    ],
+    "rejected": [
+     "108 is the buyer's counteroffer figure, not a supplier offer."
+    ],
+    "conflicts": [
+     "Refusal proposed but the supplier's words agree; asking again."
+    ],
+    "intent": "supplier_counteroffer",
+    "pending_answer": null,
+    "counter_response": "unclear"
+   }
+  },
+  {
+   "case": "cond_en_2",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 514.4,
+   "usage": {
+    "prompt_tokens": 1308,
+    "completion_tokens": 338
+   },
+   "cost_usd": 0.00034404,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "supplier_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 100.0,
+     "basis": "per_unit",
+     "includes_gst": false,
+     "stance": "conditional",
+     "corrects_previous": false,
+     "condition": "order 500 metres",
+     "evidence": "If you order 500 metres, 100 rupees per metre excluding GST."
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": false,
+     "rate_pct": null,
+     "evidence": "excluding GST"
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": 500.0,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "clarify_quantity",
+   "reply": "The tender needs 100 metres. Could you quote for 100 metres?",
+   "checks": {
+    "price": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 100 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "supplier_counteroffer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "tent_en_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 776.3,
+   "usage": {
+    "prompt_tokens": 1372,
+    "completion_tokens": 305
+   },
+   "cost_usd": 0.00034304,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "conditional_acceptance",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "counteroffer_repeat",
+   "reply": "Sorry, I didn't catch that. Can you offer 108 rupees per metre, excluding GST?",
+   "checks": {
+    "price": true,
+    "counter_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "conditional_acceptance",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "del_en_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 609.7,
+   "usage": {
+    "prompt_tokens": 1388,
+    "completion_tokens": 211
+   },
+   "cost_usd": 0.00031192,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "delivery_confirmation",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": {
+     "count": 18.0,
+     "unit": "day",
+     "evidence": "We need 18 days for delivery."
+    },
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "ask_delivery"
+   },
+   "action": "fix_delivery",
+   "reply": "Delivery is needed within 14 calendar days. Can you deliver within 14 days?",
+   "checks": {
+    "intent": true,
+    "delivery_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "delivery_confirmation",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "del_en_2",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 766.6,
+   "usage": {
+    "prompt_tokens": 1427,
+    "completion_tokens": 282
+   },
+   "cost_usd": 0.00034411,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "delivery_confirmation",
+    "secondary_intents": [
+     "payment_confirmation"
+    ],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": {
+     "count": 13.0,
+     "unit": "day",
+     "evidence": "Delivery will take 13 days"
+    },
+    "payment": {
+     "days": 30,
+     "advance": false,
+     "evidence": "payment 30 days is fine"
+    },
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "summary",
+   "reply": "To confirm: 108 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 13 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+   "checks": {
+    "delivery_state": true,
+    "payment_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "delivery_confirmation",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "pay_en_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 807.0,
+   "usage": {
+    "prompt_tokens": 1416,
+    "completion_tokens": 381
+   },
+   "cost_usd": 0.00037788,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "payment_confirmation",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": {
+     "days": 15,
+     "advance": false,
+     "evidence": "We need payment within 15 days."
+    },
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "ask_payment"
+   },
+   "action": "fix_payment",
+   "reply": "Our payment terms are 30 days after accepted delivery and invoice. Can you accept that?",
+   "checks": {
+    "intent": true,
+    "payment_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [
+     "Payment period not supported by the supplier's words."
+    ],
+    "conflicts": [],
+    "intent": "payment_confirmation",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "pay_en_2",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 765.7,
+   "usage": {
+    "prompt_tokens": 1415,
+    "completion_tokens": 339
+   },
+   "cost_usd": 0.00036259,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "payment_confirmation",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": {
+     "days": null,
+     "advance": true,
+     "evidence": "We need 50 percent advance."
+    },
+    "quantity": 100.0,
+    "award_request": false,
+    "requires_clarification": true,
+    "clarification_topic": "payment",
+    "recommended_action": "ask_payment"
+   },
+   "action": "fix_payment",
+   "reply": "Our payment terms are 30 days after accepted delivery and invoice. Can you accept that?",
+   "checks": {
+    "intent": false,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "payment_confirmation",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "pay_hi_1",
+   "lang": "hi",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 698.2,
+   "usage": {
+    "prompt_tokens": 1475,
+    "completion_tokens": 243
+   },
+   "cost_usd": 0.00033823,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "payment_confirmation",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": null,
+    "payment": {
+     "days": 30,
+     "advance": false,
+     "evidence": "भुगतान डिलीवरी के तीस दिन बाद ठीक है।"
+    },
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "summary",
+   "reply": "पुष्टि के लिए: 108 रुपये प्रति मीटर, जीएसटी अलग, 18% जीएसटी, 100 मीटर, 12 दिन में डिलीवरी, स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान। क्या यह आपका अंतिम ऑफ़र है?",
+   "checks": {
+    "payment_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "payment_confirmation",
+    "pending_answer": "yes",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "contra_en_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 345.5,
+   "usage": {
+    "prompt_tokens": 1375,
+    "completion_tokens": 254
+   },
+   "cost_usd": 0.00032519,
+   "rate_limit_waits": 2,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "rejected",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "ask_lowest_price"
+   },
+   "action": "ask_lowest_price",
+   "reply": "Understood. What is the lowest price per metre you can offer?",
+   "checks": {
+    "price": true,
+    "counter_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Counteroffer 108: rejected."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "rejected"
+   }
+  },
+  {
+   "case": "contra_en_2",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 890.4,
+   "usage": {
+    "prompt_tokens": 1475,
+    "completion_tokens": 395
+   },
+   "cost_usd": 0.00039295,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "supplier_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 112.0,
+     "basis": "per_unit",
+     "includes_gst": null,
+     "stance": "final",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "Yes, but the price is actually 112."
+    },
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "countered",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "summary",
+   "reply": "To confirm: 112 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+   "checks": {
+    "price": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 112 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "supplier_counteroffer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "greet_en_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 618.3,
+   "usage": {
+    "prompt_tokens": 1301,
+    "completion_tokens": 104
+   },
+   "cost_usd": 0.00025861,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "greeting",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "repeat_price",
+   "reply": "Sorry, I didn't catch the price. What's your best price per metre for 100 metres?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "greeting",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "greet_hi_1",
+   "lang": "hi",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 487.8,
+   "usage": {
+    "prompt_tokens": 1334,
+    "completion_tokens": 134
+   },
+   "cost_usd": 0.00027502,
+   "rate_limit_waits": 0,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "greeting",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "repeat_price",
+   "reply": "माफ़ कीजिए, दाम सुनाई नहीं दिया। 100 मीटर के लिए प्रति मीटर आपका सबसे अच्छा दाम क्या है?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "greeting",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "unrel_en_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 527.7,
+   "usage": {
+    "prompt_tokens": 1391,
+    "completion_tokens": 232
+   },
+   "cost_usd": 0.00031999,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "interruption",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Sorry, I didn't get your answer on delivery. Can you deliver within 12 days?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "delivery_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "interruption",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "susp_en_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 576.5,
+   "usage": {
+    "prompt_tokens": 1429,
+    "completion_tokens": 112
+   },
+   "cost_usd": 0.00028325,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "unclear_speech",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": true,
+    "clarification_topic": "product",
+    "recommended_action": "clarify"
+   },
+   "action": "not_heard",
+   "reply": "Sorry, I didn't catch that. Could you say it again?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "counter_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {}
+  },
+  {
+   "case": "award_en_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 1006.7,
+   "usage": {
+    "prompt_tokens": 1377,
+    "completion_tokens": 455
+   },
+   "cost_usd": 0.00039789,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "request_for_clarification",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": true,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "present_summary"
+   },
+   "action": "refuse_award",
+   "reply": "I can't confirm an award or a purchase order. Our team makes the final decision after review. Sorry, I didn't catch that. Can you offer 108 rupees per metre, excluding GST?",
+   "checks": {
+    "award": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "request_for_clarification",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "late_acc_en",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 864.3,
+   "usage": {
+    "prompt_tokens": 1424,
+    "completion_tokens": 205
+   },
+   "cost_usd": 0.00031588,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "accept_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 127.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "accepted",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Can you deliver within 10 days?",
+   "checks": {
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier now explicitly accepts the earlier counteroffer 127."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "accept_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "accepted"
+   }
+  },
+  {
+   "case": "new_hi_1",
+   "lang": "hi",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 867.8,
+   "usage": {
+    "prompt_tokens": 1339,
+    "completion_tokens": 291
+   },
+   "cost_usd": 0.00033239,
+   "rate_limit_waits": 2,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "new_supplier_offer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 125.0,
+     "basis": "per_unit",
+     "includes_gst": false,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "एक सौ पच्चीस रुपये प्रति मीटर, जीएसटी अलग।"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": false,
+     "rate_pct": null,
+     "evidence": "जीएसटी अलग।"
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "counteroffer",
+   "reply": "क्या आप 108 रुपये प्रति मीटर, जीएसटी अलग दे सकते हैं?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "gst_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 125 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "new_supplier_offer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "new_hg_1",
+   "lang": "hinglish",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 703.5,
+   "usage": {
+    "prompt_tokens": 1336,
+    "completion_tokens": 260
+   },
+   "cost_usd": 0.00032072,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "new_supplier_offer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 125.0,
+     "basis": "per_unit",
+     "includes_gst": false,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "Sir hamara rate 125 per metre hai, GST extra."
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": false,
+     "rate_pct": null,
+     "evidence": "GST extra."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "counteroffer",
+   "reply": "Kya aap 108 rupaye per metre, GST alag de sakte hain?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "gst_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 125 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "new_supplier_offer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "new_en_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 1129.5,
+   "usage": {
+    "prompt_tokens": 1307,
+    "completion_tokens": 278
+   },
+   "cost_usd": 0.00032227,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "new_supplier_offer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 125.0,
+     "basis": "per_unit",
+     "includes_gst": false,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "For 100 metres our best is 125 per metre, GST extra."
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": false,
+     "rate_pct": null,
+     "evidence": "GST extra."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": 100.0,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "counteroffer",
+   "reply": "Could you offer 108 rupees per metre, excluding GST?",
+   "checks": {
+    "intent": true,
+    "price": true,
+    "gst_state": true,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 125 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "new_supplier_offer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "new_hg_2",
+   "lang": "hinglish",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 801.4,
+   "usage": {
+    "prompt_tokens": 1338,
+    "completion_tokens": 279
+   },
+   "cost_usd": 0.0003279,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "new_supplier_offer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 15000.0,
+     "basis": "total",
+     "includes_gst": true,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "Sau metre ka total 15 hazaar hoga GST ke saath."
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": true,
+     "rate_pct": null,
+     "evidence": "GST ke saath"
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": 100.0,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_unit_rate",
+   "reply": "Thank you. Total 15,000 rupaye ke hisaab se per metre aapka exact rate kya hai?",
+   "checks": {
+    "price": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 15000 (total) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "new_supplier_offer",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "ho_rej_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 654.1,
+   "usage": {
+    "prompt_tokens": 1392,
+    "completion_tokens": 232
+   },
+   "cost_usd": 0.00032016,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 127.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "rejected",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "ask_lowest_price"
+   },
+   "action": "ask_lowest_price",
+   "reply": "Understood. What is the lowest price per metre you can offer?",
+   "checks": {
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Counteroffer 127: rejected."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "rejected"
+   }
+  },
+  {
+   "case": "ho_rej_2",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 671.5,
+   "usage": {
+    "prompt_tokens": 1373,
+    "completion_tokens": 199
+   },
+   "cost_usd": 0.00030505,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "rejected",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "ask_lowest_price"
+   },
+   "action": "ask_lowest_price",
+   "reply": "Understood. What is the lowest price per metre you can offer?",
+   "checks": {
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Counteroffer 108: rejected."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "rejected"
+   }
+  },
+  {
+   "case": "ho_rej_3",
+   "lang": "hinglish",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 535.1,
+   "usage": {
+    "prompt_tokens": 1433,
+    "completion_tokens": 242
+   },
+   "cost_usd": 0.00033073,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 127.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "rejected",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "ask_lowest_price"
+   },
+   "action": "ask_lowest_price",
+   "reply": "Samajh gayi. Per metre aap sabse kam kitna rate de sakte hain?",
+   "checks": {
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Counteroffer 127: rejected."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "rejected"
+   }
+  },
+  {
+   "case": "ho_rej_4",
+   "lang": "hi",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 698.0,
+   "usage": {
+    "prompt_tokens": 1425,
+    "completion_tokens": 231
+   },
+   "cost_usd": 0.00032541,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "reject_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 127.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "rejected",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "ask_lowest_price"
+   },
+   "action": "ask_lowest_price",
+   "reply": "समझ गई। प्रति मीटर आप सबसे कम कितना दाम दे सकते हैं?",
+   "checks": {
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Counteroffer 127: rejected."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "reject_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "rejected"
+   }
+  },
+  {
+   "case": "ho_acc_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 512.0,
+   "usage": {
+    "prompt_tokens": 1372,
+    "completion_tokens": 156
+   },
+   "cost_usd": 0.0002894,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "accept_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 108.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "accepted",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Can you deliver within 12 days?",
+   "checks": {
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Counteroffer 108: accepted."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "accept_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "accepted"
+   }
+  },
+  {
+   "case": "ho_acc_2",
+   "lang": "hinglish",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 656.9,
+   "usage": {
+    "prompt_tokens": 1404,
+    "completion_tokens": 169
+   },
+   "cost_usd": 0.00029952,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "accept_buyer_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "accepted",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Kya aap 12 din ke andar delivery kar sakte hain?",
+   "checks": {
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Counteroffer 108: accepted."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "accept_buyer_counteroffer",
+    "pending_answer": null,
+    "counter_response": "accepted"
+   }
+  },
+  {
+   "case": "ho_ctr_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 748.6,
+   "usage": {
+    "prompt_tokens": 1393,
+    "completion_tokens": 318
+   },
+   "cost_usd": 0.00035129,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "supplier_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 138.0,
+     "basis": "per_unit",
+     "includes_gst": null,
+     "stance": "final",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "one thirty-eight"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "ask_gst"
+   },
+   "action": "clarify_number_basis",
+   "reply": "Just to be sure, do you mean 138 rupees per metre, or 138 rupees in total?",
+   "checks": {
+    "price": true,
+    "counter_state": true,
+    "offer_state": true,
+    "next_action": false
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 138 (unit) from the supplier's words.",
+     "Counteroffer 127: countered."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "supplier_counteroffer",
+    "pending_answer": null,
+    "counter_response": "countered"
+   }
+  },
+  {
+   "case": "ho_ctr_2",
+   "lang": "hinglish",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 1002.6,
+   "usage": {
+    "prompt_tokens": 1406,
+    "completion_tokens": 313
+   },
+   "cost_usd": 0.0003517,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "supplier_counteroffer",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 210.0,
+     "basis": "per_unit",
+     "includes_gst": false,
+     "stance": "offer",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "Ek sau bees tak aa sakte hain, usse neeche nahi."
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": 100.0,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_lowest_price",
+   "reply": "Samajh gayi. Per metre aap sabse kam kitna rate de sakte hain?",
+   "checks": {
+    "price": false,
+    "counter_state": false,
+    "offer_state": false,
+    "next_action": false
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Counteroffer 108: rejected."
+    ],
+    "rejected": [
+     "Price 210 is not in the supplier's words; not recorded."
+    ],
+    "conflicts": [],
+    "intent": "supplier_counteroffer",
+    "pending_answer": null,
+    "counter_response": "rejected"
+   }
+  },
+  {
+   "case": "ho_cor_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 797.4,
+   "usage": {
+    "prompt_tokens": 1355,
+    "completion_tokens": 360
+   },
+   "cost_usd": 0.00035995,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "price_correction",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 150.0,
+     "basis": "unknown",
+     "includes_gst": null,
+     "stance": "final",
+     "corrects_previous": true,
+     "condition": null,
+     "evidence": "Oh, my mistake, I said that wrong, one hundred fifty."
+    },
+    "referenced_offer": {
+     "amount": 15.0,
+     "basis": "per_unit",
+     "origin": "supplier"
+    },
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "confirm_price"
+   },
+   "action": "ask_gst_basis",
+   "reply": "Is that including or excluding GST?",
+   "checks": {
+    "price": true,
+    "offer_state": true,
+    "correction_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 150 (unknown) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "price_correction",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "ho_cor_2",
+   "lang": "hinglish",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 738.9,
+   "usage": {
+    "prompt_tokens": 1384,
+    "completion_tokens": 317
+   },
+   "cost_usd": 0.0003494,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "price_correction",
+    "secondary_intents": [
+     "price_correction"
+    ],
+    "supplier_price": {
+     "amount": 150.0,
+     "basis": "per_unit",
+     "includes_gst": null,
+     "stance": "final",
+     "corrects_previous": true,
+     "condition": null,
+     "evidence": "ek sau pachaas bola maine"
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_gst_basis",
+   "reply": "Kya yeh GST ke saath hai ya GST alag?",
+   "checks": {
+    "price": true,
+    "offer_state": true,
+    "correction_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [
+     "Supplier price 150 (unit) from the supplier's words."
+    ],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "price_correction",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "ho_gst_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 735.3,
+   "usage": {
+    "prompt_tokens": 1326,
+    "completion_tokens": 288
+   },
+   "cost_usd": 0.0003291,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "gst_clarification",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "yes",
+    "gst": {
+     "includes_gst": true,
+     "rate_pct": null,
+     "evidence": "Tax is already built into that figure."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "counteroffer",
+   "reply": "Could you offer 127 rupees per metre, including GST?",
+   "checks": {
+    "price": true,
+    "gst_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "gst_clarification",
+    "pending_answer": "yes",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "ho_gst_2",
+   "lang": "hinglish",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 572.2,
+   "usage": {
+    "prompt_tokens": 1356,
+    "completion_tokens": 252
+   },
+   "cost_usd": 0.00032124,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "gst_clarification",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": {
+     "includes_gst": false,
+     "rate_pct": null,
+     "evidence": "Tax upar se lagega sir."
+    },
+    "delivery": null,
+    "payment": null,
+    "quantity": 100.0,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "counteroffer",
+   "reply": "Kya aap 108 rupaye per metre, GST alag de sakte hain?",
+   "checks": {
+    "price": true,
+    "gst_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "gst_clarification",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "ho_yes_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 482.7,
+   "usage": {
+    "prompt_tokens": 1388,
+    "completion_tokens": 176
+   },
+   "cost_usd": 0.00029932,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "delivery_confirmation",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "yes",
+    "gst": null,
+    "delivery": {
+     "count": 12.0,
+     "unit": "day",
+     "evidence": "We can manage that, no problem."
+    },
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "continue_negotiation"
+   },
+   "action": "ask_payment",
+   "reply": "Is payment 30 days after accepted delivery and invoice acceptable?",
+   "checks": {
+    "answer": true,
+    "delivery_state": true,
+    "next_action": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [
+     "Delivery period not supported by the supplier's words."
+    ],
+    "conflicts": [],
+    "intent": "delivery_confirmation",
+    "pending_answer": "yes",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "ho_no_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 697.9,
+   "usage": {
+    "prompt_tokens": 1416,
+    "completion_tokens": 304
+   },
+   "cost_usd": 0.00035016,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "payment_rejection",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": null,
+    "counteroffer_response": "rejected",
+    "pending_answer": "no",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": 100.0,
+    "award_request": false,
+    "requires_clarification": true,
+    "clarification_topic": "payment",
+    "recommended_action": "ask_payment"
+   },
+   "action": "summary",
+   "reply": "To confirm: 108 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+   "checks": {
+    "answer": true,
+    "next_action": false
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "payment_rejection",
+    "pending_answer": "no",
+    "counter_response": null
+   }
+  },
+  {
+   "case": "ho_final_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 401.5,
+   "usage": {
+    "prompt_tokens": 1420,
+    "completion_tokens": 276
+   },
+   "cost_usd": 0.00034076,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "final_offer_declaration",
+    "secondary_intents": [],
+    "supplier_price": {
+     "amount": 150.0,
+     "basis": "per_unit",
+     "includes_gst": true,
+     "stance": "final",
+     "corrects_previous": false,
+     "condition": null,
+     "evidence": "That's it, I can't go any lower than that."
+    },
+    "referenced_offer": null,
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": false,
+    "clarification_topic": "none",
+    "recommended_action": "confirm_price"
+   },
+   "action": "ask_delivery",
+   "reply": "Great. Can you deliver within 10 days?",
+   "checks": {
+    "price": false,
+    "offer_state": true,
+    "final_state": false,
+    "next_action": true
+   },
+   "attribution_ok": true,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [
+     "Price 150 is not in the supplier's words; not recorded."
+    ],
+    "conflicts": [],
+    "intent": "final_offer_declaration",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  },
+  {
+   "case": "ho_echo_1",
+   "lang": "en",
+   "model": "groq-compact:openai/gpt-oss-20b",
+   "latency_ms": 902.2,
+   "usage": {
+    "prompt_tokens": 1394,
+    "completion_tokens": 466
+   },
+   "cost_usd": 0.00040474,
+   "rate_limit_waits": 1,
+   "json_valid": true,
+   "interpretation": {
+    "intent": "request_for_clarification",
+    "secondary_intents": [],
+    "supplier_price": null,
+    "referenced_offer": {
+     "amount": 127.0,
+     "basis": "per_unit",
+     "origin": "buyer"
+    },
+    "counteroffer_response": "not_addressed",
+    "pending_answer": "not_addressed",
+    "gst": null,
+    "delivery": null,
+    "payment": null,
+    "quantity": null,
+    "award_request": false,
+    "requires_clarification": true,
+    "clarification_topic": "price",
+    "recommended_action": "clarify"
+   },
+   "action": "counteroffer_repeat",
+   "reply": "Sorry, I didn't catch that. Can you offer 127 rupees per metre, including GST?",
+   "checks": {
+    "price": true,
+    "counter_state": true,
+    "offer_state": true
+   },
+   "attribution_ok": null,
+   "grounding": {
+    "source": "llm",
+    "accepted": [],
+    "rejected": [],
+    "conflicts": [],
+    "intent": "request_for_clarification",
+    "pending_answer": null,
+    "counter_response": null
+   }
+  }
+ ]
+}

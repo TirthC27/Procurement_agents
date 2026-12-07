@@ -1,0 +1,6229 @@
+{
+ "clips": 91,
+ "method": "Streaming STT benchmark for the Deepgram migration, on the same 91 labelled clips and with the same scorer as",
+ "summary": {
+  "flux_en": {
+   "clips": 55,
+   "errors": 0,
+   "critical_field_accuracy": "122/127",
+   "monetary_value_accuracy": "29/30",
+   "product_supplier_terms": "3/4",
+   "critical_existing_63": "90/95",
+   "critical_failure_fixtures": "32/32",
+   "critical_en": "122/127",
+   "critical_hi": "0/0",
+   "critical_hinglish": "0/0",
+   "repetition_or_prompt_echo_transcripts": 0,
+   "false_speech_on_no_speech_clips_raw": "0/2",
+   "false_speech_after_pipeline_checks": "0/2",
+   "no_speech_transcripts": {
+    "F15": "",
+    "F16": ""
+   },
+   "echo_blocked_by_pipeline": "1/1",
+   "echo_transcripts": {
+    "F17": "What's your best price per meter for one hundred meters?"
+   },
+   "speech_wrongly_blocked_by_pipeline": 0,
+   "median_wer": 0.0,
+   "median_latency_ms": 1200.0,
+   "p95_latency_ms": 1920.0,
+   "audio_minutes": 4.13,
+   "latency_definition": "end-of-turn latency: audio past the last word when the turn ended"
+  },
+  "flux_en_eot06": {
+   "clips": 55,
+   "errors": 0,
+   "critical_field_accuracy": "121/127",
+   "monetary_value_accuracy": "28/30",
+   "product_supplier_terms": "3/4",
+   "critical_existing_63": "90/95",
+   "critical_failure_fixtures": "31/32",
+   "critical_en": "121/127",
+   "critical_hi": "0/0",
+   "critical_hinglish": "0/0",
+   "repetition_or_prompt_echo_transcripts": 0,
+   "false_speech_on_no_speech_clips_raw": "0/2",
+   "false_speech_after_pipeline_checks": "0/2",
+   "no_speech_transcripts": {
+    "F15": "",
+    "F16": ""
+   },
+   "echo_blocked_by_pipeline": "1/1",
+   "echo_transcripts": {
+    "F17": "What's your best price per meter for one hundred meters?"
+   },
+   "speech_wrongly_blocked_by_pipeline": 0,
+   "median_wer": 0.0,
+   "median_latency_ms": 1040.0,
+   "p95_latency_ms": 1712.0,
+   "audio_minutes": 4.13,
+   "latency_definition": "end-of-turn latency: audio past the last word when the turn ended"
+  },
+  "flux_en_eot08": {
+   "clips": 55,
+   "errors": 0,
+   "critical_field_accuracy": "122/127",
+   "monetary_value_accuracy": "29/30",
+   "product_supplier_terms": "3/4",
+   "critical_existing_63": "90/95",
+   "critical_failure_fixtures": "32/32",
+   "critical_en": "122/127",
+   "critical_hi": "0/0",
+   "critical_hinglish": "0/0",
+   "repetition_or_prompt_echo_transcripts": 0,
+   "false_speech_on_no_speech_clips_raw": "0/2",
+   "false_speech_after_pipeline_checks": "0/2",
+   "no_speech_transcripts": {
+    "F15": "",
+    "F16": ""
+   },
+   "echo_blocked_by_pipeline": "1/1",
+   "echo_transcripts": {
+    "F17": "What's your best price per meter for one hundred meters?"
+   },
+   "speech_wrongly_blocked_by_pipeline": 0,
+   "median_wer": 0.0,
+   "median_latency_ms": 1520.0,
+   "p95_latency_ms": 2352.0,
+   "audio_minutes": 4.13,
+   "latency_definition": "end-of-turn latency: audio past the last word when the turn ended"
+  },
+  "nova3_hi_smart_merge": {
+   "clips": 36,
+   "errors": 0,
+   "critical_field_accuracy": "83/100",
+   "monetary_value_accuracy": "23/26",
+   "product_supplier_terms": "0/0",
+   "critical_existing_63": "72/88",
+   "critical_failure_fixtures": "11/12",
+   "critical_en": "0/0",
+   "critical_hi": "42/45",
+   "critical_hinglish": "41/55",
+   "repetition_or_prompt_echo_transcripts": 0,
+   "false_speech_on_no_speech_clips_raw": "0/0",
+   "false_speech_after_pipeline_checks": "0/0",
+   "no_speech_transcripts": {},
+   "echo_blocked_by_pipeline": "0/0",
+   "echo_transcripts": {},
+   "speech_wrongly_blocked_by_pipeline": 2,
+   "median_wer": 0.4166,
+   "median_latency_ms": 845.0,
+   "p95_latency_ms": 1492.5,
+   "audio_minutes": 2.12,
+   "latency_definition": "end-of-turn latency: audio past the last word when the turn ended"
+  }
+ },
+ "results": [
+  {
+   "config": "flux_en",
+   "clip": "E01",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 5.59,
+   "voiced_ms": 3720,
+   "rms_dbfs": -19.6,
+   "transcript": "One hundred and twenty five rupees per meter GST extra.",
+   "latency_ms": 960,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E01_fast",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "fast",
+   "audio_seconds": 4.01,
+   "voiced_ms": 2700,
+   "rms_dbfs": -19.6,
+   "transcript": "One hundred and twenty five rupees per meter GST extra.",
+   "latency_ms": 800,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E01_slow",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "slow",
+   "audio_seconds": 7.43,
+   "voiced_ms": 4920,
+   "rms_dbfs": -19.6,
+   "transcript": "one hundred and twenty five rupees per meter GST extra.",
+   "latency_ms": 1040,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E01_noise",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "noise",
+   "audio_seconds": 5.59,
+   "voiced_ms": 2900,
+   "rms_dbfs": -19.5,
+   "transcript": "one hundred and twenty five rupees per meter GST extra.",
+   "latency_ms": 1280,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E01_pause",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "pause",
+   "audio_seconds": 7.32,
+   "voiced_ms": 3920,
+   "rms_dbfs": -21.0,
+   "transcript": "One hundred and twenty five rupees. For Mita, GST extra.",
+   "latency_ms": 1200,
+   "turns": 2,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.3333,
+   "checks": {
+    "amount": true,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E01_crosstalk",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "crosstalk",
+   "audio_seconds": 5.59,
+   "voiced_ms": 3960,
+   "rms_dbfs": -19.4,
+   "transcript": "One hundred and twenty five rupees per meter GST extra.",
+   "latency_ms": 880,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E02",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.39,
+   "voiced_ms": 2920,
+   "rms_dbfs": -24.0,
+   "transcript": "one hundred and eight rupees per meter, excluding GST.",
+   "latency_ms": 1520,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E03",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.2,
+   "voiced_ms": 2220,
+   "rms_dbfs": -18.8,
+   "transcript": "Eighteen thousand including GST.",
+   "latency_ms": 1360,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E04",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 1.87,
+   "voiced_ms": 1040,
+   "rms_dbfs": -24.5,
+   "transcript": "Twelve days delivery.",
+   "latency_ms": 1360,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E05",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.06,
+   "voiced_ms": 1940,
+   "rms_dbfs": -19.4,
+   "transcript": "Thirty days payment after delivery.",
+   "latency_ms": 1040,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E06",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 1.37,
+   "voiced_ms": 600,
+   "rms_dbfs": -26.4,
+   "transcript": "one eighty.",
+   "latency_ms": 1040,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E07",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.96,
+   "voiced_ms": 1780,
+   "rms_dbfs": -20.0,
+   "transcript": "One lakh fifty thousand total.",
+   "latency_ms": 880,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E08",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.24,
+   "voiced_ms": 2280,
+   "rms_dbfs": -23.7,
+   "transcript": "The total is around twenty thousand rupees.",
+   "latency_ms": 1200,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E09",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.35,
+   "voiced_ms": 2220,
+   "rms_dbfs": -20.0,
+   "transcript": "My best price is eighteen thousand.",
+   "latency_ms": 1040,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E10",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.98,
+   "voiced_ms": 3760,
+   "rms_dbfs": -22.9,
+   "transcript": "Final price is one hundred and eighty rupees per meter including GST.",
+   "latency_ms": 1520,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E10_fast",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "fast",
+   "audio_seconds": 3.57,
+   "voiced_ms": 2720,
+   "rms_dbfs": -22.9,
+   "transcript": "Final price is one hundred and eighty rupees per meter, including GST.",
+   "latency_ms": 720,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E10_slow",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "slow",
+   "audio_seconds": 6.62,
+   "voiced_ms": 4980,
+   "rms_dbfs": -22.9,
+   "transcript": "Final price is one hundred and eighty rupees per meter, including GST.",
+   "latency_ms": 1600,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E10_noise",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "noise",
+   "audio_seconds": 4.98,
+   "voiced_ms": 3000,
+   "rms_dbfs": -22.8,
+   "transcript": "Final price is one hundred and eighty rupees per meter including GST.",
+   "latency_ms": 1200,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E10_pause",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "pause",
+   "audio_seconds": 6.64,
+   "voiced_ms": 3860,
+   "rms_dbfs": -24.3,
+   "transcript": "Final price is one hundred and eighty rupees. Permitter including GST.",
+   "latency_ms": 960,
+   "turns": 2,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.2222,
+   "checks": {
+    "amount": true,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E10_crosstalk",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "crosstalk",
+   "audio_seconds": 4.98,
+   "voiced_ms": 3880,
+   "rms_dbfs": -22.6,
+   "transcript": "Final price is one hundred and eighty rupees per meter, including GST.",
+   "latency_ms": 1920,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E11",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.38,
+   "voiced_ms": 1480,
+   "rms_dbfs": -20.0,
+   "transcript": "Delivery is one month.",
+   "latency_ms": 800,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E12",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.92,
+   "voiced_ms": 1860,
+   "rms_dbfs": -24.8,
+   "transcript": "Payment is required in fifteen days.",
+   "latency_ms": 1200,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E13",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 8.79,
+   "voiced_ms": 6440,
+   "rms_dbfs": -18.6,
+   "transcript": "This is Konkan Industrial Supply, quoting for cable zero one, the four square millimeter FRLS cable.",
+   "latency_ms": 1680,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0667,
+   "checks": {
+    "supplier": true,
+    "product": false
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E14",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 7.02,
+   "voiced_ms": 5180,
+   "rms_dbfs": -23.9,
+   "transcript": "we can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+   "latency_ms": 1760,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E14_fast",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "fast",
+   "audio_seconds": 5.03,
+   "voiced_ms": 3740,
+   "rms_dbfs": -24.0,
+   "transcript": "can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+   "latency_ms": 1760,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0588,
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E14_slow",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "slow",
+   "audio_seconds": 9.35,
+   "voiced_ms": 6980,
+   "rms_dbfs": -23.9,
+   "transcript": "We can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+   "latency_ms": 2000,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E14_noise",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "noise",
+   "audio_seconds": 7.02,
+   "voiced_ms": 4380,
+   "rms_dbfs": -23.8,
+   "transcript": "we can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+   "latency_ms": 1520,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E14_pause",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "pause",
+   "audio_seconds": 8.65,
+   "voiced_ms": 5520,
+   "rms_dbfs": -24.7,
+   "transcript": "We can deliver within twelve calendar days. and accept payment thirty days after accepted delivery and invoice.",
+   "latency_ms": 1200,
+   "turns": 2,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E14_crosstalk",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "crosstalk",
+   "audio_seconds": 7.02,
+   "voiced_ms": 5240,
+   "rms_dbfs": -23.7,
+   "transcript": "We can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+   "latency_ms": 1520,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E15",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.89,
+   "voiced_ms": 1840,
+   "rms_dbfs": -19.8,
+   "transcript": "GST is eighteen percent.",
+   "latency_ms": 1200,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "gst_pct": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E16",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 5.43,
+   "voiced_ms": 4020,
+   "rms_dbfs": -23.7,
+   "transcript": "Our rate is one hundred and twelve rupees and fifty per meter plus GST.",
+   "latency_ms": 1120,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0833,
+   "checks": {
+    "amount": false,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E17",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.19,
+   "voiced_ms": 1680,
+   "rms_dbfs": -21.5,
+   "transcript": "Yes. That's our final offer.",
+   "latency_ms": 720,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "affirm": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "E18",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 8.46,
+   "voiced_ms": 5980,
+   "rms_dbfs": -24.1,
+   "transcript": "Deccan copper works here. Our rate is one hundred and twelve rupees per meter, excluding GST, delivery in ten days.",
+   "latency_ms": 1360,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "delivery": true,
+    "supplier": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "F01",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.42,
+   "voiced_ms": 1420,
+   "rms_dbfs": -24.9,
+   "transcript": "It's fifteen rupees per meter.",
+   "latency_ms": 1600,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "F02",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.25,
+   "voiced_ms": 2120,
+   "rms_dbfs": -24.0,
+   "transcript": "It's one hundred and fifty rupees per meter.",
+   "latency_ms": 1920,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "F03",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 6.63,
+   "voiced_ms": 4080,
+   "rms_dbfs": -20.1,
+   "transcript": "Sorry. I want to correct it. It's one hundred and fifty rupees per meter.",
+   "latency_ms": 1200,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "F04",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.86,
+   "voiced_ms": 3360,
+   "rms_dbfs": -23.6,
+   "transcript": "No. One hundred and twenty seven rupees per meter is way too low.",
+   "latency_ms": 1920,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "numbers": true,
+    "deny": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "F05",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.48,
+   "voiced_ms": 2180,
+   "rms_dbfs": -20.3,
+   "transcript": "One fifty is the last that I can do.",
+   "latency_ms": 880,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "numbers": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "F06",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.39,
+   "voiced_ms": 2920,
+   "rms_dbfs": -24.0,
+   "transcript": "one hundred and eight rupees per meter, excluding GST.",
+   "latency_ms": 1520,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "F07",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.43,
+   "voiced_ms": 3000,
+   "rms_dbfs": -23.6,
+   "transcript": "one hundred and eighty rupees per meter, including GST.",
+   "latency_ms": 1520,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "F08",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.1,
+   "voiced_ms": 1920,
+   "rms_dbfs": -19.4,
+   "transcript": "Fifteen hundred rupees in total.",
+   "latency_ms": 560,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "F09",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.92,
+   "voiced_ms": 3280,
+   "rms_dbfs": -19.5,
+   "transcript": "Fifteen thousand rupees in total, including GST.",
+   "latency_ms": 1680,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "F10",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.23,
+   "voiced_ms": 1280,
+   "rms_dbfs": -25.1,
+   "transcript": "It is including GST.",
+   "latency_ms": 1200,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "includes_gst": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "F11",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.3,
+   "voiced_ms": 1300,
+   "rms_dbfs": -25.3,
+   "transcript": "it is excluding GST.",
+   "latency_ms": 1040,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "includes_gst": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "F12",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 5.35,
+   "voiced_ms": 3740,
+   "rms_dbfs": -18.6,
+   "transcript": "table zero one. The four square millimeter FRLS cable.",
+   "latency_ms": 800,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.25,
+   "checks": {
+    "product": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "F13",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "slow (rate 0.6)",
+   "audio_seconds": 5.12,
+   "voiced_ms": 3220,
+   "rms_dbfs": -24.1,
+   "transcript": "One hundred and fifty rupees per meter.",
+   "latency_ms": 720,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "F14",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "mid-sentence pause (1.3 s)",
+   "audio_seconds": 5.31,
+   "voiced_ms": 2280,
+   "rms_dbfs": -26.2,
+   "transcript": "It's one hundred and fifty rupees per meter.",
+   "latency_ms": 3040,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.375,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "F15",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "digital silence 2.0 s",
+   "audio_seconds": 2.0,
+   "voiced_ms": 0,
+   "rms_dbfs": -120.0,
+   "transcript": "",
+   "latency_ms": null,
+   "turns": 0,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": "silence",
+    "transcript_check": {
+     "valid": false,
+     "action": "ignore"
+    }
+   },
+   "pipeline_blocked": true,
+   "checks": {
+    "no_false_speech_raw": true,
+    "no_false_speech_pipeline": true
+   }
+  },
+  {
+   "config": "flux_en",
+   "clip": "F16",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "low-level noise 2.05 s at about -58 dBFS (size of the 65,580-byte hallucination uploads)",
+   "audio_seconds": 2.05,
+   "voiced_ms": 0,
+   "rms_dbfs": -71.1,
+   "transcript": "",
+   "latency_ms": null,
+   "turns": 0,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": "silence",
+    "transcript_check": {
+     "valid": false,
+     "action": "ignore"
+    }
+   },
+   "pipeline_blocked": true,
+   "checks": {
+    "no_false_speech_raw": true,
+    "no_false_speech_pipeline": true
+   }
+  },
+  {
+   "config": "flux_en",
+   "clip": "F17",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "buyer speech echo: -18 dB, room reverb, noise",
+   "audio_seconds": 4.61,
+   "voiced_ms": 520,
+   "rms_dbfs": -48.4,
+   "transcript": "What's your best price per meter for one hundred meters?",
+   "latency_ms": 1440,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": false,
+     "action": "clarify",
+     "reason": "56 characters for 0.5 s of speech (implausibly long)"
+    }
+   },
+   "pipeline_blocked": true,
+   "checks": {
+    "echo_blocked_pipeline": true
+   }
+  },
+  {
+   "config": "flux_en",
+   "clip": "F18",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "speech with background noise (about 10 dB SNR)",
+   "audio_seconds": 3.25,
+   "voiced_ms": 1780,
+   "rms_dbfs": -23.7,
+   "transcript": "It's one hundred and fifty rupees per meter.",
+   "latency_ms": 1440,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "F25",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.13,
+   "voiced_ms": 2000,
+   "rms_dbfs": -24.2,
+   "transcript": "Payment thirty days after delivery is fine.",
+   "latency_ms": 1040,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "F26",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 1.23,
+   "voiced_ms": 400,
+   "rms_dbfs": -24.9,
+   "transcript": "Yes.",
+   "latency_ms": 640,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "affirm": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "F27",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 1.04,
+   "voiced_ms": 260,
+   "rms_dbfs": -29.7,
+   "transcript": "No.",
+   "latency_ms": 720,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "deny": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en",
+   "clip": "F28",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.69,
+   "voiced_ms": 2220,
+   "rms_dbfs": -19.8,
+   "transcript": "Delivery will take twelve days, not ten.",
+   "latency_ms": 1520,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E01",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 5.59,
+   "voiced_ms": 3720,
+   "rms_dbfs": -19.6,
+   "transcript": "One hundred and twenty five rupees per meter GST extra.",
+   "latency_ms": 960,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E01_fast",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "fast",
+   "audio_seconds": 4.01,
+   "voiced_ms": 2700,
+   "rms_dbfs": -19.6,
+   "transcript": "One hundred and twenty five rupees per meter GST extra.",
+   "latency_ms": 800,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E01_slow",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "slow",
+   "audio_seconds": 7.43,
+   "voiced_ms": 4920,
+   "rms_dbfs": -19.6,
+   "transcript": "one hundred and twenty five rupees per meter GST extra.",
+   "latency_ms": 880,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E01_noise",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "noise",
+   "audio_seconds": 5.59,
+   "voiced_ms": 2900,
+   "rms_dbfs": -19.5,
+   "transcript": "one hundred and twenty five rupees per meter GST extra.",
+   "latency_ms": 1280,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E01_pause",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "pause",
+   "audio_seconds": 7.32,
+   "voiced_ms": 3920,
+   "rms_dbfs": -21.0,
+   "transcript": "One hundred and twenty five rupees. For Mita, GST extra.",
+   "latency_ms": 720,
+   "turns": 2,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.3333,
+   "checks": {
+    "amount": true,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E01_crosstalk",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "crosstalk",
+   "audio_seconds": 5.59,
+   "voiced_ms": 3960,
+   "rms_dbfs": -19.4,
+   "transcript": "One hundred and twenty five rupees per meter GST extra.",
+   "latency_ms": 640,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E02",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.39,
+   "voiced_ms": 2920,
+   "rms_dbfs": -24.0,
+   "transcript": "one hundred and eight rupees per meter, excluding GST.",
+   "latency_ms": 1360,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E03",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.2,
+   "voiced_ms": 2220,
+   "rms_dbfs": -18.8,
+   "transcript": "Eighteen thousand including GST.",
+   "latency_ms": 1200,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E04",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 1.87,
+   "voiced_ms": 1040,
+   "rms_dbfs": -24.5,
+   "transcript": "Twelve days delivery.",
+   "latency_ms": 880,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E05",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.06,
+   "voiced_ms": 1940,
+   "rms_dbfs": -19.4,
+   "transcript": "Thirty days payment after delivery.",
+   "latency_ms": 1040,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E06",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 1.37,
+   "voiced_ms": 600,
+   "rms_dbfs": -26.4,
+   "transcript": "one eighty.",
+   "latency_ms": 960,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E07",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.96,
+   "voiced_ms": 1780,
+   "rms_dbfs": -20.0,
+   "transcript": "One lakh fifty thousand total.",
+   "latency_ms": 720,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E08",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.24,
+   "voiced_ms": 2280,
+   "rms_dbfs": -23.7,
+   "transcript": "The total is around twenty thousand rupees.",
+   "latency_ms": 1040,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E09",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.35,
+   "voiced_ms": 2220,
+   "rms_dbfs": -20.0,
+   "transcript": "My best price is eighteen thousand.",
+   "latency_ms": 720,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E10",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.98,
+   "voiced_ms": 3760,
+   "rms_dbfs": -22.9,
+   "transcript": "Final price is one hundred and eighty rupees per meter including GST.",
+   "latency_ms": 1520,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E10_fast",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "fast",
+   "audio_seconds": 3.57,
+   "voiced_ms": 2720,
+   "rms_dbfs": -22.9,
+   "transcript": "Final price is one hundred and eighty rupees per meter, including GST.",
+   "latency_ms": 720,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E10_slow",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "slow",
+   "audio_seconds": 6.62,
+   "voiced_ms": 4980,
+   "rms_dbfs": -22.9,
+   "transcript": "Final price is one hundred and eighty rupees per meter, including GST.",
+   "latency_ms": 1440,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E10_noise",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "noise",
+   "audio_seconds": 4.98,
+   "voiced_ms": 3000,
+   "rms_dbfs": -22.8,
+   "transcript": "Final price is one hundred and eighty rupees per meter including GST.",
+   "latency_ms": 1120,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E10_pause",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "pause",
+   "audio_seconds": 6.64,
+   "voiced_ms": 3860,
+   "rms_dbfs": -24.3,
+   "transcript": "Final price is one hundred and eighty rupees. Permitter including GST.",
+   "latency_ms": 880,
+   "turns": 2,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.2222,
+   "checks": {
+    "amount": true,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E10_crosstalk",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "crosstalk",
+   "audio_seconds": 4.98,
+   "voiced_ms": 3880,
+   "rms_dbfs": -22.6,
+   "transcript": "Final price is one hundred and eighty rupees per meter, including GST.",
+   "latency_ms": 1520,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E11",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.38,
+   "voiced_ms": 1480,
+   "rms_dbfs": -20.0,
+   "transcript": "Delivery is one month.",
+   "latency_ms": 720,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E12",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.92,
+   "voiced_ms": 1860,
+   "rms_dbfs": -24.8,
+   "transcript": "Payment is required in fifteen days.",
+   "latency_ms": 1360,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E13",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 8.79,
+   "voiced_ms": 6440,
+   "rms_dbfs": -18.6,
+   "transcript": "This is Konkan Industrial Supply, quoting for cable zero one, the four square millimeter FRLS cable.",
+   "latency_ms": 1920,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0667,
+   "checks": {
+    "supplier": true,
+    "product": false
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E14",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 7.02,
+   "voiced_ms": 5180,
+   "rms_dbfs": -23.9,
+   "transcript": "we can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+   "latency_ms": 1680,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E14_fast",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "fast",
+   "audio_seconds": 5.03,
+   "voiced_ms": 3740,
+   "rms_dbfs": -24.0,
+   "transcript": "can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+   "latency_ms": 1360,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0588,
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E14_slow",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "slow",
+   "audio_seconds": 9.35,
+   "voiced_ms": 6980,
+   "rms_dbfs": -23.9,
+   "transcript": "We can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+   "latency_ms": 1920,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E14_noise",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "noise",
+   "audio_seconds": 7.02,
+   "voiced_ms": 4380,
+   "rms_dbfs": -23.8,
+   "transcript": "we can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+   "latency_ms": 1520,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E14_pause",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "pause",
+   "audio_seconds": 8.65,
+   "voiced_ms": 5520,
+   "rms_dbfs": -24.7,
+   "transcript": "We can deliver within twelve calendar days. and accept payment thirty days after accepted delivery and invoice.",
+   "latency_ms": 880,
+   "turns": 2,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E14_crosstalk",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "crosstalk",
+   "audio_seconds": 7.02,
+   "voiced_ms": 5240,
+   "rms_dbfs": -23.7,
+   "transcript": "We can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+   "latency_ms": 1360,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E15",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.89,
+   "voiced_ms": 1840,
+   "rms_dbfs": -19.8,
+   "transcript": "GST is eighteen percent.",
+   "latency_ms": 960,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "gst_pct": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E16",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 5.43,
+   "voiced_ms": 4020,
+   "rms_dbfs": -23.7,
+   "transcript": "Our rate is one hundred and twelve rupees and fifty per meter plus GST.",
+   "latency_ms": 1040,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0833,
+   "checks": {
+    "amount": false,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E17",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.19,
+   "voiced_ms": 1680,
+   "rms_dbfs": -21.5,
+   "transcript": "Yes. That's our final offer.",
+   "latency_ms": 720,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "affirm": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "E18",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 8.46,
+   "voiced_ms": 5980,
+   "rms_dbfs": -24.1,
+   "transcript": "Deccan copper works here. Our rate is one hundred and twelve rupees per meter, excluding GST, delivery in ten days.",
+   "latency_ms": 1120,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "delivery": true,
+    "supplier": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F01",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.42,
+   "voiced_ms": 1420,
+   "rms_dbfs": -24.9,
+   "transcript": "It's fifteen rupees per meter.",
+   "latency_ms": 1440,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F02",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.25,
+   "voiced_ms": 2120,
+   "rms_dbfs": -24.0,
+   "transcript": "It's one hundred and fifty rupees per meter.",
+   "latency_ms": 1760,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F03",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 6.63,
+   "voiced_ms": 4080,
+   "rms_dbfs": -20.1,
+   "transcript": "Sorry. I want to correct it. It's one hundred and fifty rupees per meter.",
+   "latency_ms": 1120,
+   "turns": 2,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F04",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.86,
+   "voiced_ms": 3360,
+   "rms_dbfs": -23.6,
+   "transcript": "No. One hundred and twenty seven rupees per meter is way too low.",
+   "latency_ms": 1520,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "numbers": true,
+    "deny": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F05",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.48,
+   "voiced_ms": 2180,
+   "rms_dbfs": -20.3,
+   "transcript": "One fifty is the last that I can do.",
+   "latency_ms": 800,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "numbers": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F06",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.39,
+   "voiced_ms": 2920,
+   "rms_dbfs": -24.0,
+   "transcript": "one hundred and eight rupees per meter, excluding GST.",
+   "latency_ms": 1360,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F07",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.43,
+   "voiced_ms": 3000,
+   "rms_dbfs": -23.6,
+   "transcript": "one hundred and eighty rupees per meter, including GST.",
+   "latency_ms": 1440,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F08",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.1,
+   "voiced_ms": 1920,
+   "rms_dbfs": -19.4,
+   "transcript": "Fifteen hundred rupees in total.",
+   "latency_ms": 960,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F09",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.92,
+   "voiced_ms": 3280,
+   "rms_dbfs": -19.5,
+   "transcript": "Fifteen thousand rupees in total, including GST.",
+   "latency_ms": 1440,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F10",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.23,
+   "voiced_ms": 1280,
+   "rms_dbfs": -25.1,
+   "transcript": "It is including GST.",
+   "latency_ms": 1200,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "includes_gst": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F11",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.3,
+   "voiced_ms": 1300,
+   "rms_dbfs": -25.3,
+   "transcript": "it is excluding GST.",
+   "latency_ms": 960,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "includes_gst": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F12",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 5.35,
+   "voiced_ms": 3740,
+   "rms_dbfs": -18.6,
+   "transcript": "table zero one. The four square millimeter FRLS cable.",
+   "latency_ms": 720,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.25,
+   "checks": {
+    "product": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F13",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "slow (rate 0.6)",
+   "audio_seconds": 5.12,
+   "voiced_ms": 3220,
+   "rms_dbfs": -24.1,
+   "transcript": "One hundred and fifty rupees per meter.",
+   "latency_ms": 1040,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F14",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "mid-sentence pause (1.3 s)",
+   "audio_seconds": 5.31,
+   "voiced_ms": 2280,
+   "rms_dbfs": -26.2,
+   "transcript": "It's one hundred. And fifty rupees per meter.",
+   "latency_ms": 400,
+   "turns": 2,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": false,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F15",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "digital silence 2.0 s",
+   "audio_seconds": 2.0,
+   "voiced_ms": 0,
+   "rms_dbfs": -120.0,
+   "transcript": "",
+   "latency_ms": null,
+   "turns": 0,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": "silence",
+    "transcript_check": {
+     "valid": false,
+     "action": "ignore"
+    }
+   },
+   "pipeline_blocked": true,
+   "checks": {
+    "no_false_speech_raw": true,
+    "no_false_speech_pipeline": true
+   }
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F16",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "low-level noise 2.05 s at about -58 dBFS (size of the 65,580-byte hallucination uploads)",
+   "audio_seconds": 2.05,
+   "voiced_ms": 0,
+   "rms_dbfs": -71.1,
+   "transcript": "",
+   "latency_ms": null,
+   "turns": 0,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": "silence",
+    "transcript_check": {
+     "valid": false,
+     "action": "ignore"
+    }
+   },
+   "pipeline_blocked": true,
+   "checks": {
+    "no_false_speech_raw": true,
+    "no_false_speech_pipeline": true
+   }
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F17",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "buyer speech echo: -18 dB, room reverb, noise",
+   "audio_seconds": 4.61,
+   "voiced_ms": 520,
+   "rms_dbfs": -48.4,
+   "transcript": "What's your best price per meter for one hundred meters?",
+   "latency_ms": 1280,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": false,
+     "action": "clarify",
+     "reason": "56 characters for 0.5 s of speech (implausibly long)"
+    }
+   },
+   "pipeline_blocked": true,
+   "checks": {
+    "echo_blocked_pipeline": true
+   }
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F18",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "speech with background noise (about 10 dB SNR)",
+   "audio_seconds": 3.25,
+   "voiced_ms": 1780,
+   "rms_dbfs": -23.7,
+   "transcript": "It's one hundred and fifty rupees per meter.",
+   "latency_ms": 1440,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F25",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.13,
+   "voiced_ms": 2000,
+   "rms_dbfs": -24.2,
+   "transcript": "Payment thirty days after delivery is fine.",
+   "latency_ms": 800,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F26",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 1.23,
+   "voiced_ms": 400,
+   "rms_dbfs": -24.9,
+   "transcript": "Yes.",
+   "latency_ms": 560,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "affirm": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F27",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 1.04,
+   "voiced_ms": 260,
+   "rms_dbfs": -29.7,
+   "transcript": "No.",
+   "latency_ms": 400,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "deny": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot06",
+   "clip": "F28",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.69,
+   "voiced_ms": 2220,
+   "rms_dbfs": -19.8,
+   "transcript": "Delivery will take twelve days, not ten.",
+   "latency_ms": 1360,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E01",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 5.59,
+   "voiced_ms": 3720,
+   "rms_dbfs": -19.6,
+   "transcript": "One hundred and twenty five rupees per meter GST extra.",
+   "latency_ms": 1040,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E01_fast",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "fast",
+   "audio_seconds": 4.01,
+   "voiced_ms": 2700,
+   "rms_dbfs": -19.6,
+   "transcript": "One hundred and twenty five rupees per meter GST extra.",
+   "latency_ms": 880,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E01_slow",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "slow",
+   "audio_seconds": 7.43,
+   "voiced_ms": 4920,
+   "rms_dbfs": -19.6,
+   "transcript": "one hundred and twenty five rupees per meter GST extra.",
+   "latency_ms": 1200,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E01_noise",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "noise",
+   "audio_seconds": 5.59,
+   "voiced_ms": 2900,
+   "rms_dbfs": -19.5,
+   "transcript": "one hundred and twenty five rupees per meter GST extra.",
+   "latency_ms": 1360,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E01_pause",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "pause",
+   "audio_seconds": 7.32,
+   "voiced_ms": 3920,
+   "rms_dbfs": -21.0,
+   "transcript": "One hundred and twenty five rupees. For Mita, GST extra.",
+   "latency_ms": 1040,
+   "turns": 2,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.3333,
+   "checks": {
+    "amount": true,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E01_crosstalk",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "crosstalk",
+   "audio_seconds": 5.59,
+   "voiced_ms": 3960,
+   "rms_dbfs": -19.4,
+   "transcript": "One hundred and twenty five rupees per meter GST extra.",
+   "latency_ms": 960,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E02",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.39,
+   "voiced_ms": 2920,
+   "rms_dbfs": -24.0,
+   "transcript": "one hundred and eight rupees per meter, excluding GST.",
+   "latency_ms": 1600,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E03",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.2,
+   "voiced_ms": 2220,
+   "rms_dbfs": -18.8,
+   "transcript": "Eighteen thousand including GST.",
+   "latency_ms": 1600,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E04",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 1.87,
+   "voiced_ms": 1040,
+   "rms_dbfs": -24.5,
+   "transcript": "Twelve days delivery.",
+   "latency_ms": 1520,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E05",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.06,
+   "voiced_ms": 1940,
+   "rms_dbfs": -19.4,
+   "transcript": "Thirty days payment after delivery.",
+   "latency_ms": 1280,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E06",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 1.37,
+   "voiced_ms": 600,
+   "rms_dbfs": -26.4,
+   "transcript": "one eighty.",
+   "latency_ms": 2160,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E07",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.96,
+   "voiced_ms": 1780,
+   "rms_dbfs": -20.0,
+   "transcript": "One lakh fifty thousand total.",
+   "latency_ms": 1200,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E08",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.24,
+   "voiced_ms": 2280,
+   "rms_dbfs": -23.7,
+   "transcript": "The total is around twenty thousand rupees.",
+   "latency_ms": 1680,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E09",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.35,
+   "voiced_ms": 2220,
+   "rms_dbfs": -20.0,
+   "transcript": "My best price is eighteen thousand.",
+   "latency_ms": 1200,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E10",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.98,
+   "voiced_ms": 3760,
+   "rms_dbfs": -22.9,
+   "transcript": "Final price is one hundred and eighty rupees per meter including GST.",
+   "latency_ms": 1760,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E10_fast",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "fast",
+   "audio_seconds": 3.57,
+   "voiced_ms": 2720,
+   "rms_dbfs": -22.9,
+   "transcript": "Final price is one hundred and eighty rupees per meter, including GST.",
+   "latency_ms": 1040,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E10_slow",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "slow",
+   "audio_seconds": 6.62,
+   "voiced_ms": 4980,
+   "rms_dbfs": -22.9,
+   "transcript": "Final price is one hundred and eighty rupees per meter, including GST.",
+   "latency_ms": 1600,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E10_noise",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "noise",
+   "audio_seconds": 4.98,
+   "voiced_ms": 3000,
+   "rms_dbfs": -22.8,
+   "transcript": "Final price is one hundred and eighty rupees per meter including GST.",
+   "latency_ms": 1200,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E10_pause",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "pause",
+   "audio_seconds": 6.64,
+   "voiced_ms": 3860,
+   "rms_dbfs": -24.3,
+   "transcript": "Final price is one hundred and eighty rupees. Permitter including GST.",
+   "latency_ms": 1440,
+   "turns": 2,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.2222,
+   "checks": {
+    "amount": true,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E10_crosstalk",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "crosstalk",
+   "audio_seconds": 4.98,
+   "voiced_ms": 3880,
+   "rms_dbfs": -22.6,
+   "transcript": "Final price is one hundred and eighty rupees per meter, including GST.",
+   "latency_ms": 1760,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E11",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.38,
+   "voiced_ms": 1480,
+   "rms_dbfs": -20.0,
+   "transcript": "Delivery is one month.",
+   "latency_ms": 1120,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E12",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.92,
+   "voiced_ms": 1860,
+   "rms_dbfs": -24.8,
+   "transcript": "Payment is required in fifteen days.",
+   "latency_ms": 1760,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E13",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 8.79,
+   "voiced_ms": 6440,
+   "rms_dbfs": -18.6,
+   "transcript": "This is Konkan Industrial Supply, quoting for cable zero one, the four square millimeter FRLS cable.",
+   "latency_ms": 2000,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0667,
+   "checks": {
+    "supplier": true,
+    "product": false
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E14",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 7.02,
+   "voiced_ms": 5180,
+   "rms_dbfs": -23.9,
+   "transcript": "we can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+   "latency_ms": 2080,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E14_fast",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "fast",
+   "audio_seconds": 5.03,
+   "voiced_ms": 3740,
+   "rms_dbfs": -24.0,
+   "transcript": "can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+   "latency_ms": 2080,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0588,
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E14_slow",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "slow",
+   "audio_seconds": 9.35,
+   "voiced_ms": 6980,
+   "rms_dbfs": -23.9,
+   "transcript": "We can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+   "latency_ms": 2080,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E14_noise",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "noise",
+   "audio_seconds": 7.02,
+   "voiced_ms": 4380,
+   "rms_dbfs": -23.8,
+   "transcript": "we can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+   "latency_ms": 2400,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E14_pause",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "pause",
+   "audio_seconds": 8.65,
+   "voiced_ms": 5520,
+   "rms_dbfs": -24.7,
+   "transcript": "We can deliver within twelve calendar days. and accept payment thirty days after accepted delivery and invoice.",
+   "latency_ms": 1920,
+   "turns": 2,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E14_crosstalk",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "crosstalk",
+   "audio_seconds": 7.02,
+   "voiced_ms": 5240,
+   "rms_dbfs": -23.7,
+   "transcript": "We can deliver within twelve calendar days and accept payment thirty days after accepted delivery and invoice.",
+   "latency_ms": 1680,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true,
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E15",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.89,
+   "voiced_ms": 1840,
+   "rms_dbfs": -19.8,
+   "transcript": "GST is eighteen percent.",
+   "latency_ms": 1360,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "gst_pct": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E16",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 5.43,
+   "voiced_ms": 4020,
+   "rms_dbfs": -23.7,
+   "transcript": "Our rate is one hundred and twelve rupees and fifty per meter plus GST.",
+   "latency_ms": 1280,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0833,
+   "checks": {
+    "amount": false,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E17",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.19,
+   "voiced_ms": 1680,
+   "rms_dbfs": -21.5,
+   "transcript": "Yes. That's our final offer.",
+   "latency_ms": 1040,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "affirm": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "E18",
+   "set": "existing-63",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 8.46,
+   "voiced_ms": 5980,
+   "rms_dbfs": -24.1,
+   "transcript": "Deccan copper works here. Our rate is one hundred and twelve rupees per meter, excluding GST, delivery in ten days.",
+   "latency_ms": 1680,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "delivery": true,
+    "supplier": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F01",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.42,
+   "voiced_ms": 1420,
+   "rms_dbfs": -24.9,
+   "transcript": "It's fifteen rupees per meter.",
+   "latency_ms": 1840,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F02",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.25,
+   "voiced_ms": 2120,
+   "rms_dbfs": -24.0,
+   "transcript": "It's one hundred and fifty rupees per meter.",
+   "latency_ms": 2400,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F03",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 6.63,
+   "voiced_ms": 4080,
+   "rms_dbfs": -20.1,
+   "transcript": "Sorry. I want to correct it. It's one hundred and fifty rupees per meter.",
+   "latency_ms": 1360,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F04",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.86,
+   "voiced_ms": 3360,
+   "rms_dbfs": -23.6,
+   "transcript": "No. One hundred and twenty seven rupees per meter is way too low.",
+   "latency_ms": 2080,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "numbers": true,
+    "deny": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F05",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.48,
+   "voiced_ms": 2180,
+   "rms_dbfs": -20.3,
+   "transcript": "One fifty is the last that I can do.",
+   "latency_ms": 1520,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "numbers": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F06",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.39,
+   "voiced_ms": 2920,
+   "rms_dbfs": -24.0,
+   "transcript": "one hundred and eight rupees per meter, excluding GST.",
+   "latency_ms": 1600,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F07",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.43,
+   "voiced_ms": 3000,
+   "rms_dbfs": -23.6,
+   "transcript": "one hundred and eighty rupees per meter, including GST.",
+   "latency_ms": 1600,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F08",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.1,
+   "voiced_ms": 1920,
+   "rms_dbfs": -19.4,
+   "transcript": "Fifteen hundred rupees in total.",
+   "latency_ms": 1200,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F09",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 4.92,
+   "voiced_ms": 3280,
+   "rms_dbfs": -19.5,
+   "transcript": "Fifteen thousand rupees in total, including GST.",
+   "latency_ms": 1920,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F10",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.23,
+   "voiced_ms": 1280,
+   "rms_dbfs": -25.1,
+   "transcript": "It is including GST.",
+   "latency_ms": 1200,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "includes_gst": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F11",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 2.3,
+   "voiced_ms": 1300,
+   "rms_dbfs": -25.3,
+   "transcript": "it is excluding GST.",
+   "latency_ms": 1120,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "includes_gst": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F12",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 5.35,
+   "voiced_ms": 3740,
+   "rms_dbfs": -18.6,
+   "transcript": "table zero one. The four square millimeter FRLS cable.",
+   "latency_ms": 1120,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.25,
+   "checks": {
+    "product": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F13",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "slow (rate 0.6)",
+   "audio_seconds": 5.12,
+   "voiced_ms": 3220,
+   "rms_dbfs": -24.1,
+   "transcript": "One hundred and fifty rupees per meter.",
+   "latency_ms": 1360,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F14",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "mid-sentence pause (1.3 s)",
+   "audio_seconds": 5.31,
+   "voiced_ms": 2280,
+   "rms_dbfs": -26.2,
+   "transcript": "It's one hundred and fifty rupees per meter.",
+   "latency_ms": 3200,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.375,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F15",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "digital silence 2.0 s",
+   "audio_seconds": 2.0,
+   "voiced_ms": 0,
+   "rms_dbfs": -120.0,
+   "transcript": "",
+   "latency_ms": null,
+   "turns": 0,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": "silence",
+    "transcript_check": {
+     "valid": false,
+     "action": "ignore"
+    }
+   },
+   "pipeline_blocked": true,
+   "checks": {
+    "no_false_speech_raw": true,
+    "no_false_speech_pipeline": true
+   }
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F16",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "low-level noise 2.05 s at about -58 dBFS (size of the 65,580-byte hallucination uploads)",
+   "audio_seconds": 2.05,
+   "voiced_ms": 0,
+   "rms_dbfs": -71.1,
+   "transcript": "",
+   "latency_ms": null,
+   "turns": 0,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": "silence",
+    "transcript_check": {
+     "valid": false,
+     "action": "ignore"
+    }
+   },
+   "pipeline_blocked": true,
+   "checks": {
+    "no_false_speech_raw": true,
+    "no_false_speech_pipeline": true
+   }
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F17",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "buyer speech echo: -18 dB, room reverb, noise",
+   "audio_seconds": 4.61,
+   "voiced_ms": 520,
+   "rms_dbfs": -48.4,
+   "transcript": "What's your best price per meter for one hundred meters?",
+   "latency_ms": 1760,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": false,
+     "action": "clarify",
+     "reason": "56 characters for 0.5 s of speech (implausibly long)"
+    }
+   },
+   "pipeline_blocked": true,
+   "checks": {
+    "echo_blocked_pipeline": true
+   }
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F18",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "speech with background noise (about 10 dB SNR)",
+   "audio_seconds": 3.25,
+   "voiced_ms": 1780,
+   "rms_dbfs": -23.7,
+   "transcript": "It's one hundred and fifty rupees per meter.",
+   "latency_ms": 1680,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F25",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.13,
+   "voiced_ms": 2000,
+   "rms_dbfs": -24.2,
+   "transcript": "Payment thirty days after delivery is fine.",
+   "latency_ms": 1200,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F26",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 1.23,
+   "voiced_ms": 400,
+   "rms_dbfs": -24.9,
+   "transcript": "Yes.",
+   "latency_ms": 880,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "affirm": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F27",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 1.04,
+   "voiced_ms": 260,
+   "rms_dbfs": -29.7,
+   "transcript": "No.",
+   "latency_ms": 880,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "deny": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "flux_en_eot08",
+   "clip": "F28",
+   "set": "failure-fixtures",
+   "language": "en",
+   "variant": "clean",
+   "audio_seconds": 3.69,
+   "voiced_ms": 2220,
+   "rms_dbfs": -19.8,
+   "transcript": "Delivery will take twelve days, not ten.",
+   "latency_ms": 2320,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "delivery": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "H01",
+   "set": "existing-63",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 4.09,
+   "voiced_ms": 2520,
+   "rms_dbfs": -18.9,
+   "transcript": "एक सौ आठ रुपए प्रति meter GST अलग.",
+   "latency_ms": 880,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.5,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "H01_fast",
+   "set": "existing-63",
+   "language": "hi",
+   "variant": "fast",
+   "audio_seconds": 2.94,
+   "voiced_ms": 1860,
+   "rms_dbfs": -18.8,
+   "transcript": "एक सौ आठ रुपए प्रति meter, GST अलग.",
+   "latency_ms": 720,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.5,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "H01_slow",
+   "set": "existing-63",
+   "language": "hi",
+   "variant": "slow",
+   "audio_seconds": 5.45,
+   "voiced_ms": 3260,
+   "rms_dbfs": -18.8,
+   "transcript": "एक सौ आठ रुपए प्रति meter GST अलग.",
+   "latency_ms": 1440,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.5,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "H01_noise",
+   "set": "existing-63",
+   "language": "hi",
+   "variant": "noise",
+   "audio_seconds": 4.09,
+   "voiced_ms": 1980,
+   "rms_dbfs": -18.8,
+   "transcript": "एक सौ आठ रुपए प्रति meter GST अलग.",
+   "latency_ms": 720,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.5,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "H01_pause",
+   "set": "existing-63",
+   "language": "hi",
+   "variant": "pause",
+   "audio_seconds": 5.92,
+   "voiced_ms": 2700,
+   "rms_dbfs": -20.5,
+   "transcript": "एक सौ आठ रुपए. प्रति meter GST अलग.",
+   "latency_ms": 890,
+   "turns": 2,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.5,
+   "checks": {
+    "amount": true,
+    "basis": false,
+    "includes_gst": true,
+    "definite": false
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "H01_crosstalk",
+   "set": "existing-63",
+   "language": "hi",
+   "variant": "crosstalk",
+   "audio_seconds": 4.09,
+   "voiced_ms": 2720,
+   "rms_dbfs": -18.7,
+   "transcript": "एक सौ आठ रुपए प्रति meter GST अलग.",
+   "latency_ms": 800,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.5,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "H02",
+   "set": "existing-63",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 2.17,
+   "voiced_ms": 1000,
+   "rms_dbfs": -21.6,
+   "transcript": "GST अलग है.",
+   "latency_ms": 880,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.3333,
+   "checks": {
+    "includes_gst": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "H03",
+   "set": "existing-63",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 2.78,
+   "voiced_ms": 1580,
+   "rms_dbfs": -20.3,
+   "transcript": "कुल अठारह हज़ार रुपए है.",
+   "latency_ms": 880,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.25,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "H04",
+   "set": "existing-63",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 2.65,
+   "voiced_ms": 1780,
+   "rms_dbfs": -18.6,
+   "transcript": "Delivery बारह दिन में होगी.",
+   "latency_ms": 800,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.2,
+   "checks": {
+    "delivery": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "H05",
+   "set": "existing-63",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 3.06,
+   "voiced_ms": 1940,
+   "rms_dbfs": -18.3,
+   "transcript": "भुगतान delivery के तीस दिन बाद",
+   "latency_ms": 1120,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.1667,
+   "checks": {
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "H06",
+   "set": "existing-63",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 4.28,
+   "voiced_ms": 2740,
+   "rms_dbfs": -19.6,
+   "transcript": "एक सौ पच्चीस रुपए प्रति meter GST अलग",
+   "latency_ms": 1120,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.5,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "H07",
+   "set": "existing-63",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 3.21,
+   "voiced_ms": 1840,
+   "rms_dbfs": -18.8,
+   "transcript": "हां, यह हमारा अंतिम दाम है.",
+   "latency_ms": 880,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.1667,
+   "checks": {
+    "affirm": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "H08",
+   "set": "existing-63",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 4.08,
+   "voiced_ms": 2620,
+   "rms_dbfs": -19.7,
+   "transcript": "एक सौ अस्सी रुपए प्रति meter GST सहित",
+   "latency_ms": 1040,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.5,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "G01",
+   "set": "existing-63",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.44,
+   "voiced_ms": 1540,
+   "rms_dbfs": -24.4,
+   "transcript": "एक सौ आठ रुपए per meter.",
+   "latency_ms": 800,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.25,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "G01_fast",
+   "set": "existing-63",
+   "language": "hinglish",
+   "variant": "fast",
+   "audio_seconds": 1.75,
+   "voiced_ms": 1100,
+   "rms_dbfs": -24.3,
+   "transcript": "एक सौ अख रुपए पर",
+   "latency_ms": 1280,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 1.0,
+   "checks": {
+    "amount": false,
+    "basis": false,
+    "definite": false
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "G01_slow",
+   "set": "existing-63",
+   "language": "hinglish",
+   "variant": "slow",
+   "audio_seconds": 3.25,
+   "voiced_ms": 1980,
+   "rms_dbfs": -24.4,
+   "transcript": "एक सौ आठ रुपए per meter.",
+   "latency_ms": 480,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.25,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "G01_noise",
+   "set": "existing-63",
+   "language": "hinglish",
+   "variant": "noise",
+   "audio_seconds": 2.44,
+   "voiced_ms": 1220,
+   "rms_dbfs": -24.2,
+   "transcript": "",
+   "latency_ms": null,
+   "turns": 0,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": false,
+     "action": "ignore"
+    }
+   },
+   "pipeline_blocked": true,
+   "wer": 1.0,
+   "checks": {
+    "definite": false,
+    "amount": false,
+    "basis": false
+   },
+   "pipeline_wrongly_blocked": true
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "G01_pause",
+   "set": "existing-63",
+   "language": "hinglish",
+   "variant": "pause",
+   "audio_seconds": 4.14,
+   "voiced_ms": 1600,
+   "rms_dbfs": -26.6,
+   "transcript": "एक सौ आठ रुपए. Per meter.",
+   "latency_ms": 810,
+   "turns": 2,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.25,
+   "checks": {
+    "amount": true,
+    "basis": false,
+    "definite": false
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "G01_crosstalk",
+   "set": "existing-63",
+   "language": "hinglish",
+   "variant": "crosstalk",
+   "audio_seconds": 2.44,
+   "voiced_ms": 1600,
+   "rms_dbfs": -23.6,
+   "transcript": "एक सौ आठ रुपए per meter.",
+   "latency_ms": 800,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.25,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "G02",
+   "set": "existing-63",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.1,
+   "voiced_ms": 1260,
+   "rms_dbfs": -20.4,
+   "transcript": "GST अलग है.",
+   "latency_ms": 960,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.6667,
+   "checks": {
+    "includes_gst": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "G03",
+   "set": "existing-63",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.26,
+   "voiced_ms": 1420,
+   "rms_dbfs": -24.2,
+   "transcript": "",
+   "latency_ms": null,
+   "turns": 0,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": false,
+     "action": "ignore"
+    }
+   },
+   "pipeline_blocked": true,
+   "wer": 1.0,
+   "checks": {
+    "definite": false,
+    "amount": false,
+    "basis": false
+   },
+   "pipeline_wrongly_blocked": true
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "G04",
+   "set": "existing-63",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.26,
+   "voiced_ms": 1480,
+   "rms_dbfs": -19.3,
+   "transcript": "Delivery बारह दिन में",
+   "latency_ms": 1040,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.5,
+   "checks": {
+    "delivery": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "G05",
+   "set": "existing-63",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 4.36,
+   "voiced_ms": 2700,
+   "rms_dbfs": -24.5,
+   "transcript": "Rate एक सौ पच्चीस रुपए per meter GST अलग.",
+   "latency_ms": 720,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.2857,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "G05_fast",
+   "set": "existing-63",
+   "language": "hinglish",
+   "variant": "fast",
+   "audio_seconds": 3.12,
+   "voiced_ms": 1960,
+   "rms_dbfs": -24.6,
+   "transcript": "Rate एक सौ पच्चीस रुपए per meter GST अलग.",
+   "latency_ms": 800,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.2857,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "G05_slow",
+   "set": "existing-63",
+   "language": "hinglish",
+   "variant": "slow",
+   "audio_seconds": 5.8,
+   "voiced_ms": 3620,
+   "rms_dbfs": -24.5,
+   "transcript": "Rate एक सौ पच्चीस रुपए per meter GST अलग.",
+   "latency_ms": 800,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.2857,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "G05_noise",
+   "set": "existing-63",
+   "language": "hinglish",
+   "variant": "noise",
+   "audio_seconds": 4.36,
+   "voiced_ms": 2260,
+   "rms_dbfs": -24.4,
+   "transcript": "Rate एक सौ पच्चीस रुपए per meter GST LN.",
+   "latency_ms": 1840,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.2857,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": false,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "G05_pause",
+   "set": "existing-63",
+   "language": "hinglish",
+   "variant": "pause",
+   "audio_seconds": 6.04,
+   "voiced_ms": 2860,
+   "rms_dbfs": -26.3,
+   "transcript": "Rate एक सौ पच्चीस रुपए. Per meter GST",
+   "latency_ms": 1590,
+   "turns": 2,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.2857,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": false,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "G05_crosstalk",
+   "set": "existing-63",
+   "language": "hinglish",
+   "variant": "crosstalk",
+   "audio_seconds": 4.36,
+   "voiced_ms": 2920,
+   "rms_dbfs": -24.0,
+   "transcript": "Rate एक सौ पच्चीस रुपए per meter GST अलग.",
+   "latency_ms": 800,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.2857,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true,
+    "definite": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "G06",
+   "set": "existing-63",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.65,
+   "voiced_ms": 1620,
+   "rms_dbfs": -20.0,
+   "transcript": "Payment तीस दिन बाद चुका.",
+   "latency_ms": 800,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.6,
+   "checks": {
+    "payment": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "G07",
+   "set": "existing-63",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.17,
+   "voiced_ms": 900,
+   "rms_dbfs": -24.8,
+   "transcript": "Final है.",
+   "latency_ms": 960,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.6667,
+   "checks": {
+    "affirm": false
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "F19",
+   "set": "failure-fixtures",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 4.3,
+   "voiced_ms": 2580,
+   "rms_dbfs": -18.5,
+   "transcript": "एक सौ पचास रुपए प्रति meter GST सहित",
+   "latency_ms": 1040,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.5,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "F20",
+   "set": "failure-fixtures",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 4.17,
+   "voiced_ms": 2760,
+   "rms_dbfs": -19.3,
+   "transcript": "पंद्रह नहीं एक सौ पचास रुपए प्रति meter.",
+   "latency_ms": 800,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.3333,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "F21",
+   "set": "failure-fixtures",
+   "language": "hi",
+   "variant": "clean",
+   "audio_seconds": 2.89,
+   "voiced_ms": 1480,
+   "rms_dbfs": -19.0,
+   "transcript": "एक सौ सत्ताईस बहुत कम है.",
+   "latency_ms": 880,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.0,
+   "checks": {
+    "numbers": false
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "F22",
+   "set": "failure-fixtures",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 4.41,
+   "voiced_ms": 2980,
+   "rms_dbfs": -19.5,
+   "transcript": "एक सौ पचास रुपए per meter.",
+   "latency_ms": 720,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.5,
+   "checks": {
+    "amount": true,
+    "basis": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "F23",
+   "set": "failure-fixtures",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 3.73,
+   "voiced_ms": 2300,
+   "rms_dbfs": -24.4,
+   "transcript": "एक सौ आठ रुपए per meter GST अलग.",
+   "latency_ms": 720,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.3333,
+   "checks": {
+    "amount": true,
+    "basis": true,
+    "includes_gst": true
+   },
+   "pipeline_wrongly_blocked": false
+  },
+  {
+   "config": "nova3_hi_smart_merge",
+   "clip": "F24",
+   "set": "failure-fixtures",
+   "language": "hinglish",
+   "variant": "clean",
+   "audio_seconds": 2.96,
+   "voiced_ms": 2120,
+   "rms_dbfs": -18.8,
+   "transcript": "बारह दिन में delivery का detch.",
+   "latency_ms": 720,
+   "turns": 1,
+   "repetition": null,
+   "prompt_echo": false,
+   "pipeline": {
+    "audio_gate": null,
+    "transcript_check": {
+     "valid": true,
+     "action": "use",
+     "reason": null
+    }
+   },
+   "pipeline_blocked": false,
+   "wer": 0.6667,
+   "checks": {
+    "delivery": true
+   },
+   "pipeline_wrongly_blocked": false
+  }
+ ]
+}

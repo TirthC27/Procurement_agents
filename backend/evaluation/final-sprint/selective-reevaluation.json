@@ -1,0 +1,287 @@
+{
+ "tender": "TND-2026-138",
+ "summary": {
+  "full": {
+   "runs": 3,
+   "elapsed_ms": {
+    "n": 3,
+    "median": 3911.2,
+    "p95": 4000.0,
+    "mean": 3845.2
+   },
+   "agents_executed": [
+    "supplier_validation",
+    "rfi",
+    "technical",
+    "financial"
+   ],
+   "agents_reused": [],
+   "inference_requests": 6.0,
+   "sie_credits_per_run": 27.0,
+   "groq_tokens_per_run": 2572.0,
+   "financial_result": {
+    "net_paise": 1080000,
+    "gst_paise": 194400,
+    "gross_paise": 1274400
+   },
+   "decision": [
+    "eligible"
+   ],
+   "ranking": {
+    "deccan": {
+     "rank": 1,
+     "policy_score": 88.75
+    },
+    "konkan": {
+     "rank": 2,
+     "policy_score": 87.53
+    }
+   }
+  },
+  "selective": {
+   "runs": 3,
+   "elapsed_ms": {
+    "n": 3,
+    "median": 5.1,
+    "p95": 6.7,
+    "mean": 5.3
+   },
+   "agents_executed": [
+    "financial"
+   ],
+   "agents_reused": [
+    "supplier_validation",
+    "rfi",
+    "technical"
+   ],
+   "inference_requests": 0.0,
+   "sie_credits_per_run": 0.0,
+   "groq_tokens_per_run": 0.0,
+   "financial_result": {
+    "net_paise": 1080000,
+    "gst_paise": 194400,
+    "gross_paise": 1274400
+   },
+   "decision": [
+    "eligible"
+   ],
+   "ranking": {
+    "deccan": {
+     "rank": 1,
+     "policy_score": 88.75
+    },
+    "konkan": {
+     "rank": 2,
+     "policy_score": 87.53
+    }
+   }
+  },
+  "ranking_consistent": true,
+  "financial_consistent": true,
+  "time_reduction_pct": 99.9
+ },
+ "runs": [
+  {
+   "arm": "full",
+   "elapsed_ms": 4009.9,
+   "executed": [
+    "supplier_validation",
+    "rfi",
+    "technical",
+    "financial"
+   ],
+   "reused": [],
+   "status": "eligible",
+   "net_paise": 1080000,
+   "gst_paise": 194400,
+   "gross_paise": 1274400,
+   "ranking": {
+    "deccan": {
+     "rank": 1,
+     "policy_score": 88.75
+    },
+    "konkan": {
+     "rank": 2,
+     "policy_score": 87.53
+    }
+   },
+   "requests": 6,
+   "cached_stages": 0,
+   "provider_errors": 0,
+   "sie_credits": 27,
+   "groq_tokens": 2572,
+   "estimated_cost_usd": 0.002348,
+   "sie_requests": 5,
+   "groq_requests": 1
+  },
+  {
+   "arm": "selective",
+   "elapsed_ms": 5.1,
+   "executed": [
+    "financial"
+   ],
+   "reused": [
+    "supplier_validation",
+    "rfi",
+    "technical"
+   ],
+   "status": "eligible",
+   "net_paise": 1080000,
+   "gst_paise": 194400,
+   "gross_paise": 1274400,
+   "ranking": {
+    "deccan": {
+     "rank": 1,
+     "policy_score": 88.75
+    },
+    "konkan": {
+     "rank": 2,
+     "policy_score": 87.53
+    }
+   },
+   "requests": 0,
+   "cached_stages": 0,
+   "provider_errors": 0,
+   "sie_credits": 0,
+   "groq_tokens": 0,
+   "estimated_cost_usd": 0,
+   "sie_requests": 0,
+   "groq_requests": 0
+  },
+  {
+   "arm": "selective",
+   "elapsed_ms": 3.8,
+   "executed": [
+    "financial"
+   ],
+   "reused": [
+    "supplier_validation",
+    "rfi",
+    "technical"
+   ],
+   "status": "eligible",
+   "net_paise": 1080000,
+   "gst_paise": 194400,
+   "gross_paise": 1274400,
+   "ranking": {
+    "deccan": {
+     "rank": 1,
+     "policy_score": 88.75
+    },
+    "konkan": {
+     "rank": 2,
+     "policy_score": 87.53
+    }
+   },
+   "requests": 0,
+   "cached_stages": 0,
+   "provider_errors": 0,
+   "sie_credits": 0,
+   "groq_tokens": 0,
+   "estimated_cost_usd": 0,
+   "sie_requests": 0,
+   "groq_requests": 0
+  },
+  {
+   "arm": "full",
+   "elapsed_ms": 3614.6,
+   "executed": [
+    "supplier_validation",
+    "rfi",
+    "technical",
+    "financial"
+   ],
+   "reused": [],
+   "status": "eligible",
+   "net_paise": 1080000,
+   "gst_paise": 194400,
+   "gross_paise": 1274400,
+   "ranking": {
+    "deccan": {
+     "rank": 1,
+     "policy_score": 88.75
+    },
+    "konkan": {
+     "rank": 2,
+     "policy_score": 87.53
+    }
+   },
+   "requests": 6,
+   "cached_stages": 0,
+   "provider_errors": 0,
+   "sie_credits": 27,
+   "groq_tokens": 2572,
+   "estimated_cost_usd": 0.002348,
+   "sie_requests": 5,
+   "groq_requests": 1
+  },
+  {
+   "arm": "full",
+   "elapsed_ms": 3911.2,
+   "executed": [
+    "supplier_validation",
+    "rfi",
+    "technical",
+    "financial"
+   ],
+   "reused": [],
+   "status": "eligible",
+   "net_paise": 1080000,
+   "gst_paise": 194400,
+   "gross_paise": 1274400,
+   "ranking": {
+    "deccan": {
+     "rank": 1,
+     "policy_score": 88.75
+    },
+    "konkan": {
+     "rank": 2,
+     "policy_score": 87.53
+    }
+   },
+   "requests": 6,
+   "cached_stages": 0,
+   "provider_errors": 0,
+   "sie_credits": 27,
+   "groq_tokens": 2572,
+   "estimated_cost_usd": 0.002348,
+   "sie_requests": 5,
+   "groq_requests": 1
+  },
+  {
+   "arm": "selective",
+   "elapsed_ms": 6.9,
+   "executed": [
+    "financial"
+   ],
+   "reused": [
+    "supplier_validation",
+    "rfi",
+    "technical"
+   ],
+   "status": "eligible",
+   "net_paise": 1080000,
+   "gst_paise": 194400,
+   "gross_paise": 1274400,
+   "ranking": {
+    "deccan": {
+     "rank": 1,
+     "policy_score": 88.75
+    },
+    "konkan": {
+     "rank": 2,
+     "policy_score": 87.53
+    }
+   },
+   "requests": 0,
+   "cached_stages": 0,
+   "provider_errors": 0,
+   "sie_credits": 0,
+   "groq_tokens": 0,
+   "estimated_cost_usd": 0,
+   "sie_requests": 0,
+   "groq_requests": 0
+  }
+ ],
+ "original_run": "b54afc82fa02490c8cb6e12f0f9e816e"
+}

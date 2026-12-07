@@ -1,156 +1,237 @@
-Workflow: An Indian procurement reviewer compares supplier quotations, checks catalogue compatibility and policy, and prepares a purchase order for approval.  
-Input: Supplier quotations arrive as PDFs, photos or scans, and WhatsApp-style text in English, Hindi, or Hinglish.  
-Action: BidTrust extracts typed quote fields, matches products, holds or clarifies exceptions, and prepares a simulated purchase order for explicit human approval.  
-Proof: Inspect the source, SIE requests and scores, policy evidence, guarded messages, and MongoDB-backed simulated receipt in Hackathon Demo.
+Workflow: Autonomous multi-agent supplier evaluation and procurement preparation. Four specialized agents (Supplier Validation, RFI, Technical, Financial) work under one supervisor.  
+Input: Supplier quotations as PDF, Excel (.xlsx/.xls), CSV, WhatsApp-style text, images and scans, and supplier voice (voice notes and live negotiation) in English, Hindi and Hinglish.  
+Action: Validate suppliers, check tender requirements, negotiate prices by voice with every reply checked before it is spoken, rank eligible quotations and prepare the purchasing decision for human approval.  
+Proof: Measured benchmark results and a reproducible demonstration dataset: [docs/BENCHMARKS.md](docs/BENCHMARKS.md) and [test_data/README.md](test_data/README.md). All data is synthetic and the results are not production customer outcomes.
 
 Superlinked has permission to republish this project as an example.
 
-# BidTrust AI · Infer-a-Thon Track 1
+# BidTrust AI
 
-BidTrust is a synthetic supplier-quotation workflow for Indian procurement. The competition workflow is available under **Hackathon Demo** in the existing React app. It keeps AI inference separate from financial arithmetic and approval. It uses Flask and MongoDB alongside Superlinked SIE Serverless and Groq.
+BidTrust AI helps an Indian procurement team compare supplier quotations against a tender, negotiate a better price,
+and prepare an award for a human to approve. It was built for the Superlinked Infer-a-Thon (Track 1).
 
-## Start locally
+## Problem
 
-Prerequisites are Python 3.11+, Node 20.19+ or 22.12+, and a running local MongoDB instance. The setup below uses PowerShell from the repository root.
+A buyer receives quotations in different formats: a PDF, a spreadsheet, a photographed price list, a WhatsApp message,
+a voice note. Each must be checked against the tender document, the supplier register, the catalogue and the budget.
+Prices arrive with and without GST, in different units, with totals that do not always add up. Doing this by hand is slow
+and error-prone, and a single wrong product match or total can lead to a wrong award.
 
-```powershell
-py -3.11 -m venv backend/.venv
-& backend/.venv/Scripts/python.exe -m pip install -r backend/requirements.txt
-if (-not (Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
-if (-not (Test-Path frontend/.env.local)) { Copy-Item frontend/.env.example frontend/.env.local }
-```
+## Solution
 
-Set `SIE_API_KEY` and `GROQ_API_KEY` in `backend/.env`. Use a US-region inference key from the [Superlinked console](https://console.superlinked.com). Keep this file local. The frontend needs only the Flask address. See the [Serverless quickstart](https://superlinked.com/serverless/quickstart) for SIE authentication and the [model catalogue](https://superlinked.com/models) for available models.
+BidTrust reads each quotation once, then four agents evaluate it. Language models read and interpret documents and
+speech. A separate Python financial engine does all arithmetic. A human approves the award. The system holds a
+quotation or asks for clarification when it is unsure, instead of guessing.
 
-Run the backend and frontend in separate terminals.
+## Key capabilities
 
-```powershell
-cd backend
-& .venv/Scripts/python.exe -m flask --app server run --host 127.0.0.1 --port 8000
-```
-
-```powershell
-cd frontend
-npm ci
-npm run dev -- --host 127.0.0.1 --port 5173
-```
-
-Open [Hackathon Demo](http://127.0.0.1:5173/hackathon-demo) and sign in with `admin@demo.com` and `demo123`. The fixtures are built in. No DB seeding script is required. **Reset scenario** restores the original inputs and clears the page’s active run. It preserves prior synthetic run records and benchmark results in MongoDB. A cold provider model may take time to start. The trace identifies the waiting stage.
-
-## Run the five cases
-
-| Case | Input | Expected result |
-|---|---|---|
-| PDF quotation analysis | English supplier PDF | Structured quotation, grounded evidence, and an approval-ready simulated order. |
-| Hinglish catalogue matching | Pasted WhatsApp-style supplier text | Resolve the misspelled wire description to `CBL-4-FRLS` and show alternative candidates and scores. |
-| Compare three supplier quotes | PDF, photographed quote, and Hindi supplier text | Normalize tax-inclusive and tax-exclusive prices. Rank eligible suppliers while holding the cheapest quote for policy violations. |
-| Ambiguous pipe diameter | Hindi supplier text | Abstain on the missing diameter and dispatch a guarded simulated clarification. |
-| Mandatory compliance hold | English supplier text | Hold the quote because its supplier cannot be verified by the mock GST register. Approval stays unavailable. |
-
-For an eligible run, review the evidence, confirm as the demo reviewer, and approve or reject. Approval checks the current persisted decision, guards the approval notice, and commits a synthetic purchase order and receipt in one MongoDB update. The demo reviewer field records a human action in the sandbox. It is not an enterprise identity or authorization system. Run with synthetic or approved demo data only because the inference steps send content to model providers.
-
-## Supplier voice demo
-
-Open [Procure OS](http://127.0.0.1:5173/procure-os). **Voice Note Mode** accepts a built-in English, Hindi, or Hinglish sample, an audio upload, or a microphone recording. SIE Whisper transcribes the supplier audio. SIE extracts the quote and the existing catalogue matcher and procurement rules evaluate it. Review the exact supplier excerpts, price changes before GST, compliance flags, and guarded notices.
-
-For **Live Vendor Calling Mode**, add `VAPI_PRIVATE_API_KEY` to `backend/.env` and restart Flask. Set `VAPI_ORG_ID` if Flask cannot discover a Vapi organization for the key. Join the demo from an app origin listed in `APP_ORIGINS` (default `http://127.0.0.1:5173` and `http://localhost:5173`) and allow microphone access. Calls from non-loopback clients additionally require `VAPI_ALLOW_REMOTE=true`. Role-play the selected supplier, end the call, and select **Process completed recording**. Vapi hosts the browser audio call and uses Groq for negotiation. To bill the live Groq usage directly to your Groq account, configure the existing Groq key in Vapi's Provider Keys settings. The Flask integration already uses its local Groq key for policy explanations.
-
-Vapi uses Deepgram Nova-3 Multilingual during the conversation. SIE Whisper processes the recordings after the call. Vapi offers a custom streaming transcriber interface but has no built-in Superlinked provider. Only the supplier track can establish a supplier commitment. SIE Guard checks simulated outgoing notices, and the existing human review step governs approval. Web calls avoid telephone charges. Vapi and inference usage can still incur charges. [Vapi API keys](https://docs.vapi.ai/security-and-privacy/api-keys), [Vapi custom transcribers](https://docs.vapi.ai/customization/custom-transcriber), [Vapi Groq setup](https://docs.vapi.ai/providers/model/groq), [SIE Whisper](https://superlinked.com/models/openai-whisper-large-v3-turbo).
-
-### Measured demo runs
-
-| Synthetic input | Quoted rate change | Savings before GST | Processing wall time | SIE credits | Estimated text inference | Vapi charge |
-|---|---:|---:|---:|---:|---:|---:|
-| English voice note | ₹120 → ₹110 per m | ₹1,000 | 16.05 s | 214 | $0.00210 | — |
-| Hindi voice note | ₹70 → ₹60 per m | ₹500 | 15.89 s | 201 | $0.00209 | — |
-| Hinglish voice note | ₹120 → ₹110 per m | ₹1,000 | 20.17 s | 238 | $0.00225 | — |
-| English browser call | ₹120 → ₹110 per m | ₹1,000 | 23.34 s after the call | 653 | $0.00206 | $0.08400 |
-
-The English browser call lasted 64.4 seconds. The AI buyer asked for a lower rate and the synthetic supplier confirmed ₹110 per metre. Whisper transcribed both recording tracks. The supplier track yielded 100 m of `CBL-4-FRLS`, 7-day delivery, 30-day payment, and a ₹12,980 quotation including GST. Explicit approval passed Guard and produced a simulated receipt. Another live test omitted key facts from the supplier transcript and correctly required clarification. An English note recorded in Chromium also reached approval in 11.56 seconds. The browser call tests used synthetic English speech. Hindi and Hinglish were verified with voice notes.
-
-SIE credits are returned by the provider. Estimated text inference covers stages with available rates and excludes Whisper and Vapi. Processing wall time excludes the live call, Vapi's finalization wait, and human review.
-
-## Tender document evidence
-
-Open a tender in **Tender Manager** and select **View Tender** to use the existing Consult OS screen. Upload a PDF or index an existing attachment. The same path supports documents from 1 to 250 pages and up to 24 MiB. The viewer links each evidence excerpt to its original PDF page. The category buttons extract overview, specifications, eligibility, financial terms, and delivery requirements. The existing chat answers from the indexed passages or searches clauses, with an optional section filter.
-
-PDFium extracts each page and SIE LightOnOCR handles image-heavy pages with little text. The index preserves PDF page numbers, headings, overlapping passages, and a versioned SHA-256 fingerprint. PDFPlumber extracts visible tables on demand in the page viewer. BGE-M3 encodes the passages, and RRF combines lexical and dense candidates before Qwen3 reranking. Nearby passages and linked annexures can extend the answer context. Groq receives only selected passages for interactive queries. The server verifies excerpt text and derives page numbers from the index.
-
-## Tender Manager evaluation and award
-
-Tender Manager uses the same evaluation engine as the five cases. In a tender's leaderboard, **Add supplier submission** acts as a simulated supplier portal. It links the bid to a supplier in the synthetic register and uploads a PDF, PNG or JPEG quotation under 2 MiB. The upload starts SIE extraction, catalogue matching, the deterministic policy and the tender-evidence check against **that tender**. A run never falls back to a demo RFQ. A tender's catalogue line items are entered in **Create Tender** or derived from its indexed PDF. Derivation uses the cited requirement page, SIE structured extraction and the SIE catalogue matcher, and keeps only grounded, unambiguous matches. A tender without line items receives a clarification instead of a guess.
-
-Each submission records a register supplier ID. A quotation naming a different supplier, or one filed by an unregistered bidder, is held. Section scores (verification, eligibility, technical, financial and final review) are computed from the policy checks. The overall score is left blank when an assessment is incomplete. Eligible submissions are ranked with the same policy weights as the quote comparison. **Finalize Pricing** records the evaluated quotation total and never awards or commits funds. Stage approvals record the reviewer's name. **Award Decision › Open Demo Approval** opens the same evaluation in the existing approval screen. Approval then marks the tender `awarded` with the supplier, amount, submission, quotation, evaluation and simulated PO, and moves the winning submission to stage 6. A unique index and a tender-level check prevent a second award. The Dashboard, Vendors, the vendor profile and the mock ERP ledger read the same award record.
-
-The existing supplier and award workflows show findings against linked tender attachments. Numerical comparisons use stated limits with matching units. Supported, explicit conflicts surface as policy flags. Other AI findings are interpretations with source excerpts. Procure OS retrieves tender clauses before the Vapi call and checks the supplier track after SIE Whisper transcription. The existing approval records a guarded simulated receipt.
-
-To reproduce the benchmark, start Flask locally with the existing SIE and Groq keys. From `backend`, run the following. Each benchmark invokes the hosted models and writes its measured results.
-
-```powershell
-& .venv/Scripts/python.exe -m evaluation.load_tenders
-& .venv/Scripts/python.exe -m evaluation.run_tender --split dev --profile optimized --k 6 --pool 12 --no-neighbor --output evaluation/tender-dev-compact.json
-& .venv/Scripts/python.exe -m evaluation.run_tender --split held --k 6 --pool 12 --output evaluation/tender-held.json
-& .venv/Scripts/python.exe -m evaluation.run_tender --split dev --scale --k 6 --pool 12 --output evaluation/tender-scale.json
-```
-
-The reference corpus contains the 60-page ESIC pumps and dewatering re-tender and the 50-page IIT Delhi HVAC maintenance tender. The question file freezes 8 development questions and 44 held-out questions with independently read answer and source-page labels. [ESIC original PDF](https://sropune.esic.gov.in/attachments/tenderfile/NOTICE_INVITING_TENDER_NIT_for_Supply_Installation_Testing_and_Commissioning_of_Pump_Sets_and_Dewatering_System_including_E_M_Works_related_to_Plumbing_and_Drainage_System_English_1772442464.pdf) · [IIT Delhi original PDF](https://home.iitd.ac.in/public/storage/tenders_archives/2984.pdf) · [Evaluation labels](backend/evaluation/tender_questions.tsv).
-
-Use `--resume` with the same benchmark command after a provider rate limit. It preserves completed batches and retries affected questions. `TENDER_GROQ_MODEL` optionally configures indexed tender reasoning independently of the default Groq model. The benchmark uses `GROQ_MODEL` consistently across comparison arms. Setup, examples, limitations, and measured results are in the [tender evidence report](backend/evaluation/TENDER_REPORT.md).
-
-The [final retrieval report](backend/evaluation/TENDER_OPTIMIZATION.md) records the failure analysis, multivector experiments, and validation of the five-passage profile on 14 fresh questions.
+- **Any format.** PDF (up to 60 pages), Excel and CSV (read cell by cell, formulas re-checked), images and scans, text,
+  and audio, in English, Hindi and Hinglish.
+- **Four-agent evaluation.** Supplier Validation, RFI, Technical and Financial agents with measured timings, evidence
+  and reuse of unchanged results.
+- **Tender evidence.** Tender PDFs of 1 to 250 pages are indexed. Answers cite the original page.
+- **Validated voice negotiation.** Live buyer-to-supplier negotiation where each reply passes financial, policy and
+  safety checks before it is spoken. Deepgram provides live speech.
+- **Quotation revision.** A confirmed lower offer creates a new version. Only the Financial Agent re-runs.
+- **Human approval.** Approval creates a simulated purchase order. A second award is rejected.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  UI[React Hackathon Demo] --> API[Flask demo routes]
-  API --> DB[(MongoDB runs, traces, outbox, receipts)]
-  API --> PDF[PDFium text extraction and image preparation]
-  PDF --> OCR[SIE LightOnOCR for images and scans]
-  PDF --> E[SIE structured quote extraction]
-  OCR --> E
-  E --> R[SIE BGE-M3 embeddings and Qwen3 reranker]
-  R --> P[Deterministic prices, policy, abstention and ranking]
-  Data[Synthetic catalogue, supplier register and history] --> P
-  P --> G[Groq reviewer explanation]
-  P --> H[Human approval or hold]
-  P --> M[Supplier-language notice]
-  H --> M
-  M --> S[SIE Qwen3Guard]
-  S -->|Safe| DB
-  S -->|Unsafe, uncertain or unavailable| B[Recorded block]
+  UI[React app] --> API[Flask API]
+  API --> DB[(MongoDB)]
+  API --> IN[PDF, Excel, CSV, text, image, audio]
+  IN --> OCR[SIE LightOnOCR for scans]
+  IN --> EX[SIE structured extraction]
+  OCR --> EX
+  EX --> CTX[Shared context, one extraction per quotation]
+  CTX --> SV[Supplier Validation]
+  SV --> RFI[RFI Agent]
+  SV --> TECH[Technical Agent]
+  SV --> FINA[Financial Agent A]
+  TECH --> FINB[Financial Agent B]
+  FINA --> FINB
+  RFI --> SUP[Supervisor]
+  FINB --> SUP
+  SUP --> RANK[Ranking and flags]
+  RANK --> HUMAN[Human approval]
+  HUMAN --> PO[Simulated purchase order]
 ```
 
-The trace shows live provider and model IDs, model results, request IDs when available, and elapsed request time measured by BidTrust. Catalogue vectors reused in the same backend process are labeled cached. A SIE failure is surfaced and never replaced with fabricated model output. A Groq failure leaves the deterministic policy outcome usable and records the explanation error. Rerank and cosine scores are raw model scores. The demo abstains using an explicit threshold, score margin, and a variant compatibility check.
+Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-The dataset includes 20 synthetic suppliers, 100 catalogue products, 10 tenders and 100 historical quotes. Supplier registration, GST checks, performance history, WhatsApp delivery, and purchase-order execution use simulated records. No external business transaction or message is sent. **Vendors** reads the synthetic supplier register, with each supplier's evaluated quotes, negotiations, submissions and awards. **ERP System** is a mock ledger for the simulated purchase orders, where acknowledgement, goods receipt and invoice matching are recorded events. **Admin** shows provider configuration and the inference-spending controls.
+### Four-agent procurement
 
-Hosted deployments are protected from uncontrolled inference spend. Every endpoint that starts SIE, Groq or Vapi work counts against `INFERENCE_HOURLY_LIMIT` per client (default 120) and `INFERENCE_DAILY_LIMIT` in total (default 1,500). An administrator can pause inference in Admin › System. Setting `INFERENCE_ACCESS_TOKEN` requires an `X-BidTrust-Access` header, which the frontend sends from `VITE_INFERENCE_ACCESS_TOKEN`. That frontend value is visible to page visitors, so treat it as a bot filter rather than a secret. Work interrupted by a backend restart is marked interrupted, and completed benchmark results are kept.
+| Agent | Checks | Uses |
+|---|---|---|
+| Supplier Validation | Register identity, GSTIN, mock GST and registration flags | Deterministic rules |
+| RFI | On-time history, mandatory documents, tender clauses | SIE BGE-M3 and Qwen3 reranker, Groq |
+| Technical | Catalogue match, alternative sizes, SKU, units, quantity, delivery | SIE BGE-M3 and Qwen3 reranker |
+| Financial | Prices, GST, totals, charges, printed-total check, budget ceiling | `financial.py` only |
 
-## Benchmark and tests
+Supplier Validation runs first. RFI, Technical and Financial then run concurrently. A supervisor (`agent.py`) is the
+only writer of stages, pricing and ranking.
 
-In **Hackathon Demo**, select **Run live benchmark** to evaluate exact/alias matching, Groq-only matching, original SIE, and optimized SIE on the same 40 frozen holdout queries. The benchmark also checks eight extracted fields on four quote fixtures. It reports outcome accuracy, incorrect accepted matches, abstention rate, Recall@4, retrieval MRR, latency and available provider token usage. Groq-only runs as one batch, so its displayed per-query time is amortized. For default models with sufficient provider-reported usage, the UI estimates cost using list price and reports call coverage. The [retrieval optimization report](backend/evaluation/REPORT.md) records the root cause, ablations, 100–5,000 product measurements, and remaining limitations. [Reproduction instructions](backend/evaluation/README.md) · [SIE list prices](https://superlinked.com/models) · [Groq model pricing](https://console.groq.com/docs/model/qwen/qwen3.8-27b)
+## Superlinked integration
 
-The frozen holdout measured **28/40 original SIE**, **39/40 optimized SIE**, and **40/40 Groq-only**. The optimized matcher accepted one ambiguous size incorrectly. The approval workflow applies an additional clarification guard for explicit alternatives. This guard does not change the recorded matching score.
+[Superlinked SIE Serverless](https://superlinked.com/serverless/quickstart) is the primary intelligence layer.
 
-### Original 16-case demo run
+| SIE capability | Model | Used for |
+|---|---|---|
+| OCR | LightOnOCR-3-4B | Scanned quotations and image-heavy tender pages |
+| Structured extraction | Qwen3.8-27B-FP8 | Typed quote fields from every format |
+| Embeddings | BGE-M3 | Catalogue matching and tender-clause retrieval |
+| Reranking | Qwen3-Reranker-0.6B | Ordering candidates, abstaining on ambiguity |
+| Conversational reasoning | DeepSeek-V4.1-Flash | Interpreting supplier turns in the negotiation |
+| Safety guard | Qwen3Guard-Gen-4B | Checks each reply before it is spoken |
+| Speech to text | Whisper large-v3-turbo | Voice notes and post-call verification |
 
-The live run `cf61761626074d3693906d4d5e6ba1ae` completed on 5 December 2026. This is a small synthetic test set and should not be used to infer general procurement accuracy.
+SIE does not calculate prices or decide awards. See [docs/SUPERLINKED_INTEGRATION.md](docs/SUPERLINKED_INTEGRATION.md).
 
-| Matcher | Correct outcomes | Incorrect accepted matches | Abstentions | Wall time |
-|---|---:|---:|---:|---:|
-| Exact and alias | 10/16 (62.5%) | 0 | 10 | Below timer display precision |
-| Groq-only | 16/16 (100%) | 0 | 4 | 1,235 ms batch (77.19 ms per query, amortized) |
-| SIE embeddings + reranking | 14/16 (87.5%) | 0 | 6 | 2,562.5 ms median per query |
+## Deepgram live voice negotiation
 
-The extra SIE abstentions were on a PVC wire specified using the expanded material name and a misspelled bump-cap description. Extraction matched **32/32** checked fields across four fixtures. Providers reported 28,254 SIE tokens and 9,118 Groq tokens. The partial list-price estimate was **US$0.012886** for 39 of 40 completed model calls. Catalogue embeddings were warm during the matching run. The batching and cache conditions differ, so the timing figures describe the observed implementations rather than isolating model speed. Groq reasoning in the proposed workflow explains the SIE outcome without overriding the match or abstention.
+Deepgram is the default live speech provider when `DEEPGRAM_API_KEY` is set: Flux and Nova-3 transcribe the supplier
+and Aura-2 speaks approved replies. A deterministic negotiation state chooses each reply from fixed templates filled
+with figures from `financial.py`. The reply must pass the financial check, authority rules and SIE Qwen3Guard before it is
+spoken. After the call, an independent SIE Whisper pass checks the whole recording, and only a confirmed,
+agreeing offer creates a revision. SIE Whisper replaces Deepgram if Deepgram is unavailable. ElevenLabs and Vapi
+are optional and off by default.
+
+## Human approval and financial safeguards
+
+- All amounts are computed in integer paise by `financial.py`. A supplier-stated total that differs from the
+  computed total holds the quotation.
+- A confirmed budget ceiling holds any quotation above it.
+- Ambiguous products, missing terms and low-confidence matches produce a clarification request, not a guess.
+- Approval needs a named human reviewer and creates a **simulated** purchase order. A second award is rejected.
+- Nothing is sent to a real supplier. GST checks, WhatsApp delivery and purchase orders are simulated.
+- Inference endpoints are rate-limited and can be paused by an administrator.
+
+## Technology
+
+| Layer | Stack |
+|---|---|
+| Frontend | React 18, TypeScript, Vite, Tailwind CSS |
+| Backend | Python 3.11, Flask, flask-sock (WebSocket), pydantic |
+| Data | MongoDB (pymongo) |
+| Documents | pypdfium2, pdfplumber, openpyxl, xlrd |
+| AI | Superlinked SIE Serverless, Groq, Deepgram (optional: Vapi, ElevenLabs) |
+
+## Run locally
+
+Prerequisites: Python 3.11+, Node 20.19+ or 22.12+, and a MongoDB instance (a local install, or
+`docker run -p 27017:27017 mongo`).
 
 ```powershell
-# From backend
-& .venv/Scripts/python.exe -m unittest discover -s tests -v
-
-# From frontend
-npm run build
+# from the repository root
+py -3.11 -m venv backend/.venv
+& backend/.venv/Scripts/python.exe -m pip install -r backend/requirements.txt
+Copy-Item backend/.env.example backend/.env
+Copy-Item frontend/.env.example frontend/.env.local
+cd frontend; npm ci; cd ..
 ```
 
-The public project is [mohitnippanikar-cpu/Bidtrust_AI](https://github.com/mohitnippanikar-cpu/Bidtrust_AI).
+On macOS or Linux, use `python3.11 -m venv backend/.venv`, `backend/.venv/bin/pip` and `cp`.
+
+### Configuration
+
+Edit `backend/.env` (never commit it). The variables below are the main ones. `backend/.env.example` lists all of them.
+
+| Variable | Needed for |
+|---|---|
+| `MONGODB_URI` | Database (the example points at a local instance) |
+| `SIE_API_KEY` | Superlinked inference. Use a US-region key from the [Superlinked console](https://console.superlinked.com) |
+| `GROQ_API_KEY` | Tender reasoning and explanations |
+| `DEEPGRAM_API_KEY` | Live voice negotiation (optional) |
+| `APP_ORIGINS` | Allowed browser origins (default: local Vite ports) |
+
+The frontend needs only `VITE_SERVER_URL` in `frontend/.env.local` (default `http://127.0.0.1:8000`).
+
+### Database initialization
+
+None is required. The application creates its collections on first use, and the synthetic suppliers, catalogue and
+history are defined in code (`backend/demo_data.py`). `scripts/seed_db.py` is an optional legacy seed for sample
+tenders.
+
+### Start
+
+```powershell
+# terminal 1
+cd backend
+& .venv/Scripts/python.exe -m flask --app server run --host 127.0.0.1 --port 8000
+
+# terminal 2
+cd frontend
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+
+Open http://127.0.0.1:5173/hackathon-demo and sign in with `admin@demo.com` / `demo123` (a demo gate, not real
+authentication). Voice features need a microphone and HTTPS or `localhost`.
+
+## Test
+
+```powershell
+cd backend; & .venv/Scripts/python.exe -m unittest discover -s tests   # 361 tests, mocked providers, about 1 minute
+cd frontend; npm run typecheck; npm run build
+```
+
+See [docs/TESTING_GUIDE.md](docs/TESTING_GUIDE.md).
+
+## Verified demonstration dataset
+
+[`test_data/`](test_data/README.md) holds one 60-page master tender, three corrected supplier quotation PDFs,
+Konkan Excel quotations (original and revised), WhatsApp messages, a scanned price sheet, synthetic audio, expected
+results, and labelled invalid files for rejection tests.
+
+| Supplier | Offer | Expected |
+|---|---|---|
+| Deccan Copper Works (SUP-01) | 100 m at ₹112/m excl. GST | Eligible, ₹13,216 |
+| Narmada Budget Materials (SUP-04) | 100 m non-FRLS wire at ₹85/m, 25 days | Held, no safe catalogue match |
+| Konkan Industrial Supply (SUP-03) | ₹125/m, revised to ₹108/m | Eligible, ₹14,750 then ₹12,744 |
+
+Walk-through: [test_data/README.md](test_data/README.md#one-pass-demonstration).
+
+## Benchmark results
+
+Synthetic data, one machine, small samples. Full methods, sample sizes and limits are in
+[docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+
+| Measure | Result |
+|---|---|
+| Catalogue matching, 40 frozen queries | Original SIE 28/40, optimized SIE 39/40, Groq-only 40/40 |
+| Spreadsheet quotations, 14 inputs | Extraction 62/62, financial fields 72/72, decisions 14/14 |
+| Parallel versus serial agents, 12 runs per arm | Agent phase 14.6 s to 10.7 s median (1.36×) |
+| Price-only revision | 3.9 s to 5 ms, no model calls |
+| Voice gate, 9 live sessions and 13 replay scenarios | 60/60 and 82/82 replies passed before speech |
+| Tender questions, 44 held-out | Reranking 31/44, dense 32/44. The optimized profile scored 12/14 of the questions it finished and 30 failed on a provider quota |
+
+Manual-versus-AI timing is **not measured**. The "30 days to about 7 days" figure is a projection.
+
+## Deployment
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). In short: run the backend as a container on a host that supports
+WebSockets and long requests, use a hosted MongoDB, serve the frontend over HTTPS, and set `APP_ORIGINS`. The Vercel
+configuration in this repository covers only part of the API paths (see the guide).
+
+## Known limitations
+
+- All data is synthetic. No result has been checked against real supplier documents.
+- Live voice was tested with synthetic speech through a fake microphone, not a human speaker.
+- Hinglish transcription is weak on synthetic audio (3/17 clips fully correct with Whisper).
+- Manual-versus-AI time savings are unmeasured.
+- The demo login is client-side and is not security. Run public demos only with data you accept sending to model
+  providers.
+- The backend runs on the Flask development server. Heavier traffic needs a production server.
+- Vercel serverless cannot host the backend (WebSockets, long-running agents, local uploads).
+- `npm run lint` fails because of a plugin version incompatibility.
+
+## Documentation
+
+[Architecture](docs/ARCHITECTURE.md) · [Superlinked integration](docs/SUPERLINKED_INTEGRATION.md) ·
+[Benchmarks](docs/BENCHMARKS.md) · [Testing](docs/TESTING_GUIDE.md) · [Deployment](docs/DEPLOYMENT.md) ·
+[Financial calculation spec](docs/FINANCIAL_CALCULATION_SPEC.md) · [Scoring formula](docs/SCORING_FORMULA_REFERENCE.md)
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

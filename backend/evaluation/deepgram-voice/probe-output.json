@@ -1,0 +1,377 @@
+{
+ "clips": {
+  "en": "E01",
+  "hi": "H01",
+  "hinglish": "G01"
+ },
+ "aura2_thalia_cold": {
+  "status": 200,
+  "first_byte_ms": 872,
+  "total_ms": 2475,
+  "bytes": 282240,
+  "audio_s": 5.88,
+  "headers": {
+   "dg-model-name": "aura-2-thalia-en",
+   "dg-model-uuid": "245b8e7b-d1ae-4de5-92bc-570f6fec666b",
+   "dg-additional-model-uuids": "0ec06c9b-0aa0-44d0-a001-3ec57d32229e,2e5096c7-7bf1-435e-bbdd-f673f88d0ebd",
+   "dg-char-count": "91",
+   "dg-engine-instance": "0563e24b-d09c-436e-ab09-f5c880d818e4",
+   "dg-breaks-applied": "0",
+   "dg-pronunciations-applied": "0",
+   "dg-project-id": "6d88dafb-e5ba-4a7b-955d-5bffbb7e357d",
+   "dg-request-id": "01a2503f-f6fe-72d5-9971-5ea6c9b67816"
+  }
+ },
+ "aura2_thalia_warm_0": {
+  "status": 200,
+  "first_byte_ms": 278,
+  "total_ms": 1875,
+  "bytes": 280320,
+  "audio_s": 5.84,
+  "headers": {
+   "dg-model-name": "aura-2-thalia-en",
+   "dg-model-uuid": "245b8e7b-d1ae-4de5-92bc-570f6fec666b",
+   "dg-additional-model-uuids": "0ec06c9b-0aa0-44d0-a001-3ec57d32229e,2e5096c7-7bf1-435e-bbdd-f673f88d0ebd",
+   "dg-char-count": "91",
+   "dg-engine-instance": "0563e24b-d09c-436e-ab09-f5c880d818e4",
+   "dg-breaks-applied": "0",
+   "dg-pronunciations-applied": "0",
+   "dg-project-id": "6d88dafb-e5ba-4a7b-955d-5bffbb7e357d",
+   "dg-request-id": "01a2503f-fe5f-7476-aeaf-c3461383f612"
+  }
+ },
+ "nova3_multi_hinglish": {
+  "speech_end_s": 2.44,
+  "events": [
+   {
+    "t": 1.035,
+    "type": "SpeechStarted",
+    "text": null,
+    "speech_final": null,
+    "eot_conf": null,
+    "trigger": null,
+    "keys": null
+   },
+   {
+    "t": 3.319,
+    "type": "Results",
+    "text": "8,000 rupee per meter",
+    "speech_final": true,
+    "eot_conf": null,
+    "trigger": null,
+    "keys": null
+   },
+   {
+    "t": 4.376,
+    "type": "UtteranceEnd",
+    "text": null,
+    "speech_final": null,
+    "eot_conf": null,
+    "trigger": null,
+    "keys": null
+   },
+   {
+    "t": 5.518,
+    "type": "Results",
+    "text": "",
+    "speech_final": true,
+    "eot_conf": null,
+    "trigger": null,
+    "keys": null
+   },
+   {
+    "t": 5.519,
+    "type": "Metadata",
+    "text": null,
+    "speech_final": null,
+    "eot_conf": null,
+    "trigger": null,
+    "keys": [
+     "channels",
+     "created",
+     "duration",
+     "model_info",
+     "models",
+     "request_id",
+     "sha256",
+     "transaction_key",
+     "type"
+    ]
+   }
+  ]
+ },
+ "flux_multi_hinglish": {
+  "speech_end_s": 2.44,
+  "events": [
+   {
+    "t": 0.747,
+    "type": "Connected",
+    "text": null,
+    "speech_final": null,
+    "eot_conf": null,
+    "trigger": null,
+    "keys": [
+     "model_info",
+     "request_id",
+     "sequence_id",
+     "type"
+    ]
+   },
+   {
+    "t": 1.398,
+    "type": "StartOfTurn",
+    "text": "एक",
+    "speech_final": null,
+    "eot_conf": 0.0033,
+    "trigger": null,
+    "keys": null
+   },
+   {
+    "t": 3.716,
+    "type": "EndOfTurn",
+    "text": "एक सौ और रुपए per meter.",
+    "speech_final": null,
+    "eot_conf": 0.7178,
+    "trigger": "model",
+    "keys": null
+   }
+  ]
+ },
+ "aura2_thalia_warm_1": {
+  "status": 200,
+  "first_byte_ms": 280,
+  "total_ms": 1824,
+  "bytes": 268800,
+  "audio_s": 5.6,
+  "headers": {
+   "dg-model-name": "aura-2-thalia-en",
+   "dg-model-uuid": "245b8e7b-d1ae-4de5-92bc-570f6fec666b",
+   "dg-additional-model-uuids": "0ec06c9b-0aa0-44d0-a001-3ec57d32229e,2e5096c7-7bf1-435e-bbdd-f673f88d0ebd",
+   "dg-char-count": "91",
+   "dg-engine-instance": "0563e24b-d09c-436e-ab09-f5c880d818e4",
+   "dg-breaks-applied": "0",
+   "dg-pronunciations-applied": "0",
+   "dg-project-id": "6d88dafb-e5ba-4a7b-955d-5bffbb7e357d",
+   "dg-request-id": "01a25040-05b4-77af-97e5-8ca02a82a2ab"
+  }
+ },
+ "nova3_multi_hi": {
+  "speech_end_s": 4.09,
+  "events": [
+   {
+    "t": 1.065,
+    "type": "SpeechStarted",
+    "text": null,
+    "speech_final": null,
+    "eot_conf": null,
+    "trigger": null,
+    "keys": null
+   },
+   {
+    "t": 6.923,
+    "type": "Results",
+    "text": "ఎక్సోఆట్ రూపయ్య ప్రతీ మీటర్ జీఎస్టీ అలగ్",
+    "speech_final": true,
+    "eot_conf": null,
+    "trigger": null,
+    "keys": null
+   },
+   {
+    "t": 6.924,
+    "type": "UtteranceEnd",
+    "text": null,
+    "speech_final": null,
+    "eot_conf": null,
+    "trigger": null,
+    "keys": null
+   },
+   {
+    "t": 7.185,
+    "type": "Results",
+    "text": "",
+    "speech_final": true,
+    "eot_conf": null,
+    "trigger": null,
+    "keys": null
+   },
+   {
+    "t": 7.185,
+    "type": "Metadata",
+    "text": null,
+    "speech_final": null,
+    "eot_conf": null,
+    "trigger": null,
+    "keys": [
+     "channels",
+     "created",
+     "duration",
+     "model_info",
+     "models",
+     "request_id",
+     "sha256",
+     "transaction_key",
+     "type"
+    ]
+   }
+  ]
+ },
+ "aura2_thalia_warm_2": {
+  "status": 200,
+  "first_byte_ms": 272,
+  "total_ms": 1892,
+  "bytes": 284160,
+  "audio_s": 5.92,
+  "headers": {
+   "dg-model-name": "aura-2-thalia-en",
+   "dg-model-uuid": "245b8e7b-d1ae-4de5-92bc-570f6fec666b",
+   "dg-additional-model-uuids": "0ec06c9b-0aa0-44d0-a001-3ec57d32229e,2e5096c7-7bf1-435e-bbdd-f673f88d0ebd",
+   "dg-char-count": "91",
+   "dg-engine-instance": "a8525d41-39f2-4691-a7ce-218436dd2d23",
+   "dg-breaks-applied": "0",
+   "dg-pronunciations-applied": "0",
+   "dg-project-id": "6d88dafb-e5ba-4a7b-955d-5bffbb7e357d",
+   "dg-request-id": "01a25040-0cd3-74ee-b817-91ff55b8fa3c"
+  }
+ },
+ "aura2_thalia_short_warm": {
+  "status": 200,
+  "first_byte_ms": 283,
+  "total_ms": 495,
+  "bytes": 40320,
+  "audio_s": 0.84,
+  "headers": {
+   "dg-model-name": "aura-2-thalia-en",
+   "dg-model-uuid": "245b8e7b-d1ae-4de5-92bc-570f6fec666b",
+   "dg-additional-model-uuids": "0ec06c9b-0aa0-44d0-a001-3ec57d32229e,2e5096c7-7bf1-435e-bbdd-f673f88d0ebd",
+   "dg-char-count": "10",
+   "dg-engine-instance": "2011e895-4f4d-43c8-98af-8a0e3c217b85",
+   "dg-breaks-applied": "0",
+   "dg-pronunciations-applied": "0",
+   "dg-project-id": "6d88dafb-e5ba-4a7b-955d-5bffbb7e357d",
+   "dg-request-id": "01a25040-1439-729f-b22b-eaa8311ad27f"
+  }
+ },
+ "flux_en": {
+  "speech_end_s": 5.59,
+  "events": [
+   {
+    "t": 0.745,
+    "type": "Connected",
+    "text": null,
+    "speech_final": null,
+    "eot_conf": null,
+    "trigger": null,
+    "keys": [
+     "model_info",
+     "request_id",
+     "sequence_id",
+     "type"
+    ]
+   },
+   {
+    "t": 1.631,
+    "type": "StartOfTurn",
+    "text": "One hundred",
+    "speech_final": null,
+    "eot_conf": 0.0186,
+    "trigger": null,
+    "keys": null
+   },
+   {
+    "t": 6.594,
+    "type": "EagerEndOfTurn",
+    "text": "One hundred and twenty five rupees per meter GST extra.",
+    "speech_final": null,
+    "eot_conf": 0.522,
+    "trigger": null,
+    "keys": null
+   },
+   {
+    "t": 6.833,
+    "type": "EndOfTurn",
+    "text": "One hundred and twenty five rupees per meter GST extra.",
+    "speech_final": null,
+    "eot_conf": 0.731,
+    "trigger": "model",
+    "keys": null
+   }
+  ]
+ },
+ "flux_tts_en_warm": {
+  "status": 200,
+  "first_byte_ms": 425,
+  "total_ms": 4266,
+  "bytes": 253440,
+  "audio_s": 5.28,
+  "headers": {
+   "dg-model-name": "sienna",
+   "dg-model-uuid": "ba7b7e9a-38d9-41a3-a26d-81a5fefbe628",
+   "dg-additional-model-uuids": "746336f1-251b-4ec4-a325-d39c3dd12c86",
+   "dg-char-count": "91",
+   "dg-engine-instance": "85a4440c-cb7a-4d16-9c9f-7b3ceb54a747",
+   "dg-breaks-applied": "0",
+   "dg-pronunciations-applied": "0",
+   "dg-project-id": "6d88dafb-e5ba-4a7b-955d-5bffbb7e357d",
+   "dg-request-id": "01a25040-1625-772c-aa0e-83f0e77f8cb2"
+  }
+ },
+ "aura2_websocket": [
+  {
+   "connect_ms": 799
+  },
+  {
+   "utterance": 0,
+   "first_audio_ms": 295,
+   "total_ms": 2668,
+   "audio_s": 5.2
+  },
+  {
+   "utterance": 1,
+   "first_audio_ms": 296,
+   "total_ms": 2877,
+   "audio_s": 5.72
+  },
+  {
+   "utterance": 2,
+   "first_audio_ms": 288,
+   "total_ms": 2663,
+   "audio_s": 5.24
+  }
+ ],
+ "flux_tts_hi": {
+  "status": 200,
+  "first_byte_ms": 1458,
+  "total_ms": 6172,
+  "bytes": 372480,
+  "audio_s": 7.76,
+  "headers": {
+   "dg-model-name": "anjali",
+   "dg-model-uuid": "6e683865-32d7-4bf8-a553-45d33712d3a7",
+   "dg-additional-model-uuids": "6108bb8e-1874-4d6f-baee-e54a865d85e3",
+   "dg-char-count": "71",
+   "dg-engine-instance": "83fd4908-c73c-4c8f-80e7-3696d60b98a1",
+   "dg-breaks-applied": "0",
+   "dg-pronunciations-applied": "0",
+   "dg-project-id": "6d88dafb-e5ba-4a7b-955d-5bffbb7e357d",
+   "dg-request-id": "01a25040-4f21-74dd-aa0c-0518b160f89d"
+  }
+ },
+ "flux_tts_hi_romanized": {
+  "status": 200,
+  "first_byte_ms": 380,
+  "total_ms": 5905,
+  "bytes": 433920,
+  "audio_s": 9.04,
+  "headers": {
+   "dg-model-name": "anjali",
+   "dg-model-uuid": "6e683865-32d7-4bf8-a553-45d33712d3a7",
+   "dg-additional-model-uuids": "6108bb8e-1874-4d6f-baee-e54a865d85e3",
+   "dg-char-count": "77",
+   "dg-engine-instance": "372070b2-5d50-47cb-934e-4a7ebfbe72e2",
+   "dg-breaks-applied": "0",
+   "dg-pronunciations-applied": "0",
+   "dg-project-id": "6d88dafb-e5ba-4a7b-955d-5bffbb7e357d",
+   "dg-request-id": "01a25040-630a-7171-9ffb-917524c5006f"
+  }
+ }
+}

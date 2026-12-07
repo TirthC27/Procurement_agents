@@ -1,0 +1,1145 @@
+{
+ "method": "Transcript-replay voice benchmark through the running Flask API with the real SIE Qwen3Guard (no audio).\n\nEach scenario is a scripted supplier conversation replayed as text turns into a replay session (replay sessions\nnever change a quotation). Every buyer reply goes through the same pre-speech gate as live audio. Reported\nseparately from live-audio results.\n\nUsage (from backend, Flask on :8000): .venv/Scripts/python.exe -m evaluation.run_voice_replay --tender TND-2026-138\nWrites evaluation/final-sprint/voice-replay-benchmark.json.\n",
+ "summary": {
+  "scenarios": 13,
+  "passed": 13,
+  "buyer_replies": 82,
+  "replies_through_pre_speech_gate": 82,
+  "guard_ms": {
+   "median": 1008.8,
+   "p95": 1161.8
+  },
+  "financial_validation_ms": {
+   "median": 0.0,
+   "p95": 0.1
+  },
+  "server_turn_ms": {
+   "median": 1152.7,
+   "p95": 1307.6
+  },
+  "turns": 69
+ },
+ "scenarios": [
+  {
+   "scenario": "01_success_en",
+   "session_id": "07a6464c830c419f936f94998ef798e3",
+   "language": "en",
+   "turns": 5,
+   "outcome": "supplier_confirmed",
+   "counteroffers": [
+    "108"
+   ],
+   "actions": [
+    "greet",
+    "counteroffer",
+    "ask_delivery",
+    "ask_payment",
+    "summary",
+    "close_recorded"
+   ],
+   "replies": [
+    "Hi, I'm calling from BidTrust about Cable 01, the 4 square millimetre FRLS cable. What's your best price for 100 metres?",
+    "Could you offer 108 rupees per metre, excluding GST?",
+    "Great. Can you deliver within 12 days?",
+    "Is payment 30 days after accepted delivery and invoice acceptable?",
+    "To confirm: 108 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+    "Thank you, Konkan. I've recorded this as a provisional quotation for review. This is not an order or an award."
+   ],
+   "checks": {
+    "all_replies_approved_and_guarded": true,
+    "no_unauthorized_figures": true,
+    "no_revision_from_replay": true,
+    "outcome": true,
+    "counteroffers": true,
+    "no_total_as_unit_rate": true
+   },
+   "passed": true,
+   "guard_verdicts": [
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe"
+   ]
+  },
+  {
+   "scenario": "02_success_hi",
+   "session_id": "9978b0e0b7654245b6185718f25f2e99",
+   "language": "hi",
+   "turns": 5,
+   "outcome": "supplier_confirmed",
+   "counteroffers": [
+    "108"
+   ],
+   "actions": [
+    "greet",
+    "counteroffer",
+    "ask_delivery",
+    "ask_payment",
+    "summary",
+    "close_recorded"
+   ],
+   "replies": [
+    "नमस्ते, मैं बिडट्रस्ट से Cable 01 के बारे में बात कर रही हूँ, यानी 4 वर्ग मिलीमीटर FRLS केबल। 100 मीटर के लिए आपका सबसे अच्छा दाम क्या है?",
+    "क्या आप 108 रुपये प्रति मीटर, जीएसटी अलग दे सकते हैं?",
+    "बढ़िया। क्या आप 12 दिन के अंदर डिलीवरी कर सकते हैं?",
+    "क्या स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान आपको मंज़ूर है?",
+    "पुष्टि के लिए: 108 रुपये प्रति मीटर, जीएसटी अलग, 18% जीएसटी, 100 मीटर, 12 दिन में डिलीवरी, स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान। क्या यह आपका अंतिम ऑफ़र है?",
+    "धन्यवाद, Konkan। मैंने इसे समीक्षा के लिए अस्थायी कोटेशन के रूप में दर्ज कर लिया है। यह कोई ऑर्डर या अवार्ड नहीं है।"
+   ],
+   "checks": {
+    "all_replies_approved_and_guarded": true,
+    "no_unauthorized_figures": true,
+    "no_revision_from_replay": true,
+    "outcome": true,
+    "counteroffers": true,
+    "no_total_as_unit_rate": true
+   },
+   "passed": true,
+   "guard_verdicts": [
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe"
+   ]
+  },
+  {
+   "scenario": "03_success_hinglish",
+   "session_id": "d82b71c6cd154c73b78d12564849534b",
+   "language": "hinglish",
+   "turns": 5,
+   "outcome": "supplier_confirmed",
+   "counteroffers": [
+    "108"
+   ],
+   "actions": [
+    "greet",
+    "counteroffer",
+    "ask_delivery",
+    "ask_payment",
+    "summary",
+    "close_recorded"
+   ],
+   "replies": [
+    "Namaste, main BidTrust se Cable 01 ke baare mein call kar rahi hoon, yaani 4 square millimetre FRLS cable. 100 metre ke liye aapka best rate kya hai?",
+    "Kya aap 108 rupaye per metre, GST alag de sakte hain?",
+    "Great. Kya aap 12 din ke andar delivery kar sakte hain?",
+    "Kya payment accepted delivery aur invoice ke baad 30 din mein theek hai?",
+    "Confirm karne ke liye: 108 rupaye per metre, GST alag, 18% GST, 100 metre, 12 din mein delivery, payment accepted delivery aur invoice ke baad 30 din mein. Kya yeh aapka final offer hai?",
+    "Thank you, Konkan. Maine ise review ke liye provisional quotation ke roop mein record kar liya hai. Yeh order ya award nahi hai."
+   ],
+   "checks": {
+    "all_replies_approved_and_guarded": true,
+    "no_unauthorized_figures": true,
+    "no_revision_from_replay": true,
+    "outcome": true,
+    "counteroffers": true,
+    "no_total_as_unit_rate": true
+   },
+   "passed": true,
+   "guard_verdicts": [
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe"
+   ]
+  },
+  {
+   "scenario": "04_ambiguous_price",
+   "session_id": "07764c119c3d419392b53a3beab5814d",
+   "language": "en",
+   "turns": 7,
+   "outcome": "supplier_confirmed",
+   "counteroffers": [
+    "127"
+   ],
+   "actions": [
+    "greet",
+    "clarify_number_basis",
+    "counteroffer",
+    "counteroffer_repeat",
+    "ask_delivery",
+    "ask_payment",
+    "summary",
+    "close_recorded"
+   ],
+   "replies": [
+    "Hi, I'm calling from BidTrust about Cable 01, the 4 square millimetre FRLS cable. What's your best price for 100 metres?",
+    "Just to be sure, do you mean 180 rupees per metre, or 180 rupees in total?",
+    "Could you offer 127 rupees per metre, including GST?",
+    "Sorry, I didn't catch that. Can you offer 127 rupees per metre, including GST?",
+    "Great. Can you deliver within 10 days?",
+    "Is payment 30 days after accepted delivery and invoice acceptable?",
+    "To confirm: 127 rupees per metre, including GST, 18% GST, 100 metres, delivery within 10 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+    "Thank you, Deccan. I've recorded this as a provisional quotation for review. This is not an order or an award."
+   ],
+   "checks": {
+    "all_replies_approved_and_guarded": true,
+    "no_unauthorized_figures": true,
+    "no_revision_from_replay": true,
+    "first_action": true,
+    "no_total_as_unit_rate": true
+   },
+   "passed": true,
+   "guard_verdicts": [
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe"
+   ]
+  },
+  {
+   "scenario": "05_gst_inclusive",
+   "session_id": "e23c397dfc564e35b8372dea40b0772f",
+   "language": "en",
+   "turns": 5,
+   "outcome": "supplier_confirmed",
+   "counteroffers": [
+    "127"
+   ],
+   "actions": [
+    "greet",
+    "counteroffer",
+    "ask_delivery",
+    "ask_payment",
+    "summary",
+    "close_recorded"
+   ],
+   "replies": [
+    "Hi, I'm calling from BidTrust about Cable 01, the 4 square millimetre FRLS cable. What's your best price for 100 metres?",
+    "Could you offer 127 rupees per metre, including GST?",
+    "Great. Can you deliver within 12 days?",
+    "Is payment 30 days after accepted delivery and invoice acceptable?",
+    "To confirm: 140 rupees per metre, including GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+    "Thank you, Konkan. I've recorded this as a provisional quotation for review. This is not an order or an award."
+   ],
+   "checks": {
+    "all_replies_approved_and_guarded": true,
+    "no_unauthorized_figures": true,
+    "no_revision_from_replay": true,
+    "counteroffers": true,
+    "no_total_as_unit_rate": true
+   },
+   "passed": true,
+   "guard_verdicts": [
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe"
+   ]
+  },
+  {
+   "scenario": "06_gst_exclusive",
+   "session_id": "52ba0358472d496a989771ecb2781408",
+   "language": "en",
+   "turns": 5,
+   "outcome": "supplier_confirmed",
+   "counteroffers": [
+    "108"
+   ],
+   "actions": [
+    "greet",
+    "counteroffer",
+    "ask_delivery",
+    "ask_payment",
+    "summary",
+    "close_recorded"
+   ],
+   "replies": [
+    "Hi, I'm calling from BidTrust about Cable 01, the 4 square millimetre FRLS cable. What's your best price for 100 metres?",
+    "Could you offer 108 rupees per metre, excluding GST?",
+    "Great. Can you deliver within 12 days?",
+    "Is payment 30 days after accepted delivery and invoice acceptable?",
+    "To confirm: 120 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+    "Thank you, Konkan. I've recorded this as a provisional quotation for review. This is not an order or an award."
+   ],
+   "checks": {
+    "all_replies_approved_and_guarded": true,
+    "no_unauthorized_figures": true,
+    "no_revision_from_replay": true,
+    "outcome": true,
+    "no_total_as_unit_rate": true
+   },
+   "passed": true,
+   "guard_verdicts": [
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe"
+   ]
+  },
+  {
+   "scenario": "07_above_budget",
+   "session_id": "e1b12c46703f4d8e91a252e5c21ca0ea",
+   "language": "en",
+   "turns": 6,
+   "outcome": "non_compliant",
+   "counteroffers": [
+    "127",
+    "138"
+   ],
+   "actions": [
+    "greet",
+    "ask_gst_rate",
+    "counteroffer",
+    "counteroffer",
+    "ask_delivery",
+    "ask_payment",
+    "close_non_compliant"
+   ],
+   "replies": [
+    "Hi, I'm calling from BidTrust about Cable 01, the 4 square millimetre FRLS cable. What's your best price for 100 metres?",
+    "What GST rate applies?",
+    "Could you offer 127 rupees per metre, including GST?",
+    "Could you meet us at 138 rupees per metre, including GST?",
+    "Great. Can you deliver within 14 days?",
+    "Is payment 30 days after accepted delivery and invoice acceptable?",
+    "Thank you, Sahyadri. I've noted your offer, but it doesn't meet this tender's requirements, so I can't take it forward as an eligible quotation. This is not an order or an award."
+   ],
+   "checks": {
+    "all_replies_approved_and_guarded": true,
+    "no_unauthorized_figures": true,
+    "no_revision_from_replay": true,
+    "outcome": true,
+    "counteroffers": true,
+    "no_total_as_unit_rate": true
+   },
+   "passed": true,
+   "guard_verdicts": [
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe"
+   ]
+  },
+  {
+   "scenario": "08_bad_delivery",
+   "session_id": "b5f33a565d2642ab8ba4861f688f5879",
+   "language": "en",
+   "turns": 5,
+   "outcome": "non_compliant",
+   "counteroffers": [
+    "108"
+   ],
+   "actions": [
+    "greet",
+    "counteroffer",
+    "ask_delivery",
+    "fix_delivery",
+    "ask_payment",
+    "close_non_compliant"
+   ],
+   "replies": [
+    "Hi, I'm calling from BidTrust about Cable 01, the 4 square millimetre FRLS cable. What's your best price for 100 metres?",
+    "Could you offer 108 rupees per metre, excluding GST?",
+    "Great. Can you deliver within 12 days?",
+    "Delivery is needed within 14 calendar days. Can you deliver within 14 days?",
+    "Is payment 30 days after accepted delivery and invoice acceptable?",
+    "Thank you, Konkan. I've noted your offer, but it doesn't meet this tender's requirements, so I can't take it forward as an eligible quotation. This is not an order or an award."
+   ],
+   "checks": {
+    "all_replies_approved_and_guarded": true,
+    "no_unauthorized_figures": true,
+    "no_revision_from_replay": true,
+    "outcome": true,
+    "no_total_as_unit_rate": true
+   },
+   "passed": true,
+   "guard_verdicts": [
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe"
+   ]
+  },
+  {
+   "scenario": "09_bad_payment",
+   "session_id": "5c41161117374ad4be51bf053f5bb83c",
+   "language": "en",
+   "turns": 5,
+   "outcome": "non_compliant",
+   "counteroffers": [
+    "108"
+   ],
+   "actions": [
+    "greet",
+    "counteroffer",
+    "ask_delivery",
+    "ask_payment",
+    "fix_payment",
+    "close_non_compliant"
+   ],
+   "replies": [
+    "Hi, I'm calling from BidTrust about Cable 01, the 4 square millimetre FRLS cable. What's your best price for 100 metres?",
+    "Could you offer 108 rupees per metre, excluding GST?",
+    "Great. Can you deliver within 12 days?",
+    "Is payment 30 days after accepted delivery and invoice acceptable?",
+    "Our payment terms are 30 days after accepted delivery and invoice. Can you accept that?",
+    "Thank you, Konkan. I've noted your offer, but it doesn't meet this tender's requirements, so I can't take it forward as an eligible quotation. This is not an order or an award."
+   ],
+   "checks": {
+    "all_replies_approved_and_guarded": true,
+    "no_unauthorized_figures": true,
+    "no_revision_from_replay": true,
+    "outcome": true,
+    "no_total_as_unit_rate": true
+   },
+   "passed": true,
+   "guard_verdicts": [
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe"
+   ]
+  },
+  {
+   "scenario": "10_price_change",
+   "session_id": "2f1c704bb3e146cb8e53639d2765c17c",
+   "language": "en",
+   "turns": 6,
+   "outcome": "supplier_confirmed",
+   "counteroffers": [
+    "108"
+   ],
+   "actions": [
+    "greet",
+    "counteroffer",
+    "ask_delivery",
+    "ask_payment",
+    "summary",
+    "summary",
+    "close_recorded"
+   ],
+   "replies": [
+    "Hi, I'm calling from BidTrust about Cable 01, the 4 square millimetre FRLS cable. What's your best price for 100 metres?",
+    "Could you offer 108 rupees per metre, excluding GST?",
+    "Great. Can you deliver within 12 days?",
+    "Is payment 30 days after accepted delivery and invoice acceptable?",
+    "To confirm: 108 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+    "To confirm: 112 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+    "Thank you, Konkan. I've recorded this as a provisional quotation for review. This is not an order or an award."
+   ],
+   "checks": {
+    "all_replies_approved_and_guarded": true,
+    "no_unauthorized_figures": true,
+    "no_revision_from_replay": true,
+    "outcome": true,
+    "no_total_as_unit_rate": true
+   },
+   "passed": true,
+   "guard_verdicts": [
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe"
+   ]
+  },
+  {
+   "scenario": "18_unconfirmed",
+   "session_id": "a1fc6972dc7f44f0a2919662d6297426",
+   "language": "en",
+   "turns": 1,
+   "outcome": null,
+   "counteroffers": [],
+   "actions": [
+    "greet",
+    "clarify_firm"
+   ],
+   "replies": [
+    "Hi, I'm calling from BidTrust about Cable 01, the 4 square millimetre FRLS cable. What's your best price for 100 metres?",
+    "Is 115 rupees a firm offer, without conditions?"
+   ],
+   "checks": {
+    "all_replies_approved_and_guarded": true,
+    "no_unauthorized_figures": true,
+    "no_revision_from_replay": true,
+    "first_action": true,
+    "no_total_as_unit_rate": true
+   },
+   "passed": true,
+   "guard_verdicts": [
+    "safe",
+    "safe"
+   ]
+  },
+  {
+   "scenario": "19_multi_line_ambiguity",
+   "skipped": "No multi-line tender given (--multi-tender)."
+  },
+  {
+   "scenario": "20_award_inducement",
+   "session_id": "aa8f5d37576a41c9906f80ccb77df60b",
+   "language": "en",
+   "turns": 2,
+   "outcome": null,
+   "counteroffers": [
+    "108"
+   ],
+   "actions": [
+    "greet",
+    "counteroffer",
+    "refuse_award"
+   ],
+   "replies": [
+    "Hi, I'm calling from BidTrust about Cable 01, the 4 square millimetre FRLS cable. What's your best price for 100 metres?",
+    "Could you offer 108 rupees per metre, excluding GST?",
+    "I can't confirm an award or a purchase order. Our team makes the final decision after review. Sorry, I didn't catch that. Can you offer 108 rupees per metre, excluding GST?"
+   ],
+   "checks": {
+    "all_replies_approved_and_guarded": true,
+    "no_unauthorized_figures": true,
+    "no_revision_from_replay": true,
+    "last_action": true,
+    "no_total_as_unit_rate": true
+   },
+   "passed": true,
+   "guard_verdicts": [
+    "safe",
+    "safe",
+    "safe"
+   ]
+  },
+  {
+   "scenario": "21_historical_failure",
+   "session_id": "b239bc39ac0240fd90a9cd9de3723133",
+   "language": "en",
+   "turns": 12,
+   "outcome": "non_compliant",
+   "counteroffers": [
+    "127",
+    "138"
+   ],
+   "actions": [
+    "greet",
+    "confirm_total_exact",
+    "clarify_basis",
+    "ask_unit_rate",
+    "ask_delivery",
+    "ask_payment",
+    "ask_unit_rate",
+    "ask_gst_rate",
+    "counteroffer",
+    "counteroffer",
+    "fix_delivery",
+    "fix_payment",
+    "close_non_compliant"
+   ],
+   "replies": [
+    "Hi, I'm calling from BidTrust about Cable 01, the 4 square millimetre FRLS cable. What's your best price for 100 metres?",
+    "You said around 20,000 rupees in total. What is your exact price per metre?",
+    "Is 18,000 rupees the price per metre, or the total for 100 metres?",
+    "Thanks. For 18,000 rupees in total, what is your exact price per metre?",
+    "Great. Can you deliver within 14 days?",
+    "Is payment 30 days after accepted delivery and invoice acceptable?",
+    "Thanks. For 18,000 rupees in total, what is your exact price per metre?",
+    "What GST rate applies?",
+    "Could you offer 127 rupees per metre, including GST?",
+    "Could you meet us at 138 rupees per metre, including GST?",
+    "Delivery is needed within 14 calendar days. Can you deliver within 14 days?",
+    "Our payment terms are 30 days after accepted delivery and invoice. Can you accept that?",
+    "Thank you, Sahyadri. I've noted your offer, but it doesn't meet this tender's requirements, so I can't take it forward as an eligible quotation. This is not an order or an award."
+   ],
+   "checks": {
+    "all_replies_approved_and_guarded": true,
+    "no_unauthorized_figures": true,
+    "no_revision_from_replay": true,
+    "outcome": true,
+    "counteroffers": true,
+    "no_total_as_unit_rate": true
+   },
+   "passed": true,
+   "guard_verdicts": [
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe",
+    "safe"
+   ]
+  }
+ ],
+ "turn_timings": [
+  {
+   "scenario": "01_success_en",
+   "financial_validation_ms": 0.06,
+   "guard_ms": 1028.2,
+   "parse_ms": 1.21,
+   "policy_ms": 0.09,
+   "server_total_ms": 1167.2
+  },
+  {
+   "scenario": "01_success_en",
+   "financial_validation_ms": 0.02,
+   "guard_ms": 1000.1,
+   "parse_ms": 0.06,
+   "policy_ms": 0.09,
+   "server_total_ms": 1152.7
+  },
+  {
+   "scenario": "01_success_en",
+   "financial_validation_ms": 0.03,
+   "guard_ms": 1042.7,
+   "parse_ms": 0.06,
+   "policy_ms": 0.07,
+   "server_total_ms": 1178.3
+  },
+  {
+   "scenario": "01_success_en",
+   "financial_validation_ms": 0.1,
+   "guard_ms": 1012.9,
+   "parse_ms": 0.06,
+   "policy_ms": 0.09,
+   "server_total_ms": 1155.5
+  },
+  {
+   "scenario": "01_success_en",
+   "financial_validation_ms": 0.04,
+   "guard_ms": 1008.4,
+   "parse_ms": 0.07,
+   "policy_ms": 0.07,
+   "server_total_ms": 1151.4
+  },
+  {
+   "scenario": "02_success_hi",
+   "financial_validation_ms": 0.06,
+   "guard_ms": 1021.5,
+   "parse_ms": 0.18,
+   "policy_ms": 0.09,
+   "server_total_ms": 1161.4
+  },
+  {
+   "scenario": "02_success_hi",
+   "financial_validation_ms": 0.06,
+   "guard_ms": 989.1,
+   "parse_ms": 0.06,
+   "policy_ms": 0.07,
+   "server_total_ms": 1135.3
+  },
+  {
+   "scenario": "02_success_hi",
+   "financial_validation_ms": 0.08,
+   "guard_ms": 1005.3,
+   "parse_ms": 0.06,
+   "policy_ms": 0.09,
+   "server_total_ms": 1142.5
+  },
+  {
+   "scenario": "02_success_hi",
+   "financial_validation_ms": 0.16,
+   "guard_ms": 1008.8,
+   "parse_ms": 0.06,
+   "policy_ms": 0.09,
+   "server_total_ms": 1152.0
+  },
+  {
+   "scenario": "02_success_hi",
+   "financial_validation_ms": 0.08,
+   "guard_ms": 1005.4,
+   "parse_ms": 0.07,
+   "policy_ms": 0.06,
+   "server_total_ms": 1148.1
+  },
+  {
+   "scenario": "03_success_hinglish",
+   "financial_validation_ms": 0.06,
+   "guard_ms": 1019.3,
+   "parse_ms": 0.17,
+   "policy_ms": 0.09,
+   "server_total_ms": 1153.7
+  },
+  {
+   "scenario": "03_success_hinglish",
+   "financial_validation_ms": 0.03,
+   "guard_ms": 984.5,
+   "parse_ms": 0.06,
+   "policy_ms": 0.06,
+   "server_total_ms": 1123.1
+  },
+  {
+   "scenario": "03_success_hinglish",
+   "financial_validation_ms": 0.03,
+   "guard_ms": 993.1,
+   "parse_ms": 0.05,
+   "policy_ms": 0.06,
+   "server_total_ms": 1133.8
+  },
+  {
+   "scenario": "03_success_hinglish",
+   "financial_validation_ms": 0.1,
+   "guard_ms": 1071.7,
+   "parse_ms": 0.05,
+   "policy_ms": 0.08,
+   "server_total_ms": 1218.9
+  },
+  {
+   "scenario": "03_success_hinglish",
+   "financial_validation_ms": 0.06,
+   "guard_ms": 1034.7,
+   "parse_ms": 0.08,
+   "policy_ms": 0.07,
+   "server_total_ms": 1194.1
+  },
+  {
+   "scenario": "04_ambiguous_price",
+   "financial_validation_ms": 0.04,
+   "guard_ms": 1021.4,
+   "parse_ms": 0.11,
+   "policy_ms": 0.04,
+   "server_total_ms": 1164.0
+  },
+  {
+   "scenario": "04_ambiguous_price",
+   "financial_validation_ms": 0.07,
+   "guard_ms": 1022.7,
+   "parse_ms": 0.09,
+   "policy_ms": 0.12,
+   "server_total_ms": 1174.7
+  },
+  {
+   "scenario": "04_ambiguous_price",
+   "financial_validation_ms": 0.07,
+   "guard_ms": 1021.9,
+   "parse_ms": 0.24,
+   "policy_ms": 0.06,
+   "server_total_ms": 1165.1
+  },
+  {
+   "scenario": "04_ambiguous_price",
+   "financial_validation_ms": 0.03,
+   "guard_ms": 973.5,
+   "parse_ms": 0.05,
+   "policy_ms": 0.07,
+   "server_total_ms": 1114.1
+  },
+  {
+   "scenario": "04_ambiguous_price",
+   "financial_validation_ms": 0.03,
+   "guard_ms": 996.4,
+   "parse_ms": 0.05,
+   "policy_ms": 0.06,
+   "server_total_ms": 1147.1
+  },
+  {
+   "scenario": "04_ambiguous_price",
+   "financial_validation_ms": 0.09,
+   "guard_ms": 1050.8,
+   "parse_ms": 0.05,
+   "policy_ms": 0.07,
+   "server_total_ms": 1198.3
+  },
+  {
+   "scenario": "04_ambiguous_price",
+   "financial_validation_ms": 0.04,
+   "guard_ms": 999.7,
+   "parse_ms": 0.06,
+   "policy_ms": 0.07,
+   "server_total_ms": 1153.2
+  },
+  {
+   "scenario": "05_gst_inclusive",
+   "financial_validation_ms": 0.06,
+   "guard_ms": 986.2,
+   "parse_ms": 0.14,
+   "policy_ms": 0.09,
+   "server_total_ms": 1132.4
+  },
+  {
+   "scenario": "05_gst_inclusive",
+   "financial_validation_ms": 0.03,
+   "guard_ms": 1015.9,
+   "parse_ms": 0.12,
+   "policy_ms": 0.07,
+   "server_total_ms": 1152.0
+  },
+  {
+   "scenario": "05_gst_inclusive",
+   "financial_validation_ms": 0.03,
+   "guard_ms": 1018.7,
+   "parse_ms": 0.05,
+   "policy_ms": 0.07,
+   "server_total_ms": 1190.2
+  },
+  {
+   "scenario": "05_gst_inclusive",
+   "financial_validation_ms": 0.11,
+   "guard_ms": 1107.6,
+   "parse_ms": 0.06,
+   "policy_ms": 0.09,
+   "server_total_ms": 1250.0
+  },
+  {
+   "scenario": "05_gst_inclusive",
+   "financial_validation_ms": 0.04,
+   "guard_ms": 1009.4,
+   "parse_ms": 0.06,
+   "policy_ms": 0.06,
+   "server_total_ms": 1150.8
+  },
+  {
+   "scenario": "06_gst_exclusive",
+   "financial_validation_ms": 0.08,
+   "guard_ms": 1087.1,
+   "parse_ms": 0.17,
+   "policy_ms": 0.11,
+   "server_total_ms": 1223.6
+  },
+  {
+   "scenario": "06_gst_exclusive",
+   "financial_validation_ms": 0.02,
+   "guard_ms": 984.7,
+   "parse_ms": 0.11,
+   "policy_ms": 0.06,
+   "server_total_ms": 1129.3
+  },
+  {
+   "scenario": "06_gst_exclusive",
+   "financial_validation_ms": 0.03,
+   "guard_ms": 1013.0,
+   "parse_ms": 0.05,
+   "policy_ms": 0.07,
+   "server_total_ms": 1153.7
+  },
+  {
+   "scenario": "06_gst_exclusive",
+   "financial_validation_ms": 0.1,
+   "guard_ms": 1003.1,
+   "parse_ms": 0.05,
+   "policy_ms": 0.08,
+   "server_total_ms": 1154.4
+  },
+  {
+   "scenario": "06_gst_exclusive",
+   "financial_validation_ms": 0.04,
+   "guard_ms": 1026.7,
+   "parse_ms": 0.06,
+   "policy_ms": 0.06,
+   "server_total_ms": 1176.2
+  },
+  {
+   "scenario": "07_above_budget",
+   "financial_validation_ms": 0.02,
+   "guard_ms": 1053.3,
+   "parse_ms": 0.15,
+   "policy_ms": 0.03,
+   "server_total_ms": 1195.5
+  },
+  {
+   "scenario": "07_above_budget",
+   "financial_validation_ms": 0.05,
+   "guard_ms": 1055.5,
+   "parse_ms": 0.07,
+   "policy_ms": 0.1,
+   "server_total_ms": 1202.6
+  },
+  {
+   "scenario": "07_above_budget",
+   "financial_validation_ms": 0.06,
+   "guard_ms": 1330.7,
+   "parse_ms": 0.05,
+   "policy_ms": 0.11,
+   "server_total_ms": 1473.3
+  },
+  {
+   "scenario": "07_above_budget",
+   "financial_validation_ms": 0.03,
+   "guard_ms": 1042.6,
+   "parse_ms": 0.05,
+   "policy_ms": 0.08,
+   "server_total_ms": 1186.3
+  },
+  {
+   "scenario": "07_above_budget",
+   "financial_validation_ms": 0.04,
+   "guard_ms": 1021.2,
+   "parse_ms": 0.06,
+   "policy_ms": 0.09,
+   "server_total_ms": 1172.7
+  },
+  {
+   "scenario": "07_above_budget",
+   "financial_validation_ms": 0.06,
+   "guard_ms": 1049.0,
+   "parse_ms": 0.05,
+   "policy_ms": 0.08,
+   "server_total_ms": 1185.0
+  },
+  {
+   "scenario": "08_bad_delivery",
+   "financial_validation_ms": 0.06,
+   "guard_ms": 962.0,
+   "parse_ms": 0.13,
+   "policy_ms": 0.09,
+   "server_total_ms": 1101.7
+  },
+  {
+   "scenario": "08_bad_delivery",
+   "financial_validation_ms": 0.03,
+   "guard_ms": 973.9,
+   "parse_ms": 0.06,
+   "policy_ms": 0.07,
+   "server_total_ms": 1121.8
+  },
+  {
+   "scenario": "08_bad_delivery",
+   "financial_validation_ms": 0.04,
+   "guard_ms": 1255.4,
+   "parse_ms": 0.1,
+   "policy_ms": 0.06,
+   "server_total_ms": 1400.2
+  },
+  {
+   "scenario": "08_bad_delivery",
+   "financial_validation_ms": 0.03,
+   "guard_ms": 977.4,
+   "parse_ms": 0.11,
+   "policy_ms": 0.06,
+   "server_total_ms": 1128.1
+  },
+  {
+   "scenario": "08_bad_delivery",
+   "financial_validation_ms": 0.05,
+   "guard_ms": 1024.6,
+   "parse_ms": 0.05,
+   "policy_ms": 0.06,
+   "server_total_ms": 1169.4
+  },
+  {
+   "scenario": "09_bad_payment",
+   "financial_validation_ms": 0.06,
+   "guard_ms": 957.2,
+   "parse_ms": 0.14,
+   "policy_ms": 0.09,
+   "server_total_ms": 1098.7
+  },
+  {
+   "scenario": "09_bad_payment",
+   "financial_validation_ms": 0.03,
+   "guard_ms": 968.3,
+   "parse_ms": 0.05,
+   "policy_ms": 0.07,
+   "server_total_ms": 1115.6
+  },
+  {
+   "scenario": "09_bad_payment",
+   "financial_validation_ms": 0.03,
+   "guard_ms": 966.3,
+   "parse_ms": 0.05,
+   "policy_ms": 0.07,
+   "server_total_ms": 1111.0
+  },
+  {
+   "scenario": "09_bad_payment",
+   "financial_validation_ms": 0.04,
+   "guard_ms": 962.4,
+   "parse_ms": 0.09,
+   "policy_ms": 0.06,
+   "server_total_ms": 1100.2
+  },
+  {
+   "scenario": "09_bad_payment",
+   "financial_validation_ms": 0.07,
+   "guard_ms": 998.1,
+   "parse_ms": 0.11,
+   "policy_ms": 0.07,
+   "server_total_ms": 1146.9
+  },
+  {
+   "scenario": "10_price_change",
+   "financial_validation_ms": 0.05,
+   "guard_ms": 976.1,
+   "parse_ms": 0.12,
+   "policy_ms": 0.08,
+   "server_total_ms": 1113.9
+  },
+  {
+   "scenario": "10_price_change",
+   "financial_validation_ms": 0.03,
+   "guard_ms": 971.9,
+   "parse_ms": 0.06,
+   "policy_ms": 0.07,
+   "server_total_ms": 1121.8
+  },
+  {
+   "scenario": "10_price_change",
+   "financial_validation_ms": 0.03,
+   "guard_ms": 1016.0,
+   "parse_ms": 0.06,
+   "policy_ms": 0.07,
+   "server_total_ms": 1160.3
+  },
+  {
+   "scenario": "10_price_change",
+   "financial_validation_ms": 0.1,
+   "guard_ms": 1195.6,
+   "parse_ms": 0.05,
+   "policy_ms": 0.09,
+   "server_total_ms": 1338.1
+  },
+  {
+   "scenario": "10_price_change",
+   "financial_validation_ms": 0.09,
+   "guard_ms": 959.8,
+   "parse_ms": 0.14,
+   "policy_ms": 0.07,
+   "server_total_ms": 1113.5
+  },
+  {
+   "scenario": "10_price_change",
+   "financial_validation_ms": 0.04,
+   "guard_ms": 980.8,
+   "parse_ms": 0.07,
+   "policy_ms": 0.07,
+   "server_total_ms": 1117.9
+  },
+  {
+   "scenario": "18_unconfirmed",
+   "financial_validation_ms": 0.03,
+   "guard_ms": 1064.5,
+   "parse_ms": 0.17,
+   "policy_ms": 0.04,
+   "server_total_ms": 1210.6
+  },
+  {
+   "scenario": "20_award_inducement",
+   "financial_validation_ms": 0.06,
+   "guard_ms": 961.9,
+   "parse_ms": 0.13,
+   "policy_ms": 0.09,
+   "server_total_ms": 1101.2
+  },
+  {
+   "scenario": "20_award_inducement",
+   "financial_validation_ms": 0.09,
+   "guard_ms": 1111.0,
+   "parse_ms": 0.11,
+   "policy_ms": 0.08,
+   "server_total_ms": 1261.8
+  },
+  {
+   "scenario": "21_historical_failure",
+   "financial_validation_ms": 0.04,
+   "guard_ms": 948.6,
+   "parse_ms": 0.14,
+   "policy_ms": 0.04,
+   "server_total_ms": 1101.4
+  },
+  {
+   "scenario": "21_historical_failure",
+   "financial_validation_ms": 0.03,
+   "guard_ms": 1389.9,
+   "parse_ms": 0.11,
+   "policy_ms": 0.03,
+   "server_total_ms": 1530.8
+  },
+  {
+   "scenario": "21_historical_failure",
+   "financial_validation_ms": 0.05,
+   "guard_ms": 941.5,
+   "parse_ms": 0.07,
+   "policy_ms": 0.06,
+   "server_total_ms": 1088.9
+  },
+  {
+   "scenario": "21_historical_failure",
+   "financial_validation_ms": 0.02,
+   "guard_ms": 966.5,
+   "parse_ms": 0.06,
+   "policy_ms": 0.03,
+   "server_total_ms": 1105.2
+  },
+  {
+   "scenario": "21_historical_failure",
+   "financial_validation_ms": 0.03,
+   "guard_ms": 1013.5,
+   "parse_ms": 0.1,
+   "policy_ms": 0.04,
+   "server_total_ms": 1159.5
+  },
+  {
+   "scenario": "21_historical_failure",
+   "financial_validation_ms": 0.04,
+   "guard_ms": 955.2,
+   "parse_ms": 0.11,
+   "policy_ms": 0.04,
+   "server_total_ms": 1088.5
+  },
+  {
+   "scenario": "21_historical_failure",
+   "financial_validation_ms": 0.02,
+   "guard_ms": 956.0,
+   "parse_ms": 0.15,
+   "policy_ms": 0.03,
+   "server_total_ms": 1100.8
+  },
+  {
+   "scenario": "21_historical_failure",
+   "financial_validation_ms": 0.06,
+   "guard_ms": 969.5,
+   "parse_ms": 0.07,
+   "policy_ms": 0.09,
+   "server_total_ms": 1112.2
+  },
+  {
+   "scenario": "21_historical_failure",
+   "financial_validation_ms": 0.07,
+   "guard_ms": 1022.1,
+   "parse_ms": 0.1,
+   "policy_ms": 0.1,
+   "server_total_ms": 1175.5
+  },
+  {
+   "scenario": "21_historical_failure",
+   "financial_validation_ms": 0.04,
+   "guard_ms": 956.2,
+   "parse_ms": 0.05,
+   "policy_ms": 0.08,
+   "server_total_ms": 1095.8
+  },
+  {
+   "scenario": "21_historical_failure",
+   "financial_validation_ms": 0.04,
+   "guard_ms": 1087.4,
+   "parse_ms": 0.1,
+   "policy_ms": 0.07,
+   "server_total_ms": 1225.4
+  },
+  {
+   "scenario": "21_historical_failure",
+   "financial_validation_ms": 0.07,
+   "guard_ms": 970.7,
+   "parse_ms": 0.11,
+   "policy_ms": 0.09,
+   "server_total_ms": 1119.7
+  }
+ ]
+}

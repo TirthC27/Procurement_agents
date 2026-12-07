@@ -1,0 +1,945 @@
+{
+  "session_id": "7c9e053b40154ec7996211b56e0c3c56",
+  "supplier_id": "SUP-01",
+  "tender_id": "TND-2026-153",
+  "stt": {
+    "provider": "Superlinked SIE",
+    "model": "openai/whisper-large-v3-turbo",
+    "level": "turn (VAD-endpointed utterance)",
+    "prompt": "none"
+  },
+  "reasoning": {
+    "primary": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "fallback": "groq-compact:openai/gpt-oss-120b",
+    "enabled": true,
+    "phrasing": true,
+    "deterministic_fallback": true
+  },
+  "tts": {
+    "provider": "Browser speechSynthesis",
+    "text_source": "approved text only"
+  },
+  "dialogue": [
+    {
+      "role": "buyer",
+      "text": "Hi, I'm calling from BidTrust about Cable 01, the 4 square millimetre FRLS cable. What's your best price for 100 metres?",
+      "response_id": "d8efcbccb5704f569e7389f4025f1bba"
+    },
+    {
+      "role": "supplier",
+      "text": "for 100 meters my best price is 150 rupees per meter",
+      "turn": 1
+    },
+    {
+      "role": "buyer",
+      "text": "Is 150 rupees per metre including or excluding GST?",
+      "response_id": "4f7072bdd4c84840b3660d48cfe8d20b"
+    },
+    {
+      "role": "supplier",
+      "text": "Obrigado.",
+      "turn": 2
+    },
+    {
+      "role": "buyer",
+      "text": "Understood. Could you confirm whether 150 rupees per metre is GST inclusive?",
+      "response_id": "72af373994ea4d1b9a6ce47eae5972de"
+    },
+    {
+      "role": "supplier",
+      "text": "it is including GST",
+      "turn": 3
+    },
+    {
+      "role": "buyer",
+      "text": "Would you be able to meet 127 rupees per metre, including GST?",
+      "response_id": "5be713bde5cd450ebf78a59270384a00"
+    },
+    {
+      "role": "buyer",
+      "text": "Sorry, I didn't catch that. Could you say it again?",
+      "response_id": "fb30ee7955ee49a88556f8945ca9cadc"
+    },
+    {
+      "role": "supplier",
+      "text": "I'll just do it.",
+      "turn": 5
+    },
+    {
+      "role": "buyer",
+      "text": "Could you confirm if Deccan can deliver within 10 days?",
+      "response_id": "ac0a975342e24e2dbc71a8c428249c9b"
+    },
+    {
+      "role": "supplier",
+      "text": "yes it is GST inclusive",
+      "turn": 6
+    },
+    {
+      "role": "buyer",
+      "text": "Understood. Can you confirm delivery within 10 days?",
+      "response_id": "3438f58569cf444b91965cc1f0961058"
+    },
+    {
+      "role": "supplier",
+      "text": "no no 127 meters is way less than my range",
+      "turn": 7
+    },
+    {
+      "role": "buyer",
+      "text": "Please provide a quote for 100 metres.",
+      "response_id": "5349592f0147477286e2f870411ca8f9"
+    },
+    {
+      "role": "supplier",
+      "text": "Só.",
+      "turn": 8
+    },
+    {
+      "role": "buyer",
+      "text": "Thanks. Could you confirm delivery within 10 days?",
+      "response_id": "8dfe7e93f9a443869129a829c72d43d2"
+    },
+    {
+      "role": "supplier",
+      "text": "no 127 rupees per meter including GHD is way lesser than my budget",
+      "turn": 9
+    },
+    {
+      "role": "buyer",
+      "text": "I'm sorry, Deccan, I couldn't confirm the details clearly on this call. Our team will follow up in writing. This is not an order or an award.",
+      "response_id": "ad383bb63ca4476db1a907068934fbeb"
+    }
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "received_at": "2026-12-07T08:00:28.213304+00:00",
+      "live_transcript": "for 100 meters my best price is 150 rupees per meter",
+      "valid": true,
+      "audio": {
+        "format": "wav",
+        "duration_ms": 10752,
+        "voiced_ms": 6660,
+        "rms_dbfs": -18.5,
+        "peak_dbfs": -0.0,
+        "noise_floor_dbfs": -58.3,
+        "sample_rate": 16000,
+        "channels": 1,
+        "clipped_pct": 0.001,
+        "modulation": 1.057,
+        "modulation_windows": 75
+      },
+      "client": {
+        "endpoint_ms": "1400",
+        "speech_ms": "9719",
+        "barge_in": "false",
+        "voiced_ms": "5376",
+        "rms_dbfs": "-7.8",
+        "during_buyer_speech": "false",
+        "context_rate": "16000"
+      },
+      "live_interpretation": {
+        "source": "llm",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "latency_ms": 1672.5
+      },
+      "grounding": {
+        "source": "llm",
+        "accepted": [
+          "Supplier price 150 (unit) from the supplier's words."
+        ],
+        "rejected": [],
+        "conflicts": [],
+        "intent": "new_supplier_offer",
+        "pending_answer": null,
+        "counter_response": null
+      },
+      "audio_file": "deccan-session-audio\\turn01.wav",
+      "sie_whisper_now": "for 100 meters my best price is 150 rupees per meter",
+      "scribe_v3_en": "For 100 meters, my best price is 150 rupees per meter.",
+      "scribe_v3_hinglish": "For 100 meters, my best price is 150 rupees per meter.",
+      "stats_now": {
+        "format": "wav",
+        "duration_ms": 10752,
+        "voiced_ms": 6660,
+        "rms_dbfs": -18.5,
+        "peak_dbfs": -0.0,
+        "noise_floor_dbfs": -58.3,
+        "sample_rate": 16000,
+        "channels": 1,
+        "clipped_pct": 0.001,
+        "modulation": 1.057,
+        "modulation_windows": 75
+      }
+    },
+    {
+      "turn": 2,
+      "received_at": "2026-12-07T08:00:41.334261+00:00",
+      "live_transcript": "Obrigado.",
+      "valid": true,
+      "audio": {
+        "format": "wav",
+        "duration_ms": 3264,
+        "voiced_ms": 480,
+        "rms_dbfs": -27.2,
+        "peak_dbfs": -0.0,
+        "noise_floor_dbfs": -60.2,
+        "sample_rate": 16000,
+        "channels": 1,
+        "clipped_pct": 0.004,
+        "modulation": 1.504,
+        "modulation_windows": 6
+      },
+      "client": {
+        "endpoint_ms": "1069",
+        "speech_ms": "2240",
+        "barge_in": "false",
+        "voiced_ms": "320",
+        "rms_dbfs": "-11.1",
+        "during_buyer_speech": "false",
+        "context_rate": "16000"
+      },
+      "live_interpretation": {
+        "source": "llm",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "latency_ms": 1196.9
+      },
+      "grounding": {
+        "source": "llm",
+        "accepted": [],
+        "rejected": [],
+        "conflicts": [],
+        "intent": "unclear_speech",
+        "pending_answer": "unclear",
+        "counter_response": null
+      },
+      "audio_file": "deccan-session-audio\\turn02.wav",
+      "sie_whisper_now": "Obrigado.",
+      "scribe_v3_en": "",
+      "scribe_v3_hinglish": "",
+      "stats_now": {
+        "format": "wav",
+        "duration_ms": 3264,
+        "voiced_ms": 480,
+        "rms_dbfs": -27.2,
+        "peak_dbfs": -0.0,
+        "noise_floor_dbfs": -60.2,
+        "sample_rate": 16000,
+        "channels": 1,
+        "clipped_pct": 0.004,
+        "modulation": 1.504,
+        "modulation_windows": 6
+      }
+    },
+    {
+      "turn": 3,
+      "received_at": "2026-12-07T08:00:55.392722+00:00",
+      "live_transcript": "it is including GST",
+      "valid": true,
+      "audio": {
+        "format": "wav",
+        "duration_ms": 4992,
+        "voiced_ms": 3140,
+        "rms_dbfs": -20.0,
+        "peak_dbfs": -0.0,
+        "noise_floor_dbfs": -60.9,
+        "sample_rate": 16000,
+        "channels": 1,
+        "clipped_pct": 0.004,
+        "modulation": 0.936,
+        "modulation_windows": 36
+      },
+      "client": {
+        "endpoint_ms": "1275",
+        "speech_ms": "3959",
+        "barge_in": "true",
+        "voiced_ms": "2112",
+        "rms_dbfs": "-11.9",
+        "during_buyer_speech": "true",
+        "context_rate": "16000"
+      },
+      "live_interpretation": {
+        "source": "llm",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "latency_ms": 1443.6
+      },
+      "grounding": {
+        "source": "llm",
+        "accepted": [],
+        "rejected": [],
+        "conflicts": [],
+        "intent": "gst_clarification",
+        "pending_answer": "yes",
+        "counter_response": null
+      },
+      "audio_file": "deccan-session-audio\\turn03.wav",
+      "sie_whisper_now": "it is including GST",
+      "scribe_v3_en": "Including GST. It is including GST.",
+      "scribe_v3_hinglish": "Including GST. It is including GST.",
+      "stats_now": {
+        "format": "wav",
+        "duration_ms": 4992,
+        "voiced_ms": 3140,
+        "rms_dbfs": -20.0,
+        "peak_dbfs": -0.0,
+        "noise_floor_dbfs": -60.9,
+        "sample_rate": 16000,
+        "channels": 1,
+        "clipped_pct": 0.004,
+        "modulation": 0.936,
+        "modulation_windows": 36
+      }
+    },
+    {
+      "turn": 4,
+      "received_at": "2026-12-07T08:01:13.233121+00:00",
+      "live_transcript": "Það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er a",
+      "valid": false,
+      "audio": {
+        "format": "wav",
+        "duration_ms": 2304,
+        "voiced_ms": 580,
+        "rms_dbfs": -31.4,
+        "peak_dbfs": -9.2,
+        "noise_floor_dbfs": -58.8,
+        "sample_rate": 16000,
+        "channels": 1,
+        "clipped_pct": 0.0,
+        "modulation": 0.731,
+        "modulation_windows": 6
+      },
+      "client": {
+        "endpoint_ms": "954",
+        "speech_ms": "1280",
+        "barge_in": "true",
+        "voiced_ms": "256",
+        "rms_dbfs": "-28.3",
+        "during_buyer_speech": "false",
+        "context_rate": "16000"
+      },
+      "live_interpretation": {
+        "source": "transcript_rejected",
+        "model": null,
+        "latency_ms": null
+      },
+      "grounding": null,
+      "audio_file": null
+    },
+    {
+      "turn": 5,
+      "received_at": "2026-12-07T08:01:25.185596+00:00",
+      "live_transcript": "I'll just do it.",
+      "valid": true,
+      "audio": {
+        "format": "wav",
+        "duration_ms": 2752,
+        "voiced_ms": 1040,
+        "rms_dbfs": -21.8,
+        "peak_dbfs": -0.0,
+        "noise_floor_dbfs": -58.2,
+        "sample_rate": 16000,
+        "channels": 1,
+        "clipped_pct": 0.005,
+        "modulation": 0.954,
+        "modulation_windows": 11
+      },
+      "client": {
+        "endpoint_ms": "1009",
+        "speech_ms": "1740",
+        "barge_in": "false",
+        "voiced_ms": "704",
+        "rms_dbfs": "-8.9",
+        "during_buyer_speech": "false",
+        "context_rate": "16000"
+      },
+      "live_interpretation": {
+        "source": "llm",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "latency_ms": 1223.4
+      },
+      "grounding": {
+        "source": "llm",
+        "accepted": [
+          "Counteroffer 127: accepted."
+        ],
+        "rejected": [],
+        "conflicts": [],
+        "intent": "accept_buyer_counteroffer",
+        "pending_answer": null,
+        "counter_response": "accepted"
+      },
+      "audio_file": "deccan-session-audio\\turn05.wav",
+      "sie_whisper_now": "I'll just do it.",
+      "scribe_v3_en": "Understood.",
+      "scribe_v3_hinglish": "Understood.",
+      "stats_now": {
+        "format": "wav",
+        "duration_ms": 2752,
+        "voiced_ms": 1040,
+        "rms_dbfs": -21.8,
+        "peak_dbfs": -0.0,
+        "noise_floor_dbfs": -58.2,
+        "sample_rate": 16000,
+        "channels": 1,
+        "clipped_pct": 0.005,
+        "modulation": 0.954,
+        "modulation_windows": 11
+      }
+    },
+    {
+      "turn": 6,
+      "received_at": "2026-12-07T08:01:36.589173+00:00",
+      "live_transcript": "yes it is GST inclusive",
+      "valid": true,
+      "audio": {
+        "format": "wav",
+        "duration_ms": 6336,
+        "voiced_ms": 3820,
+        "rms_dbfs": -17.5,
+        "peak_dbfs": -0.0,
+        "noise_floor_dbfs": -53.6,
+        "sample_rate": 16000,
+        "channels": 1,
+        "clipped_pct": 0.01,
+        "modulation": 0.793,
+        "modulation_windows": 41
+      },
+      "client": {
+        "endpoint_ms": "1400",
+        "speech_ms": "5321",
+        "barge_in": "true",
+        "voiced_ms": "3008",
+        "rms_dbfs": "-8.7",
+        "during_buyer_speech": "true",
+        "context_rate": "16000"
+      },
+      "live_interpretation": {
+        "source": "llm",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "latency_ms": 1099.7
+      },
+      "grounding": {
+        "source": "llm",
+        "accepted": [],
+        "rejected": [],
+        "conflicts": [
+          "The 'yes' is about gst, not the pending delivery question; nothing applied to delivery."
+        ],
+        "intent": "gst_clarification",
+        "pending_answer": null,
+        "counter_response": null
+      },
+      "audio_file": "deccan-session-audio\\turn06.wav",
+      "sie_whisper_now": "yes it is GST inclusive",
+      "scribe_v3_en": "Yes, it is GST inclusive.",
+      "scribe_v3_hinglish": "Yes, it is GST inclusive.",
+      "stats_now": {
+        "format": "wav",
+        "duration_ms": 6336,
+        "voiced_ms": 3820,
+        "rms_dbfs": -17.5,
+        "peak_dbfs": -0.0,
+        "noise_floor_dbfs": -53.6,
+        "sample_rate": 16000,
+        "channels": 1,
+        "clipped_pct": 0.01,
+        "modulation": 0.793,
+        "modulation_windows": 41
+      }
+    },
+    {
+      "turn": 7,
+      "received_at": "2026-12-07T08:01:49.828332+00:00",
+      "live_transcript": "no no 127 meters is way less than my range",
+      "valid": true,
+      "audio": {
+        "format": "wav",
+        "duration_ms": 13824,
+        "voiced_ms": 8240,
+        "rms_dbfs": -20.0,
+        "peak_dbfs": -0.0,
+        "noise_floor_dbfs": -56.8,
+        "sample_rate": 16000,
+        "channels": 1,
+        "clipped_pct": 0.005,
+        "modulation": 1.073,
+        "modulation_windows": 90
+      },
+      "client": {
+        "endpoint_ms": "1400",
+        "speech_ms": "12820",
+        "barge_in": "false",
+        "voiced_ms": "5504",
+        "rms_dbfs": "-8.6",
+        "during_buyer_speech": "false",
+        "context_rate": "16000"
+      },
+      "live_interpretation": {
+        "source": "llm",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "latency_ms": 1195.6
+      },
+      "grounding": {
+        "source": "llm",
+        "accepted": [],
+        "rejected": [],
+        "conflicts": [],
+        "intent": "reject_buyer_counteroffer",
+        "pending_answer": null,
+        "counter_response": null
+      },
+      "audio_file": "deccan-session-audio\\turn07.wav",
+      "sie_whisper_now": "no no 127 meters is way less than my range",
+      "scribe_v3_en": "Would you be able to meet 127 rupees per meter, including GST? No, no. 127 meters is way less than my range.",
+      "scribe_v3_hinglish": "Would you be able to meet 127 rupees per meter, including GST? No, no, 127 meters is way less than my range.",
+      "stats_now": {
+        "format": "wav",
+        "duration_ms": 13824,
+        "voiced_ms": 8240,
+        "rms_dbfs": -20.0,
+        "peak_dbfs": -0.0,
+        "noise_floor_dbfs": -56.8,
+        "sample_rate": 16000,
+        "channels": 1,
+        "clipped_pct": 0.005,
+        "modulation": 1.073,
+        "modulation_windows": 90
+      }
+    },
+    {
+      "turn": 8,
+      "received_at": "2026-12-07T08:02:01.076536+00:00",
+      "live_transcript": "Só.",
+      "valid": true,
+      "audio": {
+        "format": "wav",
+        "duration_ms": 3520,
+        "voiced_ms": 940,
+        "rms_dbfs": -29.0,
+        "peak_dbfs": -7.6,
+        "noise_floor_dbfs": -58.2,
+        "sample_rate": 16000,
+        "channels": 1,
+        "clipped_pct": 0.0,
+        "modulation": 0.902,
+        "modulation_windows": 9
+      },
+      "client": {
+        "endpoint_ms": "1101",
+        "speech_ms": "2511",
+        "barge_in": "false",
+        "voiced_ms": "448",
+        "rms_dbfs": "-14.2",
+        "during_buyer_speech": "false",
+        "context_rate": "16000"
+      },
+      "live_interpretation": {
+        "source": "llm",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "latency_ms": 1152.5
+      },
+      "grounding": {
+        "source": "llm",
+        "accepted": [],
+        "rejected": [],
+        "conflicts": [],
+        "intent": "unclear_speech",
+        "pending_answer": "unclear",
+        "counter_response": null
+      },
+      "audio_file": "deccan-session-audio\\turn08.wav",
+      "sie_whisper_now": "Só.",
+      "scribe_v3_en": "Sorry.",
+      "scribe_v3_hinglish": "",
+      "stats_now": {
+        "format": "wav",
+        "duration_ms": 3520,
+        "voiced_ms": 940,
+        "rms_dbfs": -29.0,
+        "peak_dbfs": -7.6,
+        "noise_floor_dbfs": -58.2,
+        "sample_rate": 16000,
+        "channels": 1,
+        "clipped_pct": 0.0,
+        "modulation": 0.902,
+        "modulation_windows": 9
+      }
+    },
+    {
+      "turn": 9,
+      "received_at": "2026-12-07T08:02:13.943313+00:00",
+      "live_transcript": "no 127 rupees per meter including GHD is way lesser than my budget",
+      "valid": true,
+      "audio": {
+        "format": "wav",
+        "duration_ms": 10688,
+        "voiced_ms": 6380,
+        "rms_dbfs": -23.0,
+        "peak_dbfs": -0.0,
+        "noise_floor_dbfs": -60.8,
+        "sample_rate": 16000,
+        "channels": 1,
+        "clipped_pct": 0.001,
+        "modulation": 0.669,
+        "modulation_windows": 64
+      },
+      "client": {
+        "endpoint_ms": "1400",
+        "speech_ms": "9699",
+        "barge_in": "false",
+        "voiced_ms": "5952",
+        "rms_dbfs": "-10.9",
+        "during_buyer_speech": "false",
+        "context_rate": "16000"
+      },
+      "live_interpretation": {
+        "source": "llm",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "latency_ms": 1781.6
+      },
+      "grounding": {
+        "source": "llm",
+        "accepted": [],
+        "rejected": [],
+        "conflicts": [],
+        "intent": "reject_buyer_counteroffer",
+        "pending_answer": null,
+        "counter_response": null
+      },
+      "audio_file": "deccan-session-audio\\turn09.wav",
+      "sie_whisper_now": "no 127 rupees per meter including GHD is way lesser than my budget",
+      "scribe_v3_en": "No. 127 rupees per meter, including GST, is way lesser than my budget. Could you confirm if they can deliver within-",
+      "scribe_v3_hinglish": "No, 127 rupees per meter including GST is way lesser than my budget. Could you confirm if they can deliver within-",
+      "stats_now": {
+        "format": "wav",
+        "duration_ms": 10688,
+        "voiced_ms": 6380,
+        "rms_dbfs": -23.0,
+        "peak_dbfs": -0.0,
+        "noise_floor_dbfs": -60.8,
+        "sample_rate": 16000,
+        "channels": 1,
+        "clipped_pct": 0.001,
+        "modulation": 0.669,
+        "modulation_windows": 64
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-12-07T08:00:02.752961+00:00",
+      "event": "buyer speech started (greet)",
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-07T08:00:12.745552+00:00",
+      "event": "buyer speech ended (greet)",
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-07T08:00:28.213304+00:00",
+      "event": "supplier turn 1 received",
+      "text": "for 100 meters my best price is 150 rupees per meter"
+    },
+    {
+      "at": "2026-12-07T08:00:31.588501+00:00",
+      "event": "buyer speech started (ask_gst_basis)",
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-07T08:00:36.363554+00:00",
+      "event": "buyer speech ended (ask_gst_basis)",
+      "interrupted": true
+    },
+    {
+      "at": "2026-12-07T08:00:41.334261+00:00",
+      "event": "supplier turn 2 received",
+      "text": "Obrigado."
+    },
+    {
+      "at": "2026-12-07T08:00:44.514374+00:00",
+      "event": "buyer speech started (ask_gst_included)",
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-07T08:00:51.183625+00:00",
+      "event": "buyer speech ended (ask_gst_included)",
+      "interrupted": true
+    },
+    {
+      "at": "2026-12-07T08:00:55.392722+00:00",
+      "event": "supplier turn 3 received",
+      "text": "it is including GST"
+    },
+    {
+      "at": "2026-12-07T08:00:58.716006+00:00",
+      "event": "buyer speech started (counteroffer)",
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-07T08:01:04.810297+00:00",
+      "event": "buyer speech ended (counteroffer)",
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-07T08:01:13.233121+00:00",
+      "event": "supplier turn 4 received",
+      "text": "Það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að það er að "
+    },
+    {
+      "at": "2026-12-07T08:01:15.459512+00:00",
+      "event": "buyer speech started (not_heard)",
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-07T08:01:20.070944+00:00",
+      "event": "buyer speech ended (not_heard)",
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-07T08:01:25.185596+00:00",
+      "event": "supplier turn 5 received",
+      "text": "I'll just do it."
+    },
+    {
+      "at": "2026-12-07T08:01:27.840699+00:00",
+      "event": "buyer speech started (ask_delivery)",
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-07T08:01:31.567941+00:00",
+      "event": "buyer speech ended (ask_delivery)",
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-07T08:01:36.589173+00:00",
+      "event": "supplier turn 6 received",
+      "text": "yes it is GST inclusive"
+    },
+    {
+      "at": "2026-12-07T08:01:39.075613+00:00",
+      "event": "buyer speech started (ask_delivery)",
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-07T08:01:43.339361+00:00",
+      "event": "buyer speech ended (ask_delivery)",
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-07T08:01:49.828332+00:00",
+      "event": "supplier turn 7 received",
+      "text": "no no 127 meters is way less than my range"
+    },
+    {
+      "at": "2026-12-07T08:01:54.191896+00:00",
+      "event": "buyer speech started (clarify_quantity)",
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-07T08:01:57.245399+00:00",
+      "event": "buyer speech ended (clarify_quantity)",
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-07T08:02:01.076536+00:00",
+      "event": "supplier turn 8 received",
+      "text": "Só."
+    },
+    {
+      "at": "2026-12-07T08:02:03.732191+00:00",
+      "event": "buyer speech started (ask_delivery)",
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-07T08:02:08.098752+00:00",
+      "event": "buyer speech ended (ask_delivery)",
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-07T08:02:13.943313+00:00",
+      "event": "supplier turn 9 received",
+      "text": "no 127 rupees per meter including GHD is way lesser than my budget"
+    },
+    {
+      "at": "2026-12-07T08:02:18.410286+00:00",
+      "event": "buyer speech started (close_unresolved)",
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-07T08:02:28.910459+00:00",
+      "event": "buyer speech ended (close_unresolved)",
+      "interrupted": false
+    }
+  ],
+  "counteroffers": [
+    {
+      "id": "BC-1",
+      "unit_inr": "127",
+      "includes_gst": true,
+      "round": 1,
+      "turn": 3,
+      "outcome": "accepted",
+      "status": "accepted",
+      "origin": "buyer",
+      "basis": "unit",
+      "communicated_turn": 3,
+      "supplier_response": {
+        "turn": 5,
+        "text": "I'll just do it.",
+        "intent": "accept_buyer_counteroffer"
+      }
+    }
+  ],
+  "outcome": "unresolved",
+  "offer_history": [
+    {
+      "id": "SO-1",
+      "origin": "supplier",
+      "speaker": "supplier",
+      "amount_inr": "150",
+      "basis": "unit",
+      "basis_source": "supplier wording",
+      "includes_gst": null,
+      "includes_gst_source": null,
+      "approximate": false,
+      "colloquial": false,
+      "turn": 1,
+      "tentative": false,
+      "conditional": false,
+      "condition": null,
+      "final": false,
+      "evidence": "my best price is 150 rupees per meter",
+      "source_text": "for 100 meters my best price is 150 rupees per meter",
+      "unit_price_inr": "150",
+      "status": "proposed",
+      "plausibility_confirmed": false
+    },
+    {
+      "id": "SO-2",
+      "origin": "buyer_counteroffer_accepted",
+      "speaker": "supplier",
+      "counteroffer_id": "BC-1",
+      "amount_inr": "127",
+      "basis": "unit",
+      "includes_gst": true,
+      "includes_gst_source": "counteroffer wording",
+      "unit_price_inr": "127",
+      "turn": 5,
+      "accepted_counteroffer": true,
+      "tentative": false,
+      "conditional": false,
+      "final": false,
+      "status": "accepted",
+      "evidence": "I'll just do it.",
+      "source_text": "I'll just do it.",
+      "amounts": {
+        "net_paise": 1076271,
+        "gst_paise": 193729,
+        "gross_paise": 1270000,
+        "gst_pct": "18.0",
+        "ceiling_check": {
+          "status": "within",
+          "ceiling_paise": 1500000,
+          "includes_gst": true,
+          "compared_basis": "gross including GST",
+          "compared_paise": 1270000,
+          "excess_paise": 0,
+          "headroom_paise": 230000
+        }
+      }
+    }
+  ],
+  "verification": {
+    "state": "completed",
+    "started_at": "2026-12-07T08:02:30.877045+00:00",
+    "audio_source": "supplier turns only",
+    "audio_segments": 8,
+    "independent_method": "full supplier-only call",
+    "sie_transcript": "For 100 meters, my best price is 150 rupees per meter. It is including GST. Yes, it is GST inclusive. Would you be able to meet 127 rupees per meter including GST no no 127 meters is way less than my range no 127 rupees per meter including GST is way lesser than my budget Could you confirm that Jackin can deliver to me, Jackin?",
+    "sie_transcription_ms": 6460.5,
+    "reconciliation": {
+      "agree": false,
+      "differences": {
+        "amounts": {
+          "live_only": [
+            "100"
+          ],
+          "sie_only": []
+        }
+      },
+      "live": {
+        "amounts": [
+          "100",
+          "127",
+          "150"
+        ],
+        "percent": [],
+        "days": [],
+        "other": [
+          "127"
+        ]
+      },
+      "independent": {
+        "amounts": [
+          "127",
+          "127",
+          "127",
+          "150"
+        ],
+        "percent": [],
+        "days": [],
+        "other": [
+          "100"
+        ]
+      },
+      "affirmations": {
+        "live_turns": 1,
+        "independent": 2
+      }
+    },
+    "provenance": {
+      "supported": true,
+      "fields": [
+        {
+          "field": "unit_price",
+          "value": "127",
+          "basis": "unit",
+          "origin": "buyer_counteroffer_accepted",
+          "speaker": "supplier",
+          "turn": 5,
+          "utterance": "I'll just do it.",
+          "status": "accepted",
+          "counteroffer_id": "BC-1",
+          "corrections": [],
+          "independent": true,
+          "check": "supplier acceptance of the counteroffer is present"
+        },
+        {
+          "field": "gst_basis",
+          "value": true,
+          "speaker": "supplier",
+          "source": "counteroffer wording",
+          "turn": 9,
+          "utterance": "no 127 rupees per meter including GHD is way lesser than my budget",
+          "corrections": [],
+          "independent": true,
+          "check": "supplier GST wording is present"
+        }
+      ]
+    },
+    "final_offer": null,
+    "checks": {
+      "conversational_grounding": "failed",
+      "independent_transcript": "verified",
+      "financial": "not_applicable",
+      "tender_policy": "not_applicable"
+    },
+    "revision": {
+      "status": "not_created",
+      "reason": "The supplier has not confirmed a compliant final offer."
+    },
+    "finished_at": "2026-12-07T08:02:37.531118+00:00"
+  }
+}

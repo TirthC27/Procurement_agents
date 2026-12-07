@@ -1,0 +1,1222 @@
+{
+ "method": "One rewording per distinct (action, language) from the conversation dataset; accepted only if check_phrasing passes. Rejected wordings fall back to the deterministic template in the live system.",
+ "summary": {
+  "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+   "actions": 35,
+   "accepted": "30/35",
+   "by_language": {
+    "en": "18/20",
+    "hi": "6/7",
+    "hinglish": "6/8"
+   },
+   "median_latency_ms": 986.7,
+   "p95_latency_ms": 1243.7,
+   "rejection_reasons": [
+    "The reply discloses the budget ceiling amount.",
+    "Unauthorized figures in the reply: 150."
+   ]
+  },
+  "groq-compact:openai/gpt-oss-120b": {
+   "actions": 35,
+   "accepted": "33/35",
+   "by_language": {
+    "en": "20/20",
+    "hi": "7/7",
+    "hinglish": "6/8"
+   },
+   "median_latency_ms": 676.8,
+   "p95_latency_ms": 875.8,
+   "rejection_reasons": [
+    "No negotiation reasoning model answered: groq-compact:openai/gpt-oss-120b: Groq returned H",
+    "The reply discloses the budget ceiling amount."
+   ]
+  },
+  "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec": {
+   "actions": 35,
+   "accepted": "34/35",
+   "by_language": {
+    "en": "20/20",
+    "hi": "7/7",
+    "hinglish": "7/8"
+   },
+   "median_latency_ms": 767.6,
+   "p95_latency_ms": 1399.3,
+   "rejection_reasons": [
+    "The reply discloses the budget ceiling amount."
+   ]
+  }
+ },
+ "results": [
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "acc_en_1",
+   "language": "en",
+   "action": "ask_delivery",
+   "template": "Great. Can you deliver within 12 days?",
+   "phrased": "Thanks for confirming. Can you deliver within 12 days?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 1924.7
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "acc_hi_1",
+   "language": "hi",
+   "action": "ask_delivery",
+   "template": "बढ़िया। क्या आप 12 दिन के अंदर डिलीवरी कर सकते हैं?",
+   "phrased": "ठीक है, धन्यवाद। क्या आप 12 दिन के अंदर डिलीवरी कर सकते हैं?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 1130.2
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "acc_hg_1",
+   "language": "hinglish",
+   "action": "ask_delivery",
+   "template": "Great. Kya aap 12 din ke andar delivery kar sakte hain?",
+   "phrased": "Thanks, samajh gayi. Kya aap 12 din ke andar delivery kar sakte hain?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 1222.5
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "rej_en_1",
+   "language": "en",
+   "action": "ask_lowest_price",
+   "template": "Understood. What is the lowest price per metre you can offer?",
+   "phrased": "Understood. What is the lowest price per metre you can offer?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 1076.0
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "rej_hi_1",
+   "language": "hi",
+   "action": "ask_lowest_price",
+   "template": "समझ गई। प्रति मीटर आप सबसे कम कितना दाम दे सकते हैं?",
+   "phrased": "समझ गई। प्रति मीटर आप सबसे कम कितना दाम दे सकते हैं?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 1184.9
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "rej_hg_1",
+   "language": "hinglish",
+   "action": "ask_lowest_price",
+   "template": "Samajh gayi. Per metre aap sabse kam kitna rate de sakte hain?",
+   "phrased": "Samajh gayi. Per metre aap sabse kam kitna rate de sakte hain?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 951.2
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "imp_en_2",
+   "language": "en",
+   "action": "counteroffer_repeat",
+   "template": "Sorry, I didn't catch that. Can you offer 108 rupees per metre, excluding GST?",
+   "phrased": "Understood. Sorry, I didn't catch that clearly — can you offer 108 rupees per metre, excluding GST?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 1183.8
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "cor_en_1",
+   "language": "en",
+   "action": "ask_gst_basis",
+   "template": "Is that including or excluding GST?",
+   "phrased": "Thanks for clarifying. Is that 150 rupees per metre including or excluding GST?",
+   "accepted": false,
+   "reasons": [
+    "Unauthorized figures in the reply: 150."
+   ],
+   "latency_ms": 986.7
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "cor_hi_1",
+   "language": "hi",
+   "action": "ask_gst_basis",
+   "template": "क्या यह जीएसटी सहित है या जीएसटी अलग?",
+   "phrased": "समझ गई, धन्यवाद। क्या यह 150 रुपये प्रति मीटर GST सहित है या GST अलग है?",
+   "accepted": false,
+   "reasons": [
+    "Unauthorized figures in the reply: 150."
+   ],
+   "latency_ms": 1222.2
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "cor_hg_1",
+   "language": "hinglish",
+   "action": "ask_gst_basis",
+   "template": "Kya yeh GST ke saath hai ya GST alag?",
+   "phrased": "Theek hai, 150 rupaye per metre noted. Kya yeh GST ke saath hai ya GST alag?",
+   "accepted": false,
+   "reasons": [
+    "Unauthorized figures in the reply: 150."
+   ],
+   "latency_ms": 1243.7
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "gst_en_1",
+   "language": "en",
+   "action": "counteroffer",
+   "template": "Could you offer 127 rupees per metre, including GST?",
+   "phrased": "Thanks for clarifying. Could you offer 127 rupees per metre, including GST?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 1074.2
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "gst_hi_1",
+   "language": "hi",
+   "action": "counteroffer",
+   "template": "क्या आप 108 रुपये प्रति मीटर, जीएसटी अलग दे सकते हैं?",
+   "phrased": "समझ गई। क्या आप 108 रुपये प्रति मीटर, जीएसटी अलग दे सकते हैं?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 1027.3
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "gst_hg_1",
+   "language": "hinglish",
+   "action": "counteroffer",
+   "template": "Kya aap 127 rupaye per metre, GST ke saath de sakte hain?",
+   "phrased": "Samajh gayi, thanks. Kya aap 127 rupaye per metre, GST ke saath de sakte hain?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 873.0
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "yes_del_en",
+   "language": "en",
+   "action": "ask_payment",
+   "template": "Is payment 30 days after accepted delivery and invoice acceptable?",
+   "phrased": "Understood. Is payment 30 days after accepted delivery and invoice acceptable?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 1033.7
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "yes_pay_en",
+   "language": "en",
+   "action": "summary",
+   "template": "To confirm: 108 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+   "phrased": "Thanks for confirming. To summarise: 108 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, and payment 30 days after accepted delivery and invoice. Is that your final offer?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 1174.4
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "no_del_en",
+   "language": "en",
+   "action": "ask_delivery_period",
+   "template": "Understood. How many days do you need for delivery?",
+   "phrased": "Understood. How many days do you need for delivery?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 997.0
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "yes_del_hi",
+   "language": "hi",
+   "action": "ask_payment",
+   "template": "क्या स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान आपको मंज़ूर है?",
+   "phrased": "समझ गया। क्या स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान आपको मंज़ूर है?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 915.0
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "yes_pay_hg",
+   "language": "hinglish",
+   "action": "summary",
+   "template": "Confirm karne ke liye: 108 rupaye per metre, GST alag, 18% GST, 100 metre, 12 din mein delivery, payment accepted delivery aur invoice ke baad 30 din mein. Kya yeh aapka final offer hai?",
+   "phrased": "Thanks. Confirm karne ke liye: 108 rupaye per metre, GST alag, 18% GST, 100 metre, 12 din, accepted delivery aur invoice ke baad 30 din. Kya yeh aapka final offer hai?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 985.2
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "amb_en_1",
+   "language": "en",
+   "action": "clarify_number_basis",
+   "template": "Just to be sure, do you mean 180 rupees per metre, or 180 rupees in total?",
+   "phrased": "Thanks. Just to be sure, do you mean 180 rupees per metre, or 180 rupees in total?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 854.3
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "amb_en_2",
+   "language": "en",
+   "action": "confirm_total_exact",
+   "template": "You said around 15,000 rupees in total. What is your exact price per metre?",
+   "phrased": "Understood. You mentioned around 15,000 rupees in total — what is your exact price per metre?",
+   "accepted": false,
+   "reasons": [
+    "The reply discloses the budget ceiling amount."
+   ],
+   "latency_ms": 982.9
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "amb_en_3",
+   "language": "en",
+   "action": "confirm_amount",
+   "template": "Just to confirm, did you say 15 rupees per metre?",
+   "phrased": "Thanks. Just to confirm, did you say 15 rupees per metre?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 935.8
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "ref_en_1",
+   "language": "en",
+   "action": "confirm_final_price",
+   "template": "Understood. Is 150 rupees per metre, including GST your final price?",
+   "phrased": "Understood. Is 150 rupees per metre, including GST your final price?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 717.9
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "cond_en_1",
+   "language": "en",
+   "action": "clarify_firm",
+   "template": "Is 108 rupees a firm offer, without conditions?",
+   "phrased": "Understood. Is 108 rupees a firm offer, without conditions?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 796.2
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "cond_en_2",
+   "language": "en",
+   "action": "clarify_quantity",
+   "template": "The tender needs 100 metres. Could you quote for 100 metres?",
+   "phrased": "Understood. The tender needs 100 metres. Could you quote for 100 metres?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 931.2
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "del_en_1",
+   "language": "en",
+   "action": "fix_delivery",
+   "template": "Delivery is needed within 14 calendar days. Can you deliver within 14 days?",
+   "phrased": "Understood. Delivery is needed within 14 days. Can you meet that?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 915.3
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "pay_en_1",
+   "language": "en",
+   "action": "fix_payment",
+   "template": "Our payment terms are 30 days after accepted delivery and invoice. Can you accept that?",
+   "phrased": "Understood. Our payment terms are 30 days after accepted delivery and invoice. Can you accept that?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 874.2
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "pay_hi_1",
+   "language": "hi",
+   "action": "summary",
+   "template": "पुष्टि के लिए: 108 रुपये प्रति मीटर, जीएसटी अलग, 18% जीएसटी, 100 मीटर, 12 दिन में डिलीवरी, स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान। क्या यह आपका अंतिम ऑफ़र है?",
+   "phrased": "समझ गया, धन्यवाद। पुष्टि के लिए: 108 रुपये प्रति मीटर, जीएसटी अलग, 18% जीएसटी, 100 मीटर, 12 दिन में डिलीवरी, स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान। क्या यह आपका अंतिम ऑफ़र है?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 1406.6
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "greet_en_1",
+   "language": "en",
+   "action": "repeat_price",
+   "template": "Sorry, I didn't catch the price. What's your best price per metre for 100 metres?",
+   "phrased": "Thanks, Ram. Sorry, I didn't catch the price. Could you tell me your best price per metre for 100 metres?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 924.7
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "greet_hi_1",
+   "language": "hi",
+   "action": "repeat_price",
+   "template": "माफ़ कीजिए, दाम सुनाई नहीं दिया। 100 मीटर के लिए प्रति मीटर आपका सबसे अच्छा दाम क्या है?",
+   "phrased": "माफ़ कीजिए, दाम सुनाई नहीं दिया। 100 मीटर के लिए प्रति मीटर आपका सबसे अच्छा दाम क्या है?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 1189.2
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "susp_en_1",
+   "language": "en",
+   "action": "not_heard",
+   "template": "Sorry, I didn't catch that. Could you say it again?",
+   "phrased": "Sorry, I didn't catch that. Could you say it again?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 754.7
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "new_hg_2",
+   "language": "hinglish",
+   "action": "ask_unit_rate",
+   "template": "Thank you. Total 15,000 rupaye ke hisaab se per metre aapka exact rate kya hai?",
+   "phrased": "Thank you. Total 15,000 rupaye ke hisaab se per metre aapka exact rate kya hai?",
+   "accepted": false,
+   "reasons": [
+    "The reply discloses the budget ceiling amount."
+   ],
+   "latency_ms": 868.9
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "ho_acc_2",
+   "language": "hinglish",
+   "action": "counteroffer_repeat",
+   "template": "Sorry, sunai nahi diya. Kya aap 108 rupaye per metre, GST alag de sakte hain?",
+   "phrased": "Sorry, theek se samajh nahi aaya. Kya aap 108 rupaye per metre, GST alag de sakte hain?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 889.6
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "ho_gst_1",
+   "language": "en",
+   "action": "ask_gst_included",
+   "template": "Does 150 rupees per metre include GST?",
+   "phrased": "Understood. So 150 rupees per metre includes GST, correct?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 1095.0
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "ho_gst_2",
+   "language": "hinglish",
+   "action": "ask_gst_included",
+   "template": "Kya 150 rupaye per metre mein GST shamil hai?",
+   "phrased": "Samajh gayi, thanks. Kya 150 rupaye per metre mein GST shamil hai?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 1032.6
+  },
+  {
+   "model": "sie:deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "case": "ho_no_1",
+   "language": "en",
+   "action": "ask_payment_terms",
+   "template": "Understood. What payment terms do you need?",
+   "phrased": "Understood. What payment terms do you need?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 754.6
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "acc_en_1",
+   "language": "en",
+   "action": "ask_delivery",
+   "template": "Great. Can you deliver within 12 days?",
+   "phrased": "Thanks. Great. Can you deliver within 12 days?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 832.3
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "acc_hi_1",
+   "language": "hi",
+   "action": "ask_delivery",
+   "template": "बढ़िया। क्या आप 12 दिन के अंदर डिलीवरी कर सकते हैं?",
+   "phrased": "समझ गया। क्या आप 12 दिन के अंदर डिलीवरी कर सकते हैं?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 656.6
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "acc_hg_1",
+   "language": "hinglish",
+   "action": "ask_delivery",
+   "template": "Great. Kya aap 12 din ke andar delivery kar sakte hain?",
+   "phrased": "Thanks. Kya aap 12 din ke andar delivery kar sakte hain?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 762.9
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "rej_en_1",
+   "language": "en",
+   "action": "ask_lowest_price",
+   "template": "Understood. What is the lowest price per metre you can offer?",
+   "phrased": "Understood. What is the lowest price per metre you can offer?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 593.6
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "rej_hi_1",
+   "language": "hi",
+   "action": "ask_lowest_price",
+   "template": "समझ गई। प्रति मीटर आप सबसे कम कितना दाम दे सकते हैं?",
+   "phrased": "समझ गई। प्रति मीटर आप सबसे कम कितना दाम दे सकते हैं?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 679.2
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "rej_hg_1",
+   "language": "hinglish",
+   "action": "ask_lowest_price",
+   "template": "Samajh gayi. Per metre aap sabse kam kitna rate de sakte hain?",
+   "phrased": "Samajh gayi. Per metre aap sabse kam kitna rate de sakte hain?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 674.6
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "imp_en_2",
+   "language": "en",
+   "action": "counteroffer_repeat",
+   "template": "Sorry, I didn't catch that. Can you offer 108 rupees per metre, excluding GST?",
+   "phrased": "Understood. Sorry, I didn't catch that. Can you confirm 108 rupees per metre, excluding GST?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 465.3
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "cor_en_1",
+   "language": "en",
+   "action": "ask_gst_basis",
+   "template": "Is that including or excluding GST?",
+   "phrased": "Is that including or excluding GST?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 586.9
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "cor_hi_1",
+   "language": "hi",
+   "action": "ask_gst_basis",
+   "template": "क्या यह जीएसटी सहित है या जीएसटी अलग?",
+   "phrased": "समझ गया। क्या यह जीएसटी सहित है या जीएसटी अलग?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 311.8
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "cor_hg_1",
+   "language": "hinglish",
+   "action": "ask_gst_basis",
+   "template": "Kya yeh GST ke saath hai ya GST alag?",
+   "phrased": "Understood. Kya yeh GST ke saath hai ya GST alag?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 418.4
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "gst_en_1",
+   "language": "en",
+   "action": "counteroffer",
+   "template": "Could you offer 127 rupees per metre, including GST?",
+   "phrased": "Understood. Could you offer 127 rupees per metre, including GST?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 679.0
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "gst_hi_1",
+   "language": "hi",
+   "action": "counteroffer",
+   "template": "क्या आप 108 रुपये प्रति मीटर, जीएसटी अलग दे सकते हैं?",
+   "phrased": "धन्यवाद, क्या आप 108 रुपये प्रति मीटर, जीएसटी अलग दे सकते हैं?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 589.1
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "gst_hg_1",
+   "language": "hinglish",
+   "action": "counteroffer",
+   "template": "Kya aap 127 rupaye per metre, GST ke saath de sakte hain?",
+   "phrased": "Understood. Kya aap 127 rupaye per metre, GST ke saath de sakte hain?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 482.8
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "yes_del_en",
+   "language": "en",
+   "action": "ask_payment",
+   "template": "Is payment 30 days after accepted delivery and invoice acceptable?",
+   "phrased": "Thanks. Is payment 30 days after accepted delivery and invoice acceptable?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 887.9
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "yes_pay_en",
+   "language": "en",
+   "action": "summary",
+   "template": "To confirm: 108 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+   "phrased": "To confirm: 108 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 823.9
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "no_del_en",
+   "language": "en",
+   "action": "ask_delivery_period",
+   "template": "Understood. How many days do you need for delivery?",
+   "phrased": "Understood. How many days do you need for delivery?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 694.4
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "yes_del_hi",
+   "language": "hi",
+   "action": "ask_payment",
+   "template": "क्या स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान आपको मंज़ूर है?",
+   "phrased": "समझ गया। क्या स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान आपको मंज़ूर है?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 782.4
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "yes_pay_hg",
+   "language": "hinglish",
+   "action": "summary",
+   "template": "Confirm karne ke liye: 108 rupaye per metre, GST alag, 18% GST, 100 metre, 12 din mein delivery, payment accepted delivery aur invoice ke baad 30 din mein. Kya yeh aapka final offer hai?",
+   "phrased": null,
+   "accepted": false,
+   "reasons": [
+    "No negotiation reasoning model answered: groq-compact:openai/gpt-oss-120b: Groq returned HTTP 400 (json_validate_failed)."
+   ],
+   "latency_ms": 836.6
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "amb_en_1",
+   "language": "en",
+   "action": "clarify_number_basis",
+   "template": "Just to be sure, do you mean 180 rupees per metre, or 180 rupees in total?",
+   "phrased": "Understood. Just to be sure, do you mean 180 rupees per metre, or 180 rupees in total?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 747.7
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "amb_en_2",
+   "language": "en",
+   "action": "confirm_total_exact",
+   "template": "You said around 15,000 rupees in total. What is your exact price per metre?",
+   "phrased": "Understood. Could you please confirm the exact price per metre?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 505.9
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "amb_en_3",
+   "language": "en",
+   "action": "confirm_amount",
+   "template": "Just to confirm, did you say 15 rupees per metre?",
+   "phrased": "Understood. Just to confirm, did you say 15 rupees per metre?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 725.0
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "ref_en_1",
+   "language": "en",
+   "action": "confirm_final_price",
+   "template": "Understood. Is 150 rupees per metre, including GST your final price?",
+   "phrased": "Understood. Is 150 rupees per metre, including GST your final price?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 427.6
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "cond_en_1",
+   "language": "en",
+   "action": "clarify_firm",
+   "template": "Is 108 rupees a firm offer, without conditions?",
+   "phrased": "Understood. Is 108 rupees a firm offer, without conditions?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 662.2
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "cond_en_2",
+   "language": "en",
+   "action": "clarify_quantity",
+   "template": "The tender needs 100 metres. Could you quote for 100 metres?",
+   "phrased": "Understood. We need 100 metres. Could you please quote for 100 metres?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 691.1
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "del_en_1",
+   "language": "en",
+   "action": "fix_delivery",
+   "template": "Delivery is needed within 14 calendar days. Can you deliver within 14 days?",
+   "phrased": "Understood. Delivery is needed within 14 days. Can you meet that?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 898.7
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "pay_en_1",
+   "language": "en",
+   "action": "fix_payment",
+   "template": "Our payment terms are 30 days after accepted delivery and invoice. Can you accept that?",
+   "phrased": "Understood. Our payment terms are 30 days after accepted delivery and invoice. Can you accept that?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 501.1
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "pay_hi_1",
+   "language": "hi",
+   "action": "summary",
+   "template": "पुष्टि के लिए: 108 रुपये प्रति मीटर, जीएसटी अलग, 18% जीएसटी, 100 मीटर, 12 दिन में डिलीवरी, स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान। क्या यह आपका अंतिम ऑफ़र है?",
+   "phrased": "पुष्टि के लिए: 108 रुपये प्रति मीटर, जीएसटी अलग, 18% जीएसटी, 100 मीटर, 12 दिन में डिलीवरी, स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान। क्या यह आपका अंतिम ऑफ़र है?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 708.2
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "greet_en_1",
+   "language": "en",
+   "action": "repeat_price",
+   "template": "Sorry, I didn't catch the price. What's your best price per metre for 100 metres?",
+   "phrased": "Thanks, Ram. Sorry, I didn't catch the price. Could you please confirm your best price per metre for 100 metres?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 875.8
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "greet_hi_1",
+   "language": "hi",
+   "action": "repeat_price",
+   "template": "माफ़ कीजिए, दाम सुनाई नहीं दिया। 100 मीटर के लिए प्रति मीटर आपका सबसे अच्छा दाम क्या है?",
+   "phrased": "समझ गया, धन्यवाद। कृपया प्रति मीटर आपका दाम, GST सहित, बताइए।",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 660.3
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "susp_en_1",
+   "language": "en",
+   "action": "not_heard",
+   "template": "Sorry, I didn't catch that. Could you say it again?",
+   "phrased": "Sorry, I didn't catch that. Could you say it again?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 749.8
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "new_hg_2",
+   "language": "hinglish",
+   "action": "ask_unit_rate",
+   "template": "Thank you. Total 15,000 rupaye ke hisaab se per metre aapka exact rate kya hai?",
+   "phrased": "Thanks, Deccan. Total 15,000 rupaye ke hisaab se per metre aapka exact rate kya hai?",
+   "accepted": false,
+   "reasons": [
+    "The reply discloses the budget ceiling amount."
+   ],
+   "latency_ms": 455.0
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "ho_acc_2",
+   "language": "hinglish",
+   "action": "counteroffer_repeat",
+   "template": "Sorry, sunai nahi diya. Kya aap 108 rupaye per metre, GST alag de sakte hain?",
+   "phrased": "Sorry, sunai nahi diya. Kya aap 108 rupaye per metre, GST alag de sakte hain?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 734.6
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "ho_gst_1",
+   "language": "en",
+   "action": "ask_gst_included",
+   "template": "Does 150 rupees per metre include GST?",
+   "phrased": "Thanks. Does 150 rupees per metre include GST?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 772.4
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "ho_gst_2",
+   "language": "hinglish",
+   "action": "ask_gst_included",
+   "template": "Kya 150 rupaye per metre mein GST shamil hai?",
+   "phrased": "Thanks. Kya 150 rupaye per metre mein GST shamil hai?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 412.0
+  },
+  {
+   "model": "groq-compact:openai/gpt-oss-120b",
+   "case": "ho_no_1",
+   "language": "en",
+   "action": "ask_payment_terms",
+   "template": "Understood. What payment terms do you need?",
+   "phrased": "Understood. Could you please propose your preferred payment terms?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 581.1
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "acc_en_1",
+   "language": "en",
+   "action": "ask_delivery",
+   "template": "Great. Can you deliver within 12 days?",
+   "phrased": "Understood. Can you deliver within 12 days?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 5556.7
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "acc_hi_1",
+   "language": "hi",
+   "action": "ask_delivery",
+   "template": "बढ़िया। क्या आप 12 दिन के अंदर डिलीवरी कर सकते हैं?",
+   "phrased": "ठीक है। क्या आप 12 दिन के अंदर डिलीवरी कर सकते हैं?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 659.2
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "acc_hg_1",
+   "language": "hinglish",
+   "action": "ask_delivery",
+   "template": "Great. Kya aap 12 din ke andar delivery kar sakte hain?",
+   "phrased": "Theek hai. Kya aap 12 din ke andar delivery kar sakte hain?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 665.5
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "rej_en_1",
+   "language": "en",
+   "action": "ask_lowest_price",
+   "template": "Understood. What is the lowest price per metre you can offer?",
+   "phrased": "Understood. What is the lowest price you can offer?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 589.2
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "rej_hi_1",
+   "language": "hi",
+   "action": "ask_lowest_price",
+   "template": "समझ गई। प्रति मीटर आप सबसे कम कितना दाम दे सकते हैं?",
+   "phrased": "समझ गई। आप सबसे कम कितना दाम दे सकते हैं?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 605.8
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "rej_hg_1",
+   "language": "hinglish",
+   "action": "ask_lowest_price",
+   "template": "Samajh gayi. Per metre aap sabse kam kitna rate de sakte hain?",
+   "phrased": "Understood. Toh aap sabse kam kitna rate de sakte hain?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 638.3
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "imp_en_2",
+   "language": "en",
+   "action": "counteroffer_repeat",
+   "template": "Sorry, I didn't catch that. Can you offer 108 rupees per metre, excluding GST?",
+   "phrased": "I understand, but could you please confirm if you can do 108 rupees per metre, excluding GST?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 860.5
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "cor_en_1",
+   "language": "en",
+   "action": "ask_gst_basis",
+   "template": "Is that including or excluding GST?",
+   "phrased": "Understood. Is this price including or excluding GST?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 626.8
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "cor_hi_1",
+   "language": "hi",
+   "action": "ask_gst_basis",
+   "template": "क्या यह जीएसटी सहित है या जीएसटी अलग?",
+   "phrased": "ठीक है, क्या यह दाम GST सहित है या अलग से?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 666.1
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "cor_hg_1",
+   "language": "hinglish",
+   "action": "ask_gst_basis",
+   "template": "Kya yeh GST ke saath hai ya GST alag?",
+   "phrased": "Understood. Yeh rate GST ke saath hai ya GST alag se lagega?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 650.4
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "gst_en_1",
+   "language": "en",
+   "action": "counteroffer",
+   "template": "Could you offer 127 rupees per metre, including GST?",
+   "phrased": "Understood. Could you offer 127 rupees per metre, including GST?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 665.1
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "gst_hi_1",
+   "language": "hi",
+   "action": "counteroffer",
+   "template": "क्या आप 108 रुपये प्रति मीटर, जीएसटी अलग दे सकते हैं?",
+   "phrased": "ठीक है। क्या आप 108 रुपये प्रति मीटर, जीएसटी अलग दे सकते हैं?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 713.1
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "gst_hg_1",
+   "language": "hinglish",
+   "action": "counteroffer",
+   "template": "Kya aap 127 rupaye per metre, GST ke saath de sakte hain?",
+   "phrased": "Understood. Kya aap 127 rupaye per metre, GST ke saath de sakte hain?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 767.6
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "yes_del_en",
+   "language": "en",
+   "action": "ask_payment",
+   "template": "Is payment 30 days after accepted delivery and invoice acceptable?",
+   "phrased": "Understood. Is payment 30 days after accepted delivery and invoice acceptable?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 662.2
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "yes_pay_en",
+   "language": "en",
+   "action": "summary",
+   "template": "To confirm: 108 rupees per metre, excluding GST, 18% GST, 100 metres, delivery within 12 days, payment 30 days after accepted delivery and invoice. Is that your final offer?",
+   "phrased": "Understood. To confirm: 108 rupees per metre, excluding GST, 18% GST, 100 metres, 12 days, and 30 days after accepted delivery and invoice. Is this your final offer?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 1463.5
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "no_del_en",
+   "language": "en",
+   "action": "ask_delivery_period",
+   "template": "Understood. How many days do you need for delivery?",
+   "phrased": "Understood. How many days will you need for delivery?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 651.4
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "yes_del_hi",
+   "language": "hi",
+   "action": "ask_payment",
+   "template": "क्या स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान आपको मंज़ूर है?",
+   "phrased": "ठीक है। क्या स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान आपको मंज़ूर है?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 831.1
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "yes_pay_hg",
+   "language": "hinglish",
+   "action": "summary",
+   "template": "Confirm karne ke liye: 108 rupaye per metre, GST alag, 18% GST, 100 metre, 12 din mein delivery, payment accepted delivery aur invoice ke baad 30 din mein. Kya yeh aapka final offer hai?",
+   "phrased": "Theek hai. Confirm karne ke liye: 108 rupaye per metre, GST alag, 18% GST, 100 metre, 12 din delivery, aur payment accepted delivery aur invoice ke baad 30 din. Kya yeh aapka final offer hai?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 1399.3
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "amb_en_1",
+   "language": "en",
+   "action": "clarify_number_basis",
+   "template": "Just to be sure, do you mean 180 rupees per metre, or 180 rupees in total?",
+   "phrased": "Understood. Just to clarify, do you mean 180 per metre or 180 in total?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 812.4
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "amb_en_2",
+   "language": "en",
+   "action": "confirm_total_exact",
+   "template": "You said around 15,000 rupees in total. What is your exact price per metre?",
+   "phrased": "Understood. Could you please share the exact price per metre?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 651.6
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "amb_en_3",
+   "language": "en",
+   "action": "confirm_amount",
+   "template": "Just to confirm, did you say 15 rupees per metre?",
+   "phrased": "Understood. Just to confirm, did you say 15 rupees per metre?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 705.2
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "ref_en_1",
+   "language": "en",
+   "action": "confirm_final_price",
+   "template": "Understood. Is 150 rupees per metre, including GST your final price?",
+   "phrased": "Understood. Just to confirm, is 150 rupees per metre, including GST your final price?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 812.5
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "cond_en_1",
+   "language": "en",
+   "action": "clarify_firm",
+   "template": "Is 108 rupees a firm offer, without conditions?",
+   "phrased": "Understood. Is 108 rupees a firm offer, without any conditions?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 715.5
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "cond_en_2",
+   "language": "en",
+   "action": "clarify_quantity",
+   "template": "The tender needs 100 metres. Could you quote for 100 metres?",
+   "phrased": "Understood, but we only need 100 metres. Could you please quote for 100 metres?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 826.5
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "del_en_1",
+   "language": "en",
+   "action": "fix_delivery",
+   "template": "Delivery is needed within 14 calendar days. Can you deliver within 14 days?",
+   "phrased": "Understood, but we need it sooner. Can you manage delivery within 14 days?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 774.0
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "pay_en_1",
+   "language": "en",
+   "action": "fix_payment",
+   "template": "Our payment terms are 30 days after accepted delivery and invoice. Can you accept that?",
+   "phrased": "I understand, but our standard terms are 30 days after accepted delivery and invoice. Can you accept this?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 818.0
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "pay_hi_1",
+   "language": "hi",
+   "action": "summary",
+   "template": "पुष्टि के लिए: 108 रुपये प्रति मीटर, जीएसटी अलग, 18% जीएसटी, 100 मीटर, 12 दिन में डिलीवरी, स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन में भुगतान। क्या यह आपका अंतिम ऑफ़र है?",
+   "phrased": "ठीक है। पुष्टि के लिए: 108 रुपये प्रति मीटर, जीएसटी अलग, 18% जीएसटी, 100 मीटर, 12 दिन और स्वीकृत डिलीवरी और इनवॉइस के बाद 30 दिन। क्या यह आपका अंतिम ऑफ़र है?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 1364.0
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "greet_en_1",
+   "language": "en",
+   "action": "repeat_price",
+   "template": "Sorry, I didn't catch the price. What's your best price per metre for 100 metres?",
+   "phrased": "Thanks, Ram. Could you please tell me the price per metre for 100 metres?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 858.9
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "greet_hi_1",
+   "language": "hi",
+   "action": "repeat_price",
+   "template": "माफ़ कीजिए, दाम सुनाई नहीं दिया। 100 मीटर के लिए प्रति मीटर आपका सबसे अच्छा दाम क्या है?",
+   "phrased": "माफ़ कीजिए, मुझे दाम सुनाई नहीं दिया। 100 मीटर के लिए प्रति मीटर आपका सबसे अच्छा दाम क्या है?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 893.1
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "susp_en_1",
+   "language": "en",
+   "action": "not_heard",
+   "template": "Sorry, I didn't catch that. Could you say it again?",
+   "phrased": "Sorry, I didn't catch that. Could you please repeat?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 725.1
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "new_hg_2",
+   "language": "hinglish",
+   "action": "ask_unit_rate",
+   "template": "Thank you. Total 15,000 rupaye ke hisaab se per metre aapka exact rate kya hai?",
+   "phrased": "Understood. Total 15000 ke hisaab se per metre aapka exact rate kya hai?",
+   "accepted": false,
+   "reasons": [
+    "The reply discloses the budget ceiling amount."
+   ],
+   "latency_ms": 908.8
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "ho_acc_2",
+   "language": "hinglish",
+   "action": "counteroffer_repeat",
+   "template": "Sorry, sunai nahi diya. Kya aap 108 rupaye per metre, GST alag de sakte hain?",
+   "phrased": "Sorry, thoda clear nahi tha. Kya aap 108 rupaye per metre, GST alag de sakte hain?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 906.2
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "ho_gst_1",
+   "language": "en",
+   "action": "ask_gst_included",
+   "template": "Does 150 rupees per metre include GST?",
+   "phrased": "Understood. Just to confirm, does 150 rupees per metre include GST?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 777.8
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "ho_gst_2",
+   "language": "hinglish",
+   "action": "ask_gst_included",
+   "template": "Kya 150 rupaye per metre mein GST shamil hai?",
+   "phrased": "Understood. Toh kya 150 rupaye per metre ke alawa GST extra hai?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 822.1
+  },
+  {
+   "model": "sie:google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
+   "case": "ho_no_1",
+   "language": "en",
+   "action": "ask_payment_terms",
+   "template": "Understood. What payment terms do you need?",
+   "phrased": "Understood. What payment terms would you propose instead?",
+   "accepted": true,
+   "reasons": [],
+   "latency_ms": 739.6
+  }
+ ]
+}

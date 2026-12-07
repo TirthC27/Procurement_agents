@@ -1,0 +1,311 @@
+[
+  {
+    "sample": "eleven_flash_v2_5__EXAVITQu4vr4xnSDxMaL__hi.wav",
+    "tts_model": "eleven_flash_v2_5",
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "voice": "Sarah - Mature, Reassuring, Confident",
+    "language": "hi",
+    "scribe_v3": {
+      "text": "धन्यवाद। क्या आप 108 रुपये प्रति meter, GST अलग, पर विचार कर सकते हैं?",
+      "numbers_found": [
+        "108"
+      ],
+      "numbers_ok": true,
+      "terms_ok": false
+    },
+    "sie_whisper": {
+      "text": "धन्यवाद, क्या आप एक 108 रुपे प्रतिमीटर GST अलग पर विचार कर सकते हैं?",
+      "numbers_found": [
+        "1",
+        "108"
+      ],
+      "numbers_ok": true,
+      "terms_ok": false
+    }
+  },
+  {
+    "sample": "eleven_flash_v2_5__Xb7hH8MSUJpSbSDYk0k2__en.wav",
+    "tts_model": "eleven_flash_v2_5",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice": "Alice - Clear, Engaging Educator",
+    "language": "en",
+    "scribe_v3": {
+      "text": "Thanks, Deccan. Could you consider 127 rupees per meter, including GST for 100 meters of cable 1?",
+      "numbers_found": [
+        "1",
+        "100",
+        "127"
+      ],
+      "numbers_ok": true,
+      "terms_ok": true
+    },
+    "sie_whisper": {
+      "text": "Thanks, Deccan. Could you consider 127 rupees per metre, including GST, for 100 metres of Cable 1?",
+      "numbers_found": [
+        "1",
+        "100",
+        "127"
+      ],
+      "numbers_ok": true,
+      "terms_ok": true
+    }
+  },
+  {
+    "sample": "eleven_flash_v2_5__Xb7hH8MSUJpSbSDYk0k2__hi.wav",
+    "tts_model": "eleven_flash_v2_5",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice": "Alice - Clear, Engaging Educator",
+    "language": "hi",
+    "scribe_v3": {
+      "text": "धन्यवाद। क्या आप 108 रुपये प्रति मीटर GST अलग पर विचार कर सकते हैं?",
+      "numbers_found": [
+        "108"
+      ],
+      "numbers_ok": true,
+      "terms_ok": false
+    },
+    "sie_whisper": {
+      "text": "धन्यवाद, क्या आप 108 रुपे प्रती मीटर GST अलग पर विचार कर सकते हैं?",
+      "numbers_found": [
+        "108"
+      ],
+      "numbers_ok": true,
+      "terms_ok": false
+    }
+  },
+  {
+    "sample": "eleven_turbo_v2_5__Xb7hH8MSUJpSbSDYk0k2__en.wav",
+    "tts_model": "eleven_turbo_v2_5",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice": "Alice - Clear, Engaging Educator",
+    "language": "en",
+    "scribe_v3": {
+      "text": "Thanks, Deccan. Could you consider 127 rupees per meter, including GST for 100 meters of cable 1?",
+      "numbers_found": [
+        "1",
+        "100",
+        "127"
+      ],
+      "numbers_ok": true,
+      "terms_ok": true
+    },
+    "sie_whisper": {
+      "text": "Thanks, Deccan. Could you consider 127 rupees per metre, including GST, for 100 metres of Cable 1?",
+      "numbers_found": [
+        "1",
+        "100",
+        "127"
+      ],
+      "numbers_ok": true,
+      "terms_ok": true
+    }
+  },
+  {
+    "sample": "eleven_v4_turbo__cjVigY5qzO86Huf0OWal__en.wav",
+    "tts_model": "eleven_v4_turbo",
+    "voice_id": "cjVigY5qzO86Huf0OWal",
+    "voice": "Eric - Smooth, Trustworthy",
+    "language": "en",
+    "scribe_v3": {
+      "text": "Thanks, Deccan. Could you consider 127 rupees per meter, including GST, for 100 meters of cable 1?",
+      "numbers_found": [
+        "1",
+        "100",
+        "127"
+      ],
+      "numbers_ok": true,
+      "terms_ok": true
+    },
+    "sie_whisper": {
+      "text": "Thanks, Deccan. Could you consider 127 rupees per meter, including GST, for 100 meters of Cable 1?",
+      "numbers_found": [
+        "1",
+        "100",
+        "127"
+      ],
+      "numbers_ok": true,
+      "terms_ok": true
+    }
+  },
+  {
+    "sample": "eleven_v4_turbo__EXAVITQu4vr4xnSDxMaL__en.wav",
+    "tts_model": "eleven_v4_turbo",
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "voice": "Sarah - Mature, Reassuring, Confident",
+    "language": "en",
+    "scribe_v3": {
+      "text": "Thanks, Deccan. Could you consider 127 rupees per meter, including GST, for 100 meters of cable 1?",
+      "numbers_found": [
+        "1",
+        "100",
+        "127"
+      ],
+      "numbers_ok": true,
+      "terms_ok": true
+    },
+    "sie_whisper": {
+      "text": "Thanks, Deccan. Could you consider 127 rupees per meter, including GST, for 100 meters of cable one?",
+      "numbers_found": [
+        "1",
+        "100",
+        "127"
+      ],
+      "numbers_ok": true,
+      "terms_ok": true
+    }
+  },
+  {
+    "sample": "eleven_v4_turbo__EXAVITQu4vr4xnSDxMaL__hi.wav",
+    "tts_model": "eleven_v4_turbo",
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "voice": "Sarah - Mature, Reassuring, Confident",
+    "language": "hi",
+    "scribe_v3": {
+      "text": "धन्यवाद। क्या आप 108 रुपये प्रति मीटर GST अलग पर विचार कर सकते हैं?",
+      "numbers_found": [
+        "108"
+      ],
+      "numbers_ok": true,
+      "terms_ok": false
+    },
+    "sie_whisper": {
+      "text": "धन्यवाद, क्या आप 108 रुपे प्रती मीटर GST अलग पर विचार कर सकते हैं?",
+      "numbers_found": [
+        "108"
+      ],
+      "numbers_ok": true,
+      "terms_ok": false
+    }
+  },
+  {
+    "sample": "eleven_v4_turbo__onwK4e9ZLuTAKqWW03F9__en.wav",
+    "tts_model": "eleven_v4_turbo",
+    "voice_id": "onwK4e9ZLuTAKqWW03F9",
+    "voice": "Daniel - Steady Broadcaster",
+    "language": "en",
+    "scribe_v3": {
+      "text": "Thanks, Deccan. Could you consider 127 rupees per meter, including GST, for 100 meters of cable 1?",
+      "numbers_found": [
+        "1",
+        "100",
+        "127"
+      ],
+      "numbers_ok": true,
+      "terms_ok": true
+    },
+    "sie_whisper": {
+      "text": "Thanks, Deccan. Could you consider 127 rupees per metre, including GST, for 100 metres of Cable 1?",
+      "numbers_found": [
+        "1",
+        "100",
+        "127"
+      ],
+      "numbers_ok": true,
+      "terms_ok": true
+    }
+  },
+  {
+    "sample": "eleven_v4_turbo__SAz9YHcvj6GT2YYXdXww__en.wav",
+    "tts_model": "eleven_v4_turbo",
+    "voice_id": "SAz9YHcvj6GT2YYXdXww",
+    "voice": "River - Relaxed, Neutral, Informative",
+    "language": "en",
+    "scribe_v3": {
+      "text": "Thanks, Deccan. Could you consider 127 rupees per meter, including GST for 100 meters of cable 1?",
+      "numbers_found": [
+        "1",
+        "100",
+        "127"
+      ],
+      "numbers_ok": true,
+      "terms_ok": true
+    },
+    "sie_whisper": {
+      "text": "Thanks, Deccan. Could you consider 127 rupees per meter, including GST, for 100 meters of cable one?",
+      "numbers_found": [
+        "1",
+        "100",
+        "127"
+      ],
+      "numbers_ok": true,
+      "terms_ok": true
+    }
+  },
+  {
+    "sample": "eleven_v4_turbo__Xb7hH8MSUJpSbSDYk0k2__en.wav",
+    "tts_model": "eleven_v4_turbo",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice": "Alice - Clear, Engaging Educator",
+    "language": "en",
+    "scribe_v3": {
+      "text": "Thanks, Deccan. Could you consider 127 rupees per meter, including GST, for 100 meters of cable 1?",
+      "numbers_found": [
+        "1",
+        "100",
+        "127"
+      ],
+      "numbers_ok": true,
+      "terms_ok": true
+    },
+    "sie_whisper": {
+      "text": "Thanks, Deccan. Could you consider Rs.127 per metre, including GST, for 100 metres of Cable 1?",
+      "numbers_found": [
+        "1",
+        "100",
+        "127"
+      ],
+      "numbers_ok": true,
+      "terms_ok": true
+    }
+  },
+  {
+    "sample": "eleven_v4_turbo__Xb7hH8MSUJpSbSDYk0k2__hi.wav",
+    "tts_model": "eleven_v4_turbo",
+    "voice_id": "Xb7hH8MSUJpSbSDYk0k2",
+    "voice": "Alice - Clear, Engaging Educator",
+    "language": "hi",
+    "scribe_v3": {
+      "text": "धन्यवाद। क्या आप 108 रुपये प्रति meter GST अलग पर विचार कर सकते हैं?",
+      "numbers_found": [
+        "108"
+      ],
+      "numbers_ok": true,
+      "terms_ok": false
+    },
+    "sie_whisper": {
+      "text": "धन्यवाद, क्या आप 108 रुपए प्रती मीटर GST अलग पर विचार कर सकते हैं?",
+      "numbers_found": [
+        "108"
+      ],
+      "numbers_ok": true,
+      "terms_ok": false
+    }
+  },
+  {
+    "sample": "eleven_v4_turbo__XrExE9yKIg1WjnnlVkGX__en.wav",
+    "tts_model": "eleven_v4_turbo",
+    "voice_id": "XrExE9yKIg1WjnnlVkGX",
+    "voice": "Matilda - Knowledgable, Professional",
+    "language": "en",
+    "scribe_v3": {
+      "text": "Thanks, Deccan. Could you consider 127 rupees per meter, including GST for 100 meters of cable 1?",
+      "numbers_found": [
+        "1",
+        "100",
+        "127"
+      ],
+      "numbers_ok": true,
+      "terms_ok": true
+    },
+    "sie_whisper": {
+      "text": "Thanks, Deccan. Could you consider 127 rupees per meter, including GST, for 100 meters of Cable 1?",
+      "numbers_found": [
+        "1",
+        "100",
+        "127"
+      ],
+      "numbers_ok": true,
+      "terms_ok": true
+    }
+  }
+]

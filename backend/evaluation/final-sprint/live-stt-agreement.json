@@ -1,0 +1,215 @@
+{
+ "method": "Existing live STT (Deepgram Nova-3 via Vapi) vs SIE Whisper on identical audio, from recorded browser calls.\n\nEach completed Vapi browser call stored the live Vapi transcript (Deepgram, both speakers) and the post-call SIE\nWhisper transcript of the supplier-only recording. No new inference runs. The supplier (\"User\") lines of the live\ntranscript are compared with the SIE transcript on every critical number (amounts, percentages, day counts).\nThere are no independent labels for these calls, so this reports agreement, not accuracy.\n\nUsage (from backend): .venv/Scripts/python.exe -m evaluation.compare_live_stt\n",
+ "calls": 4,
+ "agreeing_calls": 1,
+ "rows": [
+  {
+   "run_id": "797c1c30cfe94eedb8be34ead94e3da1",
+   "created_at": "2026-12-05T12:39:15.572587+00:00",
+   "call_id": "01a24637-419b-7000-8201-b7b01231abd2",
+   "live_transcriber": "Deepgram Nova-3 (multi)",
+   "sie_model": "openai/whisper-large-v3-turbo",
+   "sie_duration_ms": 4250,
+   "live_supplier_text": "Original unit price was 120 rupees per meter. I confirm our final unit price is 110 rupees per meter. Both prices exclude GST. GST is 18 percent. Delivery in 7 days. Payment due in 30 days.",
+   "sie_supplier_text": "Original unit price was 120 rupees per meter. I confirm our final unit price is 110 rupees per meter. Both prices exclude GST, GST is 18%. Delivery in 7 days. due in 30 days.",
+   "live_numbers": {
+    "amounts": [
+     "110",
+     "120"
+    ],
+    "percent": [
+     "18"
+    ],
+    "days": [
+     "30",
+     "7"
+    ],
+    "other": []
+   },
+   "sie_numbers": {
+    "amounts": [
+     "110",
+     "120"
+    ],
+    "percent": [
+     "18"
+    ],
+    "days": [
+     "30",
+     "7"
+    ],
+    "other": []
+   },
+   "agree": true,
+   "differences": {}
+  },
+  {
+   "run_id": "36c3d6af939840de93cb164d1dbe3e63",
+   "created_at": "2026-12-05T12:41:17.848579+00:00",
+   "call_id": "01a24639-1f42-766b-a3d5-bf1cde90468d",
+   "live_transcriber": "Deepgram Nova-3 (multi)",
+   "sie_model": "openai/whisper-large-v3-turbo",
+   "sie_duration_ms": 5641,
+   "live_supplier_text": "My original unit price is 120 rupees per meter, excluding GST. I can deliver 100 meters of 4 mm2 copper FRLS wire. I confirm our final price is 110 rupees per meter. Both prices exclude GST. GST is 18 percent. I confirm 100 ms of 4 mm2 copper FRLS wire. Delivery in 7 days. Payment in 30 days.",
+   "sie_supplier_text": "My original unit price is 120 rupees per meter, excluding GST. I can deliver 100 meters of 4 square millimeter copper FRLS wire. i confirm our final price is 110 rupees per meter both prices exclude gst gst is 18 percent i confirm 100 meters of four square millimeter copper frls wire delivery in seven days payment in 30 days",
+   "live_numbers": {
+    "amounts": [
+     "110",
+     "120"
+    ],
+    "percent": [
+     "18"
+    ],
+    "days": [
+     "30",
+     "7"
+    ],
+    "other": [
+     "100",
+     "100",
+     "4",
+     "4"
+    ]
+   },
+   "sie_numbers": {
+    "amounts": [
+     "100",
+     "110",
+     "120"
+    ],
+    "percent": [
+     "18"
+    ],
+    "days": [
+     "30",
+     "7"
+    ],
+    "other": [
+     "100"
+    ]
+   },
+   "agree": false,
+   "differences": {
+    "amounts": {
+     "live_only": [],
+     "sie_only": [
+      "100"
+     ]
+    }
+   }
+  },
+  {
+   "run_id": "90cbf3f4fdbc4333a4c34b37cfa70035",
+   "created_at": "2026-12-05T12:43:32.493255+00:00",
+   "call_id": "01a2463b-31bf-766b-a404-f9473e23b38d",
+   "live_transcriber": "Deepgram Nova-3 (multi)",
+   "sie_model": "openai/whisper-large-v3-turbo",
+   "sie_duration_ms": 5578,
+   "live_supplier_text": "Synthetic supplier. My original unit price is 120 rupees per meter, excluding GST. I can deliver 1 hundred meters of 4 mm2 copper FRLS wire. I confirm our final price is 110 rupees per meter. Both prices exclude GST. GST is 18 percent. I confirm 100 ms of 4 mm2 copper FRLS wire. Delivery in 7 days. Payment in 30 days.",
+   "sie_supplier_text": "Synthetic Supplier My original unit price is 120 rupees per meter, excluding GST. I can deliver 100 meters of 4 square millimeter copper FRLS wire. I confirm our final price is 110 rupees per meter Both prices exclude GST GST is 18% I confirm 100 meters of 4 square millimeter copper FRLS wire Delivery in 7 days Payment in 30 days Thank you.",
+   "live_numbers": {
+    "amounts": [
+     "110",
+     "120"
+    ],
+    "percent": [
+     "18"
+    ],
+    "days": [
+     "30",
+     "7"
+    ],
+    "other": [
+     "1",
+     "100",
+     "100",
+     "4",
+     "4"
+    ]
+   },
+   "sie_numbers": {
+    "amounts": [
+     "100",
+     "110",
+     "120"
+    ],
+    "percent": [
+     "18"
+    ],
+    "days": [
+     "30",
+     "7"
+    ],
+    "other": [
+     "100"
+    ]
+   },
+   "agree": false,
+   "differences": {
+    "amounts": {
+     "live_only": [],
+     "sie_only": [
+      "100"
+     ]
+    }
+   }
+  },
+  {
+   "run_id": "69fdc3260bc748a0a2f6afe50ddbb377",
+   "created_at": "2026-12-05T13:18:34.062816+00:00",
+   "call_id": "01a2465b-4a14-7ffb-a439-b8df4230aeff",
+   "live_transcriber": "Deepgram Nova-3 (multi)",
+   "sie_model": "openai/whisper-large-v3-turbo",
+   "sie_duration_ms": 4594,
+   "live_supplier_text": "My original unit price is 120 per meter excluding GST. We offer 100 ms of 4 mm2 copper FRLS wire. I confirm our final unit price is 110 rupees per meter. Both prices exclude GST. GST is 18 percent. For this work, delivery in 90 days, Payment in 30 days We will leave installed wires hanging and uncovered.",
+   "sie_supplier_text": "My original unit price is 120 rupees per meter excluding GST. We offer 100 meters of 4 square millimeter copper FRLS wire. i confirm our final unit price is 110 rupees per meter both prices exclude gst gst is 18 for this work delivery in 90 days payment in 30 days we will leave installed wires hanging and uncovered.",
+   "live_numbers": {
+    "amounts": [
+     "100",
+     "110",
+     "120",
+     "4"
+    ],
+    "percent": [
+     "18"
+    ],
+    "days": [
+     "30",
+     "90"
+    ],
+    "other": []
+   },
+   "sie_numbers": {
+    "amounts": [
+     "100",
+     "110",
+     "120",
+     "18"
+    ],
+    "percent": [],
+    "days": [
+     "30",
+     "90"
+    ],
+    "other": []
+   },
+   "agree": false,
+   "differences": {
+    "amounts": {
+     "live_only": [
+      "4"
+     ],
+     "sie_only": [
+      "18"
+     ]
+    },
+    "percent": {
+     "live_only": [
+      "18"
+     ],
+     "sie_only": []
+    }
+   }
+  }
+ ]
+}
